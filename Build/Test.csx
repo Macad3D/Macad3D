@@ -50,6 +50,7 @@ for (int i = 0; i < Args.Count; i++)
 			targets.Add("Test.Core");
 			targets.Add("Test.Interaction");
 			targets.Add("Test.Exchange");
+			targets.Add("Test.App");
 			targets.Add("Test.Mcp");
 			targets.Add("Test.Memory");
 			targets.Add("Test.UI");
@@ -59,6 +60,7 @@ for (int i = 0; i < Args.Count; i++)
 			targets.Add("Test.Core");
 			targets.Add("Test.Interaction");
 			targets.Add("Test.Exchange");
+			targets.Add("Test.App");
 			targets.Add("Test.Mcp");
 			targets.Add("Test.Memory");
 			break;

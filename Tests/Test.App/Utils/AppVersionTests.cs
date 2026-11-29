@@ -2,7 +2,7 @@
 using Macad.Window;
 using NUnit.Framework;
 
-namespace Macad.Test.Core.App;
+namespace Macad.Test.App.Utils;
 
 [TestFixture]
 public class AppVersionTests

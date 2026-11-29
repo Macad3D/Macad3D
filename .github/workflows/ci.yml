@@ -3,6 +3,7 @@ name: CI
 on: [pull_request, push]
   
 permissions:
+  contents: read
   checks: write
   pull-requests: write
 
@@ -56,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [core, interaction, exchange, mcp, memory]
+        module: [core, interaction, exchange, app, mcp, memory]
 
     steps:
       - name: Checkout repository

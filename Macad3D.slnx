@@ -40,25 +40,37 @@
     </Project>
   </Folder>
   <Folder Name="/Tests/">
+    <Project Path="Tests/Test.App/Test.App.csproj">
+      <BuildDependency Project="Source/Macad.ShellExtension/Macad.ShellExtension.vcxproj" />
+      <BuildDependency Project="Source/Macad/Macad.csproj" />
+      <Platform Project="x64" />
+    </Project>
     <Project Path="Tests/Test.Core/Test.Core.csproj">
+      <BuildDependency Project="Source/Macad.Interaction/Macad.Interaction.csproj" />
       <Platform Project="x64" />
     </Project>
     <Project Path="Tests/Test.Exchange/Test.Exchange.csproj">
+      <BuildDependency Project="Source/Macad.Exchange/Macad.Exchange.csproj" />
       <Platform Project="x64" />
     </Project>
     <Project Path="Tests/Test.Interaction/Test.Interaction.csproj">
+      <BuildDependency Project="Source/Macad.Interaction/Macad.Interaction.csproj" />
       <Platform Project="x64" />
     </Project>
     <Project Path="Tests/Test.Mcp/Test.Mcp.csproj">
+      <BuildDependency Project="Source/Macad.Interaction/Macad.Interaction.csproj" />
+      <BuildDependency Project="Source/Macad.Exchange/Macad.Exchange.csproj" />
       <Platform Project="x64" />
     </Project>
     <Project Path="Tests/Test.Memory/Test.Memory.csproj">
+      <BuildDependency Project="Source/Macad.Interaction/Macad.Interaction.csproj" />
       <Platform Project="x64" />
     </Project>
     <Project Path="Tests/Test.UI/Test.UI.csproj">
       <BuildDependency Project="Source/Macad/Macad.csproj" />
     </Project>
     <Project Path="Tests/Test.Utils/Test.Utils.csproj">
+      <BuildDependency Project="Source/Macad/Macad.csproj" />
       <Platform Project="x64" />
     </Project>
   </Folder>

@@ -15,6 +15,15 @@ public class AngleDimensionTests
 
     //--------------------------------------------------------------------------------------------------
 
+    [SetUp]
+    public void SetUp()
+    {
+        // Without a document, the drawing keeps its default name (no numbered suffix in the SVG ids).
+        Context.InitEmpty();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     [Test]
     public void ExtentToBottom()
     {

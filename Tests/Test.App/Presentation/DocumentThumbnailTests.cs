@@ -4,7 +4,7 @@ using Macad.Presentation;
 using Macad.Test.Utils;
 using NUnit.Framework;
 
-namespace Macad.Test.Core.App;
+namespace Macad.Test.App.Presentation;
 
 [TestFixture]
 public class DocumentThumbnailTests

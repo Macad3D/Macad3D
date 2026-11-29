@@ -18,11 +18,6 @@ runs:
       key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props') }}
       restore-keys: |
         nuget-${{ runner.os }}-
-                
-  - name: Restore packages
-    if: ${{ inputs.module == 'memory' }}
-    shell: cmd
-    run: dotnet restore .\Tests\Test.Memory\Test.Memory.csproj
         
   - name: Download build artifact
     uses: actions/download-artifact@v4

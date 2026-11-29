@@ -12,7 +12,7 @@ using Macad.Interaction;
 using Macad.Window;
 using NUnit.Framework;
 
-namespace Macad.Test.Core.App;
+namespace Macad.Test.App.Deploy;
 
 [TestFixture]
 public class DeployDataTests

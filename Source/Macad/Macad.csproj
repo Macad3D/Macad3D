@@ -32,7 +32,7 @@
     <ProjectReference Include="..\Macad.Resources\Macad.Resources.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="Test.Core" />
+    <InternalsVisibleTo Include="Test.App" />
     <InternalsVisibleTo Include="Test.Memory" />
   </ItemGroup>
   <ItemGroup>

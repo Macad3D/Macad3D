@@ -6,7 +6,7 @@ using Macad.Test.Utils;
 using Macad.Common.Interop;
 using NUnit.Framework;
 
-namespace Macad.Test.Core.Common;
+namespace Macad.Test.App.ShellExtension;
 
 [TestFixture]
 public class ShellExtensionTests
@@ -22,7 +22,7 @@ public class ShellExtensionTests
         Assert.IsNotNull(initializeWithStream);
 
         IStream inputStream = null;
-        Win32Api.SHCreateStreamOnFileEx(Path.Combine(TestData.TestDataDirectory, @"Misc\ShellExtension_Source.model"),
+        Win32Api.SHCreateStreamOnFileEx(Path.Combine(TestData.TestDataDirectory, @"App\ShellExtension\ShellExtension_Source.model"),
                                         Win32Api.Stgm.STGM_READ, 0, false, null, ref inputStream);
         Assert.That(inputStream != null);
         initializeWithStream.Initialize(inputStream, Win32Api.Stgm.STGM_READ);
@@ -30,8 +30,8 @@ public class ShellExtensionTests
         thumbnailProvider.GetThumbnail(500, out var hBitmap, out var alphaType );
         Assert.IsNotNull(hBitmap);
 
-        var refFile = Path.Combine(TestData.TestDataDirectory, @"Misc\ShellExtension_ModelThumbnail.png");
-        var resultFile = Path.Combine(TestData.TestDataDirectory, @"Misc\ShellExtension_ModelThumbnail_TestResult.png");
+        var refFile = Path.Combine(TestData.TestDataDirectory, @"App\ShellExtension\ShellExtension_ModelThumbnail.png");
+        var resultFile = Path.Combine(TestData.TestDataDirectory, @"App\ShellExtension\ShellExtension_ModelThumbnail_TestResult.png");
         using (var bitmap = Image.FromHbitmap(hBitmap))
         {
             Assert.IsNotNull(bitmap);

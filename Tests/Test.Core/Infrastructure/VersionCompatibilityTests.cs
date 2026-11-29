@@ -3,7 +3,7 @@ using System.IO;
 using Macad.Test.Utils;
 using NUnit.Framework;
 
-namespace Macad.Test.Core.App;
+namespace Macad.Test.Core.Infrastructure;
 
 [TestFixture]
 public class VersionCompatibilityTests
