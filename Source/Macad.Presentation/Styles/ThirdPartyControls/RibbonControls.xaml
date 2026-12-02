@@ -142,6 +142,326 @@
 
     <!--endregion-->
 
+    <!--region SplitButton-->
+
+    <!--
+        Replaces Fluent.Ribbon.Templates.RibbonSplitButton (copied from Fluent.Ribbon 11.0.2, Themes/Controls/SplitButton.xaml).
+        Changes: The checked, hover and drop-down-open highlights are drawn on the button part (upBorder) and the
+        drop-down part (downBorder) separately, instead of on the border around both. This keeps the drop-down part
+        recognizable while the button is checked. Re-check this template when updating Fluent.Ribbon.
+    -->
+    <ControlTemplate x:Key="Fluent.Ribbon.Templates.RibbonSplitButton"
+                     TargetType="{x:Type Fluent:SplitButton}">
+        <ControlTemplate.Resources>
+            <Style TargetType="{x:Type Separator}"
+                   BasedOn="{mmp:AppResource Fluent.Ribbon.Styles.MenuSeparator}" />
+        </ControlTemplate.Resources>
+        <Grid>
+            <Border Name="PART_ButtonBorder"
+                    VerticalAlignment="Stretch"
+                    Background="Transparent"
+                    BorderBrush="Transparent"
+                    BorderThickness="0">
+                <StackPanel Name="stackPanel"
+                            KeyboardNavigation.TabNavigation="Local"
+                            Orientation="Vertical">
+                    <Border x:Name="upBorder"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            BorderThickness="1">
+                        <Fluent:ToggleButton x:Name="PART_Button"
+                                             Header="{TemplateBinding Header}"
+                                             Style="{DynamicResource Fluent.Ribbon.Styles.InnerButton}"
+                                             Width="Auto"
+                                             Height="Auto"
+                                             Margin="0"
+                                             Padding="{TemplateBinding Padding}"
+                                             Icon="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}"
+                                             MediumIcon="{Binding MediumIcon, RelativeSource={RelativeSource TemplatedParent}}"
+                                             LargeIcon="{Binding LargeIcon, RelativeSource={RelativeSource TemplatedParent}}"
+                                             CanAddToQuickAccessToolBar="{TemplateBinding CanAddButtonToQuickAccessToolBar}"
+                                             Command="{TemplateBinding Command}"
+                                             CommandParameter="{TemplateBinding CommandParameter}"
+                                             CommandTarget="{TemplateBinding CommandTarget}"
+                                             GroupName="{Binding GroupName, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                             IsChecked="{Binding IsChecked, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                             IsDefinitive="{TemplateBinding IsDefinitive}"
+                                             IsEnabled="{Binding IsButtonEnabled, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                             Size="{TemplateBinding Size}"
+                                             ToolTip="{TemplateBinding ToolTip}" />
+                    </Border>
+                    <!-- Overlaps upBorder by 1px, so both borders share one line and the button fits into its height -->
+                    <Border Name="downBorder"
+                            Margin="0 -1 0 0"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            BorderThickness="1">
+                        <Fluent:TwoLineLabel x:Name="controlLabel"
+                                             Margin="2 0 2 0"
+                                             HorizontalAlignment="Center"
+                                             VerticalAlignment="Center"
+                                             HasGlyph="{TemplateBinding HasTriangle}"
+                                             Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}" />
+                    </Border>
+                </StackPanel>
+            </Border>
+            <Popup x:Name="PART_Popup"
+                   Grid.ColumnSpan="2"
+                   Margin="0 0 -4 0"
+                   VerticalAlignment="Top"
+                   AllowsTransparency="True"
+                   Focusable="False"
+                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                   Placement="Bottom"
+                   PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
+                <Fluent:ResizeableContentControl x:Name="PART_PopupContentControl"
+                                                 MinWidth="{TemplateBinding ActualWidth}"
+                                                 MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                                 IsEnabled="{TemplateBinding IsEnabled}"
+                                                 ResizeMode="{TemplateBinding ResizeMode}">
+                    <ScrollViewer Style="{DynamicResource Fluent.Ribbon.Styles.MenuScrollViewer}"
+                                  Margin="1"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto"
+                                  SnapsToDevicePixels="True">
+                        <StackPanel x:Name="PART_MenuPanel"
+                                    IsItemsHost="True"
+                                    KeyboardNavigation.DirectionalNavigation="Cycle"
+                                    Orientation="Vertical" />
+                    </ScrollViewer>
+                </Fluent:ResizeableContentControl>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="Size" Value="Small">
+                <Setter TargetName="controlLabel" Property="Margin" Value="0 0 0 0" />
+                <Setter TargetName="controlLabel" Property="Text" Value="" />
+                <Setter TargetName="controlLabel" Property="Width" Value="14" />
+                <Setter TargetName="downBorder" Property="Margin" Value="-1 0 0 0" />
+                <Setter TargetName="stackPanel" Property="Orientation" Value="Horizontal" />
+            </Trigger>
+            <Trigger Property="Size" Value="Middle">
+                <Setter TargetName="controlLabel" Property="Margin" Value="0 0 0 0" />
+                <Setter TargetName="controlLabel" Property="Text" Value="" />
+                <Setter TargetName="controlLabel" Property="Width" Value="14" />
+                <Setter TargetName="downBorder" Property="Margin" Value="-1 0 0 0" />
+                <Setter TargetName="stackPanel" Property="Orientation" Value="Horizontal" />
+            </Trigger>
+
+            <Trigger Property="IsButtonEnabled" Value="False">
+                <Setter TargetName="PART_Button" Property="IsEnabled" Value="False" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="PART_Button" Property="IsEnabled" Value="False" />
+                <Setter TargetName="controlLabel" Property="Opacity" Value="0.5" />
+            </Trigger>
+
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition SourceName="PART_Button" Property="IsMouseOver" Value="True" />
+                    <Condition Property="IsDropDownOpen" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="upBorder" Property="BorderBrush" Value="{DynamicResource Fluent.Ribbon.Brushes.Button.MouseOver.Border}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition SourceName="downBorder" Property="IsMouseOver" Value="True" />
+                    <Condition Property="IsDropDownOpen" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="downBorder" Property="Background" Value="{DynamicResource Fluent.Ribbon.Brushes.Button.MouseOver.Background}" />
+                <Setter TargetName="downBorder" Property="BorderBrush" Value="{DynamicResource Fluent.Ribbon.Brushes.Button.MouseOver.Border}" />
+            </MultiTrigger>
+            <Trigger Property="IsDropDownOpen" Value="True">
+                <Setter TargetName="downBorder" Property="Background" Value="{DynamicResource Fluent.Ribbon.Brushes.Button.Pressed.Background}" />
+                <Setter TargetName="downBorder" Property="BorderBrush" Value="{DynamicResource Fluent.Ribbon.Brushes.Button.Pressed.Border}" />
+            </Trigger>
+
+            <!-- Last, so that the checked state wins over the hover state of the button part -->
+            <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="upBorder" Property="Background" Value="{DynamicResource Fluent.Ribbon.Brushes.ToggleButton.Checked.Background}" />
+                <Setter TargetName="upBorder" Property="BorderBrush" Value="{DynamicResource Fluent.Ribbon.Brushes.ToggleButton.Checked.Border}" />
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsChecked" Value="True" />
+                    <Condition SourceName="PART_Button" Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="upBorder" Property="BorderBrush" Value="{DynamicResource Fluent.Ribbon.Brushes.ToggleButton.CheckedMouseOver.Border}" />
+            </MultiTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!--
+        Replaces Fluent.Ribbon.Templates.RibbonInnerButton, the button part of split buttons (copied from Fluent.Ribbon 11.0.2,
+        Themes/Controls/SplitButton.xaml). Changes: Hovering a checked button part shows the checked-hover background,
+        like a plain checked toggle button, instead of the normal hover background covering the checked state.
+        Re-check this template when updating Fluent.Ribbon.
+    -->
+    <ControlTemplate x:Key="Fluent.Ribbon.Templates.RibbonInnerButton"
+                     TargetType="{x:Type Fluent:ToggleButton}">
+        <Border x:Name="border"
+                HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                VerticalAlignment="{TemplateBinding VerticalAlignment}"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                BorderThickness="0"
+                SnapsToDevicePixels="False">
+            <Grid>
+                <Rectangle x:Name="rectangle"
+                           StrokeThickness="0"
+                           Visibility="Collapsed" />
+                <StackPanel x:Name="stackPanel"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="Stretch"
+                            Orientation="Vertical"
+                            SnapsToDevicePixels="True">
+                    <Fluent:IconPresenter x:Name="iconImage"
+                                          Margin="0 1 0 0"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          SmallIcon="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}"
+                                          MediumIcon="{Binding MediumIcon, RelativeSource={RelativeSource TemplatedParent}}"
+                                          LargeIcon="{Binding LargeIcon, RelativeSource={RelativeSource TemplatedParent}}"
+                                          CustomSize="{Binding Path=(Fluent:RibbonProperties.CustomIconSize), RelativeSource={RelativeSource TemplatedParent}}"
+                                          IconSize="{Binding Path=(Fluent:RibbonProperties.IconSize), RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Fluent:TwoLineLabel x:Name="controlLabel"
+                                         Margin="2 0 2 2"
+                                         HorizontalAlignment="Stretch"
+                                         VerticalAlignment="Center"
+                                         Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}"
+                                         Visibility="Collapsed" />
+                </StackPanel>
+            </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="border" Property="Background" Value="{DynamicResource Fluent.Ribbon.Brushes.Button.Pressed.Background}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource Fluent.Ribbon.Brushes.Button.Pressed.Border}" />
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver" Value="True" />
+                    <Condition Property="IsPressed" Value="False" />
+                    <Condition Property="IsEnabled" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="border" Property="Background" Value="{DynamicResource Fluent.Ribbon.Brushes.Button.MouseOver.Background}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource Fluent.Ribbon.Brushes.Button.MouseOver.Border}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver" Value="True" />
+                    <Condition Property="IsPressed" Value="False" />
+                    <Condition Property="IsEnabled" Value="True" />
+                    <Condition Property="IsChecked" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="border" Property="Background" Value="{DynamicResource Fluent.Ribbon.Brushes.ToggleButton.CheckedMouseOver.Background}" />
+            </MultiTrigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="controlLabel" Property="Opacity" Value="0.5" />
+            </Trigger>
+            <Trigger Property="Size" Value="Small">
+                <Setter TargetName="controlLabel" Property="HasTwoLines" Value="False" />
+                <Setter TargetName="controlLabel" Property="Margin" Value="2 0 2 1" />
+                <Setter TargetName="controlLabel" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="iconImage" Property="Margin" Value="1 0 2 0" />
+                <Setter TargetName="stackPanel" Property="Orientation" Value="Horizontal" />
+            </Trigger>
+            <Trigger Property="Size" Value="Middle">
+                <Setter TargetName="border" Property="VerticalAlignment" Value="Stretch" />
+                <Setter TargetName="controlLabel" Property="HasTwoLines" Value="False" />
+                <Setter TargetName="controlLabel" Property="Margin" Value="2 0 -1 1" />
+                <Setter TargetName="controlLabel" Property="VerticalAlignment" Value="Center" />
+                <Setter TargetName="controlLabel" Property="Visibility" Value="Visible" />
+                <Setter TargetName="iconImage" Property="Margin" Value="1 0 2 0" />
+                <Setter TargetName="iconImage" Property="VerticalAlignment" Value="Center" />
+                <Setter TargetName="stackPanel" Property="Orientation" Value="Horizontal" />
+                <Setter TargetName="stackPanel" Property="Width" Value="Auto" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!--endregion-->
+
+    <!--region TwoLineLabel-->
+
+    <!--
+        Replaces Fluent.Ribbon.Templates.TwoLineLabel (copied from Fluent.Ribbon 11.0.2, Themes/Controls/TwoLineLabel.xaml).
+        Changes: The line height of both text parts is fixed to 16px. With TextFormattingMode=Display (set on the main
+        window), a line of the 12px default font is 17px high, and the labels of large ribbon buttons do not fit into
+        the button height. Their bottom (descenders, borders) gets cut off. Re-check this template when updating Fluent.Ribbon.
+    -->
+    <ControlTemplate x:Key="Fluent.Ribbon.Templates.TwoLineLabel"
+                     TargetType="{x:Type Fluent:TwoLineLabel}">
+        <StackPanel x:Name="stackPanel"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Vertical">
+            <AccessText x:Name="PART_TextRun"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap"
+                        LineHeight="16"
+                        LineStackingStrategy="BlockLineHeight" />
+
+            <StackPanel x:Name="stackPanel1"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                <AccessText x:Name="PART_TextRun2"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap"
+                            LineHeight="16"
+                            LineStackingStrategy="BlockLineHeight" />
+
+                <Border x:Name="border"
+                        Margin="0"
+                        HorizontalAlignment="Center">
+                    <Path x:Name="path"
+                          Style="{DynamicResource Fluent.Ribbon.Styles.Path.Arrow.UpDown}"
+                          Margin="0 2 0 0"
+                          Data="{DynamicResource Fluent.Ribbon.Values.Arrow.Down}"
+                          Stroke="{TemplateBinding Foreground}" />
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        <ControlTemplate.Triggers>
+            <Trigger Property="HasTwoLines" Value="False">
+                <Setter TargetName="PART_TextRun2" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="border" Property="Margin" Value="0" />
+                <Setter TargetName="border" Property="VerticalAlignment" Value="Center" />
+                <Setter TargetName="path" Property="Margin" Value="2 2 0 0" />
+                <Setter TargetName="stackPanel" Property="HorizontalAlignment" Value="Left" />
+                <Setter TargetName="stackPanel" Property="Orientation" Value="Horizontal" />
+                <Setter TargetName="stackPanel" Property="VerticalAlignment" Value="Center" />
+                <Setter TargetName="stackPanel1" Property="Margin" Value="0 0 0 0" />
+                <Setter TargetName="stackPanel1" Property="VerticalAlignment" Value="Center" />
+            </Trigger>
+            <Trigger Property="HasGlyph" Value="False">
+                <Setter TargetName="border" Property="Width" Value="0.1" />
+                <Setter TargetName="path" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger SourceName="PART_TextRun" Property="Text" Value="">
+                <Setter TargetName="PART_TextRun" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="path" Property="Margin" Value="0 2 0 0" />
+            </Trigger>
+            <Trigger SourceName="PART_TextRun" Property="Text" Value="{x:Null}">
+                <Setter TargetName="PART_TextRun" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="path" Property="Margin" Value="0 2 0 0" />
+            </Trigger>
+            <Trigger SourceName="PART_TextRun2" Property="Text" Value="">
+                <Setter TargetName="PART_TextRun2" Property="Visibility" Value="Hidden" />
+            </Trigger>
+            <Trigger SourceName="PART_TextRun2" Property="Text" Value="{x:Null}">
+                <Setter TargetName="PART_TextRun2" Property="Visibility" Value="Hidden" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!--endregion-->
+
     <!--region MenuGroupSeparator-->
 
     <Style x:Key="Fluent.Ribbon.Styles.MenuGroupSeparator"
