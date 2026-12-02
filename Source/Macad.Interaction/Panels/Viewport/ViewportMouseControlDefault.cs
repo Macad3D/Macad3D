@@ -7,6 +7,7 @@ namespace Macad.Interaction.Panels;
 internal class ViewportMouseControlDefault : IViewportMouseControl
 {
     ViewportController _CurrentViewport;
+    ViewportController _LastHoveredViewport;
     ViewportController.MouseMoveMode _CurrentMouseMoveMode;
     Point _MouseDownPos;
     bool _LeftButtonDown;
@@ -15,6 +16,11 @@ internal class ViewportMouseControlDefault : IViewportMouseControl
 
     public void MouseMove(ViewportController viewport, Point pos, MouseButtons pressedButtons, ModifierKeys modifierKeys)
     {
+        if (viewport != null)
+        {
+            _LastHoveredViewport = viewport;
+        }
+
         if (_CurrentViewport != null && pressedButtons != MouseButtons.None)
         {
             // Transform position to current viewport, so that any tool and viewport movement is consistent when moving across viewports
@@ -49,6 +55,12 @@ internal class ViewportMouseControlDefault : IViewportMouseControl
         }
         else
         {
+            if (pressedButtons == MouseButtons.None)
+            {
+                // No button is pressed, so no view movement can be active. The button up may
+                // have been missed, e.g. when the right button up has opened the context menu.
+                _CurrentMouseMoveMode = ViewportController.MouseMoveMode.None;
+            }
             viewport?.MouseMove(pos, modifierKeys, _CurrentMouseMoveMode);
         }
     }
@@ -127,7 +139,7 @@ internal class ViewportMouseControlDefault : IViewportMouseControl
 
     public void Cancel()
     {
-        _CurrentViewport?.MouseMove(new Point(-1,-1));
+        (_CurrentViewport ?? _LastHoveredViewport)?.MouseLeave();
         _CurrentMouseMoveMode = ViewportController.MouseMoveMode.None;
         _CurrentViewport = null;
     }

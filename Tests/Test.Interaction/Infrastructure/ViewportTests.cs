@@ -36,6 +36,39 @@ public class ViewportTests
     //--------------------------------------------------------------------------------------------------
 
     [Test]
+    public void MouseLeaveClearsHighlightAndKeepsLastPosition()
+    {
+        var ctx = Context.Current;
+
+        TestGeomGenerator.CreateBody(Box.Create(10, 10, 10));
+        ctx.ViewportController.ZoomFitAll();
+
+        // Hover body, without any mouse button pressed before
+        ctx.MoveTo(250, 250);
+        Assert.That(ctx.WorkspaceController.AisContext.HasDetected(), Is.True);
+        var hoveredPosition = ctx.WorkspaceController.CursorPosition;
+        Assert.That(hoveredPosition, Is.Not.Null);
+
+        // Mouse leaves the viewport panel
+        ctx.MouseControl.Cancel();
+        Assert.Multiple(() =>
+        {
+            Assert.That(ctx.WorkspaceController.AisContext.HasDetected(), Is.False);
+            Assert.That(ctx.WorkspaceController.CursorPosition, Is.Null);
+        });
+
+        // Updates triggered afterwards use the last real mouse position
+        ctx.WorkspaceController.UpdateSelection();
+        Assert.Multiple(() =>
+        {
+            Assert.That(ctx.WorkspaceController.CursorPosition, Is.Not.Null);
+            Assert.That(ctx.WorkspaceController.CursorPosition.Value.Distance(hoveredPosition.Value), Is.LessThan(1e-6));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
     public void ViewCube()
     {
         var ctx = Context.Current;

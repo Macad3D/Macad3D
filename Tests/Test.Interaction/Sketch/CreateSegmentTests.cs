@@ -4,6 +4,7 @@ using Macad.Core.Shapes;
 using Macad.Core.Topology;
 using Macad.Interaction;
 using Macad.Interaction.Editors.Shapes;
+using Macad.Interaction.Panels;
 using Macad.Occt;
 using Macad.Test.Utils;
 using NUnit.Framework;
@@ -1110,6 +1111,42 @@ public class CreateSegmentTests
             ctx.MoveTo(400, 270); 
 
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ChangePolylineType06"), 0.1);
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void ChangePolylineTypeViaContextMenu()
+    {
+        var ctx = Context.Current;
+
+        ctx.WorkspaceController.StartTool(new CreateSketchTool(CreateSketchTool.CreateMode.WorkplaneXY));
+        var sketchEditTool = ctx.WorkspaceController.CurrentTool as SketchEditorTool;
+        Assert.That(sketchEditTool, Is.Not.Null);
+
+        sketchEditTool.StartSegmentCreation<SketchSegmentLineCreator>(true);
+        ctx.ClickAt(10, 10);
+        ctx.ClickAt(100, 50);
+        ctx.MoveTo(200, 70);
+
+        // Right click opens the context menu, the button up is consumed by the menu
+        // and does not reach the mouse control.
+        ctx.MouseDown(200, 70, MouseButtons.Right);
+
+        // Select segment type from context menu
+        sketchEditTool.StartSegmentCreation<SketchSegmentBezier2Creator>(true);
+        AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ChangePolylineType01"), 0.1);
+
+        // Moving the mouse without any button pressed must not move the view
+        var eyePoint = ctx.ViewportController.Viewport.EyePoint;
+        var targetPoint = ctx.ViewportController.Viewport.TargetPoint;
+        ctx.MoveTo(200, 70);
+        ctx.MoveTo(300, 150);
+        Assert.Multiple(() =>
+        {
+            Assert.That(ctx.ViewportController.Viewport.EyePoint.Distance(eyePoint), Is.LessThan(1e-6));
+            Assert.That(ctx.ViewportController.Viewport.TargetPoint.Distance(targetPoint), Is.LessThan(1e-6));
         });
     }
 

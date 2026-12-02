@@ -550,6 +550,26 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
+    /// Removes the highlighting and the cursor position when the mouse has left the viewports.
+    /// The mouse handlers are not notified, and the last mouse position is kept for
+    /// later updates, e.g. after a command has been executed from the context menu.
+    /// </summary>
+    public void MouseLeave()
+    {
+        _ClearCustomHighlights();
+        AisContext.ClearDetected(false);
+        _LastDetectedAisObject = null;
+        _LastDetectedOwner = null;
+        _MouseEventData.Clear();
+
+        CursorPosition = null;
+        CursorPosition2d = null;
+        Invalidate(true);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
     /// Draws the additional highlights requested by the mouse handlers the same way AIS draws
     /// the dynamic highlighting: in immediate mode, on top of the persistent presentations.
     /// Unlike AisContext.Hilight, this does not interfere with selection highlighting and is

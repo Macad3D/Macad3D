@@ -562,6 +562,17 @@ public sealed class ViewportController : BaseObject, IDisposable
 
     //--------------------------------------------------------------------------------------------------
 
+    public void MouseLeave()
+    {
+        if (!IsVisible)
+            return;
+
+        _ResetMouseMoveMode();
+        WorkspaceController.MouseLeave();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public void MouseDown(ModifierKeys modifierKeys = ModifierKeys.None)
     {
         if (!IsVisible)

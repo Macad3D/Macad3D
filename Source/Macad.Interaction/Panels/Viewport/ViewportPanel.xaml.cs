@@ -291,6 +291,9 @@ public partial class ViewportPanel : AirspaceOverlay
 
         if (e.ChangedButton == MouseButton.Right && ContextMenu != null && !_SuppressContextMenu)
         {
+            // Forward the button up, so that the mouse control can leave the navigation mode
+            _ForwardMouseUp(e);
+            ReleaseMouseCapture();
             ContextMenu.IsOpen = true;
             return;
         }
@@ -299,15 +302,22 @@ public partial class ViewportPanel : AirspaceOverlay
 
         if (!_ContextMenuIsOpen && !_SupressButtonUp)
         {
-            var pos = e.GetPosition(this);
-            var dpiScale = VisualTreeHelper.GetDpi(this);
-            Point mousePosition = new(pos.X * dpiScale.DpiScaleX, pos.Y * dpiScale.DpiScaleY);
-            Model.WorkspaceController.ViewportLayoutManager.FindViewport(mousePosition, out var viewport, out var viewportPosition);
-            MouseControl?.MouseUp(viewport, viewportPosition, _ToMouseButtons(e.ChangedButton), _GetPressedButtons(e.MouseDevice), Keyboard.Modifiers);
+            _ForwardMouseUp(e);
         }
 
         _SupressButtonUp = false;
         ReleaseMouseCapture();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _ForwardMouseUp(MouseButtonEventArgs e)
+    {
+        var pos = e.GetPosition(this);
+        var dpiScale = VisualTreeHelper.GetDpi(this);
+        Point mousePosition = new(pos.X * dpiScale.DpiScaleX, pos.Y * dpiScale.DpiScaleY);
+        Model.WorkspaceController.ViewportLayoutManager.FindViewport(mousePosition, out var viewport, out var viewportPosition);
+        MouseControl?.MouseUp(viewport, viewportPosition, _ToMouseButtons(e.ChangedButton), _GetPressedButtons(e.MouseDevice), Keyboard.Modifiers);
     }
 
     //--------------------------------------------------------------------------------------------------
