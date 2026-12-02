@@ -127,11 +127,14 @@ public partial class SketchPointsPropertyPanel : PropertyPanel
         var newPoints = new List<PointData>();
         if (SketchEditorTool.SelectedPoints != null)
         {
+            var sketchPoints = SketchEditorTool.Sketch.Points;
             newPoints.AddRange(
                 SketchEditorTool.SelectedPoints
+                    // The sketch can be changed before the selection is updated
+                    .Where(pi => sketchPoints.ContainsKey(pi))
                     .Select(pi =>
                     {
-                        var pnt = SketchEditorTool.Sketch.Points[pi];
+                        var pnt = sketchPoints[pi];
                         return new PointData { Index = pi, X = pnt.X, Y = pnt.Y };
                     })
                     .Take(10));

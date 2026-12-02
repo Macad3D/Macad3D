@@ -185,8 +185,11 @@ public partial class SketchSegmentsPropertyPanel : PropertyPanel
         var newSegments = new List<SegmentData>();
         if (SketchEditorTool.SelectedSegments != null)
         {
+            var sketch = SketchEditorTool.Sketch;
             newSegments.AddRange(SketchEditorTool.SelectedSegments
-                .Select(seg => new SegmentData(SketchEditorTool.Sketch, seg))
+                // The sketch can be changed before the selection is updated
+                .Where(seg => sketch.Segments.ContainsValue(seg) && seg.Points.All(pi => sketch.Points.ContainsKey(pi)))
+                .Select(seg => new SegmentData(sketch, seg))
                 .Take(10));
         }
         Segments = newSegments;

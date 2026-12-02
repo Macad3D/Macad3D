@@ -723,24 +723,38 @@ public static class SketchCommands
             if (sketchEditTool == null)
                 return;
 
+            // Welding removes selected elements, so clear the selection first. Otherwise,
+            // anyone following the selection would see elements that no longer exist.
+            var sketch = sketchEditTool.Sketch;
+            var selectedPoints = sketchEditTool.SelectedPoints.ToList();
+            var selectedSegments = sketchEditTool.SelectedSegments.ToList();
+            var selectedSegmentIndices = sketch.Segments.Where(kvp => selectedSegments.Contains(kvp.Value))
+                                               .Select(kvp => kvp.Key)
+                                               .ToList();
+            sketchEditTool.Select(null, null);
+
             bool success = false;
-            if (sketchEditTool.SelectedPoints.Count > 0 && sketchEditTool.SelectedSegments.Count > 0)
+            if (selectedPoints.Count > 0 && selectedSegments.Count > 0)
             {
-                success = SketchUtils.WeldPointsWithSegments(sketchEditTool.Sketch, sketchEditTool.SelectedSegments, sketchEditTool.SelectedPoints);
+                success = SketchUtils.WeldPointsWithSegments(sketch, selectedSegments, selectedPoints);
             }
-            else if (sketchEditTool.SelectedPoints.Count > 1)
+            else if (selectedPoints.Count > 1)
             {
-                success = SketchUtils.WeldPoints(sketchEditTool.Sketch, sketchEditTool.SelectedPoints);
+                success = SketchUtils.WeldPoints(sketch, selectedPoints);
             }
-            else if (sketchEditTool.SelectedSegments.Count == 2)
+            else if (selectedSegments.Count == 2)
             {
-                success = SketchUtils.WeldSegments(sketchEditTool.Sketch, sketchEditTool.SelectedSegments);
+                success = SketchUtils.WeldSegments(sketch, selectedSegments);
             }
 
             if (success)
             {
                 InteractiveContext.Current?.UndoHandler?.Commit();
-                sketchEditTool.Select(null, null);
+            }
+            else
+            {
+                // Nothing changed, keep the selection
+                sketchEditTool.Select(selectedPoints, selectedSegmentIndices);
             }
         },
         () =>
