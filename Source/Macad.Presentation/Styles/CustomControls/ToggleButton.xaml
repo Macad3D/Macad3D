@@ -57,15 +57,26 @@
                             <Setter TargetName="border1" Property="CornerRadius" Value="3,0,0,3" />
                             <Setter TargetName="border" Property="BorderThickness" Value="1" />
                         </Trigger>
+                        <!-- Grouped buttons after the first one draw their left border on top of the
+                             right border of their left neighbor, so a highlighted button shows its
+                             border on all four sides. The highlighted button is raised above its neighbors. -->
                         <Trigger Property="mmp:GroupControls.Position" Value="HCenter">
                             <Setter TargetName="border" Property="CornerRadius" Value="0" />
                             <Setter TargetName="border1" Property="CornerRadius" Value="0" />
-                            <Setter TargetName="border" Property="BorderThickness" Value="0,1,1,1" />
+                            <Setter TargetName="border" Property="BorderThickness" Value="1" />
+                            <Setter TargetName="border" Property="Margin" Value="-1,0,0,0" />
                         </Trigger>
                         <Trigger Property="mmp:GroupControls.Position" Value="Right">
                             <Setter TargetName="border" Property="CornerRadius" Value="0,3,3,0" />
                             <Setter TargetName="border1" Property="CornerRadius" Value="0,3,3,0" />
-                            <Setter TargetName="border" Property="BorderThickness" Value="0,1,1,1" />
+                            <Setter TargetName="border" Property="BorderThickness" Value="1" />
+                            <Setter TargetName="border" Property="Margin" Value="-1,0,0,0" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Panel.ZIndex" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Panel.ZIndex" Value="1" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

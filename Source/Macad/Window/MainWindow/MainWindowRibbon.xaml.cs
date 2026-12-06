@@ -18,6 +18,24 @@ public partial class MainWindowRibbon : UserControl
     {
         InitializeComponent();
         RibbonLocalization.Current.Culture = CultureInfo.InvariantCulture;
+        Ribbon.Loaded += _Ribbon_Loaded;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _Ribbon_Loaded(object sender, RoutedEventArgs e)
+    {
+        // The quick access toolbar is measured with exactly its own desired width, and then
+        // checks whether the sum of its items exceeds that width. With layout rounding at
+        // fractional display scales (e.g. 175%), the sum of rounded item widths can exceed the
+        // rounded total by a tiny amount, so the last item is moved to the overflow menu
+        // although there is enough space. One extra pixel of slack prevents that.
+        var toolBar = Ribbon.QuickAccessToolBar;
+        if (toolBar?.Template?.FindName("PART_RootPanel", toolBar) is FrameworkElement rootPanel)
+        {
+            rootPanel.Margin = new Thickness(0, 0, 1, 0);
+            toolBar.Refresh();
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

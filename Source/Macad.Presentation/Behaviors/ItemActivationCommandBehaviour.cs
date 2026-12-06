@@ -6,7 +6,7 @@ using System.Windows.Input;
 namespace Macad.Presentation;
 
 /// <summary>
-/// Executes a command when an item of a list is activated, either by double-clicking it
+/// Executes a command when an item of a list is activated, either by clicking it
 /// or by pressing Enter while it is selected. The activated item is passed as command parameter.
 /// </summary>
 public class ItemActivationCommandBehaviour : Behavior<Selector>
@@ -24,7 +24,8 @@ public class ItemActivationCommandBehaviour : Behavior<Selector>
 
     public override void OnAttached(Selector target)
     {
-        target.MouseDoubleClick += _Target_MouseDoubleClick;
+        target.PreviewMouseLeftButtonDown += _Target_PreviewMouseLeftButtonDown;
+        target.PreviewMouseLeftButtonUp += _Target_PreviewMouseLeftButtonUp;
         target.PreviewKeyDown += _Target_PreviewKeyDown;
     }
 
@@ -32,33 +33,56 @@ public class ItemActivationCommandBehaviour : Behavior<Selector>
 
     public override void OnDetached(Selector target)
     {
-        target.MouseDoubleClick -= _Target_MouseDoubleClick;
+        target.PreviewMouseLeftButtonDown -= _Target_PreviewMouseLeftButtonDown;
+        target.PreviewMouseLeftButtonUp -= _Target_PreviewMouseLeftButtonUp;
         target.PreviewKeyDown -= _Target_PreviewKeyDown;
     }
 
     //--------------------------------------------------------------------------------------------------
 
-    void _Target_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    object _PressedItem;
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _Target_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
-        if (e.ChangedButton != MouseButton.Left
-            || sender is not Selector selector
-            || e.OriginalSource is not DependencyObject source)
-        {
-            return;
-        }
+        _PressedItem = _ItemFromEvent(sender, e);
+    }
 
-        // Only react on items, not on scrollbars or empty space
-        if (ItemsControl.ContainerFromElement(selector, source) is not FrameworkElement container)
-            return;
+    //--------------------------------------------------------------------------------------------------
 
-        var item = selector.ItemContainerGenerator.ItemFromContainer(container);
-        if (item == DependencyProperty.UnsetValue)
+    void _Target_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        var pressedItem = _PressedItem;
+        _PressedItem = null;
+
+        // Only activate if button was pressed and released on the same item
+        var item = _ItemFromEvent(sender, e);
+        if (item == null || item != pressedItem)
             return;
 
         if (_Execute(item))
         {
             e.Handled = true;
         }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static object _ItemFromEvent(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is not Selector selector
+            || e.OriginalSource is not DependencyObject source)
+        {
+            return null;
+        }
+
+        // Only react on items, not on scrollbars or empty space
+        if (ItemsControl.ContainerFromElement(selector, source) is not FrameworkElement container)
+            return null;
+
+        var item = selector.ItemContainerGenerator.ItemFromContainer(container);
+        return item == DependencyProperty.UnsetValue ? null : item;
     }
 
     //--------------------------------------------------------------------------------------------------
