@@ -140,7 +140,7 @@ public class FlangeSheetToolTests
         ctx.WorkspaceController.StartTool(new CreateFlangeSheetTool(body.Shape as FlangeSheet));
         ctx.SelectAt(140, 320);
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ReselectTargetFace3"));
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -213,10 +213,10 @@ public class FlangeSheetToolTests
 
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveAngle03"));
-            Assert.Less(flange.Angle, oldAngle);
-                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(flange.Angle, Is.LessThan(oldAngle));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -245,7 +245,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(242, 355);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveAngleRotated01"));
-            Assert.Greater(flange.Angle, oldAngle);
+            Assert.That(flange.Angle, Is.GreaterThan(oldAngle));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -273,8 +273,8 @@ public class FlangeSheetToolTests
             ctx.MoveTo(214, 257);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveAngleReverse01"));
-            Assert.Greater(flange.Angle, oldAngle);
-            Assert.IsTrue(flange.Reverse);
+            Assert.That(flange.Angle, Is.GreaterThan(oldAngle));
+            Assert.That(flange.Reverse, Is.True);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -305,8 +305,8 @@ public class FlangeSheetToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveAngleDeltaGreaterPi01"));
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveAngleDeltaGreaterPi02"));
-            Assert.Less(flange.Angle, oldAngle);
-            Assert.IsTrue(flange.Reverse);
+            Assert.That(flange.Angle, Is.LessThan(oldAngle));
+            Assert.That(flange.Reverse, Is.True);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -332,7 +332,7 @@ public class FlangeSheetToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(184, 279);
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(180.0, flange.Angle);
+            Assert.That(flange.Angle, Is.EqualTo(180.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -361,7 +361,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(174, 370, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveAngleClamp02"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(50.0, flange.Angle);
+            Assert.That(flange.Angle, Is.EqualTo(50.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -380,7 +380,7 @@ public class FlangeSheetToolTests
         ctx.ViewportController.ZoomFitAll();
 
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
         var oldAngle = flange.Angle;
 
         ctx.MoveTo(174, 353);
@@ -388,14 +388,14 @@ public class FlangeSheetToolTests
         ctx.MoveTo(174, 370, modifierKeys: ModifierKeys.Control);
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
-            
-        Assert.AreEqual(50.0, flange.Angle);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+
+        Assert.That(flange.Angle, Is.EqualTo(50.0));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(oldAngle, flange.Angle);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(flange.Angle, Is.EqualTo(oldAngle));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -461,10 +461,10 @@ public class FlangeSheetToolTests
 
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveLength03"));
-            Assert.Greater(flange.Length, oldLength);
-                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(flange.Length, Is.GreaterThan(oldLength));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -493,7 +493,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(160, 287);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveLengthRotated01"));
-            Assert.Less(flange.Length, oldLength);
+            Assert.That(flange.Length, Is.LessThan(oldLength));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -521,7 +521,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(240, 336);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveLengthMinimum01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(0.0, flange.Length);
+            Assert.That(flange.Length, Is.EqualTo(0.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -548,7 +548,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(165, 307, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveLengthClamp02"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(2.0, flange.Length);
+            Assert.That(flange.Length, Is.EqualTo(2.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -568,7 +568,7 @@ public class FlangeSheetToolTests
         ctx.WorkspaceController.Workspace.GridStep = 1.0;
 
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
         var oldLength = flange.Length;
 
         ctx.MoveTo(131, 197);
@@ -576,14 +576,14 @@ public class FlangeSheetToolTests
         ctx.MoveTo(165, 307, modifierKeys: ModifierKeys.Control);
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
-            
-        Assert.AreEqual(2.0, flange.Length);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+
+        Assert.That(flange.Length, Is.EqualTo(2.0));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(oldLength, flange.Length);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(flange.Length, Is.EqualTo(oldLength));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -640,10 +640,10 @@ public class FlangeSheetToolTests
 
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveRadius03"));
-            Assert.Greater(flange.Radius, oldRadius);
-                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(flange.Radius, Is.GreaterThan(oldRadius));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -672,7 +672,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(271, 431);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveRadiusRotated01"));
-            Assert.Greater(flange.Radius, oldRadius);
+            Assert.That(flange.Radius, Is.GreaterThan(oldRadius));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -699,7 +699,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(259, 335);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveRadiusMinimum01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(0.001, flange.Radius);
+            Assert.That(flange.Radius, Is.EqualTo(0.001));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -726,7 +726,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(271, 431, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveRadiusClamp02"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(5.0, flange.Radius);
+            Assert.That(flange.Radius, Is.EqualTo(5.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -747,7 +747,7 @@ public class FlangeSheetToolTests
         ctx.WorkspaceController.Workspace.GridStep = 1.0;
 
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
         var oldRadius = flange.Radius;
 
         ctx.MoveTo(265, 372);
@@ -755,14 +755,14 @@ public class FlangeSheetToolTests
         ctx.MoveTo(271, 431, modifierKeys: ModifierKeys.Control);
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
-            
-        Assert.AreEqual(5.0, flange.Radius);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+
+        Assert.That(flange.Radius, Is.EqualTo(5.0));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(oldRadius, flange.Radius);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(flange.Radius, Is.EqualTo(oldRadius));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -819,10 +819,10 @@ public class FlangeSheetToolTests
 
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveStartGap03"));
-            Assert.Greater(flange.StartGap, oldGap);
-                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(flange.StartGap, Is.GreaterThan(oldGap));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -851,7 +851,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(189, 249);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveStartGapRotated01"));
-            Assert.Greater(flange.StartGap, oldGap);
+            Assert.That(flange.StartGap, Is.GreaterThan(oldGap));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -879,7 +879,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(276, 142);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveStartGapMinimum01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(0.00, flange.StartGap);
+            Assert.That(flange.StartGap, Is.EqualTo(0.00));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -907,7 +907,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(120, 352);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveStartGapMaximum01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(5.00, flange.StartGap, 0.002);
+            Assert.That(flange.StartGap, Is.EqualTo(5.00).Within(0.002));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -935,7 +935,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(183, 257, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveStartGapClamp02"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(4.0, flange.StartGap);
+            Assert.That(flange.StartGap, Is.EqualTo(4.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -956,7 +956,7 @@ public class FlangeSheetToolTests
         ctx.WorkspaceController.Workspace.GridStep = 1.0;
 
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
         var oldGap = flange.StartGap;
 
         ctx.MoveTo(215, 215);
@@ -964,14 +964,14 @@ public class FlangeSheetToolTests
         ctx.MoveTo(183, 257, modifierKeys: ModifierKeys.Control);
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
-            
-        Assert.AreEqual(4.0, flange.StartGap);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+
+        Assert.That(flange.StartGap, Is.EqualTo(4.0));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(oldGap, flange.StartGap);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(flange.StartGap, Is.EqualTo(oldGap));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -1030,10 +1030,10 @@ public class FlangeSheetToolTests
 
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveEndGap03"));
-            Assert.Greater(flange.EndGap, oldGap);
-                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(flange.EndGap, Is.GreaterThan(oldGap));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -1062,7 +1062,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(149, 311);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveEndGapRotated01"));
-            Assert.Greater(flange.EndGap, oldGap);
+            Assert.That(flange.EndGap, Is.GreaterThan(oldGap));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -1090,7 +1090,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(88, 391);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveEndGapMinimum01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(0.00, flange.EndGap);
+            Assert.That(flange.EndGap, Is.EqualTo(0.00));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -1118,7 +1118,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(204, 206);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveEndGapMaximum01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(5.00, flange.EndGap, 0.002);
+            Assert.That(flange.EndGap, Is.EqualTo(5.00).Within(0.002));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -1146,7 +1146,7 @@ public class FlangeSheetToolTests
             ctx.MoveTo(149, 311, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveEndGapClamp02"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(4.0, flange.EndGap);
+            Assert.That(flange.EndGap, Is.EqualTo(4.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -1167,7 +1167,7 @@ public class FlangeSheetToolTests
         ctx.WorkspaceController.Workspace.GridStep = 1.0;
 
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
         var oldGap = flange.EndGap;
 
         ctx.MoveTo(121, 347);
@@ -1175,14 +1175,14 @@ public class FlangeSheetToolTests
         ctx.MoveTo(149, 311, modifierKeys: ModifierKeys.Control);
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
-            
-        Assert.AreEqual(4.0, flange.EndGap);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+
+        Assert.That(flange.EndGap, Is.EqualTo(4.0));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(oldGap, flange.EndGap);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(flange.EndGap, Is.EqualTo(oldGap));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -1251,10 +1251,10 @@ public class FlangeSheetToolTests
 
         var propPanel = panelMgr.FindFirst<FlangeSheetPropertyPanel>();
         propPanel.ReselectFaceCommand.Execute(null);
-        Assert.IsAssignableFrom<CreateFlangeSheetTool>(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.AssignableFrom<CreateFlangeSheetTool>());
 
         ctx.WorkspaceController.StopEditor();
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------

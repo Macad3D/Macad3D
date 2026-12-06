@@ -99,7 +99,7 @@ public class TestGeomGenerator
         }
 
         var sketch = imprint.Operands[1] as Sketch;
-        Assert.IsNotNull(sketch);
+        Assert.That(sketch, Is.Not.Null);
         if (startGuid > 0)
         {
             sketch.Guid = TestData.CreateGuid(startGuid++);
@@ -274,7 +274,7 @@ public class TestGeomGenerator
         Quaternion rotation = new Quaternion(0.0, -43.0.ToRad(), -34.0.ToRad());
         var plane = new Pln(rotation.ToAx3(new Pnt(0, 0, 22.5)));
         var section = CrossSection.Create(body, plane, true);
-        Assert.IsNotNull(section);
+        Assert.That(section, Is.Not.Null);
         return section;
     }
 
@@ -293,7 +293,7 @@ public class TestGeomGenerator
         body3.Rotation = new Quaternion(40.0.ToRad(), 40.0.ToRad(), 0.0);
 
         var loft = Loft.Create(body1, new[] {new BodyShapeOperand(body2), new BodyShapeOperand(body3)});
-        Assert.IsNotNull(loft);
+        Assert.That(loft, Is.Not.Null);
         return loft;
     }
 

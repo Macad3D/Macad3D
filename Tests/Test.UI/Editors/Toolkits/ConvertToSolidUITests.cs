@@ -21,13 +21,13 @@ public class ConvertToSolidUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateMirror");
         MainWindow.Viewport.ClickRelative(0.3, 0.33);
-        Assert.AreEqual("Mirror", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Mirror"));
 
         // Do convert
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("ConvertToSolid"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("ConvertToSolid"), Is.True);
         MainWindow.Ribbon.ClickButton("ConvertToSolid");
-        Assert.AreEqual("Solid", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Solid"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -36,13 +36,13 @@ public class ConvertToSolidUITests : UITestBase
     public void ConvertMesh()
     {
         TestDataGenerator.GenerateMesh(MainWindow);
-        Assert.AreEqual("Mesh", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Mesh"));
 
         // Do convert
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("ConvertToSolid"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("ConvertToSolid"), Is.True);
         MainWindow.Ribbon.ClickButton("ConvertToSolid");
-        Assert.AreEqual("Solid", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Solid"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -55,10 +55,10 @@ public class ConvertToSolidUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateMirror");
         MainWindow.Viewport.ClickRelative(0.6, 0.41);
-        Assert.AreEqual("Mirror", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Mirror"));
 
         // Do NOT convert
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("ConvertToSolid"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("ConvertToSolid"), Is.False);
     }
 }

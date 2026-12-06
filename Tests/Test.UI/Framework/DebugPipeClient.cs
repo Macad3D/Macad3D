@@ -93,16 +93,16 @@ public class DebugPipeClient
             sb.Append(Encoding.UTF8.GetString(buffer, 0, readBytes));
         } while (!_PipeClient.IsMessageComplete);
 
-        Assert.AreNotEqual(0, sb.Length, "Message is empty.");
+        Assert.That(sb.Length, Is.Not.EqualTo(0), "Message is empty.");
 
         // Check header, signature
-        Assert.AreEqual("VALU", sb.ToString(0, 4), "Message header received from pipe is invalid.");
-        Assert.AreEqual(signature, sb.ToString(4, 8), "Message signature received from pipe is different.");
+        Assert.That(sb.ToString(0, 4), Is.EqualTo("VALU"), "Message header received from pipe is invalid.");
+        Assert.That(sb.ToString(4, 8), Is.EqualTo(signature), "Message signature received from pipe is different.");
 
         // Check if valid
         var s = sb.ToString(12, sb.Length - 12);
-        Assert.IsFalse(s.IsNullOrEmpty(), "Value string is empty.");
-        Assert.AreNotEqual("INVALID", s, "The value path was invalid.");
+        Assert.That(s.IsNullOrEmpty(), Is.False, "Value string is empty.");
+        Assert.That(s, Is.Not.EqualTo("INVALID"), "The value path was invalid.");
         return s;
     }
 
@@ -191,13 +191,13 @@ public class DebugPipeClient
             sb.Append(Encoding.UTF8.GetString(buffer, 0, readBytes));
         } while (!_PipeClient.IsMessageComplete);
 
-        Assert.AreNotEqual(0, sb.Length, "Message is empty.");
+        Assert.That(sb.Length, Is.Not.EqualTo(0), "Message is empty.");
 
         // Check header, key code
-        Assert.AreEqual($"{cmd}YEK", sb.ToString(0, 4), "Message header received from pipe is invalid.");
-        var retKeyStr = sb.ToString(4, sb.Length - 4); 
-        Assert.AreNotEqual("$Failed", retKeyStr, "Key event could not be executed.");
-        Assert.AreEqual(keyStr, retKeyStr, "Message key code received from pipe is different.");
+        Assert.That(sb.ToString(0, 4), Is.EqualTo($"{cmd}YEK"), "Message header received from pipe is invalid.");
+        var retKeyStr = sb.ToString(4, sb.Length - 4);
+        Assert.That(retKeyStr, Is.Not.EqualTo("$Failed"), "Key event could not be executed.");
+        Assert.That(retKeyStr, Is.EqualTo(keyStr), "Message key code received from pipe is different.");
     }
         
     //--------------------------------------------------------------------------------------------------

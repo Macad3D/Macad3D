@@ -26,10 +26,10 @@ public class ExchangerTests : UITestBase
 
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.Cancel();
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
-        Assert.IsFalse(System.IO.File.Exists(path));
+        Assert.That(System.IO.File.Exists(path), Is.False);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -45,14 +45,14 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".brep");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Cancel");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
-        Assert.IsFalse(System.IO.File.Exists(path));
+        Assert.That(System.IO.File.Exists(path), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -68,12 +68,12 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".brep");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         FileDialogAdaptor.CheckFileExists(path);
     }
@@ -91,9 +91,9 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".iges");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         FileDialogAdaptor.CheckFileExists(path);
     }
@@ -111,9 +111,9 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".step");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         FileDialogAdaptor.CheckFileExists(path);
     }
@@ -131,12 +131,12 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".obj");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         FileDialogAdaptor.CheckFileExists(path);
     }
@@ -154,12 +154,12 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".stl");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         FileDialogAdaptor.CheckFileExists(path);
     }
@@ -175,8 +175,8 @@ public class ExchangerTests : UITestBase
 
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.Cancel();
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
         Assert.That(Pipe.GetValue<int>("$Context.Document.EntityCount") == 0);
     }
                                                 
@@ -192,12 +192,12 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".obj");
         fileDlg.Load(path);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Cancel");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
         Assert.That(Pipe.GetValue<int>("$Context.Document.EntityCount") == 0);
     }
 
@@ -213,9 +213,9 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".brep");
         fileDlg.Load(path);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
         Assert.That(Pipe.GetValue<int>("$Context.Document.EntityCount") > 0);
     }
                                 
@@ -231,12 +231,12 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".iges");
         fileDlg.Load(path);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
         Assert.That(Pipe.GetValue<int>("$Context.Document.EntityCount") > 0);
     }
                                 
@@ -252,12 +252,12 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".step");
         fileDlg.Load(path);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
         Assert.That(Pipe.GetValue<int>("$Context.Document.EntityCount") > 0);
     }
         
@@ -273,12 +273,12 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".obj");
         fileDlg.Load(path);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
         Assert.That(Pipe.GetValue<int>("$Context.Document.EntityCount") > 0);
     }
         
@@ -294,9 +294,9 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".stl");
         fileDlg.Load(path);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
         Assert.That(Pipe.GetValue<int>("$Context.Document.EntityCount") > 0);
     }
                 
@@ -313,12 +313,12 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".obj");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         FileDialogAdaptor.CheckFileExists(path);
 
@@ -343,12 +343,12 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".stl");
         fileDlg.Save(typoPath, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         FileDialogAdaptor.CheckFileExists(path);
 
@@ -376,10 +376,10 @@ public class ExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".glb");
         fileDlg.Save(path, checkFile: false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click(binary ? "ExportBinaryTrue" : "ExportBinaryFalse");
         Assert.That(dlg.IsChecked("ExportBinaryTrue"), Is.EqualTo(binary));
         Assert.That(dlg.IsChecked("ExportBinaryFalse"), Is.Not.EqualTo(binary));

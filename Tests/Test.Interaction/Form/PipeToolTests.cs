@@ -34,16 +34,16 @@ public class PipeToolTests
         var panelMgr = ctx.EnablePropertyPanels();
 
         var pipe = TestGeomGenerator.CreatePipe();
-        Assert.AreEqual(1, pipe.Operands.Count);
+        Assert.That(pipe.Operands.Count, Is.EqualTo(1));
         ctx.WorkspaceController.Selection.SelectEntity(pipe.Body);
         var propPanel = panelMgr.FindFirst<PipePropertyPanel>();
 
         propPanel.SwitchProfileCommand.Execute(Pipe.ProfileType.Custom);
-        Assert.AreEqual(2, pipe.Operands.Count);
-        Assert.AreEqual(4, (pipe.Operands[1] as Core.Shapes.Sketch).Points.Count);
+        Assert.That(pipe.Operands.Count, Is.EqualTo(2));
+        Assert.That((pipe.Operands[1] as Core.Shapes.Sketch).Points.Count, Is.EqualTo(4));
 
         propPanel.SwitchProfileCommand.Execute(Pipe.ProfileType.Circle);
-        Assert.AreEqual(1, pipe.Operands.Count);
+        Assert.That(pipe.Operands.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------

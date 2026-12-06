@@ -22,14 +22,14 @@ public class ClassSerializerTests
         var value = new EmptyClass();
         var w = new Writer();
         var cs = new ClassSerializer(typeof(EmptyClass));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.EmptyClass{}", w.ToString());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.EmptyClass{}"));
 
         var r = new Reader(w.ToString());
         var result = cs.Read(r, null, null) as EmptyClass;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsTrue(value.IsSame(result), "Read back value is not the same.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(value.IsSame(result), Is.True, "Read back value is not the same.");
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -43,14 +43,14 @@ public class ClassSerializerTests
         };
         var w = new Writer();
         var cs = new ClassSerializer(typeof(PropertyClass));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.PropertyClass{MyStringProperty:\"Hello World!\"}", w.ToString());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.PropertyClass{MyStringProperty:\"Hello World!\"}"));
 
         var r = new Reader(w.ToString());
         var result = cs.Read(r, null, null) as PropertyClass;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsTrue(value.IsSame(result), "Read back value is not the same.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(value.IsSame(result), Is.True, "Read back value is not the same.");
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -64,14 +64,14 @@ public class ClassSerializerTests
         };
         var w = new Writer();
         var cs = new ClassSerializer(typeof(CascadedClass));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.CascadedClass{MyEmptyClass:!Test.EmptyClass{},MyPropertyClass:!Test.PropertyClass{MyStringProperty:\"Hello World!\"}}", w.ToString());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.CascadedClass{MyEmptyClass:!Test.EmptyClass{},MyPropertyClass:!Test.PropertyClass{MyStringProperty:\"Hello World!\"}}"));
 
         var r = new Reader(w.ToString());
         var result = cs.Read(r, null, null) as CascadedClass;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsTrue(value.IsSame(result), "Read back value is not the same.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(value.IsSame(result), Is.True, "Read back value is not the same.");
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -89,14 +89,14 @@ public class ClassSerializerTests
         };
         var w = new Writer();
         var cs = new ClassSerializer(typeof(ReferencedClass));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.ReferencedClass{MyPropertyClass:!Test.PropertyClassGuid{MyGuid:fb82b37ccc56415ebaea773f4bbe7203,MyStringProperty:\"Hello World!\",ExGuid:?null},MyCascadedClass:!Test.CascadedClass{MyEmptyClass:!Test.EmptyClass{},MyPropertyClass:?fb82b37ccc56415ebaea773f4bbe7203}}", w.ToString());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.ReferencedClass{MyPropertyClass:!Test.PropertyClassGuid{MyGuid:fb82b37ccc56415ebaea773f4bbe7203,MyStringProperty:\"Hello World!\",ExGuid:?null},MyCascadedClass:!Test.CascadedClass{MyEmptyClass:!Test.EmptyClass{},MyPropertyClass:?fb82b37ccc56415ebaea773f4bbe7203}}"));
 
         var r = new Reader(w.ToString());
         var result = cs.Read(r, null, null) as ReferencedClass;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsTrue(value.IsSame(result), "Read back value is not the same.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(value.IsSame(result), Is.True, "Read back value is not the same.");
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -107,14 +107,14 @@ public class ClassSerializerTests
         var value = new CascadedClass(null);
         var w = new Writer();
         var cs = new ClassSerializer(typeof(CascadedClass));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.CascadedClass{MyEmptyClass:!Test.EmptyClass{},MyPropertyClass:?null}", w.ToString());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.CascadedClass{MyEmptyClass:!Test.EmptyClass{},MyPropertyClass:?null}"));
 
         var r = new Reader(w.ToString());
         var result = cs.Read(r, null, null) as CascadedClass;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsTrue(value.IsSame(result), "Read back value is not the same.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(value.IsSame(result), Is.True, "Read back value is not the same.");
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -125,15 +125,15 @@ public class ClassSerializerTests
         var value = new CallbackClass();
         var w = new Writer();
         var cs = new ClassSerializer(typeof(CallbackClass));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.CallbackClass{}", w.ToString());
-        Assert.True(value.AllSerializeCallbacksTriggered());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.CallbackClass{}"));
+        Assert.That(value.AllSerializeCallbacksTriggered(), Is.True);
 
         var r = new Reader(w.ToString());
         var result = cs.Read(r, null, null) as CallbackClass;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsTrue(result.AllDeserializeCallbacksTriggered());
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(result.AllDeserializeCallbacksTriggered(), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -144,14 +144,14 @@ public class ClassSerializerTests
         var value = new DerivedClass(true);
         var w = new Writer();
         var cs = new ClassSerializer(typeof(DerivedClass));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.DerivedClass{MyEmptyClass:!Test.DerivedClass{MyEmptyClass:?null}}", w.ToString());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.DerivedClass{MyEmptyClass:!Test.DerivedClass{MyEmptyClass:?null}}"));
 
         var r = new Reader(w.ToString());
         var result = cs.Read(r, null, null) as DerivedClass;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsTrue(value.IsSame(result), "Read back value is not the same.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(value.IsSame(result), Is.True, "Read back value is not the same.");
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -162,8 +162,8 @@ public class ClassSerializerTests
         var value = new SortedPropertyClass();
         var w = new Writer();
         var cs = new ClassSerializer(typeof(DerivedClass));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.SortedPropertyClass{MyString1Property:?null,MyString2Property:?null,MyString3Property:?null}", w.ToString());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.SortedPropertyClass{MyString1Property:?null,MyString2Property:?null,MyString3Property:?null}"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -173,13 +173,13 @@ public class ClassSerializerTests
     {
         var value = new Color(1, 2, 3);
         var w = new Writer();
-        Assert.True(w.WriteType(value, null));
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[1,2,3]", w.ToString());
+        Assert.That(w.WriteType(value, null), Is.True);
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[1,2,3]"));
 
         var r = new Reader(w.ToString());
         var value2 = r.ReadType<Color>(null, null);
-        Assert.IsTrue(value.Equals(value2));
+        Assert.That(value.Equals(value2), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -190,8 +190,8 @@ public class ClassSerializerTests
         var cs = new ClassSerializer(typeof(EmptyClass));
         var r = new Reader("!Test.EmptyClass{MissingProp:1}");
         var result = cs.Read(r, null, null) as EmptyClass;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -203,12 +203,12 @@ public class ClassSerializerTests
         var cs = new ClassSerializer(typeof(CascadedClass));
         var context = new SerializationContext();
         var result = cs.Read(r, null, context) as CascadedClass;
-        Assert.IsNotNull(result);
-        Assert.IsTrue(context.HasErrors);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsNull(result.MyEmptyClass);
-        Assert.IsInstanceOf(typeof(PropertyClass), result.MyPropertyClass);
-        Assert.AreEqual("Hello World!", result.MyPropertyClass.MyStringProperty);
+        Assert.That(result, Is.Not.Null);
+        Assert.That(context.HasErrors, Is.True);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(result.MyEmptyClass, Is.Null);
+        Assert.That(result.MyPropertyClass, Is.InstanceOf(typeof(PropertyClass)));
+        Assert.That(result.MyPropertyClass.MyStringProperty, Is.EqualTo("Hello World!"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -226,15 +226,15 @@ public class ClassSerializerTests
             },
         };
         var w = new Writer();
-        Assert.True(Serializer.Serialize(w, value));
+        Assert.That(Serializer.Serialize(w, value), Is.True);
 
         var r = new Reader(w.ToString(), ReadOptions.RecreateGuids);
         var result = Serializer.Deserialize<ReferencedClass>(r);
 
-        Assert.IsNotNull(result);
-        Assert.AreNotEqual(value.MyPropertyClass.MyGuid, result.MyPropertyClass.MyGuid);
-        Assert.AreEqual(result.MyPropertyClass.ExGuid, result.MyPropertyClass.MyGuid);
-        Assert.AreNotEqual((value.MyCascadedClass.MyPropertyClass as PropertyClassGuid)?.MyGuid, (result.MyCascadedClass.MyPropertyClass as PropertyClassGuid)?.MyGuid);
+        Assert.That(result, Is.Not.Null);
+        Assert.That(result.MyPropertyClass.MyGuid, Is.Not.EqualTo(value.MyPropertyClass.MyGuid));
+        Assert.That(result.MyPropertyClass.MyGuid, Is.EqualTo(result.MyPropertyClass.ExGuid));
+        Assert.That((result.MyCascadedClass.MyPropertyClass as PropertyClassGuid)?.MyGuid, Is.Not.EqualTo((value.MyCascadedClass.MyPropertyClass as PropertyClassGuid)?.MyGuid));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -245,13 +245,13 @@ public class ClassSerializerTests
         var cs = new ClassSerializer(typeof(CustomPropertySerializerClass));
         var obj = new CustomPropertySerializerClass();
         var w = new Writer();
-        Assert.IsTrue(cs.Write(w, obj, null));
-        Assert.AreEqual("!Test.CustomPropertySerializerClass{UseReader:False,TestString:\"Test\"}", w.ToString());
+        Assert.That(cs.Write(w, obj, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.CustomPropertySerializerClass{UseReader:False,TestString:\"Test\"}"));
 
         obj = new CustomPropertySerializerClass {UseWriter = true};
         w = new Writer();
-        Assert.IsTrue(cs.Write(w, obj, null));
-        Assert.AreEqual("!Test.CustomPropertySerializerClass{UseReader:False,TestString:\"TEST\"}", w.ToString());
+        Assert.That(cs.Write(w, obj, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.CustomPropertySerializerClass{UseReader:False,TestString:\"TEST\"}"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -262,13 +262,13 @@ public class ClassSerializerTests
         var cs = new ClassSerializer(typeof(CustomPropertySerializerClass));
         var r = new Reader("!Test.CustomPropertySerializerClass{UseReader:False,TestString:\"Test\"}");
         var result = cs.Read(r, null, null) as CustomPropertySerializerClass;
-        Assert.IsNotNull(result);
-        Assert.AreEqual("Test", result.TestString);
+        Assert.That(result, Is.Not.Null);
+        Assert.That(result.TestString, Is.EqualTo("Test"));
 
         r = new Reader("!Test.CustomPropertySerializerClass{UseReader:True,TestString:\"Test\"}");
         result = cs.Read(r, null, null) as CustomPropertySerializerClass;
-        Assert.IsNotNull(result);
-        Assert.AreEqual("TEST", result.TestString);
+        Assert.That(result, Is.Not.Null);
+        Assert.That(result.TestString, Is.EqualTo("TEST"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -280,11 +280,11 @@ public class ClassSerializerTests
         var r = new Reader("!Test.PropertyClassGuid{MyGuid:fb82b37ccc56415ebaea773f4bbe7203}");
 
         var anticipated = ClassSerializer.AnticipateType(r, ctx);
-        Assert.AreEqual(new Guid("fb82b37ccc56415ebaea773f4bbe7203"), anticipated.Guid);
-        Assert.AreEqual(typeof(PropertyClassGuid), anticipated.Type);
-        Assert.IsNull(anticipated.Instance);
+        Assert.That(anticipated.Guid, Is.EqualTo(new Guid("fb82b37ccc56415ebaea773f4bbe7203")));
+        Assert.That(anticipated.Type, Is.EqualTo(typeof(PropertyClassGuid)));
+        Assert.That(anticipated.Instance, Is.Null);
 
-        Assert.IsNotNull(r.ReadType<PropertyClassGuid>(null, null));
+        Assert.That(r.ReadType<PropertyClassGuid>(null, null), Is.Not.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -295,14 +295,14 @@ public class ClassSerializerTests
         var ctx = new SerializationContext();
         var r = new Reader("!Test.PropertyClassGuid{MyGuid:fb82b37ccc56415ebaea773f4bbe7203}?fb82b37ccc56415ebaea773f4bbe7203");
         var obj = r.ReadType<PropertyClassGuid>(null, null);
-        Assert.IsNotNull(obj);
+        Assert.That(obj, Is.Not.Null);
 
         var anticipated = ClassSerializer.AnticipateType(r, ctx);
-        Assert.AreEqual(new Guid("fb82b37ccc56415ebaea773f4bbe7203"), anticipated.Guid);
-        Assert.AreEqual(typeof(PropertyClassGuid), anticipated.Type);
-        Assert.AreSame(obj, anticipated.Instance);
+        Assert.That(anticipated.Guid, Is.EqualTo(new Guid("fb82b37ccc56415ebaea773f4bbe7203")));
+        Assert.That(anticipated.Type, Is.EqualTo(typeof(PropertyClassGuid)));
+        Assert.That(anticipated.Instance, Is.SameAs(obj));
 
-        Assert.AreSame(obj, r.ReadType<PropertyClassGuid>(null, null));
+        Assert.That(r.ReadType<PropertyClassGuid>(null, null), Is.SameAs(obj));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -315,14 +315,14 @@ public class ClassSerializerTests
         Assert.That(r.BeginList());
         Assert.That(r.BeginListValue());
         var anticipated = ClassSerializer.AnticipateType(r, ctx);
-        Assert.AreEqual(new Guid("fb82b37ccc56415ebaea773f4bbe7203"), anticipated.Guid);
-        Assert.AreEqual(typeof(PropertyClassGuid), anticipated.Type);
+        Assert.That(anticipated.Guid, Is.EqualTo(new Guid("fb82b37ccc56415ebaea773f4bbe7203")));
+        Assert.That(anticipated.Type, Is.EqualTo(typeof(PropertyClassGuid)));
         r.SkipListOrMapValue();
 
         Assert.That(r.BeginListValue());
         anticipated = ClassSerializer.AnticipateType(r, ctx);
-        Assert.AreEqual(new Guid("fb82b37ccc56415ebaea773f4bbe7203"), anticipated.Guid);
-        Assert.AreEqual(typeof(PropertyClassGuid), anticipated.Type);
+        Assert.That(anticipated.Guid, Is.EqualTo(new Guid("fb82b37ccc56415ebaea773f4bbe7203")));
+        Assert.That(anticipated.Type, Is.EqualTo(typeof(PropertyClassGuid)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -333,10 +333,10 @@ public class ClassSerializerTests
         var r = new Reader("!Test.PropertyClassGuid{MyGuid:fb82b37ccc56415ebaea773f4bbe7203}");
 
         var anticipated = ClassSerializer.AnticipateType(r, null);
-        Assert.AreEqual(new Guid("fb82b37ccc56415ebaea773f4bbe7203"), anticipated.Guid);
-        Assert.AreEqual(typeof(PropertyClassGuid), anticipated.Type);
-        Assert.IsNull(anticipated.Instance);
+        Assert.That(anticipated.Guid, Is.EqualTo(new Guid("fb82b37ccc56415ebaea773f4bbe7203")));
+        Assert.That(anticipated.Type, Is.EqualTo(typeof(PropertyClassGuid)));
+        Assert.That(anticipated.Instance, Is.Null);
 
-        Assert.IsNotNull(r.ReadType<PropertyClassGuid>(null, null));
+        Assert.That(r.ReadType<PropertyClassGuid>(null, null), Is.Not.Null);
     }
 }

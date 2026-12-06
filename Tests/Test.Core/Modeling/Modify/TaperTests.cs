@@ -23,7 +23,7 @@ public class TaperTests
         var edge = box.GetSubshapeReference(SubshapeType.Edge, 4);
         var taper = Taper.Create(box.Body, face, edge, 22.5);
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByEdge"));
     }
 
@@ -37,7 +37,7 @@ public class TaperTests
         var edge = box.GetSubshapeReference(SubshapeType.Edge, 2);
         var taper = Taper.Create(box.Body, face, edge, 22.5);
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByReversedEdge"));
     }
 
@@ -52,22 +52,22 @@ public class TaperTests
         var taper = Taper.Create(box.Body, face, vertex, 22.5);
 
         // Edge orientation is Rev, Fwd
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByVertex1"));
 
         // Edge orientation is Rev, Rev
         taper.BaseEdgeOrVertex = box.GetSubshapeReference(SubshapeType.Vertex, 4);
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByVertex2"));
 
         // Edge orientation is Rev, Fwd
         taper.BaseEdgeOrVertex = box.GetSubshapeReference(SubshapeType.Vertex, 6);
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByVertex3"));
 
         // Edge orientation is Fwd, Fwd
         taper.BaseEdgeOrVertex = box.GetSubshapeReference(SubshapeType.Vertex, 7);
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByVertex4"));
     }
 
@@ -81,7 +81,7 @@ public class TaperTests
         var edge = box.GetSubshapeReference(SubshapeType.Edge, 4);
         var taper = Taper.Create(box.Body, face, edge, -22.5);
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByEdgeAdd"));
     }
 
@@ -97,12 +97,12 @@ public class TaperTests
         var face = cylinder.GetSubshapeReference(SubshapeType.Face, 1);
         var edge = cylinder.GetSubshapeReference(SubshapeType.Edge, 0);
         var taper = Taper.Create(cylinder.Body, face, edge, 22.5);
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "CurvedEdges1"));
 
         edge = cylinder.GetSubshapeReference(SubshapeType.Edge, 4);
         taper.BaseEdgeOrVertex = edge;
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "CurvedEdges2"));
     }
 
@@ -118,7 +118,7 @@ public class TaperTests
         var edge = cylinder.GetSubshapeReference(SubshapeType.Edge, 0);
         var taper = Taper.Create(cylinder.Body, face, edge, 22.5);
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "CylinderCap"));
     }
 
@@ -134,7 +134,7 @@ public class TaperTests
         var edge = cylinder.GetSubshapeReference(SubshapeType.Edge, 2);
         var taper = Taper.Create(cylinder.Body, face, edge, 22.5);
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "CylinderSurface"));
     }
 
@@ -151,7 +151,7 @@ public class TaperTests
         var taper = Taper.Create(cylinder.Body, face, edge, 22.5);
         taper.Offset = 2;
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "CylinderSurfaceOffset"));
     }
 
@@ -166,7 +166,7 @@ public class TaperTests
         var taper = Taper.Create(box.Body, face, edge, 22.5);
         taper.Offset = 2;
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByEdgeOffset"));
     }
 
@@ -181,7 +181,7 @@ public class TaperTests
         var taper = Taper.Create(box.Body, face, edge, 22.5);
         taper.Offset = 2;
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByEdgeOffsetReversed"));
     }
 
@@ -197,28 +197,28 @@ public class TaperTests
         taper.Offset = 2;
 
         // Edge orientation is Rev, Fwd
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByVertexOffset1"));
 
         // Edge orientation is Rev, Rev
         taper.BaseEdgeOrVertex = box.GetSubshapeReference(SubshapeType.Vertex, 4);
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByVertexOffset2"));
 
         // Edge orientation is Rev, Fwd
         taper.BaseEdgeOrVertex = box.GetSubshapeReference(SubshapeType.Vertex, 6);
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByVertexOffset3"));
 
         // Edge orientation is Fwd, Fwd
         taper.BaseEdgeOrVertex = box.GetSubshapeReference(SubshapeType.Vertex, 7);
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByVertexOffset4"));
 
         // Face orientation is Rev
         taper.Face = box.GetSubshapeReference(SubshapeType.Face, 2);
         taper.BaseEdgeOrVertex = box.GetSubshapeReference(SubshapeType.Vertex, 0);
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "BoxByVertexOffset5"));
     }
 
@@ -235,7 +235,7 @@ public class TaperTests
         var taper = Taper.Create(cylinder.Body, face, edge, 22.5);
         taper.BaseParameter = 0.0;
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "EdgeParameter"));
     }
 
@@ -250,7 +250,7 @@ public class TaperTests
         var vertex = body.Shape.GetSubshapeReference(SubshapeType.Vertex, 16);
         var taper = Taper.Create(body, face, vertex, 3.0);
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "ConcaveVertex"));
     }
 
@@ -266,13 +266,13 @@ public class TaperTests
         taper.Offset = 2;
 
         face = taper.GetSubshapeReference(SubshapeType.Face, 6);
-        Assert.IsNotNull(face);
+        Assert.That(face, Is.Not.Null);
         edge = taper.GetSubshapeReference(SubshapeType.Edge, 12);
-        Assert.IsNotNull(edge);
+        Assert.That(edge, Is.Not.Null);
         var taper2 = Taper.Create(box.Body, face, edge, 22.5);
         taper2.Offset = 3;
 
-        Assert.IsTrue(taper2.Make(Shape.MakeFlags.None));
+        Assert.That(taper2.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper2, Path.Combine(_BasePath, "BoxByEdgeOffsetTwice"));
     }
         
@@ -288,7 +288,7 @@ public class TaperTests
         var edge = extrude.GetSubshapeReference(SubshapeType.Edge, 4);
         var taper = Taper.Create(body, face, edge, 22.5);
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "Propagate"));   
     }
 
@@ -305,7 +305,7 @@ public class TaperTests
         var taper = Taper.Create(body, face, edge, 22.5);
         taper.Offset = 1.0;
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "PropagateWithOffset"));   
     }
 
@@ -324,7 +324,7 @@ public class TaperTests
         var taper = Taper.Create(body, face, edge, 22.5);
         taper.Offset = 1.0;
 
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(taper, Path.Combine(_BasePath, "PropagateComplex"));   
     }
 

@@ -43,7 +43,7 @@ public static class TestData
         }
         catch (IOException e)
         {
-            TestContext.WriteLine("Test data loading failed: " + path);
+            TestContext.Out.WriteLine("Test data loading failed: " + path);
             Console.WriteLine(e);
             return null;
         }
@@ -59,7 +59,7 @@ public static class TestData
         }
         catch (IOException e)
         {
-            TestContext.WriteLine("Test data loading failed: " + path);
+            TestContext.Out.WriteLine("Test data loading failed: " + path);
             Console.WriteLine(e);
             return null;
         }
@@ -75,7 +75,7 @@ public static class TestData
         }
         catch (IOException e)
         {
-            TestContext.WriteLine("Test data loading failed: " + path);
+            TestContext.Out.WriteLine("Test data loading failed: " + path);
             Console.WriteLine(e);
             return null;
         }
@@ -86,7 +86,7 @@ public static class TestData
     public static TopoDS_Shape GetTestDataBRep(string path)
     {
         var referenceBytes = GetTestData(path);
-        Assert.IsNotNull(referenceBytes, "Reference shape file not found.");
+        Assert.That(referenceBytes, Is.Not.Null, "Reference shape file not found.");
 
         var shape = 
             Occt.Helper.BRepExchange.ReadAscii(referenceBytes) 
@@ -137,7 +137,7 @@ public static class TestData
             Assert.That(body != null);
             return body;
         }
-        Assert.IsTrue(false, "Shape type not implemented.");
+        Assert.Fail("Shape type not implemented.");
         return null;
     }
 
@@ -182,13 +182,13 @@ public static class TestData
         var pathTestResult = Path.Combine(Path.GetDirectoryName(path), Path.GetFileNameWithoutExtension(path) + "_TestResult" + Path.GetExtension(path));
 
         // Save to BREP ASCII
-        Assert.IsNotNull(bytes);
-        Assert.IsNotEmpty(bytes);
+        Assert.That(bytes, Is.Not.Null);
+        Assert.That(bytes, Is.Not.Empty);
         WriteTestResult(bytes, pathTestResult);
 
         // Read file to compare
         var referenceBytes = GetTestData(path);
-        Assert.IsNotNull(referenceBytes, "Reference file not found: " + path);
+        Assert.That(referenceBytes, Is.Not.Null, "Reference file not found: " + path);
 
         // Compare
         Assert.That(referenceBytes.SequenceEqual(bytes));

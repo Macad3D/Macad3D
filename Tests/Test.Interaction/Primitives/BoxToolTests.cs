@@ -91,9 +91,9 @@ public class BoxToolTests
             // Create
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateBoxClamp3"));
             var box = (ctx.WorkspaceController.Selection.SelectedEntities.FirstOrDefault() as Body)?.Shape as Box;
-            Assert.AreEqual(6.0, box.DimensionX);
-            Assert.AreEqual(6.0, box.DimensionY);
-            Assert.AreEqual(1.5, box.DimensionZ);
+            Assert.That(box.DimensionX, Is.EqualTo(6.0));
+            Assert.That(box.DimensionY, Is.EqualTo(6.0));
+            Assert.That(box.DimensionZ, Is.EqualTo(1.5));
         });
     }
         
@@ -124,9 +124,9 @@ public class BoxToolTests
             // Create
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateBoxClampNegative3"));
             var box = (ctx.WorkspaceController.Selection.SelectedEntities.FirstOrDefault() as Body)?.Shape as Box;
-            Assert.AreEqual(6.0, box.DimensionX);
-            Assert.AreEqual(6.0, box.DimensionY);
-            Assert.AreEqual(-1.5, box.DimensionZ);
+            Assert.That(box.DimensionX, Is.EqualTo(6.0));
+            Assert.That(box.DimensionY, Is.EqualTo(6.0));
+            Assert.That(box.DimensionZ, Is.EqualTo(-1.5));
         });
     }
 
@@ -197,9 +197,9 @@ public class BoxToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScale03"));
-                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -278,7 +278,7 @@ public class BoxToolTests
         ctx.ViewportController.MouseDown();
         ctx.MoveTo(249, 93);
         ctx.ViewportController.MouseUp();
-        Assert.Greater(box.DimensionZ, startHeight);
+        Assert.That(box.DimensionZ, Is.GreaterThan(startHeight));
 
         // Cleanup
         ctx.WorkspaceController.StopEditor();
@@ -319,9 +319,9 @@ public class BoxToolTests
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(imageName + "03");
 
-            Assert.AreEqual(10.0 + growX, box.DimensionX, 0.5, "DimensionX");
-            Assert.AreEqual(10.0 + growY, box.DimensionY, 0.5, "DimensionY");
-            Assert.AreEqual(10.0 + growZ, box.DimensionZ, 0.5, "DimensionZ");
+            Assert.That(box.DimensionX, Is.EqualTo(10.0 + growX).Within(0.5), "DimensionX");
+            Assert.That(box.DimensionY, Is.EqualTo(10.0 + growY).Within(0.5), "DimensionY");
+            Assert.That(box.DimensionZ, Is.EqualTo(10.0 + growZ).Within(0.5), "DimensionZ");
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();

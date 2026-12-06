@@ -22,16 +22,16 @@ public class KeyboardTests : UITestBase
 
         // Start transform
         MainWindow.Ribbon.SelectTab(RibbonTabs.Edit);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("Transform"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("Transform"), Is.True);
         MainWindow.Ribbon.ClickButton("Transform");
-        Assert.AreEqual("TransformTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("TransformTool"));
 
         // Select tree view
         MainWindow.Document.SelectItem("Box_1");
 
         // Press Escape, tool should be canceled
         Pipe.TypeKey(VirtualKeyShort.ESCAPE);
-        Assert.AreEqual("", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo(""));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -41,14 +41,14 @@ public class KeyboardTests : UITestBase
     {
         // Init
         TestDataGenerator.GenerateBox(MainWindow);
-        Assert.IsFalse(Pipe.GetValue<bool>("$Context.WorkspaceController.VisualObjects.EntityIsolationEnabled"));
+        Assert.That(Pipe.GetValue<bool>("$Context.WorkspaceController.VisualObjects.EntityIsolationEnabled"), Is.False);
 
         // Select tree view
         MainWindow.Document.SelectItem("Box_1");
 
         // Press Escape, tool should be canceled
         Pipe.TypeKey(VirtualKeyShort.KEY_I);
-        Assert.IsTrue(Pipe.GetValue<bool>("$Context.WorkspaceController.VisualObjects.EntityIsolationEnabled"));
+        Assert.That(Pipe.GetValue<bool>("$Context.WorkspaceController.VisualObjects.EntityIsolationEnabled"), Is.True);
     }
                         
     //--------------------------------------------------------------------------------------------------
@@ -75,7 +75,7 @@ public class KeyboardTests : UITestBase
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
         Assert.That(MainWindow.Ribbon.IsChecked("CreateBox"), Is.False);
-        Assert.AreEqual("Box_2", Pipe.GetValue<string>("$Selected.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Name"), Is.EqualTo("Box_2"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -91,7 +91,7 @@ public class KeyboardTests : UITestBase
 
         // Press G, grid should be toggled
         Pipe.TypeKey(VirtualKeyShort.KEY_G);
-        Assert.AreNotEqual(gridEnabled, Pipe.GetValue<bool>("$Context.WorkspaceController.Workspace.GridEnabled"));
+        Assert.That(Pipe.GetValue<bool>("$Context.WorkspaceController.Workspace.GridEnabled"), Is.Not.EqualTo(gridEnabled));
     }
                 
     //--------------------------------------------------------------------------------------------------
@@ -117,6 +117,6 @@ public class KeyboardTests : UITestBase
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
         Assert.That(MainWindow.Ribbon.IsChecked("CreateBox"), Is.False);
-        Assert.AreEqual("Box_1", Pipe.GetValue<string>("$Selected.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Name"), Is.EqualTo("Box_1"));
     }
 }

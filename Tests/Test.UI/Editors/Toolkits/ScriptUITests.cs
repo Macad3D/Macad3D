@@ -33,7 +33,7 @@ public class ScriptUITests : UITestBase
         fileDlg.Load(Path.Combine(TestContext.CurrentContext.TestDirectory, @"..\..\Data\UnitTests\SourceData\Scripts\CreateBoxBody.csx"));
 
         // Check for body
-        Assert.AreEqual(1, Pipe.GetValue<int>("$Context.Document.EntityCount"));
+        Assert.That(Pipe.GetValue<int>("$Context.Document.EntityCount"), Is.EqualTo(1));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -48,9 +48,9 @@ public class ScriptUITests : UITestBase
         Assert.That(fileDlg.Title, Is.EqualTo("Open Script..."));
         fileDlg.Load(Path.Combine(TestContext.CurrentContext.TestDirectory, @"..\..\Data\UnitTests\SourceData\Scripts\CompilerError.csx"));
 
-        Assert.IsTrue(TaskDialogAdaptor.IsTaskDialogOpen(MainWindow));
+        Assert.That(TaskDialogAdaptor.IsTaskDialogOpen(MainWindow), Is.True);
         var errordlg = new TaskDialogAdaptor(MainWindow);
-        Assert.AreEqual("Run script failed", errordlg.Title);
+        Assert.That(errordlg.Title, Is.EqualTo("Run script failed"));
         errordlg.Close();
     }
 
@@ -64,13 +64,13 @@ public class ScriptUITests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         Assert.That(fileDlg.Title, Is.EqualTo("Open Script..."));
         fileDlg.Load(Path.Combine(TestContext.CurrentContext.TestDirectory, @"..\..\Data\UnitTests\SourceData\Scripts\CreateBoxBody.csx"));
-        Assert.AreEqual(1, Pipe.GetValue<int>("$Context.Document.EntityCount"));
+        Assert.That(Pipe.GetValue<int>("$Context.Document.EntityCount"), Is.EqualTo(1));
             
         MainWindow.Ribbon.OpenSplitButtonMenu("RunScript");
-        Assert.IsTrue(ContextMenuAdaptor.IsContextMenuOpen(MainWindow));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow), Is.True);
         var context = new ContextMenuAdaptor(MainWindow);
         context.ClickMenuItem("CreateBoxBody");
-        Assert.AreEqual(2, Pipe.GetValue<int>("$Context.Document.EntityCount"));
+        Assert.That(Pipe.GetValue<int>("$Context.Document.EntityCount"), Is.EqualTo(2));
     }
 
 }

@@ -29,7 +29,7 @@ public class VersionCompatibilityTests
     public void CheckOldVersionLoadability(string filename)
     {
         var ctx = Context.Current;
-        Assert.IsTrue(ctx.DocumentController.OpenModel(Path.Combine(TestData.TestDataDirectory, @"SourceData\OldVersions", filename)), $"OpenModel failed: {filename}");
+        Assert.That(ctx.DocumentController.OpenModel(Path.Combine(TestData.TestDataDirectory, @"SourceData\OldVersions", filename)), Is.True, $"OpenModel failed: {filename}");
         Assert.That(ctx.Document.EntityCount > 0, $"Doc is empty: {filename}");
     }
 

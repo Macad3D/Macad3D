@@ -26,8 +26,8 @@ public class ReferenceTests
         var body2 = Reference.Create(body1);
         body2.Position = new Pnt(20, 0, 0);
 
-        Assert.IsTrue(body2.Shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(body1.Shape.IsValid);
+        Assert.That(body2.Shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(body1.Shape.IsValid, Is.True);
         AssertHelper.IsSameModel(body2.Shape, Path.Combine(_BasePath, "BodyReferenceSimple01"));
 
         (body1.Shape as Box).DimensionX /= 2;
@@ -47,10 +47,10 @@ public class ReferenceTests
         Assert.That(body2.Shape.Make(Shape.MakeFlags.None));
 
         var subshaperef = body2.Shape.GetSubshapeReference(SubshapeType.Edge, 1);
-        Assert.AreEqual(body1.Shape.Guid, subshaperef.ShapeId);
+        Assert.That(subshaperef.ShapeId, Is.EqualTo(body1.Shape.Guid));
 
         var subshape = body2.Shape.FindSubshape(subshaperef, body2.GetCoordinateSystem());
-        Assert.AreEqual(1, subshape.Count);
+        Assert.That(subshape.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -65,12 +65,12 @@ public class ReferenceTests
         body2.Position = new Pnt(20, 0, 0);
         model.Add(body2);
 
-        Assert.IsTrue(body2.Shape.Make(Shape.MakeFlags.None));
-        Assert.IsInstanceOf<Reference>(body2.Shape);
+        Assert.That(body2.Shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(body2.Shape, Is.InstanceOf<Reference>());
 
         model.SafeDelete(new[] {body1});
-        Assert.IsTrue(body2.Shape.Make(Shape.MakeFlags.None));
-        Assert.IsInstanceOf<Solid>(body2.Shape);
+        Assert.That(body2.Shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(body2.Shape, Is.InstanceOf<Solid>());
         AssertHelper.IsSameModel(body2.Shape, Path.Combine(_BasePath, "DeleteReferencedBody01"));
     }
 
@@ -89,9 +89,9 @@ public class ReferenceTests
         Assert.That(ctx.DocumentController.CanDuplicate(refs));
 
         var clones = ctx.DocumentController.Duplicate(refs, new CloneOptions(cloneReferencedBody)).Cast<Body>().ToList();
-        Assert.AreEqual(2, clones.Count());
-        Assert.IsTrue(clones[0].Shape.IsValid);
-        Assert.IsTrue(clones[1].Shape.IsValid);
+        Assert.That(clones.Count(), Is.EqualTo(2));
+        Assert.That(clones[0].Shape.IsValid, Is.True);
+        Assert.That(clones[1].Shape.IsValid, Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -106,8 +106,8 @@ public class ReferenceTests
         var body2 = Reference.Create(body1, box);
         body2.Position = new Pnt(20, 0, 0);
 
-        Assert.IsTrue(body2.Shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(box.IsValid);
+        Assert.That(body2.Shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(box.IsValid, Is.True);
         AssertHelper.IsSameModel(body2.Shape, Path.Combine(_BasePath, "BodyReferenceNonCurrent01"));
 
         box.DimensionX /= 2;

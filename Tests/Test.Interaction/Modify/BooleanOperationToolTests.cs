@@ -249,10 +249,10 @@ public class BooleanToolTests
         ctx.WorkspaceController.StartTool(tool);
         // Selection of sketch should not be possible
         ctx.SelectAt(333, 357);
-        Assert.AreEqual(tool, ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.EqualTo(tool));
         // Selection of another solid IS possible
         ctx.SelectAt(153, 317);
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -13,8 +13,8 @@ public class TrsfTests
         Trsf2d m2d = new Trsf2d();
         m2d.SetRotation(Pnt2d.Origin, Math.PI / 2);
         var m1 = new Trsf(m2d);
-        Assert.AreEqual(TrsfForm.Rotation, m1.Form);
-        Assert.AreEqual(Math.PI/2, m1.GetRotation().GetRotationAngle());
+        Assert.That(m1.Form, Is.EqualTo(TrsfForm.Rotation));
+        Assert.That(m1.GetRotation().GetRotationAngle(), Is.EqualTo(Math.PI/2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -26,8 +26,8 @@ public class TrsfTests
         m1.SetRotation(Ax1.OZ, Math.PI/2);
         var c1 = new XYZ(10, 5, 2);
         m1.Transforms(ref c1);
-        Assert.AreEqual(-5, c1.X, 0.000001);
-        Assert.AreEqual(10, c1.Y, 0.000001);
-        Assert.AreEqual(2, c1.Z, 0.000001);
+        Assert.That(c1.X, Is.EqualTo(-5).Within(0.000001));
+        Assert.That(c1.Y, Is.EqualTo(10).Within(0.000001));
+        Assert.That(c1.Z, Is.EqualTo(2).Within(0.000001));
     }
 }

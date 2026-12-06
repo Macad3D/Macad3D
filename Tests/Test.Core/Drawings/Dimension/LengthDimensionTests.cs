@@ -36,7 +36,7 @@ public class LengthDimensionTests
         drawing.Add(dim);
 
         var svg = SvgDrawingExporter.Export(drawing);
-        Assert.IsNotNull(svg);
+        Assert.That(svg, Is.Not.Null);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "ExtentToBottom.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
 
@@ -55,7 +55,7 @@ public class LengthDimensionTests
         drawing.Add(dim);
 
         var svg = SvgDrawingExporter.Export(drawing);
-        Assert.IsNotNull(svg);
+        Assert.That(svg, Is.Not.Null);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "ExtentToTop.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
 
@@ -74,7 +74,7 @@ public class LengthDimensionTests
         drawing.Add(dim);
 
         var svg = SvgDrawingExporter.Export(drawing);
-        Assert.IsNotNull(svg);
+        Assert.That(svg, Is.Not.Null);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "ScaleLabeling.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
         
@@ -94,7 +94,7 @@ public class LengthDimensionTests
         drawing.Add(dim);
 
         var svg = SvgDrawingExporter.Export(drawing);
-        Assert.IsNotNull(svg);
+        Assert.That(svg, Is.Not.Null);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "IsNotToScale.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
 
@@ -113,7 +113,7 @@ public class LengthDimensionTests
         drawing.Add(dim);
 
         var svg = SvgDrawingExporter.Export(drawing);
-        Assert.IsNotNull(svg);
+        Assert.That(svg, Is.Not.Null);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "ReversedCoordinates.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
 

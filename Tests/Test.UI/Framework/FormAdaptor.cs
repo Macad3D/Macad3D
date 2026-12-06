@@ -119,12 +119,12 @@ public class FormAdaptor
     public bool IsChecked(string id)
     {
         var button = _FormControl.FindFirstDescendant(cf => cf.ByAutomationId(id));
-        Assert.IsNotNull(button, $"Control {id} not found in form.");
+        Assert.That(button, Is.Not.Null, $"Control {id} not found in form.");
 
         if (button.ControlType == ControlType.SplitButton)
         {
             button = button.FindFirstDescendant(cf => cf.ByAutomationId("PART_Button"))?.AsButton();
-            Assert.IsNotNull(button, $"Button {id} is a SplitButton, but the ToggleButton part was not found.");
+            Assert.That(button, Is.Not.Null, $"Button {id} is a SplitButton, but the ToggleButton part was not found.");
         }
 
         return button.Patterns.Toggle.Pattern.ToggleState.Value == ToggleState.On;
@@ -135,12 +135,12 @@ public class FormAdaptor
     public bool IsEnabled(string id)
     {
         var button = _FormControl.FindFirstDescendant(cf => cf.ByAutomationId(id));
-        Assert.IsNotNull(button, $"Control {id} not found in form.");
+        Assert.That(button, Is.Not.Null, $"Control {id} not found in form.");
 
         if (button.ControlType == ControlType.SplitButton)
         {
             button = button.FindFirstDescendant(cf => cf.ByAutomationId("PART_Button"))?.AsButton();
-            Assert.IsNotNull(button, $"Button {id} is a SplitButton, but the ToggleButton part was not found.");
+            Assert.That(button, Is.Not.Null, $"Button {id} is a SplitButton, but the ToggleButton part was not found.");
         }
 
         return button.IsEnabled;
@@ -177,7 +177,7 @@ public class FormAdaptor
         Assert.That(treeControl, Is.Not.Null);
 
         var item = treeControl.Items.First(ti => ti.AutomationId == itemId);
-        Assert.NotNull(item, $"No item with id {itemId} found in tree {controlId}");
+        Assert.That(item, Is.Not.Null, $"No item with id {itemId} found in tree {controlId}");
         SelectTreeItem(item);
     }
         
@@ -198,7 +198,7 @@ public class FormAdaptor
     public void ExpandComboBox(string id, bool expandOrColapse=true)
     {
         var boxCtrl = _FormControl.FindFirstDescendant(cf => cf.ByControlType(ControlType.ComboBox).And(cf.ByAutomationId(id)))?.AsComboBox();
-        Assert.IsNotNull(boxCtrl, $"ComboBox {id} not found in dialog.");
+        Assert.That(boxCtrl, Is.Not.Null, $"ComboBox {id} not found in dialog.");
 
         if(expandOrColapse)
             boxCtrl.Expand();
@@ -212,7 +212,7 @@ public class FormAdaptor
     public void SelectComboBoxItem(string boxid, string pattern, bool jump = true)
     {
         var boxCtrl = _FormControl.FindFirstDescendant(cf => cf.ByControlType(ControlType.ComboBox).And(cf.ByAutomationId(boxid)))?.AsComboBox();
-        Assert.IsNotNull(boxCtrl, $"ComboBox {boxid} not found in dialog.");
+        Assert.That(boxCtrl, Is.Not.Null, $"ComboBox {boxid} not found in dialog.");
 
         boxCtrl.Expand();
         Wait.UntilInputIsProcessed();

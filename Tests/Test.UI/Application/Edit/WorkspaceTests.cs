@@ -18,17 +18,17 @@ public class WorkspaceTests : UITestBase
     {
         MainWindow.Ribbon.SelectTab(RibbonTabs.Edit);
         var enabled = Pipe.GetValue<bool>("$Context.WorkspaceController.Workspace.GridEnabled");
-        Assert.AreEqual(enabled, MainWindow.Ribbon.IsChecked("ShowGrid"));
+        Assert.That(MainWindow.Ribbon.IsChecked("ShowGrid"), Is.EqualTo(enabled));
 
         enabled = !enabled;
         MainWindow.Ribbon.ClickButton("ShowGrid");
-        Assert.AreEqual(enabled, Pipe.GetValue<bool>("$Context.WorkspaceController.Workspace.GridEnabled"));
-        Assert.AreEqual(enabled, MainWindow.Ribbon.IsChecked("ShowGrid"));
+        Assert.That(Pipe.GetValue<bool>("$Context.WorkspaceController.Workspace.GridEnabled"), Is.EqualTo(enabled));
+        Assert.That(MainWindow.Ribbon.IsChecked("ShowGrid"), Is.EqualTo(enabled));
 
         enabled = !enabled;
         MainWindow.Ribbon.ClickButton("ShowGrid");
-        Assert.AreEqual(enabled, Pipe.GetValue<bool>("$Context.WorkspaceController.Workspace.GridEnabled"));
-        Assert.AreEqual(enabled, MainWindow.Ribbon.IsChecked("ShowGrid"));
+        Assert.That(Pipe.GetValue<bool>("$Context.WorkspaceController.Workspace.GridEnabled"), Is.EqualTo(enabled));
+        Assert.That(MainWindow.Ribbon.IsChecked("ShowGrid"), Is.EqualTo(enabled));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -40,12 +40,12 @@ public class WorkspaceTests : UITestBase
         MainWindow.Ribbon.OpenSplitButtonMenu("ShowGrid");
         var menu = new ContextMenuAdaptor(MainWindow);
         menu.ClickMenuItem("CircGrid");
-        Assert.AreEqual("Circular", Pipe.GetValue("$Context.WorkspaceController.Workspace.GridType"));
+        Assert.That(Pipe.GetValue("$Context.WorkspaceController.Workspace.GridType"), Is.EqualTo("Circular"));
 
         MainWindow.Ribbon.OpenSplitButtonMenu("ShowGrid");
         menu = new ContextMenuAdaptor(MainWindow);
         menu.ClickMenuItem("RectGrid");
-        Assert.AreEqual("Rectangular", Pipe.GetValue("$Context.WorkspaceController.Workspace.GridType"));
+        Assert.That(Pipe.GetValue("$Context.WorkspaceController.Workspace.GridType"), Is.EqualTo("Rectangular"));
     }
 
     //--------------------------------------------------------------------------------------------------

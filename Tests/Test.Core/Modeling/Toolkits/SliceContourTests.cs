@@ -23,7 +23,7 @@ public class SliceContourTests
         {
             Owner = source
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         AssertHelper.IsSameModel2D(template.Layers[0].BRep, Path.Combine(_BasePath, "SimpleContour"));
     }
 
@@ -35,14 +35,14 @@ public class SliceContourTests
         var source = TestData.GetBodyFromBRep(Path.Combine(_BasePath, "RotatedSheet_Source.brep"));
         Assert.That(source?.GetBRep() != null);
 
-        Assert.IsTrue(SliceContourComponent.CanFindReferenceFace(source.Shape.GetBRep()));
+        Assert.That(SliceContourComponent.CanFindReferenceFace(source.Shape.GetBRep()), Is.True);
 
         var template = new SliceContourComponent
         {
             Owner = source,
             ReferenceFace = source.Shape.GetSubshapeReference(SubshapeType.Face, 4)
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         AssertHelper.IsSameModel2D(template.Layers[0].BRep, Path.Combine(_BasePath, "RotatedSheet"));
     }
 
@@ -59,7 +59,7 @@ public class SliceContourTests
             Owner = source,
             ReferenceFace = source.Shape.GetSubshapeReference(SubshapeType.Face, 4)
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         AssertHelper.IsSameModel(template.ReconstructedBRep, Path.Combine(_BasePath, "Reconstruction"));
     }
 
@@ -76,7 +76,7 @@ public class SliceContourTests
         {
             Owner = source
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         AssertHelper.IsSameModel(template.Layers[0].BRep, Path.Combine(_BasePath, "FindBiggestFace"));
     }
 
@@ -94,7 +94,7 @@ public class SliceContourTests
             ReferenceFace = body.Shape.GetSubshapeReference(SubshapeType.Face, 4)
         };
 
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         AssertHelper.IsSameModel(template.Layers[0].BRep, Path.Combine(_BasePath, "FindCorrectHeight1"));
         AssertHelper.IsSameModel(template.Layers[1].BRep, Path.Combine(_BasePath, "FindCorrectHeight2"));
     }
@@ -116,7 +116,7 @@ public class SliceContourTests
             Owner = body,
             ShapeGuid = (imprint.Operands[0] as Shape).Guid
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         AssertHelper.IsSameModel(template.Layers[0].BRep, Path.Combine(_BasePath, "ShapeId"));
     }
 
@@ -135,7 +135,7 @@ public class SliceContourTests
             ReferenceFace = body.Shape.GetSubshapeReference(SubshapeType.Face, 3)
         };
 
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         AssertHelper.IsSameModel(template.Layers[3].BRep, Path.Combine(_BasePath, "LowPrecisionFacePlaneOrientation"));
     }
 
@@ -151,16 +151,16 @@ public class SliceContourTests
             LayerCount = 2
         };
 
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         AssertHelper.IsSameModel(template.ReconstructedBRep, Path.Combine(_BasePath, "CustomInterval1"));
 
         template.CustomLayerInterval = new[] { 2.5, 3.0 };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         AssertHelper.IsSameModel(template.Layers[1].BRep, Path.Combine(_BasePath, "CustomInterval2"));
         AssertHelper.IsSameModel(template.ReconstructedBRep, Path.Combine(_BasePath, "CustomInterval3"));
 
         template.CustomLayerInterval = null;
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         AssertHelper.IsSameModel(template.ReconstructedBRep, Path.Combine(_BasePath, "CustomInterval1"));
     }
 

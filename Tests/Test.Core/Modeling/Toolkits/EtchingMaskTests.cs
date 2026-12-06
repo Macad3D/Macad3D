@@ -23,7 +23,7 @@ public class EtchingMaskTests
             Owner = source
         };
 
-        Assert.IsTrue(component.Make());
+        Assert.That(component.Make(), Is.True);
         AssertHelper.IsSameModel2D(component.Layers[0].BRep, Path.Combine(_BasePath, "SimpleDoubleLayer1"));
         AssertHelper.IsSameModel2D(component.Layers[1].BRep, Path.Combine(_BasePath, "SimpleDoubleLayer2"));
     }
@@ -41,7 +41,7 @@ public class EtchingMaskTests
             Owner = source
         };
 
-        Assert.IsTrue(component.Make());
+        Assert.That(component.Make(), Is.True);
         AssertHelper.IsSameModel(component.ReconstructedBRep, Path.Combine(_BasePath, "Reconstruction"));
     }
     

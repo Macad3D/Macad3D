@@ -306,7 +306,7 @@ public class SvgImportSketchTests
 
     void _ReadFromBytes(byte[] bytes, Sketch sketch, bool replace)
     {
-        Assert.IsTrue(SvgSketchImporter.Import(new MemoryStream(bytes), out var points, out var segments));
+        Assert.That(SvgSketchImporter.Import(new MemoryStream(bytes), out var points, out var segments), Is.True);
             
         if (replace && points?.Count > 0)
         {
@@ -327,12 +327,12 @@ public class SvgImportSketchTests
         var exchanger = new SvgExchanger();
         var path = Path.Combine(TestData.TempDirectory, $"Svg_Unicode_{TestData.UnicodeTestString}.svg");
         File.Delete(path);
-        Assert.IsTrue((exchanger as ISketchExporter).DoExport(path, sketch));
+        Assert.That((exchanger as ISketchExporter).DoExport(path, sketch), Is.True);
         Assert.That(File.Exists(path));
 
         // Read
-        Assert.IsTrue((exchanger as ISketchImporter).DoImport(path, out var points, out var segments, out var constraints));
-        Assert.IsNotNull(points);
+        Assert.That((exchanger as ISketchImporter).DoImport(path, out var points, out var segments, out var constraints), Is.True);
+        Assert.That(points, Is.Not.Null);
         File.Delete(path);
     }
 }

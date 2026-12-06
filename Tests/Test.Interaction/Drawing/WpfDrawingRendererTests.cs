@@ -47,7 +47,7 @@ public class WpfDrawingRendererTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create WPF preview
         var xaml = RenderHlrToXaml(false, _Projection, null, imprint.Body);
@@ -63,7 +63,7 @@ public class WpfDrawingRendererTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create WPF preview
         var xaml = RenderHlrToXaml(true, _Projection, null, imprint.Body);
@@ -109,7 +109,7 @@ public class WpfDrawingRendererTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create WPF preview
         var xaml = RenderHlrToXaml(false, _TopProjection, null, imprint.Body);
@@ -125,11 +125,11 @@ public class WpfDrawingRendererTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Cut circle
         var box = TestGeomGenerator.CreateBox();
-        Assert.IsTrue(box.Make(Shape.MakeFlags.None));
+        Assert.That(box.Make(Shape.MakeFlags.None), Is.True);
 
         // Create WPF preview
         var xaml = RenderHlrToXaml(false, _TopProjection, null, imprint.Body, box.Body);
@@ -145,7 +145,7 @@ public class WpfDrawingRendererTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Ellipse);
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create WPF preview
         var xaml = RenderHlrToXaml(false, _TopProjection, null, imprint.Body);
@@ -163,7 +163,7 @@ public class WpfDrawingRendererTests
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Ellipse);
         imprint.Body.Position = new Pnt(20, 30, 40);
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var svg = RenderHlrToXaml(false, _TopProjection, HlrEdgeTypes.VisibleSharp, imprint.Body);
@@ -179,11 +179,11 @@ public class WpfDrawingRendererTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Ellipse);
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Cut circle
         var box = TestGeomGenerator.CreateBox();
-        Assert.IsTrue(box.Make(Shape.MakeFlags.None));
+        Assert.That(box.Make(Shape.MakeFlags.None), Is.True);
 
         // Create WPF preview
         var xaml = RenderHlrToXaml(false, _TopProjection, null, imprint.Body, box.Body);
@@ -221,7 +221,7 @@ public class WpfDrawingRendererTests
             Owner = source,
             LayerCount = 1,
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
 
         var xaml = SerializeToXaml(WpfDrawingRenderer.CreateDrawingGroup(template.CreateDrawing()));
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "SimpleContour.xaml"), xaml, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -240,7 +240,7 @@ public class WpfDrawingRendererTests
             Owner = source,
             LayerCount = 2,
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
 
         var xaml = SerializeToXaml(WpfDrawingRenderer.CreateDrawingGroup(template.CreateDrawing()));
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "TwoLayerCutout.xaml"), xaml, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -259,7 +259,7 @@ public class WpfDrawingRendererTests
             Owner = source,
             LayerCount = 1
         };
-        Assert.IsTrue(component.Make());
+        Assert.That(component.Make(), Is.True);
 
         var xaml = SerializeToXaml(WpfDrawingRenderer.CreateDrawingGroup(component.CreateDrawing()));
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "HolesInPaths.xaml"), xaml, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -278,7 +278,7 @@ public class WpfDrawingRendererTests
             Owner = source,
             LayerCount = 2
         };
-        Assert.IsTrue(component.Make());
+        Assert.That(component.Make(), Is.True);
 
         var xaml = SerializeToXaml(WpfDrawingRenderer.CreateDrawingGroup(component.CreateDrawing()));
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "TwoLayerEtchMask.xaml"), xaml, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -297,7 +297,7 @@ public class WpfDrawingRendererTests
             Owner = source,
             LayerCount = 2,
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
 
         var xaml = SerializeToXaml(WpfDrawingRenderer.CreateDrawingGroup(template.CreateDrawing()));
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "MultipleHoles.xaml"), xaml, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -316,7 +316,7 @@ public class WpfDrawingRendererTests
             Owner = source,
             LayerCount = 1,
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
 
         var xaml = SerializeToXaml(WpfDrawingRenderer.CreateDrawingGroup(template.CreateDrawing()));
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "BoundaryIsClosed.xaml"), xaml, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -337,7 +337,7 @@ public class WpfDrawingRendererTests
             ReferenceFace = source.Shape.GetSubshapeReference(SubshapeType.Face, 2)
         };
 
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
 
         var xaml = SerializeToXaml(WpfDrawingRenderer.CreateDrawingGroup(template.CreateDrawing()));
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "LocatedWire.xaml"), xaml, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -359,7 +359,7 @@ public class WpfDrawingRendererTests
         drawing.Add(dim);
 
         var xaml = SerializeToXaml(WpfDrawingRenderer.CreateDrawingGroup(drawing));
-        Assert.IsNotNull(xaml);
+        Assert.That(xaml, Is.Not.Null);
 
         // Compare
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "LengthDimension.xaml"), xaml, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -372,13 +372,13 @@ public class WpfDrawingRendererTests
     {
         var pipe = TestGeomGenerator.CreatePipe();
         var pipeDrawing = Core.Drawing.PipeDrawing.Create(pipe.Body);
-        Assert.IsNotNull(pipeDrawing.Extents);
+        Assert.That(pipeDrawing.Extents, Is.Not.Null);
 
         var drawing = new Macad.Core.Drawing.Drawing();
         drawing.Add(pipeDrawing);
 
         var xaml = SerializeToXaml(WpfDrawingRenderer.CreateDrawingGroup(drawing));
-        Assert.IsNotNull(xaml);
+        Assert.That(xaml, Is.Not.Null);
 
         // Compare
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "PipeDrawing.xaml"), xaml, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -392,13 +392,13 @@ public class WpfDrawingRendererTests
     {
         var box = TestGeomGenerator.CreateBox();
         var offset = Offset.Create(box.Body);
-        Assert.IsTrue(box.Make(Shape.MakeFlags.None));
+        Assert.That(box.Make(Shape.MakeFlags.None), Is.True);
 
         // This test is a bit flaky, so we run it multiple times to catch the crashes
         Ax3 projection = new Ax3(new(-10.55, -0.19, 152.55), new(0.4, 0.8, 0.46));
         MemoryStream xaml = null;
         Assert.That(() => xaml = RenderHlrToXaml(false, projection, HlrEdgeTypes.HiddenSmooth, offset.Body), Throws.Nothing);
-        Assert.IsNotNull(xaml);
+        Assert.That(xaml, Is.Not.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -407,14 +407,14 @@ public class WpfDrawingRendererTests
     public void EllipseWrapped()
     {
         var body = TestGeomGenerator.CreateHollowCylinder()?.Body;
-        Assert.IsNotNull(body);
+        Assert.That(body, Is.Not.Null);
 
         var section = CrossSection.Create(body, Pln.XOY.Translated(new Vec(0, 0, 5)));
-        Assert.IsNotNull(section);
+        Assert.That(section, Is.Not.Null);
         AssertHelper.IsMade(section);
 
         MemoryStream xaml = RenderHlrToXaml(false, _Projection, null, section.Body);
-        Assert.IsNotNull(xaml);
+        Assert.That(xaml, Is.Not.Null);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "EllipseWrapped.xaml"), xaml, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }

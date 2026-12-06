@@ -35,10 +35,10 @@ public class HudElementsTests : UITestBase
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
         Assert.That(MainWindow.Ribbon.IsChecked("CreateBox"), Is.False);
-        Assert.AreEqual("Box_1", Pipe.GetValue<string>("$Selected.Name"));
-        Assert.AreEqual(2, Pipe.GetValue<double>("$Selected.Shape.DimensionX"));
-        Assert.AreEqual(4, Pipe.GetValue<double>("$Selected.Shape.DimensionY"));
-        Assert.AreEqual(1, Pipe.GetValue<double>("$Selected.Shape.DimensionZ"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Name"), Is.EqualTo("Box_1"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(2));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionY"), Is.EqualTo(4));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionZ"), Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -62,9 +62,9 @@ public class HudElementsTests : UITestBase
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
         Assert.That(MainWindow.Ribbon.IsChecked("CreateBox"), Is.False);
-        Assert.AreEqual(2.4, Pipe.GetValue<double>("$Selected.Shape.DimensionX"));
-        Assert.AreEqual(4.5, Pipe.GetValue<double>("$Selected.Shape.DimensionY"));
-        Assert.AreEqual(0.8, Pipe.GetValue<double>("$Selected.Shape.DimensionZ"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(2.4));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionY"), Is.EqualTo(4.5));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionZ"), Is.EqualTo(0.8));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -93,9 +93,9 @@ public class HudElementsTests : UITestBase
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
         Assert.That(MainWindow.Ribbon.IsChecked("CreateBox"), Is.False);
-        Assert.AreEqual(-2.4, Pipe.GetValue<double>("$Selected.Position.X"));
-        Assert.AreEqual(4.5, Pipe.GetValue<double>("$Selected.Shape.DimensionY"));
-        Assert.AreEqual(-1, Pipe.GetValue<double>("$Selected.Shape.DimensionZ"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Position.X"), Is.EqualTo(-2.4));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionY"), Is.EqualTo(4.5));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionZ"), Is.EqualTo(-1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -119,9 +119,9 @@ public class HudElementsTests : UITestBase
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
         Assert.That(MainWindow.Ribbon.IsChecked("CreateBox"), Is.False);
-        Assert.AreEqual(4.0, Pipe.GetValue<double>("$Selected.Shape.DimensionX"));
-        Assert.AreEqual(45, Pipe.GetValue<double>("$Selected.Shape.DimensionY"));
-        Assert.AreEqual(0.8, Pipe.GetValue<double>("$Selected.Shape.DimensionZ"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(4.0));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionY"), Is.EqualTo(45));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionZ"), Is.EqualTo(0.8));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -144,9 +144,9 @@ public class HudElementsTests : UITestBase
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
         Assert.That(MainWindow.Ribbon.IsChecked("CreateCylinder"), Is.False);
-        Assert.AreEqual("Cylinder_1", Pipe.GetValue<string>("$Selected.Name"));
-        Assert.AreEqual(2, Pipe.GetValue<double>("$Selected.Shape.Radius"));
-        Assert.AreEqual(4, Pipe.GetValue<double>("$Selected.Shape.Height"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Name"), Is.EqualTo("Cylinder_1"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Radius"), Is.EqualTo(2));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Height"), Is.EqualTo(4));
     }
 
     //--------------------------------------------------------------------------------------------------

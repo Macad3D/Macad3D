@@ -25,9 +25,9 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(string));
-        Assert.NotNull(serializer);
-        Assert.True(serializer.Write(w, value, null));
-        Assert.True(w.IsValid());
+        Assert.That(serializer, Is.Not.Null);
+        Assert.That(serializer.Write(w, value, null), Is.True);
+        Assert.That(w.IsValid(), Is.True);
         return w.ToString();
     }
 
@@ -39,10 +39,10 @@ public class StandardSerializerTests
     {
         var r = new Reader(input);
         var serializer = Serializer.GetSerializer(typeof(string));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         var result = serializer.Read(r, null, null) as string;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft);
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False);
         return result;
     }
 
@@ -53,10 +53,10 @@ public class StandardSerializerTests
     {
         var r = new Reader("?null");
         var serializer = Serializer.GetSerializer(typeof(string));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         var result = serializer.Read(r, null, null) as string;
-        Assert.IsFalse(r.AnyLeft);
-        Assert.IsNull(result);
+        Assert.That(r.AnyLeft, Is.False);
+        Assert.That(result, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -66,28 +66,28 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(bool));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, true, null));
+        Assert.That(serializer.Write(w, true, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, false, null));
+        Assert.That(serializer.Write(w, false, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, true, null));
+        Assert.That(serializer.Write(w, true, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[True,False,True]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[True,False,True]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.True((bool)serializer.Read(r, null, null));
+        Assert.That((bool)serializer.Read(r, null, null), Is.True);
         r.BeginListValue();
-        Assert.False((bool)serializer.Read(r, null, null));
+        Assert.That((bool)serializer.Read(r, null, null), Is.False);
         r.BeginListValue();
-        Assert.True((bool)serializer.Read(r, null, null));
+        Assert.That((bool)serializer.Read(r, null, null), Is.True);
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -97,28 +97,28 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(char));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, 'c', null));
+        Assert.That(serializer.Write(w, 'c', null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, '"', null));
+        Assert.That(serializer.Write(w, '"', null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, '\\', null));
+        Assert.That(serializer.Write(w, '\\', null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[\"c\",\"\\\"\",\"\\\\\"]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[\"c\",\"\\\"\",\"\\\\\"]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual('c', (char)serializer.Read(r, null, null));
+        Assert.That((char)serializer.Read(r, null, null), Is.EqualTo('c'));
         r.BeginListValue();
-        Assert.AreEqual('"', (char)serializer.Read(r, null, null));
+        Assert.That((char)serializer.Read(r, null, null), Is.EqualTo('"'));
         r.BeginListValue();
-        Assert.AreEqual('\\', (char)serializer.Read(r, null, null));
+        Assert.That((char)serializer.Read(r, null, null), Is.EqualTo('\\'));
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -128,24 +128,24 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(byte));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, byte.MinValue, null));
+        Assert.That(serializer.Write(w, byte.MinValue, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, byte.MaxValue, null));
+        Assert.That(serializer.Write(w, byte.MaxValue, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[0,255]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[0,255]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(byte.MinValue, (byte)serializer.Read(r, null, null));
+        Assert.That((byte)serializer.Read(r, null, null), Is.EqualTo(byte.MinValue));
         r.BeginListValue();
-        Assert.AreEqual(byte.MaxValue, (byte)serializer.Read(r, null, null));
+        Assert.That((byte)serializer.Read(r, null, null), Is.EqualTo(byte.MaxValue));
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -155,24 +155,24 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(Int16));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, 100, null));
+        Assert.That(serializer.Write(w, 100, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, -100, null));
+        Assert.That(serializer.Write(w, -100, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[100,-100]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[100,-100]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(100, (Int16)serializer.Read(r, null, null));
+        Assert.That((Int16)serializer.Read(r, null, null), Is.EqualTo(100));
         r.BeginListValue();
-        Assert.AreEqual(-100, (Int16)serializer.Read(r, null, null));
+        Assert.That((Int16)serializer.Read(r, null, null), Is.EqualTo(-100));
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -182,24 +182,24 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(UInt16));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, 100, null));
+        Assert.That(serializer.Write(w, 100, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, 255, null));
+        Assert.That(serializer.Write(w, 255, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[100,255]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[100,255]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(100, (UInt16)serializer.Read(r, null, null));
+        Assert.That((UInt16)serializer.Read(r, null, null), Is.EqualTo(100));
         r.BeginListValue();
-        Assert.AreEqual(255, (UInt16)serializer.Read(r, null, null));
+        Assert.That((UInt16)serializer.Read(r, null, null), Is.EqualTo(255));
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -209,24 +209,24 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(Int32));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, Int32.MinValue, null));
+        Assert.That(serializer.Write(w, Int32.MinValue, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, Int32.MaxValue, null));
+        Assert.That(serializer.Write(w, Int32.MaxValue, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[-2147483648,2147483647]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[-2147483648,2147483647]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(Int32.MinValue, (Int32)serializer.Read(r, null, null));
+        Assert.That((Int32)serializer.Read(r, null, null), Is.EqualTo(Int32.MinValue));
         r.BeginListValue();
-        Assert.AreEqual(Int32.MaxValue, (Int32)serializer.Read(r, null, null));
+        Assert.That((Int32)serializer.Read(r, null, null), Is.EqualTo(Int32.MaxValue));
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -236,24 +236,24 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(UInt32));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, UInt32.MinValue, null));
+        Assert.That(serializer.Write(w, UInt32.MinValue, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, UInt32.MaxValue, null));
+        Assert.That(serializer.Write(w, UInt32.MaxValue, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[0,4294967295]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[0,4294967295]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(UInt32.MinValue, (UInt32)serializer.Read(r, null, null));
+        Assert.That((UInt32)serializer.Read(r, null, null), Is.EqualTo(UInt32.MinValue));
         r.BeginListValue();
-        Assert.AreEqual(UInt32.MaxValue, (UInt32)serializer.Read(r, null, null));
+        Assert.That((UInt32)serializer.Read(r, null, null), Is.EqualTo(UInt32.MaxValue));
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -263,24 +263,24 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(Int64));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, Int64.MinValue, null));
+        Assert.That(serializer.Write(w, Int64.MinValue, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, Int64.MaxValue, null));
+        Assert.That(serializer.Write(w, Int64.MaxValue, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[-9223372036854775808,9223372036854775807]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[-9223372036854775808,9223372036854775807]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(Int64.MinValue, (Int64)serializer.Read(r, null, null));
+        Assert.That((Int64)serializer.Read(r, null, null), Is.EqualTo(Int64.MinValue));
         r.BeginListValue();
-        Assert.AreEqual(Int64.MaxValue, (Int64)serializer.Read(r, null, null));
+        Assert.That((Int64)serializer.Read(r, null, null), Is.EqualTo(Int64.MaxValue));
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -290,24 +290,24 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(UInt64));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, UInt64.MinValue, null));
+        Assert.That(serializer.Write(w, UInt64.MinValue, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, UInt64.MaxValue, null));
+        Assert.That(serializer.Write(w, UInt64.MaxValue, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[0,18446744073709551615]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[0,18446744073709551615]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(UInt64.MinValue, (UInt64)serializer.Read(r, null, null));
+        Assert.That((UInt64)serializer.Read(r, null, null), Is.EqualTo(UInt64.MinValue));
         r.BeginListValue();
-        Assert.AreEqual(UInt64.MaxValue, (UInt64)serializer.Read(r, null, null));
+        Assert.That((UInt64)serializer.Read(r, null, null), Is.EqualTo(UInt64.MaxValue));
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -318,14 +318,14 @@ public class StandardSerializerTests
         var guid = new Guid("8ee3f021a8eb41bfb4874bce2570ff5e");
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(Guid));
-        Assert.NotNull(serializer);
-        Assert.True(serializer.Write(w, guid, null));
-        Assert.True(w.IsValid());
-        Assert.AreEqual("8ee3f021a8eb41bfb4874bce2570ff5e", w.ToString());
+        Assert.That(serializer, Is.Not.Null);
+        Assert.That(serializer.Write(w, guid, null), Is.True);
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("8ee3f021a8eb41bfb4874bce2570ff5e"));
 
         var r = new Reader(w.ToString());
-        Assert.AreEqual(guid, (Guid)serializer.Read(r, null, null));
-        Assert.False(r.AnyLeft);
+        Assert.That((Guid)serializer.Read(r, null, null), Is.EqualTo(guid));
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -336,14 +336,14 @@ public class StandardSerializerTests
         var guid = new Guid();
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(Guid));
-        Assert.NotNull(serializer);
-        Assert.True(serializer.Write(w, guid, null));
-        Assert.True(w.IsValid());
-        Assert.AreEqual("?null", w.ToString());
+        Assert.That(serializer, Is.Not.Null);
+        Assert.That(serializer.Write(w, guid, null), Is.True);
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("?null"));
 
         var r = new Reader(w.ToString());
-        Assert.AreEqual(guid, (Guid)serializer.Read(r, null, null));
-        Assert.False(r.AnyLeft);
+        Assert.That((Guid)serializer.Read(r, null, null), Is.EqualTo(guid));
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -353,32 +353,32 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(float));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, 0.0f, null));
+        Assert.That(serializer.Write(w, 0.0f, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, (float)Math.PI, null));
+        Assert.That(serializer.Write(w, (float)Math.PI, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, float.MinValue, null));
+        Assert.That(serializer.Write(w, float.MinValue, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, float.MaxValue, null));
+        Assert.That(serializer.Write(w, float.MaxValue, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[0,3.1415927,-3.4028235E+38,3.4028235E+38]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[0,3.1415927,-3.4028235E+38,3.4028235E+38]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(0.0f, (float)serializer.Read(r, null, null));
+        Assert.That((float)serializer.Read(r, null, null), Is.EqualTo(0.0f));
         r.BeginListValue();
-        Assert.AreEqual((float)Math.PI, (float)serializer.Read(r, null, null));
+        Assert.That((float)serializer.Read(r, null, null), Is.EqualTo((float)Math.PI));
         r.BeginListValue();
-        Assert.AreEqual(float.MinValue, (float)serializer.Read(r, null, null));
+        Assert.That((float)serializer.Read(r, null, null), Is.EqualTo(float.MinValue));
         r.BeginListValue();
-        Assert.AreEqual(float.MaxValue, (float)serializer.Read(r, null, null));
+        Assert.That((float)serializer.Read(r, null, null), Is.EqualTo(float.MaxValue));
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -388,32 +388,32 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(double));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, 0.0, null));
+        Assert.That(serializer.Write(w, 0.0, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, Math.PI, null));
+        Assert.That(serializer.Write(w, Math.PI, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, double.MinValue, null));
+        Assert.That(serializer.Write(w, double.MinValue, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, double.MaxValue, null));
+        Assert.That(serializer.Write(w, double.MaxValue, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[0,3.141592653589793,-1.7976931348623157E+308,1.7976931348623157E+308]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[0,3.141592653589793,-1.7976931348623157E+308,1.7976931348623157E+308]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(0.0, (double)serializer.Read(r, null, null));
+        Assert.That((double)serializer.Read(r, null, null), Is.EqualTo(0.0));
         r.BeginListValue();
-        Assert.AreEqual(Math.PI, (double)serializer.Read(r, null, null));
+        Assert.That((double)serializer.Read(r, null, null), Is.EqualTo(Math.PI));
         r.BeginListValue();
-        Assert.AreEqual(double.MinValue, (double)serializer.Read(r, null, null));
+        Assert.That((double)serializer.Read(r, null, null), Is.EqualTo(double.MinValue));
         r.BeginListValue();
-        Assert.AreEqual(double.MaxValue, (double)serializer.Read(r, null, null));
+        Assert.That((double)serializer.Read(r, null, null), Is.EqualTo(double.MaxValue));
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -425,25 +425,25 @@ public class StandardSerializerTests
         var b2 = new byte[] { 0xf1, 0xf2, 0xf3, 0x13, 0x45, 0x24, 0xe1, 0xe2, 0x3, 0x13, 0x45, 0x24 };
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(byte[]));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, b1, null));
+        Assert.That(serializer.Write(w, b1, null), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, b2, null));
+        Assert.That(serializer.Write(w, b2, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[AQID/xM=,8fLzE0Uk4eIDE0Uk]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[AQID/xM=,8fLzE0Uk4eIDE0Uk]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(b1, (byte[])serializer.Read(r, null, null));
+        Assert.That((byte[])serializer.Read(r, null, null), Is.EqualTo(b1));
         r.BeginListValue();
-        Assert.AreEqual(b2, (byte[])serializer.Read(r, null, null));
+        Assert.That((byte[])serializer.Read(r, null, null), Is.EqualTo(b2));
         r.BeginListValue();
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -453,19 +453,19 @@ public class StandardSerializerTests
     {
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(NullableClass));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         serializer.Write(w, new NullableClass(true), null);
-        Assert.True(w.IsValid());
-        Assert.AreEqual("!Test.NullableClass{V1:?null,V2:1,V3:?null,V4:[1,2,3]}", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.NullableClass{V1:?null,V2:1,V3:?null,V4:[1,2,3]}"));
 
         var r = new Reader(w.ToString());
         var res = serializer.Read(r, null, null) as NullableClass;
-        Assert.IsNotNull(res);
-        Assert.IsNull(res.V1);
-        Assert.AreEqual(1.0, res.V2);
-        Assert.IsNull(res.V3);
-        Assert.AreEqual(new Pnt(1,2,3), res.V4);
-        Assert.False(r.AnyLeft);
+        Assert.That(res, Is.Not.Null);
+        Assert.That(res.V1, Is.Null);
+        Assert.That(res.V2, Is.EqualTo(1.0));
+        Assert.That(res.V3, Is.Null);
+        Assert.That(res.V4, Is.EqualTo(new Pnt(1,2,3)));
+        Assert.That(r.AnyLeft, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -476,15 +476,15 @@ public class StandardSerializerTests
         var dt = new DateTime(2020, 06, 07, 01, 37, 25, DateTimeKind.Utc);
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(DateTime));
-        Assert.NotNull(serializer);
-        Assert.True(serializer.Write(w, dt, null));
-        Assert.True(w.IsValid());
-        Assert.AreEqual(@"2020-06-07T01\:37\:25.0000000Z", w.ToString());
+        Assert.That(serializer, Is.Not.Null);
+        Assert.That(serializer.Write(w, dt, null), Is.True);
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo(@"2020-06-07T01\:37\:25.0000000Z"));
 
         var r = new Reader(w.ToString());
         var readDt = serializer.Read(r, null, null);
-        Assert.IsNotNull(readDt);
-        Assert.AreEqual(dt, (DateTime)readDt);
-        Assert.False(r.AnyLeft);
+        Assert.That(readDt, Is.Not.Null);
+        Assert.That((DateTime)readDt, Is.EqualTo(dt));
+        Assert.That(r.AnyLeft, Is.False);
     }
 }

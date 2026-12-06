@@ -163,8 +163,8 @@ public class TransformToolTests
             ctx.ViewportController.MouseDown();
             ctx.ViewportController.MouseMove(new Point(230, 215));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(oldpos.Y, body.Position.Y, Double.Epsilon);
-            Assert.AreEqual(oldpos.Z, body.Position.Z, Double.Epsilon);
+            Assert.That(body.Position.Y, Is.EqualTo(oldpos.Y).Within(Double.Epsilon));
+            Assert.That(body.Position.Z, Is.EqualTo(oldpos.Z).Within(Double.Epsilon));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Move01"));
 
             // Y-Axis
@@ -173,8 +173,8 @@ public class TransformToolTests
             ctx.ViewportController.MouseDown();
             ctx.ViewportController.MouseMove(new Point(357, 240));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(oldpos.X, body.Position.X, Double.Epsilon);
-            Assert.AreEqual(oldpos.Z, body.Position.Z, Double.Epsilon);
+            Assert.That(body.Position.X, Is.EqualTo(oldpos.X).Within(Double.Epsilon));
+            Assert.That(body.Position.Z, Is.EqualTo(oldpos.Z).Within(Double.Epsilon));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Move02"));
 
             // Z-Axis
@@ -183,8 +183,8 @@ public class TransformToolTests
             ctx.ViewportController.MouseDown();
             ctx.ViewportController.MouseMove(new Point(325, 119));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(oldpos.X, body.Position.X, Double.Epsilon);
-            Assert.AreEqual(oldpos.Y, body.Position.Y, Double.Epsilon);
+            Assert.That(body.Position.X, Is.EqualTo(oldpos.X).Within(Double.Epsilon));
+            Assert.That(body.Position.Y, Is.EqualTo(oldpos.Y).Within(Double.Epsilon));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Move03"));
 
             // XY-Plane
@@ -193,7 +193,7 @@ public class TransformToolTests
             ctx.ViewportController.MouseDown();
             ctx.ViewportController.MouseMove(new Point(293, 246));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(oldpos.Z, body.Position.Z, Double.Epsilon);
+            Assert.That(body.Position.Z, Is.EqualTo(oldpos.Z).Within(Double.Epsilon));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Move04"));
 
             // YZ-Plane
@@ -202,7 +202,7 @@ public class TransformToolTests
             ctx.ViewportController.MouseDown();
             ctx.ViewportController.MouseMove(new Point(351, 183));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(oldpos.X, body.Position.X, Double.Epsilon);
+            Assert.That(body.Position.X, Is.EqualTo(oldpos.X).Within(Double.Epsilon));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Move05"));
 
             // XZ-Plane
@@ -211,7 +211,7 @@ public class TransformToolTests
             ctx.ViewportController.MouseDown();
             ctx.ViewportController.MouseMove(new Point(269, 167));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(oldpos.Y, body.Position.Y, Double.Epsilon);
+            Assert.That(body.Position.Y, Is.EqualTo(oldpos.Y).Within(Double.Epsilon));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Move06"));
         });
     }
@@ -239,7 +239,7 @@ public class TransformToolTests
             ctx.ViewportController.MouseDown();
             ctx.ViewportController.MouseMove(new Point(390, 154));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(oldpos, body.Position);
+            Assert.That(body.Position, Is.EqualTo(oldpos));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Rotate01"));
 
             // Y-Axis
@@ -247,7 +247,7 @@ public class TransformToolTests
             ctx.ViewportController.MouseDown();
             ctx.ViewportController.MouseMove(new Point(291, 143));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(oldpos, body.Position);
+            Assert.That(body.Position, Is.EqualTo(oldpos));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Rotate02"));
 
             // Z-Axis
@@ -255,7 +255,7 @@ public class TransformToolTests
             ctx.ViewportController.MouseDown();
             ctx.ViewportController.MouseMove(new Point(411, 214));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(oldpos, body.Position);
+            Assert.That(body.Position, Is.EqualTo(oldpos));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Rotate03"));
         });
     }

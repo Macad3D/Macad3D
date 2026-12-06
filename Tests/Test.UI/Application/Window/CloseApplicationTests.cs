@@ -52,7 +52,7 @@ public class CloseApplicationTests
         dlg.ClickButton(TaskDialogAdaptor.Button.Cancel);
 
         // Check that box is still there
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -89,7 +89,7 @@ public class CloseApplicationTests
         fileDlg.ClickButton(FileDialogAdaptor.Button.Cancel);
 
         // Check that button box is still there
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------

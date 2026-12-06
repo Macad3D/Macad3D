@@ -45,16 +45,16 @@ public class ExportViewHlrTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType("*.svg");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var settingsDlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
         settingsDlg.Click("Cancel");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
-        Assert.IsTrue(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"), Is.True);
         dlg.Click("Cancel");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"), Is.False);
 
-        Assert.IsFalse(File.Exists(path));
+        Assert.That(File.Exists(path), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -71,10 +71,10 @@ public class ExportViewHlrTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.ClickButton(FileDialogAdaptor.Button.Cancel);
 
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
-        Assert.IsTrue(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"), Is.True);
         dlg.Click("Cancel");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -87,7 +87,7 @@ public class ExportViewHlrTests : UITestBase
         MainWindow.Ribbon.ClickButton("ExportViewHlr");
         var dlg = new WindowAdaptor(MainWindow, "ExportDrawingDialog");
         dlg.Click("Cancel");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -106,12 +106,12 @@ public class ExportViewHlrTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType("*.dxf");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"), Is.False);
 
         FileDialogAdaptor.CheckFileExists(path);
     }
@@ -130,27 +130,27 @@ public class ExportViewHlrTests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
         MainWindow.Ribbon.ClickButton("ExportViewHlr");
         var dlg = new WindowAdaptor(MainWindow, "ExportDrawingDialog");
-        Assert.IsTrue(dlg.Exists("IncludeSelectedElementsOnly"));
-        Assert.IsTrue(dlg.IsChecked("IncludeSelectedElementsOnly"));
+        Assert.That(dlg.Exists("IncludeSelectedElementsOnly"), Is.True);
+        Assert.That(dlg.IsChecked("IncludeSelectedElementsOnly"), Is.True);
         _SaveSvgFromExportDialog(dlg, path1);
 
         // Box selected, option disabled
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
         MainWindow.Ribbon.ClickButton("ExportViewHlr");
         dlg = new WindowAdaptor(MainWindow, "ExportDrawingDialog");
-        Assert.IsTrue(dlg.Exists("IncludeSelectedElementsOnly"));
+        Assert.That(dlg.Exists("IncludeSelectedElementsOnly"), Is.True);
         dlg.Click("IncludeSelectedElementsOnly");
-        Assert.IsFalse(dlg.IsChecked("IncludeSelectedElementsOnly"));
+        Assert.That(dlg.IsChecked("IncludeSelectedElementsOnly"), Is.False);
         _SaveSvgFromExportDialog(dlg, path2);
-        Assert.Less(new FileInfo(path1).Length, new FileInfo(path2).Length);
+        Assert.That(new FileInfo(path1).Length, Is.LessThan(new FileInfo(path2).Length));
 
         // Box unselected
         MainWindow.Viewport.ClickRelative(0.1, 0.1);
         MainWindow.Ribbon.ClickButton("ExportViewHlr");
         dlg = new WindowAdaptor(MainWindow, "ExportDrawingDialog");
-        Assert.IsFalse(dlg.Exists("IncludeSelectedElementsOnly"));
+        Assert.That(dlg.Exists("IncludeSelectedElementsOnly"), Is.False);
         _SaveSvgFromExportDialog(dlg, path3);
-        Assert.AreEqual(new FileInfo(path2).Length, new FileInfo(path3).Length);
+        Assert.That(new FileInfo(path3).Length, Is.EqualTo(new FileInfo(path2).Length));
     }
 
     //--------------------------------------------------------------------------------------------------

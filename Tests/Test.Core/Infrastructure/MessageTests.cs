@@ -21,12 +21,12 @@ public class MessageTests
         var box = TestGeomGenerator.CreateBox();
         Messages.Error("Hello World", null, box);
 
-        Assert.AreEqual(1, Context.Current.MessageHandler.GetEntityMessages(box).Count);
-        Assert.AreEqual(1, Context.Current.MessageHandler.MessageItems.Count);
+        Assert.That(Context.Current.MessageHandler.GetEntityMessages(box).Count, Is.EqualTo(1));
+        Assert.That(Context.Current.MessageHandler.MessageItems.Count, Is.EqualTo(1));
 
         Context.Current.MessageHandler.ClearEntityMessages(box);
-        Assert.IsNull(Context.Current.MessageHandler.GetEntityMessages(box));
-        Assert.AreEqual(0, Context.Current.MessageHandler.MessageItems.Count);
+        Assert.That(Context.Current.MessageHandler.GetEntityMessages(box), Is.Null);
+        Assert.That(Context.Current.MessageHandler.MessageItems.Count, Is.EqualTo(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -40,8 +40,8 @@ public class MessageTests
         Assert.That(Context.Current.MessageHandler.MessageItems.Count == 1);
 
         box.Remove();
-        Assert.IsNull(Context.Current.MessageHandler.GetEntityMessages(box));
-        Assert.AreEqual(0, Context.Current.MessageHandler.MessageItems.Count);
+        Assert.That(Context.Current.MessageHandler.GetEntityMessages(box), Is.Null);
+        Assert.That(Context.Current.MessageHandler.MessageItems.Count, Is.EqualTo(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -55,7 +55,7 @@ public class MessageTests
             Messages.Error("Hello World");
         }
 
-        Assert.AreEqual(1, Context.Current.MessageHandler.GetEntityMessages(box).Count);
+        Assert.That(Context.Current.MessageHandler.GetEntityMessages(box).Count, Is.EqualTo(1));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -74,8 +74,8 @@ public class MessageTests
             }
         }
 
-        Assert.AreEqual(1, Context.Current.MessageHandler.GetEntityMessages(box1).Count);
-        Assert.AreEqual(1, Context.Current.MessageHandler.GetEntityMessages(box2).Count);
+        Assert.That(Context.Current.MessageHandler.GetEntityMessages(box1).Count, Is.EqualTo(1));
+        Assert.That(Context.Current.MessageHandler.GetEntityMessages(box2).Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -84,13 +84,13 @@ public class MessageTests
     public void ProcessingScopeExecute()
     {
         var box = TestGeomGenerator.CreateBox();
-        Assert.IsTrue(ProcessingScope.ExecuteWithGuards(box, "Pro", () =>
+        Assert.That(ProcessingScope.ExecuteWithGuards(box, "Pro", () =>
         {
             Messages.Error("Hello World");
             return true;
-        }));
+        }), Is.True);
 
-        Assert.AreEqual(1, Context.Current.MessageHandler.GetEntityMessages(box).Count);
+        Assert.That(Context.Current.MessageHandler.GetEntityMessages(box).Count, Is.EqualTo(1));
     }
         
     //--------------------------------------------------------------------------------------------------

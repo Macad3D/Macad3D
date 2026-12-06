@@ -38,17 +38,17 @@ public class SliceContourToolTests
         Assert.That(body != null);
         ctx.Document.Add(body);
         ctx.WorkspaceController.Selection.SelectEntity(body);
-            
-        Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+
+        Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
         ToolboxCommands.CreateSliceContour.Execute();
 
         var tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
-        Assert.IsNotNull(tool);
+        Assert.That(tool, Is.Not.Null);
 
-        Assert.AreEqual(1, body.Components.Count);
+        Assert.That(body.Components.Count, Is.EqualTo(1));
         var component = body.Components[0] as SliceContourComponent;
-        Assert.IsNotNull(component);
-        Assert.AreEqual(1, component.LayerCount);
+        Assert.That(component, Is.Not.Null);
+        Assert.That(component.LayerCount, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -69,12 +69,12 @@ public class SliceContourToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ShowReconstructed01"));
 
             // Start tool
-            Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+            Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
             ToolboxCommands.CreateSliceContour.Execute();
 
             // Check tool, it should automatically show the reconstructed version
             var tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
-            Assert.IsNotNull(tool);
+            Assert.That(tool, Is.Not.Null);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ShowReconstructed02"));
 
             // Turn off and on again
@@ -90,7 +90,7 @@ public class SliceContourToolTests
 
             // Deselect
             ToolboxCommands.CreateSliceContour.Execute();
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
 
             // Body must be the original and not be selected
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ShowReconstructed01"));
@@ -113,19 +113,19 @@ public class SliceContourToolTests
         {
             // Set reconstruction to false
             ctx.WorkspaceController.Selection.SelectEntity(body);
-            Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+            Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
             ToolboxCommands.CreateSliceContour.Execute();
             var tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
-            Assert.IsNotNull(tool);
+            Assert.That(tool, Is.Not.Null);
             tool.ShowReconstruction = false;
             tool.Stop();
-                
+
             // Check of reconstruction setting is restored next time the editor is started
-            Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+            Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
             ToolboxCommands.CreateSliceContour.Execute();
             tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
-            Assert.IsNotNull(tool);
-            Assert.IsFalse(tool.ShowReconstruction);
+            Assert.That(tool, Is.Not.Null);
+            Assert.That(tool.ShowReconstruction, Is.False);
         });
     }
 
@@ -147,12 +147,12 @@ public class SliceContourToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "UpdateOnChanges01"));
 
             // Start tool
-            Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+            Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
             ToolboxCommands.CreateSliceContour.Execute();
 
             // Check tool, it should automatically show the reconstructed version
             var tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
-            Assert.IsNotNull(tool);
+            Assert.That(tool, Is.Not.Null);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "UpdateOnChanges02"));
 
             // Edit layer count
@@ -192,19 +192,19 @@ public class SliceContourToolTests
         var edge = cylinder.GetSubshapeReference(SubshapeType.Edge, 0);
         var taper = Taper.Create(cylinder.Body, face, edge, 22.5);
         taper.BaseParameter = 0.0;
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
             
         ctx.Document.Add(body);
         ctx.ViewportController.ZoomFitAll();
 
         // Start tool
         ctx.WorkspaceController.Selection.SelectEntity(body);
-        Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+        Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
         ToolboxCommands.CreateSliceContour.Execute();
 
         var tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
-        Assert.IsNotNull(tool);
-        Assert.IsNotNull(ctx.WorkspaceController.CurrentTool.CurrentAction);
+        Assert.That(tool, Is.Not.Null);
+        Assert.That(ctx.WorkspaceController.CurrentTool.CurrentAction, Is.Not.Null);
             
         // Check selection filter
         ctx.MoveTo(150, 300);
@@ -242,14 +242,14 @@ public class SliceContourToolTests
         {
             // Start tool
             ctx.WorkspaceController.Selection.SelectEntity(body);
-            Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+            Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
             ToolboxCommands.CreateSliceContour.Execute();
             ctx.MoveTo(200, 350);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "SelectionContext01"));
 
             // Deselect
             ToolboxCommands.CreateSliceContour.Execute();
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             ctx.MoveTo(200, 351);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "SelectionContext02"));
         });
@@ -271,17 +271,17 @@ public class SliceContourToolTests
 
         // Start tool
         ctx.WorkspaceController.Selection.SelectEntity(box.Body);
-        Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+        Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
         ToolboxCommands.CreateSliceContour.Execute();
         var tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
-        Assert.IsNotNull(tool);
-        Assert.IsTrue(tool.Component.IsValid);
+        Assert.That(tool, Is.Not.Null);
+        Assert.That(tool.Component.IsValid, Is.True);
 
         tool.Component.ShapeGuid = box.Guid;
         tool.ToggleFaceSelection();
         ctx.ClickAt(150,100);
-        Assert.IsTrue(tool.Component.IsValid);
-        Assert.AreEqual(box.Guid, tool.Component.ReferenceFace.ShapeId);
+        Assert.That(tool.Component.IsValid, Is.True);
+        Assert.That(tool.Component.ReferenceFace.ShapeId, Is.EqualTo(box.Guid));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -297,11 +297,11 @@ public class SliceContourToolTests
 
         // Start tool
         ctx.WorkspaceController.Selection.SelectEntity(box.Body);
-        Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+        Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
         ToolboxCommands.CreateSliceContour.Execute();
         var tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
-        Assert.IsNotNull(tool);
-        Assert.IsTrue(tool.Component.IsValid);
+        Assert.That(tool, Is.Not.Null);
+        Assert.That(tool.Component.IsValid, Is.True);
 
         tool.ToggleFaceSelection();
         tool.Cancel(false);
@@ -322,11 +322,11 @@ public class SliceContourToolTests
         ctx.ViewportController.ZoomFitAll();
 
         ctx.WorkspaceController.Selection.SelectEntity(body);
-        Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+        Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
         ToolboxCommands.CreateSliceContour.Execute();
         var tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
         tool.Component.LayerCount = 3;
-        Assert.IsNotNull(tool);
+        Assert.That(tool, Is.Not.Null);
 
         Assert.Multiple(() =>
         {
@@ -334,14 +334,14 @@ public class SliceContourToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "MoveLayer01"));
             ctx.ViewportController.MouseDown();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "MoveLayer02"));
-            Assert.IsTrue(ctx.TestHudManager.HintMessage.Contains("interval"));
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("interval"), Is.True);
 
             ctx.MoveTo(298, 270);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "MoveLayer03"));
 
             ctx.ViewportController.MouseUp();
-            Assert.IsNull(ctx.TestHudManager.HintMessage);
-            Assert.IsNull(ctx.TestHudManager.CurrentCursor);
+            Assert.That(ctx.TestHudManager.HintMessage, Is.Null);
+            Assert.That(ctx.TestHudManager.CurrentCursor, Is.Null);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "MoveLayer04"));
         });
     }
@@ -360,17 +360,17 @@ public class SliceContourToolTests
         ctx.ViewportController.ZoomFitAll();
 
         ctx.WorkspaceController.Selection.SelectEntity(body);
-        Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+        Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
         ToolboxCommands.CreateSliceContour.Execute();
         var tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
         tool.Component.LayerCount = 3;
-        Assert.IsNotNull(tool);
+        Assert.That(tool, Is.Not.Null);
 
         Assert.Multiple(() =>
         {
             ctx.MoveTo(298, 308);
             ctx.ViewportController.MouseDown();
-            Assert.IsTrue(ctx.TestHudManager.HintMessage.Contains("interval"));
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("interval"), Is.True);
 
             ctx.MoveTo(298, 280, modifierKeys: ModifierKeys.Shift);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "MoveSubsequentLayer03"));
@@ -394,11 +394,11 @@ public class SliceContourToolTests
         ctx.ViewportController.ZoomFitAll();
 
         ctx.WorkspaceController.Selection.SelectEntity(body);
-        Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+        Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
         ToolboxCommands.CreateSliceContour.Execute();
         var tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
         tool.Component.LayerCount = 3;
-        Assert.IsNotNull(tool);
+        Assert.That(tool, Is.Not.Null);
 
         Assert.Multiple(() =>
         {
@@ -406,7 +406,7 @@ public class SliceContourToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(298, 280, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "MoveLayerClamp03"));
-            Assert.AreEqual(7.0, tool.Component.CustomLayerInterval[1]);
+            Assert.That(tool.Component.CustomLayerInterval[1], Is.EqualTo(7.0));
 
             ctx.ViewportController.MouseUp();
         });
@@ -426,11 +426,11 @@ public class SliceContourToolTests
         ctx.ViewportController.ZoomFitAll();
 
         ctx.WorkspaceController.Selection.SelectEntity(body);
-        Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+        Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
         ToolboxCommands.CreateSliceContour.Execute();
         var tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
         tool.Component.LayerCount = 3;
-        Assert.IsNotNull(tool);
+        Assert.That(tool, Is.Not.Null);
 
         Assert.Multiple(() =>
         {
@@ -438,7 +438,7 @@ public class SliceContourToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(358, 420);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "MoveLayerLowerLimit01"));
-            Assert.AreEqual(0.0, tool.Component.CustomLayerInterval[0]);
+            Assert.That(tool.Component.CustomLayerInterval[0], Is.EqualTo(0.0));
 
             ctx.ViewportController.MouseUp();
         });
@@ -458,11 +458,11 @@ public class SliceContourToolTests
         ctx.ViewportController.ZoomFitAll();
 
         ctx.WorkspaceController.Selection.SelectEntity(body);
-        Assert.IsTrue(ToolboxCommands.CreateSliceContour.CanExecute());
+        Assert.That(ToolboxCommands.CreateSliceContour.CanExecute(), Is.True);
         ToolboxCommands.CreateSliceContour.Execute();
         var tool = ctx.WorkspaceController.CurrentTool as SliceContourEditTool;
         tool.Component.LayerCount = 3;
-        Assert.IsNotNull(tool);
+        Assert.That(tool, Is.Not.Null);
 
         Assert.Multiple(() =>
         {
@@ -470,7 +470,7 @@ public class SliceContourToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(358, 300);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "MoveLayerUpperLimit01"));
-            Assert.AreEqual(0.0, tool.Component.CustomLayerInterval[1]);
+            Assert.That(tool.Component.CustomLayerInterval[1], Is.EqualTo(0.0));
 
             ctx.ViewportController.MouseUp();
         });

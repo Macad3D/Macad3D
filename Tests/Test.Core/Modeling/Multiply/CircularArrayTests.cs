@@ -23,8 +23,8 @@ public class CircularArrayTests
         var array = CircularArray.Create(sketch.Body);
         array.Quantity = 4;
         array.Radius = 50;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchDefault"));
 
         // Ensure that original shape is still unmodified
@@ -42,8 +42,8 @@ public class CircularArrayTests
         array.Quantity = 4;
         array.Radius = 50;
         array.KeepOrientation = true;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchKeepOrientation"));
     }
 
@@ -58,8 +58,8 @@ public class CircularArrayTests
         array.Quantity = 4;
         array.Radius = 50;
         array.OriginalAngle = 30;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchOriginalAngle"));
     }
 
@@ -74,8 +74,8 @@ public class CircularArrayTests
         array.Quantity = 4;
         array.Radius = 50;
         array.Range = 180;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchRange"));
     }
 
@@ -91,8 +91,8 @@ public class CircularArrayTests
         array.Radius = 50;
         array.Range = 180;
         array.Alignment = CircularArray.AlignmentMode.First;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchAlignFirst"));
     }
 
@@ -108,8 +108,8 @@ public class CircularArrayTests
         array.Radius = 50;
         array.Range = 180;
         array.Alignment = CircularArray.AlignmentMode.Center;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchAlignCenter"));
     }
 
@@ -125,8 +125,8 @@ public class CircularArrayTests
         array.Radius = 50;
         array.Range = 180;
         array.Alignment = CircularArray.AlignmentMode.Last;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchAlignLast"));
     }
 
@@ -139,7 +139,7 @@ public class CircularArrayTests
         var array = CircularArray.Create(section.Body);
         array.Quantity = 4;
         array.Radius = 50;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchTransformedPlane"));
     }
 
@@ -156,7 +156,7 @@ public class CircularArrayTests
         array.Quantity = 3;
         array.Radius = 50;
         array.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(array);
         AssertHelper.IsSameSubshapeReferences(array, Path.Combine(_BasePath, "SketchSubshapeReferences"));
@@ -173,10 +173,10 @@ public class CircularArrayTests
         array.Quantity = 3;
         array.Radius = 50;
         array.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         var subshapes = array.FindSubshape(new SubshapeReference(SubshapeType.Edge, sketch.Guid, "seg", 0), null);
-        Assert.IsNotNull(subshapes);
+        Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(3));
     }
 
@@ -191,7 +191,7 @@ public class CircularArrayTests
         array.Quantity = 3;
         array.Radius = 50;
         array.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.AreSubshapeReferencesStableAfterChange(array, () => array.Radius = 51);
     }
@@ -210,8 +210,8 @@ public class CircularArrayTests
         var array = CircularArray.Create(solid.Body);
         array.Quantity = 4;
         array.Radius = 50;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidDefault"));
     }
 
@@ -226,8 +226,8 @@ public class CircularArrayTests
         array.Quantity = 4;
         array.Radius = 50;
         array.Plane = CircularArray.PlaneType.ZX;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidPlaneZX"));
     }
 
@@ -242,8 +242,8 @@ public class CircularArrayTests
         array.Quantity = 4;
         array.Radius = 50;
         array.Plane = CircularArray.PlaneType.YZ;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidPlaneYZ"));
     }
 
@@ -258,8 +258,8 @@ public class CircularArrayTests
         array.Quantity = 4;
         array.Radius = 50;
         array.KeepOrientation = true;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidKeepOrientation"));
     }
 
@@ -274,16 +274,16 @@ public class CircularArrayTests
         array.Quantity = 4;
         array.Radius = 50;
         array.OriginalAngle = 30;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidOriginalAngle"));
 
         array.Plane = CircularArray.PlaneType.ZX;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidOriginalAngleZX"));
 
         array.Plane = CircularArray.PlaneType.YZ;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidOriginalAngleYZ"));
     }
 
@@ -298,8 +298,8 @@ public class CircularArrayTests
         array.Quantity = 4;
         array.Radius = 50;
         array.Range = 180;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidRange"));
     }
     //--------------------------------------------------------------------------------------------------
@@ -314,8 +314,8 @@ public class CircularArrayTests
         array.Radius = 50;
         array.Range = 180;
         array.Alignment = CircularArray.AlignmentMode.First;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidAlignFirst"));
     }
 
@@ -331,8 +331,8 @@ public class CircularArrayTests
         array.Radius = 50;
         array.Range = 180;
         array.Alignment = CircularArray.AlignmentMode.Center;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidAlignCenter"));
     }
 
@@ -348,8 +348,8 @@ public class CircularArrayTests
         array.Radius = 50;
         array.Range = 180;
         array.Alignment = CircularArray.AlignmentMode.Last;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidAlignLast"));
     }
 
@@ -366,7 +366,7 @@ public class CircularArrayTests
         array.Quantity = 3;
         array.Radius = 50;
         array.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(array);
         AssertHelper.IsSameSubshapeReferences(array, Path.Combine(_BasePath, "SolidSubshapeReferences"));
@@ -382,10 +382,10 @@ public class CircularArrayTests
         var array = CircularArray.Create(solid.Body);
         array.Quantity = 3;
         array.Radius = 50;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         var subshapes = array.FindSubshape(new SubshapeReference(SubshapeType.Face, solid.Guid, "ZMax", 0), null);
-        Assert.IsNotNull(subshapes);
+        Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(3));
     }
 
@@ -399,7 +399,7 @@ public class CircularArrayTests
         var array = CircularArray.Create(box.Body);
         array.Quantity = 3;
         array.Radius = 50;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.AreSubshapeReferencesStableAfterChange(array, () => array.Radius = 51);
     }
@@ -417,7 +417,7 @@ public class CircularArrayTests
         var array = CircularArray.Create(box.Body);
         array.Quantity = 3;
         array.Radius = 50;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.CheckReferenceSurvivesReload(array.Body, [new SubshapeReference(SubshapeType.Edge, box.Guid, "ZMaxXMin", 0)]);
     }

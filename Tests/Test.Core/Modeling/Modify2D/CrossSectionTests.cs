@@ -23,11 +23,11 @@ public class CrossSectionTests
     public void Filter(CrossSection.WireFilter filter)
     {
         var body = TestGeomGenerator.CreateHollowCylinder()?.Body;
-        Assert.IsNotNull(body);
+        Assert.That(body, Is.Not.Null);
 
         var section = CrossSection.Create(body, Pln.XOY.Translated(new Vec(0, 0, 5)));
         section.Filter = filter;
-        Assert.IsNotNull(section);
+        Assert.That(section, Is.Not.Null);
 
         AssertHelper.IsMade(section);
         AssertHelper.IsSameModel(section, Path.Combine(_BasePath, $"Filter{filter}"));
@@ -39,13 +39,13 @@ public class CrossSectionTests
     public void FilterInnerInexistent()
     {
         var body = TestGeomGenerator.CreateCylinder()?.Body;
-        Assert.IsNotNull(body);
+        Assert.That(body, Is.Not.Null);
 
         var section = CrossSection.Create(body, Pln.XOY.Translated(new Vec(0, 0, 5)));
         section.Filter = CrossSection.WireFilter.Inner;
-        Assert.IsNotNull(section);
+        Assert.That(section, Is.Not.Null);
 
-        Assert.IsFalse(section.Make(Shape.MakeFlags.None));
+        Assert.That(section.Make(Shape.MakeFlags.None), Is.False);
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -63,7 +63,7 @@ public class CrossSectionTests
 
         var section = CrossSection.Create(body, Pln.XOY.Translated(new Vec(0, 0, 5)));
         section.Filter = filter;
-        Assert.IsNotNull(section);
+        Assert.That(section, Is.Not.Null);
 
         AssertHelper.IsMade(section);
         AssertHelper.IsSameModel(section, Path.Combine(_BasePath, $"MultipleSections{filter}"));
@@ -88,7 +88,7 @@ public class CrossSectionTests
 
         var proposedPlane = CrossSection.ProposePlane(body, Pln.XOY.Translated(new Vec(0, 0, planeZ)));
         var section = CrossSection.Create(body, proposedPlane);
-        Assert.IsNotNull(section);
+        Assert.That(section, Is.Not.Null);
 
         AssertHelper.IsMade(section);
         AssertHelper.IsSameModel(section, Path.Combine(_BasePath, $"PlaneProposal_{rotation}_{planeZ}"));

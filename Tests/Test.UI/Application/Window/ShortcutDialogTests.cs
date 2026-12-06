@@ -22,7 +22,7 @@ public class ShortcutDialogTests : UITestBase
         var dlg = new WindowAdaptor(MainWindow, "ShortcutCheatSheet");
         dlg.Click("CloseBtn");
 
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ShortcutCheatSheet"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ShortcutCheatSheet"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -41,7 +41,7 @@ public class DxfExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var dxf = RunExporter(false, _Projection, DxfVersion.Latest, DxfFlags.None, imprint.Body);
@@ -58,7 +58,7 @@ public class DxfExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
         var ocShape = imprint.GetTransformedBRep();
 
         // Create Hlr Exporter
@@ -90,7 +90,7 @@ public class DxfExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var dxf = RunExporter(false, _TopProjection, DxfVersion.Latest, DxfFlags.None, imprint.Body);
@@ -106,7 +106,7 @@ public class DxfExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Cut circle
         var box = TestGeomGenerator.CreateBox();
@@ -125,7 +125,7 @@ public class DxfExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Ellipse);
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var dxf = RunExporter(false, _TopProjection, DxfVersion.Latest, DxfFlags.None, imprint.Body);
@@ -141,7 +141,7 @@ public class DxfExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Ellipse);
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Cut circle
         var box = TestGeomGenerator.CreateBox();
@@ -256,9 +256,9 @@ public class DxfExportDrawingTests
             Owner = source,
             LayerCount = 1,
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "SimpleContour_TestResult.dxf"));
-        Assert.IsTrue(template.Export(path, new DxfExchanger()));
+        Assert.That(template.Export(path, new DxfExchanger()), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "SimpleContour.dxf"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -276,9 +276,9 @@ public class DxfExportDrawingTests
             Owner = source,
             LayerCount = 2,
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "TwoLayerContour_TestResult.dxf"));
-        Assert.IsTrue(template.Export(path, new DxfExchanger()));
+        Assert.That(template.Export(path, new DxfExchanger()), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "TwoLayerContour.dxf"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -296,9 +296,9 @@ public class DxfExportDrawingTests
             Owner = source,
             LayerCount = 2
         };
-        Assert.IsTrue(component.Make());
+        Assert.That(component.Make(), Is.True);
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "TwoLayerEtchMask_TestResult.dxf"));
-        Assert.IsTrue(component.Export(path, new DxfExchanger()));
+        Assert.That(component.Export(path, new DxfExchanger()), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "TwoLayerEtchMask.dxf"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -316,9 +316,9 @@ public class DxfExportDrawingTests
             Owner = source,
             LayerCount = 2,
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "MultipleHoles_TestResult.dxf"));
-        Assert.IsTrue(template.Export(path, new DxfExchanger()));
+        Assert.That(template.Export(path, new DxfExchanger()), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "MultipleHoles.dxf"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -338,17 +338,17 @@ public class DxfExportDrawingTests
             ReferenceFace = source.Shape.GetSubshapeReference(SubshapeType.Face, 2)
         };
 
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "LocatedWire_TestResult.dxf"));
 
         try
         {
-            Assert.IsTrue(template.Export(path, new DxfExchanger()));
+            Assert.That(template.Export(path, new DxfExchanger()), Is.True);
         }
         catch (SEHException)
         {
             var info = ExceptionHelper.GetNativeExceptionInfo(Marshal.GetExceptionPointers());
-            TestContext.WriteLine(info.Message);
+            TestContext.Out.WriteLine(info.Message);
             throw;
         }
 
@@ -421,7 +421,7 @@ public class DxfExportDrawingTests
         drawing.Add(dim);
 
         var dxf = DxfDrawingExporter.Export(drawing, DxfVersion.AC1009);
-        Assert.IsNotNull(dxf);
+        Assert.That(dxf, Is.Not.Null);
 
         // Write to file and compare
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "TextWithUmlauts.dxf"), dxf, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);

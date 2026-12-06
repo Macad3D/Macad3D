@@ -38,8 +38,8 @@ public class WriterTests
         w.BeginMap();
         w.EndMap();
 
-        Assert.True(w.IsValid());
-        Assert.AreEqual("{}", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("{}"));
     }
 
     [Test]
@@ -53,8 +53,8 @@ public class WriterTests
         w.WriteValueString("Value1");
         w.EndMap();
 
-        Assert.True(w.IsValid());
-        Assert.AreEqual("{Key1:Value1}", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("{Key1:Value1}"));
     }
 
     [Test]
@@ -72,8 +72,8 @@ public class WriterTests
         w.WriteValueString("Value2");
         w.EndMap();
 
-        Assert.True(w.IsValid());
-        Assert.AreEqual("{Key1:Value1,Key2:Value2}", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("{Key1:Value1,Key2:Value2}"));
     }
 
     [Test]
@@ -98,8 +98,8 @@ public class WriterTests
         }
         w.EndMap();
 
-        Assert.True(w.IsValid());
-        Assert.AreEqual("{Key1:Value1,Key2:{Key3:Value3}}", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("{Key1:Value1,Key2:{Key3:Value3}}"));
     }
 
     [Test]
@@ -109,8 +109,8 @@ public class WriterTests
         w.BeginList();
         w.EndList();
 
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[]"));
     }
 
     [Test]
@@ -122,8 +122,8 @@ public class WriterTests
         w.WriteValueString("Value1");
         w.EndList();
 
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[Value1]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[Value1]"));
     }
 
     [Test]
@@ -137,8 +137,8 @@ public class WriterTests
         w.WriteValueString("Value2");
         w.EndList();
 
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[Value1,Value2]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[Value1,Value2]"));
     }
 
     [Test]
@@ -159,8 +159,8 @@ public class WriterTests
         }
         w.EndList();
 
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[Value1,[Value2,Value3]]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[Value1,[Value2,Value3]]"));
     }
 
 }

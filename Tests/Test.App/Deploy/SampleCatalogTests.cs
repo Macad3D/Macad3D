@@ -37,10 +37,10 @@ public class SampleCatalogTests
 
         var samples = SampleCatalog.Load(_TempDirectory, out var indexError);
 
-        Assert.IsNull(indexError);
-        Assert.AreEqual(new[] { "Alpha Sample", "Beta" }, samples.Select(s => s.Title).ToArray());
-        Assert.AreEqual(Path.Combine(_TempDirectory, "Alpha Sample.model"), samples[0].FilePath);
-        Assert.AreEqual("", samples[0].Description);
+        Assert.That(indexError, Is.Null);
+        Assert.That(samples.Select(s => s.Title).ToArray(), Is.EqualTo(new[] { "Alpha Sample", "Beta" }));
+        Assert.That(samples[0].FilePath, Is.EqualTo(Path.Combine(_TempDirectory, "Alpha Sample.model")));
+        Assert.That(samples[0].Description, Is.EqualTo(""));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -50,8 +50,8 @@ public class SampleCatalogTests
     {
         var samples = SampleCatalog.Load(Path.Combine(_TempDirectory, "DoesNotExist"), out var indexError);
 
-        Assert.IsNull(indexError);
-        Assert.IsEmpty(samples);
+        Assert.That(indexError, Is.Null);
+        Assert.That(samples, Is.Empty);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -74,10 +74,10 @@ public class SampleCatalogTests
 
         var samples = SampleCatalog.Load(_TempDirectory, out var indexError);
 
-        Assert.IsNull(indexError);
-        Assert.AreEqual(new[] { "The Beta", "The Alpha" }, samples.Select(s => s.Title).ToArray());
-        Assert.AreEqual("Beta description.", samples[0].Description);
-        Assert.AreEqual(Path.Combine(_TempDirectory, "Beta.model"), samples[0].FilePath);
+        Assert.That(indexError, Is.Null);
+        Assert.That(samples.Select(s => s.Title).ToArray(), Is.EqualTo(new[] { "The Beta", "The Alpha" }));
+        Assert.That(samples[0].Description, Is.EqualTo("Beta description."));
+        Assert.That(samples[0].FilePath, Is.EqualTo(Path.Combine(_TempDirectory, "Beta.model")));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -92,8 +92,8 @@ public class SampleCatalogTests
 
         var samples = SampleCatalog.Load(_TempDirectory, out var indexError);
 
-        Assert.AreEqual(new[] { "The Zeta", "Alpha", "Gamma" }, samples.Select(s => s.Title).ToArray());
-        Assert.AreEqual("", samples[1].Description);
+        Assert.That(samples.Select(s => s.Title).ToArray(), Is.EqualTo(new[] { "The Zeta", "Alpha", "Gamma" }));
+        Assert.That(samples[1].Description, Is.EqualTo(""));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -106,8 +106,8 @@ public class SampleCatalogTests
 
         var samples = SampleCatalog.Load(_TempDirectory, out var indexError);
 
-        Assert.AreEqual("Alpha", samples[0].Title);
-        Assert.AreEqual("Alpha description.", samples[0].Description);
+        Assert.That(samples[0].Title, Is.EqualTo("Alpha"));
+        Assert.That(samples[0].Description, Is.EqualTo("Alpha description."));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -121,7 +121,7 @@ public class SampleCatalogTests
 
         var samples = SampleCatalog.Load(_TempDirectory, out var indexError);
 
-        Assert.AreEqual(new[] { "The Alpha" }, samples.Select(s => s.Title).ToArray());
+        Assert.That(samples.Select(s => s.Title).ToArray(), Is.EqualTo(new[] { "The Alpha" }));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -136,7 +136,7 @@ public class SampleCatalogTests
         // The serializer is lenient and returns what it could read, so this is not reported as error
         var samples = SampleCatalog.Load(_TempDirectory, out _);
 
-        Assert.AreEqual(new[] { "Alpha", "Beta" }, samples.Select(s => s.Title).ToArray());
+        Assert.That(samples.Select(s => s.Title).ToArray(), Is.EqualTo(new[] { "Alpha", "Beta" }));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -154,7 +154,7 @@ public class SampleCatalogTests
             SampleCatalog.Load(_TempDirectory, out var indexError);
 
             Assert.That(indexError, Does.Contain(SampleCatalog.IndexFileName));
-            Assert.IsEmpty(Context.Current.MessageHandler.MessageItems);
+            Assert.That(Context.Current.MessageHandler.MessageItems, Is.Empty);
         }
         finally
         {

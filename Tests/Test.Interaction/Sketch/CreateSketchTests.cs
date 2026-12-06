@@ -262,8 +262,8 @@ public class CreateSketchTests
         ctx.WorkspaceController.StartTool(new CreateSketchTool());
         ctx.ClickAt(360, 240);
         var sketchEditTool = ctx.WorkspaceController.CurrentTool as SketchEditorTool;
-        Assert.NotNull(sketchEditTool);
-        Assert.AreEqual(sketchEditTool.Sketch.Body.Position, datumPlane.Position);
+        Assert.That(sketchEditTool, Is.Not.Null);
+        Assert.That(datumPlane.Position, Is.EqualTo(sketchEditTool.Sketch.Body.Position));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -295,7 +295,7 @@ public class CreateSketchTests
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, $"CreateSketchInDefault{mode}1"), 0.1);
         ctx.ClickAt(coords.x, coords.y);
         var sketchEditTool = ctx.WorkspaceController.CurrentTool as SketchEditorTool;
-        Assert.NotNull(sketchEditTool);
+        Assert.That(sketchEditTool, Is.Not.Null);
 
         // Create Circle in the top right
         sketchEditTool.StartSegmentCreation<SketchSegmentCircleCreator>();
@@ -338,7 +338,7 @@ public class CreateSketchTests
         //AssertHelper.IsSameViewport(Path.Combine(_BasePath, $"CreateSketchInDefaultOpposite{mode}1"), 0.1);
         ctx.ClickAt(coords.x, coords.y);
         var sketchEditTool = ctx.WorkspaceController.CurrentTool as SketchEditorTool;
-        Assert.NotNull(sketchEditTool);
+        Assert.That(sketchEditTool, Is.Not.Null);
 
         // Create Circle in the top right
         sketchEditTool.StartSegmentCreation<SketchSegmentCircleCreator>();

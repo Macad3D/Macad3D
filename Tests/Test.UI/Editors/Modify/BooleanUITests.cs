@@ -18,7 +18,7 @@ public class BooleanUITests : UITestBase
     public void CreateCommon()
     {
         _CreateCommon();
-        Assert.AreEqual("Boolean Common", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Boolean Common"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -27,7 +27,7 @@ public class BooleanUITests : UITestBase
     public void CreateCut()
     {
         _CreateCut();
-        Assert.AreEqual("Boolean Cut", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Boolean Cut"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -36,7 +36,7 @@ public class BooleanUITests : UITestBase
     public void CreateFuse()
     {
         _CreateFuse();
-        Assert.AreEqual("Boolean Fuse", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Boolean Fuse"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -47,14 +47,14 @@ public class BooleanUITests : UITestBase
         _CreateFuse();
 
         var panel = MainWindow.PropertyView.FindPanelByClass("BooleanPropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.IsTrue(panel.Exists("MergeFaces"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(panel.Exists("MergeFaces"), Is.True);
 
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"), Is.EqualTo(true));
         panel.Click("MergeFaces");
-        Assert.AreEqual(false, Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"), Is.EqualTo(false));
         panel.Click("MergeFaces");
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"), Is.EqualTo(true));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -65,8 +65,8 @@ public class BooleanUITests : UITestBase
         _CreateCommon();
 
         var panel = MainWindow.PropertyView.FindPanelByClass("BooleanPropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.IsFalse(panel.Exists("MergeFaces"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(panel.Exists("MergeFaces"), Is.False);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -77,8 +77,8 @@ public class BooleanUITests : UITestBase
         _CreateCut();
 
         var panel = MainWindow.PropertyView.FindPanelByClass("BooleanPropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.IsFalse(panel.Exists("MergeFaces"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(panel.Exists("MergeFaces"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -90,12 +90,12 @@ public class BooleanUITests : UITestBase
         TestDataGenerator.GenerateCylinder(MainWindow);
 
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateBooleanCommon"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateBooleanCommon"), Is.True);
         MainWindow.Ribbon.ClickButton("CreateBooleanCommon");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateBooleanCommon"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBooleanCommon"), Is.True);
 
         MainWindow.Viewport.ClickRelative(0.4, 0.1);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateBooleanCommon"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBooleanCommon"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -106,12 +106,12 @@ public class BooleanUITests : UITestBase
         TestDataGenerator.GenerateCylinder(MainWindow);
 
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateBooleanFuse"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateBooleanFuse"), Is.True);
         MainWindow.Ribbon.ClickButton("CreateBooleanFuse");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateBooleanFuse"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBooleanFuse"), Is.True);
 
         MainWindow.Viewport.ClickRelative(0.4, 0.1);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateBooleanFuse"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBooleanFuse"), Is.False);
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -122,11 +122,11 @@ public class BooleanUITests : UITestBase
         TestDataGenerator.GenerateCylinder(MainWindow);
 
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateBooleanCut"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateBooleanCut"), Is.True);
         MainWindow.Ribbon.ClickButton("CreateBooleanCut");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateBooleanCut"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBooleanCut"), Is.True);
 
         MainWindow.Viewport.ClickRelative(0.4, 0.1);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateBooleanCut"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBooleanCut"), Is.False);
     }
 }

@@ -28,21 +28,21 @@ public class BrepExchangeTests
 
         // Read in
         var originalShape = BRepExchange.ReadAscii(originalBytes);
-        Assert.IsNotNull(originalShape);
-        Assert.AreEqual(TopAbs_ShapeEnum.COMPOUND, originalShape.ShapeType());
+        Assert.That(originalShape, Is.Not.Null);
+        Assert.That(originalShape.ShapeType(), Is.EqualTo(TopAbs_ShapeEnum.COMPOUND));
 
         // Write out
         var writtenBytes = BRepExchange.WriteAscii(originalShape, false);
-        Assert.IsNotNull(writtenBytes);
-        Assert.AreEqual(4900, writtenBytes.Length, 50); // due to some slight differences (e.g. +/-0)
+        Assert.That(writtenBytes, Is.Not.Null);
+        Assert.That(writtenBytes.Length, Is.EqualTo(4900).Within(50)); // due to some slight differences (e.g. +/-0)
 
         // Re-read in
         var rereadShape = BRepExchange.ReadAscii(writtenBytes);
-        Assert.IsNotNull(rereadShape);
-        Assert.AreEqual(TopAbs_ShapeEnum.COMPOUND, rereadShape.ShapeType());
-        Assert.IsFalse(_HasTriangulation(rereadShape), "HasTriangulation");
+        Assert.That(rereadShape, Is.Not.Null);
+        Assert.That(rereadShape.ShapeType(), Is.EqualTo(TopAbs_ShapeEnum.COMPOUND));
+        Assert.That(_HasTriangulation(rereadShape), Is.False, "HasTriangulation");
 
-        Assert.IsTrue(ModelCompare.CompareShape(rereadShape, @"SourceData\Brep\ImprintRingFace"));
+        Assert.That(ModelCompare.CompareShape(rereadShape, @"SourceData\Brep\ImprintRingFace"), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -55,21 +55,21 @@ public class BrepExchangeTests
 
         // Read in as ASCII
         var originalShape = BRepExchange.ReadAscii(originalBytes);
-        Assert.IsNotNull(originalShape);
-        Assert.AreEqual(TopAbs_ShapeEnum.COMPOUND, originalShape.ShapeType());
+        Assert.That(originalShape, Is.Not.Null);
+        Assert.That(originalShape.ShapeType(), Is.EqualTo(TopAbs_ShapeEnum.COMPOUND));
 
         // Write out
         var writtenBytes = BRepExchange.WriteBinary(originalShape, false);
-        Assert.IsNotNull(writtenBytes);
-        Assert.AreEqual(7222, writtenBytes.Length);
+        Assert.That(writtenBytes, Is.Not.Null);
+        Assert.That(writtenBytes.Length, Is.EqualTo(7222));
 
         // Re-read in
         var rereadShape = BRepExchange.ReadBinary(writtenBytes);
-        Assert.IsNotNull(rereadShape);
-        Assert.AreEqual(TopAbs_ShapeEnum.COMPOUND, rereadShape.ShapeType());
-        Assert.IsFalse(_HasTriangulation(rereadShape), "HasTriangulation");
+        Assert.That(rereadShape, Is.Not.Null);
+        Assert.That(rereadShape.ShapeType(), Is.EqualTo(TopAbs_ShapeEnum.COMPOUND));
+        Assert.That(_HasTriangulation(rereadShape), Is.False, "HasTriangulation");
 
-        Assert.IsTrue(ModelCompare.CompareShape(rereadShape, @"SourceData\Brep\ImprintRingFace"));
+        Assert.That(ModelCompare.CompareShape(rereadShape, @"SourceData\Brep\ImprintRingFace"), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -82,32 +82,32 @@ public class BrepExchangeTests
 
         // Read in
         var originalShape = BRepExchange.ReadAscii(originalBytes);
-        Assert.IsNotNull(originalShape);
-        Assert.AreEqual(TopAbs_ShapeEnum.COMPOUND, originalShape.ShapeType());
+        Assert.That(originalShape, Is.Not.Null);
+        Assert.That(originalShape.ShapeType(), Is.EqualTo(TopAbs_ShapeEnum.COMPOUND));
 
         // Write out with triangulation
         var writtenBytes = BRepExchange.WriteAscii(originalShape, true);
-        Assert.IsNotNull(writtenBytes);
-        Assert.AreEqual(2584000, writtenBytes.Length, 1000); // due to some slight differences (e.g. +/-0)
+        Assert.That(writtenBytes, Is.Not.Null);
+        Assert.That(writtenBytes.Length, Is.EqualTo(2584000).Within(1000)); // due to some slight differences (e.g. +/-0)
 
         // Re-read in with triangulation
         var rereadShape = BRepExchange.ReadAscii(writtenBytes);
-        Assert.IsNotNull(rereadShape);
-        Assert.AreEqual(TopAbs_ShapeEnum.COMPOUND, rereadShape.ShapeType());
-        Assert.IsTrue(_HasTriangulation(rereadShape), "HasTriangulation");
-        Assert.IsTrue(ModelCompare.CompareShape(rereadShape, @"SourceData\Brep\Motor-c"));
+        Assert.That(rereadShape, Is.Not.Null);
+        Assert.That(rereadShape.ShapeType(), Is.EqualTo(TopAbs_ShapeEnum.COMPOUND));
+        Assert.That(_HasTriangulation(rereadShape), Is.True, "HasTriangulation");
+        Assert.That(ModelCompare.CompareShape(rereadShape, @"SourceData\Brep\Motor-c"), Is.True);
 
         // Write out w/o triangulation
         writtenBytes = BRepExchange.WriteAscii(originalShape, false);
-        Assert.IsNotNull(writtenBytes);
-        Assert.AreEqual(1118000, writtenBytes.Length, 1000); // due to some slight differences (e.g. +/-0)
+        Assert.That(writtenBytes, Is.Not.Null);
+        Assert.That(writtenBytes.Length, Is.EqualTo(1118000).Within(1000)); // due to some slight differences (e.g. +/-0)
 
         // Re-read in w/o triangulation
         rereadShape = BRepExchange.ReadAscii(writtenBytes);
-        Assert.IsNotNull(rereadShape);
-        Assert.AreEqual(TopAbs_ShapeEnum.COMPOUND, rereadShape.ShapeType());
-        Assert.IsFalse(_HasTriangulation(rereadShape), "HasTriangulation");
-        Assert.IsTrue(ModelCompare.CompareShape(rereadShape, @"SourceData\Brep\Motor-c"));
+        Assert.That(rereadShape, Is.Not.Null);
+        Assert.That(rereadShape.ShapeType(), Is.EqualTo(TopAbs_ShapeEnum.COMPOUND));
+        Assert.That(_HasTriangulation(rereadShape), Is.False, "HasTriangulation");
+        Assert.That(ModelCompare.CompareShape(rereadShape, @"SourceData\Brep\Motor-c"), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -120,32 +120,32 @@ public class BrepExchangeTests
 
         // Read in
         var originalShape = BRepExchange.ReadAscii(originalBytes);
-        Assert.IsNotNull(originalShape);
-        Assert.AreEqual(TopAbs_ShapeEnum.COMPOUND, originalShape.ShapeType());
+        Assert.That(originalShape, Is.Not.Null);
+        Assert.That(originalShape.ShapeType(), Is.EqualTo(TopAbs_ShapeEnum.COMPOUND));
 
         // Write out with triangulation
         var writtenBytes = BRepExchange.WriteBinary(originalShape, true);
-        Assert.IsNotNull(writtenBytes);
-        Assert.AreEqual(1624845, writtenBytes.Length);
+        Assert.That(writtenBytes, Is.Not.Null);
+        Assert.That(writtenBytes.Length, Is.EqualTo(1624845));
 
         // Re-read in with triangulation
         var rereadShape = BRepExchange.ReadBinary(writtenBytes);
-        Assert.IsNotNull(rereadShape);
-        Assert.AreEqual(TopAbs_ShapeEnum.COMPOUND, rereadShape.ShapeType());
-        Assert.IsTrue(_HasTriangulation(rereadShape), "HasTriangulation");
-        Assert.IsTrue(ModelCompare.CompareShape(rereadShape, @"SourceData\Brep\Motor-c"));
+        Assert.That(rereadShape, Is.Not.Null);
+        Assert.That(rereadShape.ShapeType(), Is.EqualTo(TopAbs_ShapeEnum.COMPOUND));
+        Assert.That(_HasTriangulation(rereadShape), Is.True, "HasTriangulation");
+        Assert.That(ModelCompare.CompareShape(rereadShape, @"SourceData\Brep\Motor-c"), Is.True);
 
         // Write out w/o triangulation
         writtenBytes = BRepExchange.WriteBinary(originalShape, false);
-        Assert.IsNotNull(writtenBytes);
-        Assert.AreEqual(665759, writtenBytes.Length);
+        Assert.That(writtenBytes, Is.Not.Null);
+        Assert.That(writtenBytes.Length, Is.EqualTo(665759));
 
         // Re-read in w/o triangulation
         rereadShape = BRepExchange.ReadBinary(writtenBytes);
-        Assert.IsNotNull(rereadShape);
-        Assert.AreEqual(TopAbs_ShapeEnum.COMPOUND, rereadShape.ShapeType());
-        Assert.IsFalse(_HasTriangulation(rereadShape), "HasTriangulation");
-        Assert.IsTrue(ModelCompare.CompareShape(rereadShape, @"SourceData\Brep\Motor-c"));
+        Assert.That(rereadShape, Is.Not.Null);
+        Assert.That(rereadShape.ShapeType(), Is.EqualTo(TopAbs_ShapeEnum.COMPOUND));
+        Assert.That(_HasTriangulation(rereadShape), Is.False, "HasTriangulation");
+        Assert.That(ModelCompare.CompareShape(rereadShape, @"SourceData\Brep\Motor-c"), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -159,13 +159,13 @@ public class BrepExchangeTests
         var path = Path.Combine(TestData.TempDirectory, $"Brep_Unicode_{TestData.UnicodeTestString}.brp");
         File.Delete(path);
 
-        Assert.IsTrue((exchanger as IBodyExporter).DoExport(path, bodies));
+        Assert.That((exchanger as IBodyExporter).DoExport(path, bodies), Is.True);
         Assert.That(File.Exists(path));
 
         // Read
-        Assert.IsTrue((exchanger as IBodyImporter).DoImport(path, out var readbodies));
-        Assert.IsNotNull(readbodies);
-        Assert.AreEqual(1, readbodies.Count());
+        Assert.That((exchanger as IBodyImporter).DoImport(path, out var readbodies), Is.True);
+        Assert.That(readbodies, Is.Not.Null);
+        Assert.That(readbodies.Count(), Is.EqualTo(1));
         File.Delete(path);
     }
 
@@ -183,7 +183,7 @@ public class BrepExchangeTests
         File.Delete(path);
 
         exchanger.Settings.ExportBinaryFormat = isBinary;
-        Assert.IsTrue((exchanger as IBodyExporter).DoExport(path, bodies));
+        Assert.That((exchanger as IBodyExporter).DoExport(path, bodies), Is.True);
         Assert.That(File.Exists(path));
 
         // Read
@@ -210,7 +210,7 @@ public class BrepExchangeTests
 
         exchanger.Settings.ExportTriangulation = exportTriangulation;
         exchanger.Settings.ExportBinaryFormat = true;
-        Assert.IsTrue((exchanger as IBodyExporter).DoExport(path, bodies));
+        Assert.That((exchanger as IBodyExporter).DoExport(path, bodies), Is.True);
         Assert.That(File.Exists(path));
 
         // Read

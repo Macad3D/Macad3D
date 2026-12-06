@@ -37,17 +37,17 @@ public class EtchingMaskToolTests
         Assert.That(body != null);
         ctx.Document.Add(body);
         ctx.WorkspaceController.Selection.SelectEntity(body);
-            
-        Assert.IsTrue(ToolboxCommands.CreateEtchingMask.CanExecute());
+
+        Assert.That(ToolboxCommands.CreateEtchingMask.CanExecute(), Is.True);
         ToolboxCommands.CreateEtchingMask.Execute();
 
         var tool = ctx.WorkspaceController.CurrentTool as EtchingMaskEditTool;
-        Assert.IsNotNull(tool);
+        Assert.That(tool, Is.Not.Null);
 
-        Assert.AreEqual(1, body.Components.Count);
+        Assert.That(body.Components.Count, Is.EqualTo(1));
         var component = body.Components[0] as EtchingMaskComponent;
-        Assert.IsNotNull(component);
-        Assert.AreEqual(2, component.LayerCount);
+        Assert.That(component, Is.Not.Null);
+        Assert.That(component.LayerCount, Is.EqualTo(2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -68,17 +68,17 @@ public class EtchingMaskToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ShowReconstructed01"));
 
             // Start tool
-            Assert.IsTrue(ToolboxCommands.CreateEtchingMask.CanExecute());
+            Assert.That(ToolboxCommands.CreateEtchingMask.CanExecute(), Is.True);
             ToolboxCommands.CreateEtchingMask.Execute();
 
             // Check tool, it should automatically show the reconstructed version
             var tool = ctx.WorkspaceController.CurrentTool as EtchingMaskEditTool;
-            Assert.IsNotNull(tool);
+            Assert.That(tool, Is.Not.Null);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ShowReconstructed02"));
 
             // Deselect
             ToolboxCommands.CreateEtchingMask.Execute();
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
 
             // Body must be the original and not be selected
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ShowReconstructed01"));
@@ -103,12 +103,12 @@ public class EtchingMaskToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ShowReconstructed01"));
 
             // Start tool
-            Assert.IsTrue(ToolboxCommands.CreateEtchingMask.CanExecute());
+            Assert.That(ToolboxCommands.CreateEtchingMask.CanExecute(), Is.True);
             ToolboxCommands.CreateEtchingMask.Execute();
 
             // Check tool, it should automatically show the reconstructed version
             var tool = ctx.WorkspaceController.CurrentTool as EtchingMaskEditTool;
-            Assert.IsNotNull(tool);
+            Assert.That(tool, Is.Not.Null);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ShowReconstructed02"));
 
             // Edit layer count
@@ -147,19 +147,19 @@ public class EtchingMaskToolTests
         var edge = cylinder.GetSubshapeReference(SubshapeType.Edge, 0);
         var taper = Taper.Create(cylinder.Body, face, edge, 22.5);
         taper.BaseParameter = 0.0;
-        Assert.IsTrue(taper.Make(Shape.MakeFlags.None));
+        Assert.That(taper.Make(Shape.MakeFlags.None), Is.True);
             
         ctx.Document.Add(body);
         ctx.ViewportController.ZoomFitAll();
 
         // Start tool
         ctx.WorkspaceController.Selection.SelectEntity(body);
-        Assert.IsTrue(ToolboxCommands.CreateEtchingMask.CanExecute());
+        Assert.That(ToolboxCommands.CreateEtchingMask.CanExecute(), Is.True);
         ToolboxCommands.CreateEtchingMask.Execute();
 
         var tool = ctx.WorkspaceController.CurrentTool as EtchingMaskEditTool;
-        Assert.IsNotNull(tool);
-        Assert.IsNotNull(ctx.WorkspaceController.CurrentTool.CurrentAction);
+        Assert.That(tool, Is.Not.Null);
+        Assert.That(ctx.WorkspaceController.CurrentTool.CurrentAction, Is.Not.Null);
 
         // Check selection filter
         ctx.MoveTo(150, 300);
@@ -169,7 +169,7 @@ public class EtchingMaskToolTests
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "NoAutoFaceDetection01"));
 
         ctx.ClickAt(250, 250);
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool.CurrentAction);
+        Assert.That(ctx.WorkspaceController.CurrentTool.CurrentAction, Is.Null);
 
         var component = body.FindComponent<EtchingMaskComponent>();
         Assert.That(component, Is.Not.Null);
@@ -198,14 +198,14 @@ public class EtchingMaskToolTests
         {
             // Start tool
             ctx.WorkspaceController.Selection.SelectEntity(body);
-            Assert.IsTrue(ToolboxCommands.CreateEtchingMask.CanExecute());
+            Assert.That(ToolboxCommands.CreateEtchingMask.CanExecute(), Is.True);
             ToolboxCommands.CreateEtchingMask.Execute();
             ctx.MoveTo(200, 350);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "SelectionContext01"));
 
             // Deselect
             ToolboxCommands.CreateEtchingMask.Execute();
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             ctx.MoveTo(200, 351);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "SelectionContext02"));
         });
@@ -227,17 +227,17 @@ public class EtchingMaskToolTests
 
         // Start tool
         ctx.WorkspaceController.Selection.SelectEntity(box.Body);
-        Assert.IsTrue(ToolboxCommands.CreateEtchingMask.CanExecute());
+        Assert.That(ToolboxCommands.CreateEtchingMask.CanExecute(), Is.True);
         ToolboxCommands.CreateEtchingMask.Execute();
         var tool = ctx.WorkspaceController.CurrentTool as EtchingMaskEditTool;
-        Assert.IsNotNull(tool);
-        Assert.IsTrue(tool.Component.IsValid);
+        Assert.That(tool, Is.Not.Null);
+        Assert.That(tool.Component.IsValid, Is.True);
 
         tool.Component.ShapeGuid = box.Guid;
         tool.ToggleFaceSelection();
         ctx.ClickAt(150,100);
-        Assert.IsTrue(tool.Component.IsValid);
-        Assert.AreEqual(box.Guid, tool.Component.ReferenceFace.ShapeId);
+        Assert.That(tool.Component.IsValid, Is.True);
+        Assert.That(tool.Component.ReferenceFace.ShapeId, Is.EqualTo(box.Guid));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -253,11 +253,11 @@ public class EtchingMaskToolTests
 
         // Start tool
         ctx.WorkspaceController.Selection.SelectEntity(box.Body);
-        Assert.IsTrue(ToolboxCommands.CreateEtchingMask.CanExecute());
+        Assert.That(ToolboxCommands.CreateEtchingMask.CanExecute(), Is.True);
         ToolboxCommands.CreateEtchingMask.Execute();
         var tool = ctx.WorkspaceController.CurrentTool as EtchingMaskEditTool;
-        Assert.IsNotNull(tool);
-        Assert.IsTrue(tool.Component.IsValid);
+        Assert.That(tool, Is.Not.Null);
+        Assert.That(tool.Component.IsValid, Is.True);
 
         tool.ToggleFaceSelection();
         tool.Cancel(false);

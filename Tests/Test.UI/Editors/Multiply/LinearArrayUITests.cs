@@ -18,7 +18,7 @@ public class LinearArrayUITests : UITestBase
     public void CreateFromSketch()
     {
         _CreateSketchBased();
-        Assert.AreEqual("Linear Array", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Linear Array"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -27,7 +27,7 @@ public class LinearArrayUITests : UITestBase
     public void CreateFromSolid()
     {
         _CreateSolidBased();
-        Assert.AreEqual("Linear Array", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Linear Array"));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -52,9 +52,9 @@ public class LinearArrayUITests : UITestBase
         // Create on existing sketch
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateLinearArray");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateLinearArray"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateLinearArray"), Is.True);
 
         MainWindow.Viewport.ClickRelative(0.3, 0.4);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateLinearArray"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateLinearArray"), Is.False);
     }
 }

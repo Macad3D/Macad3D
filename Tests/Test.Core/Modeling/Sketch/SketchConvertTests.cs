@@ -17,14 +17,14 @@ public class SketchConvertTests
         var s1 = new SketchSegmentArc(p1, p2, pr);
         sketch.AddSegment(s1);
 
-        Assert.IsTrue(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentLine)));
+        Assert.That(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentLine)), Is.True);
         var s2 = SketchUtils.ConvertSegment(sketch, s1, typeof(SketchSegmentLine));
-        Assert.AreNotEqual(SketchUtils.ConvertSegmentFailed, s2);
+        Assert.That(s2, Is.Not.EqualTo(SketchUtils.ConvertSegmentFailed));
 
-        Assert.AreEqual(1, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentLine>(sketch.Segments[1]);
-        Assert.AreEqual(p1, sketch.Segments[s2].StartPoint);
-        Assert.AreEqual(p2, sketch.Segments[s2].EndPoint);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketch.Segments[1], Is.InstanceOf<SketchSegmentLine>());
+        Assert.That(sketch.Segments[s2].StartPoint, Is.EqualTo(p1));
+        Assert.That(sketch.Segments[s2].EndPoint, Is.EqualTo(p2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -39,15 +39,15 @@ public class SketchConvertTests
         var s1 = new SketchSegmentArc(p1, p2, pr);
         sketch.AddSegment(s1);
 
-        Assert.IsTrue(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentEllipticalArc)));
+        Assert.That(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentEllipticalArc)), Is.True);
         var s2 = SketchUtils.ConvertSegment(sketch, s1, typeof(SketchSegmentEllipticalArc));
-        Assert.AreNotEqual(SketchUtils.ConvertSegmentFailed, s2);
+        Assert.That(s2, Is.Not.EqualTo(SketchUtils.ConvertSegmentFailed));
 
-        Assert.AreEqual(1, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentEllipticalArc>(sketch.Segments[1]);
-        Assert.AreEqual(p1, sketch.Segments[s2].StartPoint);
-        Assert.AreEqual(p2, sketch.Segments[s2].EndPoint);
-        Assert.AreEqual(pr + 1, sketch.Segments[s2].Points[2]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketch.Segments[1], Is.InstanceOf<SketchSegmentEllipticalArc>());
+        Assert.That(sketch.Segments[s2].StartPoint, Is.EqualTo(p1));
+        Assert.That(sketch.Segments[s2].EndPoint, Is.EqualTo(p2));
+        Assert.That(sketch.Segments[s2].Points[2], Is.EqualTo(pr + 1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -62,15 +62,15 @@ public class SketchConvertTests
         var s1 = new SketchSegmentEllipticalArc(p1, p2, pc);
         sketch.AddSegment(s1);
 
-        Assert.IsTrue(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentArc)));
+        Assert.That(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentArc)), Is.True);
         var s2 = SketchUtils.ConvertSegment(sketch, s1, typeof(SketchSegmentArc));
-        Assert.AreNotEqual(SketchUtils.ConvertSegmentFailed, s2);
+        Assert.That(s2, Is.Not.EqualTo(SketchUtils.ConvertSegmentFailed));
 
-        Assert.AreEqual(1, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentArc>(sketch.Segments[1]);
-        Assert.AreEqual(p1, sketch.Segments[s2].StartPoint);
-        Assert.AreEqual(p2, sketch.Segments[s2].EndPoint);
-        Assert.AreEqual(pc + 1, sketch.Segments[s2].Points[2]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketch.Segments[1], Is.InstanceOf<SketchSegmentArc>());
+        Assert.That(sketch.Segments[s2].StartPoint, Is.EqualTo(p1));
+        Assert.That(sketch.Segments[s2].EndPoint, Is.EqualTo(p2));
+        Assert.That(sketch.Segments[s2].Points[2], Is.EqualTo(pc + 1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -85,15 +85,15 @@ public class SketchConvertTests
         var s1 = new SketchSegmentBezier(p1, p2, p3);
         sketch.AddSegment(s1);
 
-        Assert.IsTrue(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentArc)));
+        Assert.That(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentArc)), Is.True);
         var s2 = SketchUtils.ConvertSegment(sketch, s1, typeof(SketchSegmentArc));
-        Assert.AreNotEqual(SketchUtils.ConvertSegmentFailed, s2);
+        Assert.That(s2, Is.Not.EqualTo(SketchUtils.ConvertSegmentFailed));
 
-        Assert.AreEqual(1, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentArc>(sketch.Segments[1]);
-        Assert.AreEqual(p1, sketch.Segments[s2].StartPoint);
-        Assert.AreEqual(p3, sketch.Segments[s2].EndPoint);
-        Assert.AreEqual(p3 + 1, sketch.Segments[s2].Points[2]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketch.Segments[1], Is.InstanceOf<SketchSegmentArc>());
+        Assert.That(sketch.Segments[s2].StartPoint, Is.EqualTo(p1));
+        Assert.That(sketch.Segments[s2].EndPoint, Is.EqualTo(p3));
+        Assert.That(sketch.Segments[s2].Points[2], Is.EqualTo(p3 + 1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -107,16 +107,16 @@ public class SketchConvertTests
         var s1 = new SketchSegmentLine(p1, p2);
         sketch.AddSegment(s1);
 
-        Assert.IsTrue(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentBezier)));
+        Assert.That(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentBezier)), Is.True);
         var s2 = SketchUtils.ConvertSegment(sketch, s1, typeof(SketchSegmentBezier));
-        Assert.AreNotEqual(SketchUtils.ConvertSegmentFailed, s2);
+        Assert.That(s2, Is.Not.EqualTo(SketchUtils.ConvertSegmentFailed));
 
-        Assert.AreEqual(1, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentBezier>(sketch.Segments[1]);
-        Assert.AreEqual(p1, sketch.Segments[s2].StartPoint);
-        Assert.AreEqual(p2, sketch.Segments[s2].EndPoint);
-        Assert.AreEqual(p2 + 1, sketch.Segments[s2].Points[1]);
-        Assert.AreEqual(p2 + 2, sketch.Segments[s2].Points[2]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketch.Segments[1], Is.InstanceOf<SketchSegmentBezier>());
+        Assert.That(sketch.Segments[s2].StartPoint, Is.EqualTo(p1));
+        Assert.That(sketch.Segments[s2].EndPoint, Is.EqualTo(p2));
+        Assert.That(sketch.Segments[s2].Points[1], Is.EqualTo(p2 + 1));
+        Assert.That(sketch.Segments[s2].Points[2], Is.EqualTo(p2 + 2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -131,16 +131,16 @@ public class SketchConvertTests
         var s1 = new SketchSegmentBezier(p1, p2, p3);
         sketch.AddSegment(s1);
 
-        Assert.IsTrue(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentBezier)));
+        Assert.That(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentBezier)), Is.True);
         var s2 = SketchUtils.ConvertSegment(sketch, s1, typeof(SketchSegmentBezier));
-        Assert.AreNotEqual(SketchUtils.ConvertSegmentFailed, s2);
+        Assert.That(s2, Is.Not.EqualTo(SketchUtils.ConvertSegmentFailed));
 
-        Assert.AreEqual(1, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentBezier>(sketch.Segments[1]);
-        Assert.AreEqual(p1, sketch.Segments[s2].StartPoint);
-        Assert.AreEqual(p3, sketch.Segments[s2].EndPoint);
-        Assert.AreEqual(p2, sketch.Segments[s2].Points[1]);
-        Assert.AreEqual(p3 + 1, sketch.Segments[s2].Points[2]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketch.Segments[1], Is.InstanceOf<SketchSegmentBezier>());
+        Assert.That(sketch.Segments[s2].StartPoint, Is.EqualTo(p1));
+        Assert.That(sketch.Segments[s2].EndPoint, Is.EqualTo(p3));
+        Assert.That(sketch.Segments[s2].Points[1], Is.EqualTo(p2));
+        Assert.That(sketch.Segments[s2].Points[2], Is.EqualTo(p3 + 1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -156,7 +156,7 @@ public class SketchConvertTests
         var s1 = new SketchSegmentBezier(p1, p2, p3, p4);
         sketch.AddSegment(s1);
 
-        Assert.IsFalse(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentBezier)));
+        Assert.That(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentBezier)), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -171,16 +171,16 @@ public class SketchConvertTests
         var s1 = new SketchSegmentArc(p1, p2, pr);
         sketch.AddSegment(s1);
 
-        Assert.IsTrue(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentBezier)));
+        Assert.That(SketchUtils.CanConvertSegment(sketch, s1, typeof(SketchSegmentBezier)), Is.True);
         var s2 = SketchUtils.ConvertSegment(sketch, s1, typeof(SketchSegmentBezier));
-        Assert.AreNotEqual(SketchUtils.ConvertSegmentFailed, s2);
+        Assert.That(s2, Is.Not.EqualTo(SketchUtils.ConvertSegmentFailed));
 
-        Assert.AreEqual(1, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentBezier>(sketch.Segments[1]);
-        Assert.AreEqual(p1, sketch.Segments[s2].StartPoint);
-        Assert.AreEqual(p2, sketch.Segments[s2].EndPoint);
-        Assert.AreEqual(pr + 1, sketch.Segments[s2].Points[1]);
-        Assert.AreEqual(pr + 2, sketch.Segments[s2].Points[2]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketch.Segments[1], Is.InstanceOf<SketchSegmentBezier>());
+        Assert.That(sketch.Segments[s2].StartPoint, Is.EqualTo(p1));
+        Assert.That(sketch.Segments[s2].EndPoint, Is.EqualTo(p2));
+        Assert.That(sketch.Segments[s2].Points[1], Is.EqualTo(pr + 1));
+        Assert.That(sketch.Segments[s2].Points[2], Is.EqualTo(pr + 2));
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -574,17 +574,17 @@ public class SketchEditorToolTests
         {
             var tool = new SketchEditorTool(sketch);
             ctx.WorkspaceController.StartTool(tool);
-            Assert.IsFalse(ctx.WorkspaceController.CanDelete());
+            Assert.That(ctx.WorkspaceController.CanDelete(), Is.False);
 
             // Delete Point
             ctx.SelectAt(411, 88);
-            Assert.IsTrue(ctx.WorkspaceController.CanDelete());
+            Assert.That(ctx.WorkspaceController.CanDelete(), Is.True);
             ctx.WorkspaceController.Delete();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "DeleteElements01"), 0.1);
 
             // Delete Segment
             ctx.SelectAt(90, 230);
-            Assert.IsTrue(ctx.WorkspaceController.CanDelete());
+            Assert.That(ctx.WorkspaceController.CanDelete(), Is.True);
             ctx.WorkspaceController.Delete();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "DeleteElements02"), 0.1);
 
@@ -608,17 +608,17 @@ public class SketchEditorToolTests
 
         // Create Constraint
         ctx.SelectAt(250, 250);
-        Assert.IsTrue(tool.CanCreateConstraint<SketchConstraintFixed>());
+        Assert.That(tool.CanCreateConstraint<SketchConstraintFixed>(), Is.True);
         tool.CreateConstraint<SketchConstraintFixed>();
 
         // Delete Segment
         ctx.SelectAt(250, 88);
-        Assert.AreEqual(1, tool.SelectedSegments.Count);
-        Assert.IsTrue(tool.CanDelete());
+        Assert.That(tool.SelectedSegments.Count, Is.EqualTo(1));
+        Assert.That(tool.CanDelete(), Is.True);
         tool.Delete();
-        Assert.AreEqual(0, sketch.Segments.Count);
-        Assert.AreEqual(0, sketch.Points.Count);
-        Assert.AreEqual(0, sketch.Constraints.Count);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(0));
+        Assert.That(sketch.Points.Count, Is.EqualTo(0));
+        Assert.That(sketch.Constraints.Count, Is.EqualTo(0));
         tool.StopTool();
     }
 
@@ -636,17 +636,17 @@ public class SketchEditorToolTests
 
         // Create Constraint
         ctx.SelectAt(250, 250);
-        Assert.IsTrue(tool.CanCreateConstraint<SketchConstraintFixed>());
+        Assert.That(tool.CanCreateConstraint<SketchConstraintFixed>(), Is.True);
         tool.CreateConstraint<SketchConstraintFixed>();
 
         // Delete Segment
         ctx.SelectAt(364, 135);
-        Assert.AreEqual(1, tool.SelectedPoints.Count);
-        Assert.IsTrue(tool.CanDelete());
+        Assert.That(tool.SelectedPoints.Count, Is.EqualTo(1));
+        Assert.That(tool.CanDelete(), Is.True);
         tool.Delete();
-        Assert.AreEqual(0, sketch.Segments.Count);
-        Assert.AreEqual(0, sketch.Points.Count);
-        Assert.AreEqual(0, sketch.Constraints.Count);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(0));
+        Assert.That(sketch.Points.Count, Is.EqualTo(0));
+        Assert.That(sketch.Constraints.Count, Is.EqualTo(0));
         tool.StopTool();
     }
 
@@ -663,7 +663,7 @@ public class SketchEditorToolTests
 
         var tool = new SketchEditorTool(sketch);
         ctx.WorkspaceController.StartTool(tool);
-        Assert.IsFalse(ctx.WorkspaceController.CanDuplicate());
+        Assert.That(ctx.WorkspaceController.CanDuplicate(), Is.False);
 
         // Select 
         ctx.SelectAt(254, 88);
@@ -673,15 +673,15 @@ public class SketchEditorToolTests
         // Do it
         Assert.Multiple(() =>
         {
-            Assert.IsTrue(ctx.WorkspaceController.CanDuplicate());
+            Assert.That(ctx.WorkspaceController.CanDuplicate(), Is.True);
             ctx.WorkspaceController.Duplicate();
 
             // Check results
-            Assert.AreEqual(7, sketch.Points.Count);
-            Assert.AreEqual(6, sketch.Segments.Count);
-            Assert.AreEqual(5, sketch.Constraints.Count);
-            Assert.AreEqual(3, tool.SelectedPoints.Count);
-            Assert.AreEqual(2, tool.SelectedSegments.Count);
+            Assert.That(sketch.Points.Count, Is.EqualTo(7));
+            Assert.That(sketch.Segments.Count, Is.EqualTo(6));
+            Assert.That(sketch.Constraints.Count, Is.EqualTo(5));
+            Assert.That(tool.SelectedPoints.Count, Is.EqualTo(3));
+            Assert.That(tool.SelectedSegments.Count, Is.EqualTo(2));
             Assert.That(tool.SelectedPoints.SequenceEqual(new[] {4, 5, 6}));
             Assert.That(tool.SelectedSegmentIndices.SequenceEqual(new[] {4, 5}));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "DuplicateElements01"), 0.1);
@@ -708,7 +708,7 @@ public class SketchEditorToolTests
 
         var tool = new SketchEditorTool(sketch);
         ctx.WorkspaceController.StartTool(tool);
-        Assert.IsFalse(ctx.WorkspaceController.CanDuplicate());
+        Assert.That(ctx.WorkspaceController.CanDuplicate(), Is.False);
 
 
         // Do it
@@ -716,18 +716,18 @@ public class SketchEditorToolTests
         {
             // Select Point
             ctx.SelectAt(89, 412);
-            Assert.AreEqual(1, tool.SelectedPoints.Count);
-            Assert.IsFalse(ctx.WorkspaceController.CanDuplicate());
+            Assert.That(tool.SelectedPoints.Count, Is.EqualTo(1));
+            Assert.That(ctx.WorkspaceController.CanDuplicate(), Is.False);
 
             ctx.SelectAt(411, 236, ModifierKeys.Shift);
-            Assert.AreEqual(1, tool.SelectedSegments.Count);
-            Assert.IsTrue(ctx.WorkspaceController.CanDuplicate());
+            Assert.That(tool.SelectedSegments.Count, Is.EqualTo(1));
+            Assert.That(ctx.WorkspaceController.CanDuplicate(), Is.True);
             ctx.WorkspaceController.Duplicate();
 
             // Check results
-            Assert.AreEqual(6, sketch.Points.Count);
-            Assert.AreEqual(5, sketch.Segments.Count);
-            Assert.AreEqual(4, sketch.Constraints.Count);
+            Assert.That(sketch.Points.Count, Is.EqualTo(6));
+            Assert.That(sketch.Segments.Count, Is.EqualTo(5));
+            Assert.That(sketch.Constraints.Count, Is.EqualTo(4));
         });
     }
         
@@ -744,7 +744,7 @@ public class SketchEditorToolTests
 
         var tool = new SketchEditorTool(sketch);
         ctx.WorkspaceController.StartTool(tool);
-        Assert.IsFalse(ctx.WorkspaceController.CanDuplicate());
+        Assert.That(ctx.WorkspaceController.CanDuplicate(), Is.False);
 
 
         // Do it
@@ -752,18 +752,18 @@ public class SketchEditorToolTests
         {
             // Select Point
             ctx.SelectAt(461, 254);
-            Assert.AreEqual(1, tool.SelectedConstraints.Count);
-            Assert.IsFalse(ctx.WorkspaceController.CanDuplicate());
+            Assert.That(tool.SelectedConstraints.Count, Is.EqualTo(1));
+            Assert.That(ctx.WorkspaceController.CanDuplicate(), Is.False);
 
             ctx.SelectAt(411, 236, ModifierKeys.Shift);
-            Assert.AreEqual(1, tool.SelectedSegments.Count);
-            Assert.IsTrue(ctx.WorkspaceController.CanDuplicate());
+            Assert.That(tool.SelectedSegments.Count, Is.EqualTo(1));
+            Assert.That(ctx.WorkspaceController.CanDuplicate(), Is.True);
             ctx.WorkspaceController.Duplicate();
 
             // Check results
-            Assert.AreEqual(6, sketch.Points.Count);
-            Assert.AreEqual(5, sketch.Segments.Count);
-            Assert.AreEqual(4, sketch.Constraints.Count);
+            Assert.That(sketch.Points.Count, Is.EqualTo(6));
+            Assert.That(sketch.Segments.Count, Is.EqualTo(5));
+            Assert.That(sketch.Constraints.Count, Is.EqualTo(4));
         });
     }
 
@@ -780,7 +780,7 @@ public class SketchEditorToolTests
 
         var tool = new SketchEditorTool(sketch);
         ctx.WorkspaceController.StartTool(tool);
-        Assert.IsFalse(ctx.WorkspaceController.CanCopyToClipboard());
+        Assert.That(ctx.WorkspaceController.CanCopyToClipboard(), Is.False);
 
         // Select 
         ctx.SelectAt(254, 88);
@@ -789,16 +789,16 @@ public class SketchEditorToolTests
         Assert.That(tool.SelectedSegments.Count, Is.EqualTo(2));
 
         // Do it
-        Assert.IsTrue(ctx.WorkspaceController.CanCopyToClipboard());
+        Assert.That(ctx.WorkspaceController.CanCopyToClipboard(), Is.True);
         ctx.WorkspaceController.CopyToClipboard();
         Assert.That(ctx.Clipboard.ContainsData("Macad.SketchContent.1"));
         ctx.WorkspaceController.PasteFromClipboard();
 
-        Assert.AreEqual(7, sketch.Points.Count);
-        Assert.AreEqual(6, sketch.Segments.Count);
-        Assert.AreEqual(5, sketch.Constraints.Count);
-        Assert.AreEqual(3, tool.SelectedPoints.Count);
-        Assert.AreEqual(2, tool.SelectedSegments.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(7));
+        Assert.That(sketch.Segments.Count, Is.EqualTo(6));
+        Assert.That(sketch.Constraints.Count, Is.EqualTo(5));
+        Assert.That(tool.SelectedPoints.Count, Is.EqualTo(3));
+        Assert.That(tool.SelectedSegments.Count, Is.EqualTo(2));
         Assert.That(tool.SelectedPoints.SequenceEqual(new[] {4, 5, 6}));
         Assert.That(tool.SelectedSegmentIndices.SequenceEqual(new[] {4, 5}));
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "DuplicateElements01"), 0.1);
@@ -824,8 +824,8 @@ public class SketchEditorToolTests
 
         var tool = new SketchEditorTool(sketch);
         ctx.WorkspaceController.StartTool(tool);
-        Assert.IsFalse(ctx.WorkspaceController.CanCopyToClipboard());
-        Assert.IsFalse(ctx.WorkspaceController.CanDelete());
+        Assert.That(ctx.WorkspaceController.CanCopyToClipboard(), Is.False);
+        Assert.That(ctx.WorkspaceController.CanDelete(), Is.False);
 
         // Select 
         ctx.SelectAt(254, 88);
@@ -834,18 +834,18 @@ public class SketchEditorToolTests
         Assert.That(tool.SelectedSegments.Count, Is.EqualTo(2));
 
         // Do it
-        Assert.IsTrue(ctx.WorkspaceController.CanCopyToClipboard());
-        Assert.IsTrue(ctx.WorkspaceController.CanDelete());
+        Assert.That(ctx.WorkspaceController.CanCopyToClipboard(), Is.True);
+        Assert.That(ctx.WorkspaceController.CanDelete(), Is.True);
         ctx.WorkspaceController.CopyToClipboard();
         ctx.WorkspaceController.Delete();
         Assert.That(ctx.Clipboard.ContainsData("Macad.SketchContent.1"));
         ctx.WorkspaceController.PasteFromClipboard();
 
-        Assert.AreEqual(6, sketch.Points.Count);
-        Assert.AreEqual(4, sketch.Segments.Count);
-        Assert.AreEqual(2, sketch.Constraints.Count);
-        Assert.AreEqual(3, tool.SelectedPoints.Count);
-        Assert.AreEqual(2, tool.SelectedSegments.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(6));
+        Assert.That(sketch.Segments.Count, Is.EqualTo(4));
+        Assert.That(sketch.Constraints.Count, Is.EqualTo(2));
+        Assert.That(tool.SelectedPoints.Count, Is.EqualTo(3));
+        Assert.That(tool.SelectedSegments.Count, Is.EqualTo(2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -905,8 +905,8 @@ public class SketchEditorToolTests
         ctx.MoveTo(450, 300);
         ctx.ViewportController.MouseUp();
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "RubberbandSelection01"), 0.1);
-        Assert.AreEqual(4, tool.SelectedPoints.Count);
-        Assert.AreEqual(1, tool.SelectedSegments.Count);
+        Assert.That(tool.SelectedPoints.Count, Is.EqualTo(4));
+        Assert.That(tool.SelectedSegments.Count, Is.EqualTo(1));
 
         // Cleanup
         tool.Stop();
@@ -1029,16 +1029,16 @@ public class SketchEditorToolTests
 
         ctx.WorkspaceController.StartTool(new CreateSketchTool(CreateSketchTool.CreateMode.WorkplaneXY));
         var sketchEditTool = ctx.WorkspaceController.CurrentTool as SketchEditorTool;
-        Assert.IsNotNull(sketchEditTool);
+        Assert.That(sketchEditTool, Is.Not.Null);
 
         Assert.Multiple(() =>
         {
             Assert.DoesNotThrow(() => ctx.ViewportController.SetPredefinedView(ViewUtils.PredefinedView.Top));
-            Assert.IsFalse(WorkspaceCommands.SetPredefinedView.CanExecute(ViewUtils.PredefinedView.Top));
+            Assert.That(WorkspaceCommands.SetPredefinedView.CanExecute(ViewUtils.PredefinedView.Top), Is.False);
 
             sketchEditTool.Stop();
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
-            Assert.IsTrue(WorkspaceCommands.SetPredefinedView.CanExecute(ViewUtils.PredefinedView.Top));
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
+            Assert.That(WorkspaceCommands.SetPredefinedView.CanExecute(ViewUtils.PredefinedView.Top), Is.True);
         });
     }
 
@@ -1197,10 +1197,10 @@ public class SketchEditorToolTests
 
         // Create another Segment
         sketchEditTool.StartSegmentCreation<SketchSegmentLineCreator>();
-        Assert.IsFalse(ctx.WorkspaceController.CurrentTool.CurrentAction is MoveSketchPointAction);
+        Assert.That(ctx.WorkspaceController.CurrentTool.CurrentAction is MoveSketchPointAction, Is.False);
         ctx.ClickAt(300, 300); // Create Point 1
         ctx.ClickAt(450, 450); // Create Point 2
-        Assert.IsTrue(ctx.WorkspaceController.CurrentTool.CurrentAction is MoveSketchPointAction);
+        Assert.That(ctx.WorkspaceController.CurrentTool.CurrentAction is MoveSketchPointAction, Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -1219,7 +1219,7 @@ public class SketchEditorToolTests
 
         // Move point
         ctx.ClickAt(377, 122);
-        Assert.AreEqual(1, tool.SelectedPoints.Count);
+        Assert.That(tool.SelectedPoints.Count, Is.EqualTo(1));
         ctx.MoveTo(412, 84);
         ctx.ViewportController.MouseDown();
         ctx.MoveTo(407, 121);
@@ -1229,11 +1229,11 @@ public class SketchEditorToolTests
         ctx.ClickAt(1, 1);
         ctx.ViewportController.MouseDown();
         ctx.ViewportController.MouseUp();
-        Assert.AreEqual(0, tool.SelectedPoints.Count);
+        Assert.That(tool.SelectedPoints.Count, Is.EqualTo(0));
 
         // Try to select point
         ctx.ClickAt(371, 160);
-        Assert.AreEqual(1, tool.SelectedPoints.Count);
+        Assert.That(tool.SelectedPoints.Count, Is.EqualTo(1));
 
         // Cleanup
         tool.Stop();
@@ -1273,9 +1273,9 @@ public class SketchEditorToolTests
             var sketchEditor = new SketchEditorTool(sketch);
             ctx.WorkspaceController.StartTool(sketchEditor);
 
-            Assert.IsTrue(SketchCommands.RecenterGrid.CanExecute());
+            Assert.That(SketchCommands.RecenterGrid.CanExecute(), Is.True);
             SketchCommands.RecenterGrid.Execute();
-            Assert.IsInstanceOf<RecenterGridSketchTool>(sketchEditor.CurrentTool);
+            Assert.That(sketchEditor.CurrentTool, Is.InstanceOf<RecenterGridSketchTool>());
 
             ctx.MoveTo(200, 200);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "RecenterGrid01"), 0.1);
@@ -1285,7 +1285,7 @@ public class SketchEditorToolTests
 
             // Elements selectable again
             ctx.ClickAt(288, 143);
-            Assert.AreEqual(1, sketchEditor.SelectedSegments.Count);
+            Assert.That(sketchEditor.SelectedSegments.Count, Is.EqualTo(1));
         });
     }
         
@@ -1354,9 +1354,9 @@ public class SketchEditorToolTests
         var sketchEditor = new SketchEditorTool(sketch);
         ctx.WorkspaceController.StartTool(sketchEditor);
 
-        Assert.IsTrue(SketchCommands.RecenterGrid.CanExecute());
+        Assert.That(SketchCommands.RecenterGrid.CanExecute(), Is.True);
         SketchCommands.RecenterGrid.Execute();
-        Assert.IsInstanceOf<RecenterGridSketchTool>(sketchEditor.CurrentTool);
+        Assert.That(sketchEditor.CurrentTool, Is.InstanceOf<RecenterGridSketchTool>());
 
         ctx.ClickAt(200, 200);
 
@@ -1383,9 +1383,9 @@ public class SketchEditorToolTests
         var sketchEditor = new SketchEditorTool(sketch);
         ctx.WorkspaceController.StartTool(sketchEditor);
 
-        Assert.IsTrue(SketchCommands.RecenterGrid.CanExecute());
+        Assert.That(SketchCommands.RecenterGrid.CanExecute(), Is.True);
         SketchCommands.RecenterGrid.Execute();
-        Assert.IsInstanceOf<RecenterGridSketchTool>(sketchEditor.CurrentTool);
+        Assert.That(sketchEditor.CurrentTool, Is.InstanceOf<RecenterGridSketchTool>());
         ctx.ClickAt(200, 200);
             
         Assert.Multiple(() =>

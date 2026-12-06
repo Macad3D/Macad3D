@@ -25,9 +25,9 @@ public class PipeTests
         sb.Line(0, 0, 10, 0);
 
         var pipe = Pipe.Create(body);
-        Assert.IsNotNull(pipe);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "SingleLineSegment")));
+        Assert.That(pipe, Is.Not.Null);
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "SingleLineSegment")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -38,9 +38,9 @@ public class PipeTests
         var sketch = TestSketchGenerator.CreateRectangle(10, 5);
 
         var pipe = Pipe.Create(sketch.Body);
-        Assert.IsNotNull(pipe);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "Rectangle")));
+        Assert.That(pipe, Is.Not.Null);
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "Rectangle")), Is.True);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -51,9 +51,9 @@ public class PipeTests
         var sketch = TestSketchGenerator.CreateCircleWithArcs(10, 4);
 
         var pipe = Pipe.Create(sketch.Body);
-        Assert.IsNotNull(pipe);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "CircleOfArcs")));
+        Assert.That(pipe, Is.Not.Null);
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "CircleOfArcs")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -72,9 +72,9 @@ public class PipeTests
         sb.Bezier(55, 0, 55, 10, 58, 6);
 
         var pipe = Pipe.Create(body);
-        Assert.IsNotNull(pipe);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "MultipleSegments")));
+        Assert.That(pipe, Is.Not.Null);
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "MultipleSegments")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -92,9 +92,9 @@ public class PipeTests
         sb.LineTo(20, 0);
 
         var pipe = Pipe.Create(body);
-        Assert.IsNotNull(pipe);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "PolyPathG0")));
+        Assert.That(pipe, Is.Not.Null);
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "PolyPathG0")), Is.True);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -113,21 +113,21 @@ public class PipeTests
 
         var pipe = Pipe.Create(body);
 
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "VaryBendRadius01")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "VaryBendRadius01")), Is.True);
 
         pipe.Flags = pipe.Flags.Removed(Pipe.PipeFlags.AutoBendRadius);
         pipe.BendRadius = 0.5;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "VaryBendRadius02")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "VaryBendRadius02")), Is.True);
 
         pipe.SizeX = 1.5;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "VaryBendRadius03")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "VaryBendRadius03")), Is.True);
 
         pipe.Flags = pipe.Flags.Added(Pipe.PipeFlags.AutoBendRadius);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "VaryBendRadius04")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "VaryBendRadius04")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -147,30 +147,30 @@ public class PipeTests
         var pipe = Pipe.Create(body);
 
         pipe.SizeX = 1.0;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCircle01")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCircle01")), Is.True);
 
         pipe.SizeX = 2.0;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCircle02")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCircle02")), Is.True);
 
         pipe.Flags = pipe.Flags.Removed(Pipe.PipeFlags.SymmetricProfile);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCircle03")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCircle03")), Is.True);
 
         pipe.SizeX = 1.0;
         pipe.SizeY = 2.0;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCircle04")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCircle04")), Is.True);
 
         pipe.Flags = pipe.Flags.Added(Pipe.PipeFlags.SymmetricProfile);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCircle05")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCircle05")), Is.True);
 
         pipe.Flags = pipe.Flags.Removed(Pipe.PipeFlags.SymmetricProfile);
         pipe.Rotation = 20;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCircle06")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCircle06")), Is.True);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -191,23 +191,23 @@ public class PipeTests
         pipe.Profile = Pipe.ProfileType.HollowCircle;
 
         pipe.SizeX = 0.5;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowCircle01")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowCircle01")), Is.True);
 
         pipe.Flags = pipe.Flags.Removed(Pipe.PipeFlags.SymmetricProfile);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowCircle02")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowCircle02")), Is.True);
 
         pipe.SizeX = 1.5;
         pipe.Thickness = 0.2;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowCircle03")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowCircle03")), Is.True);
 
         // Too thick
         pipe.SizeX = 1.5;
         pipe.Thickness = 1.0;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowCircle04")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowCircle04")), Is.True);
     }
                 
     //--------------------------------------------------------------------------------------------------
@@ -228,22 +228,22 @@ public class PipeTests
         pipe.Profile = Pipe.ProfileType.Rectangle;
 
         pipe.SizeX = 0.5;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileRectangle01")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileRectangle01")), Is.True);
 
         pipe.Flags = pipe.Flags.Removed(Pipe.PipeFlags.SymmetricProfile);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileRectangle02")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileRectangle02")), Is.True);
 
         pipe.SizeX = 1.5;
         pipe.Flags = pipe.Flags.Added(Pipe.PipeFlags.SymmetricProfile);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileRectangle03")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileRectangle03")), Is.True);
 
         pipe.Flags = pipe.Flags.Removed(Pipe.PipeFlags.SymmetricProfile);
         pipe.Rotation = 20;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileRectangle04")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileRectangle04")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -264,23 +264,23 @@ public class PipeTests
         pipe.Profile = Pipe.ProfileType.HollowRectangle;
 
         pipe.SizeX = 0.5;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowRectangle01")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowRectangle01")), Is.True);
 
         pipe.Flags = pipe.Flags.Removed(Pipe.PipeFlags.SymmetricProfile);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowRectangle02")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowRectangle02")), Is.True);
 
         pipe.SizeX = 1.5;
         pipe.Thickness = 0.2;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowRectangle03")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowRectangle03")), Is.True);
 
         // Too thick
         pipe.SizeX = 1.5;
         pipe.Thickness = 1.0;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowRectangle04")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileHollowRectangle04")), Is.True);
     }
                 
     //--------------------------------------------------------------------------------------------------
@@ -306,8 +306,8 @@ public class PipeTests
         sb.ClosePath();
 
         var pipe = Pipe.Create(body, profile);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCustom01")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "ProfileCustom01")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -332,7 +332,7 @@ public class PipeTests
         var profileBoundsBefore = profile.GetTransformedBRep().BoundingBox();
 
         var pipe = Pipe.Create(body, new BodyShapeOperand(profileBody));
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
 
         var pipeBRep = pipe.GetTransformedBRep();
         Assert.That(pipeBRep.Volume(), Is.EqualTo(System.Math.PI * 2 * 2 * 50).Within(1e-2));
@@ -342,9 +342,9 @@ public class PipeTests
         Assert.That(System.Math.Abs(bounds.minY) + System.Math.Abs(bounds.maxY), Is.EqualTo(4).Within(1e-2), pipeBRep.BoundingBox().ToRoundedString());
         Assert.That(System.Math.Abs(bounds.minZ) + System.Math.Abs(bounds.maxZ), Is.EqualTo(4).Within(1e-2), pipeBRep.BoundingBox().ToRoundedString());
 
-        Assert.IsNull(profile.BoundToPlane, "The sketch of another body must not be bound to the path plane.");
+        Assert.That(profile.BoundToPlane, Is.Null, "The sketch of another body must not be bound to the path plane.");
         var profileBoundsAfter = profile.GetTransformedBRep().BoundingBox();
-        Assert.IsTrue(profileBoundsAfter.IsSameBounds(profileBoundsBefore, 1e-6),
+        Assert.That(profileBoundsAfter.IsSameBounds(profileBoundsBefore, 1e-6), Is.True,
                       $"Profile body moved from {profileBoundsBefore.ToRoundedString()} to {profileBoundsAfter.ToRoundedString()}");
     }
 
@@ -365,12 +365,12 @@ public class PipeTests
         var pipe = Pipe.Create(body);
         pipe.Flags = pipe.Flags.Removed(Pipe.PipeFlags.AutoBendRadius);
         pipe.BendRadius = 1.0;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "EdgeTooShortToBend01")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "EdgeTooShortToBend01")), Is.True);
 
         pipe.BendRadius = 3.0;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "EdgeTooShortToBend02")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "EdgeTooShortToBend02")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -390,9 +390,9 @@ public class PipeTests
         sketch.MergePoints(4,1);
 
         var pipe = Pipe.Create(body);
-        Assert.IsNotNull(pipe);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "UnsortedSpineSegments01")));
+        Assert.That(pipe, Is.Not.Null);
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "UnsortedSpineSegments01")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -410,9 +410,9 @@ public class PipeTests
         sb.LineTo(35, 5);
 
         var pipe = Pipe.Create(body);
-        Assert.IsNotNull(pipe);
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "NonLinePathG0")));
+        Assert.That(pipe, Is.Not.Null);
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "NonLinePathG0")), Is.True);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -435,12 +435,12 @@ public class PipeTests
         pipe.SizeX = 3.0;
 
 /*            pipe.Profile = Pipe.ProfileType.Circle;
-            Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-            Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "SpineStartOffset01")));*/
+            Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+            Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "SpineStartOffset01")), Is.True);*/
 
         pipe.Profile = Pipe.ProfileType.Rectangle;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "SpineStartOffset02")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "SpineStartOffset02")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -451,8 +451,8 @@ public class PipeTests
         var pipe = TestGeomGenerator.CreatePipe();
         pipe.InitCustomProfile();
         pipe.Profile = Pipe.ProfileType.Custom;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(2, pipe.Operands.Count);
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(pipe.Operands.Count, Is.EqualTo(2));
         AssertHelper.IsSameModel2D(pipe.Operands[1].GetBRep(Ax3.XOY), Path.Combine(_BasePath, "InitCustomProfile01"));
     }
 
@@ -473,7 +473,7 @@ public class PipeTests
         var pipe = Pipe.Create(body);
         pipe.SizeX = 0.05;
         pipe.Flags = Pipe.PipeFlags.SymmetricProfile | Pipe.PipeFlags.AutoBendRadius;
-        Assert.IsTrue(pipe.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "AutoBendRadiusWithSymmetric01")));
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "AutoBendRadiusWithSymmetric01")), Is.True);
     }
 }

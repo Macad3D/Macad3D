@@ -23,7 +23,7 @@ public class StepExchangeTests
         var exchanger = new StepExchanger();
 
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "WriteSolid_TestResult.stp"));
-        Assert.IsTrue((exchanger as IBodyExporter).DoExport(path, bodies));
+        Assert.That((exchanger as IBodyExporter).DoExport(path, bodies), Is.True);
 
         // Skip header bytes, it contains the export date and time
         AssertHelper.IsSameFile(Path.Combine(_BasePath, "WriteSolid.stp"), path, 229);
@@ -37,9 +37,9 @@ public class StepExchangeTests
     {
         var exchanger = new StepExchanger();
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "ReadSolid_Source.stp"));
-        Assert.IsTrue((exchanger as IBodyImporter).DoImport(path, out var bodies));
-        Assert.IsNotNull(bodies);
-        Assert.AreEqual(47, bodies.Count());
+        Assert.That((exchanger as IBodyImporter).DoImport(path, out var bodies), Is.True);
+        Assert.That(bodies, Is.Not.Null);
+        Assert.That(bodies.Count(), Is.EqualTo(47));
 
         var compound = new TopoDS_Compound();
         var builder = new BRep_Builder();
@@ -59,10 +59,10 @@ public class StepExchangeTests
         var exchanger = new StepExchanger();
         exchanger.Settings.ImportSingleBody = true;
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "ReadSolid_Source.stp"));
-        Assert.IsTrue((exchanger as IBodyImporter).DoImport(path, out var bodies));
-        Assert.IsNotNull(bodies);
-        Assert.AreEqual(1, bodies.Count());
-        Assert.AreEqual(47, bodies.First().Shape.GetBRep().Solids().Count);
+        Assert.That((exchanger as IBodyImporter).DoImport(path, out var bodies), Is.True);
+        Assert.That(bodies, Is.Not.Null);
+        Assert.That(bodies.Count(), Is.EqualTo(1));
+        Assert.That(bodies.First().Shape.GetBRep().Solids().Count, Is.EqualTo(47));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -76,14 +76,14 @@ public class StepExchangeTests
         var path = Path.Combine(TestData.TempDirectory, $"Step_Unicode_{TestData.UnicodeTestString}.stp");
         File.Delete(path);
 
-        Assert.IsTrue(exchanger.DoExport(path, bodies));
+        Assert.That(exchanger.DoExport(path, bodies), Is.True);
         Assert.That(File.Exists(path));
 
         // Read
         exchanger.Settings.ImportSingleBody = true;
-        Assert.IsTrue(exchanger.DoImport(path, out var readbodies));
-        Assert.IsNotNull(readbodies);
-        Assert.AreEqual(1, readbodies.Count());
+        Assert.That(exchanger.DoImport(path, out var readbodies), Is.True);
+        Assert.That(readbodies, Is.Not.Null);
+        Assert.That(readbodies.Count(), Is.EqualTo(1));
         File.Delete(path);
     }
 }

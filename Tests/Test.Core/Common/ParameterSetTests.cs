@@ -23,9 +23,9 @@ public class ParameterSetTests
     public void GetDefaultValue()
     {
         var paramSets = new ParameterSets();
-        Assert.AreEqual( 1.0, paramSets.Get<ParamSet1>().DoubleValue );
-        Assert.AreEqual( "HelloWorld!", paramSets.Get<ParamSet1>().StringValue );
-        Assert.AreEqual( new Pnt(1.0, 2.0, 3.0), paramSets.Get<ParamSet1>().PointValue );
+        Assert.That(paramSets.Get<ParamSet1>().DoubleValue, Is.EqualTo(1.0));
+        Assert.That(paramSets.Get<ParamSet1>().StringValue, Is.EqualTo("HelloWorld!"));
+        Assert.That(paramSets.Get<ParamSet1>().PointValue, Is.EqualTo(new Pnt(1.0, 2.0, 3.0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -39,9 +39,9 @@ public class ParameterSetTests
         paramSets.Get<ParamSet1>().StringValue = "ByeByeWorld!";
         paramSets.Get<ParamSet1>().PointValue = new Pnt(4.0, 5.0, 6.0);
 
-        Assert.AreEqual( 2.0, paramSets.Get<ParamSet1>().DoubleValue );
-        Assert.AreEqual( "ByeByeWorld!", paramSets.Get<ParamSet1>().StringValue );
-        Assert.AreEqual( new Pnt(4.0, 5.0, 6.0), paramSets.Get<ParamSet1>().PointValue );
+        Assert.That(paramSets.Get<ParamSet1>().DoubleValue, Is.EqualTo(2.0));
+        Assert.That(paramSets.Get<ParamSet1>().StringValue, Is.EqualTo("ByeByeWorld!"));
+        Assert.That(paramSets.Get<ParamSet1>().PointValue, Is.EqualTo(new Pnt(4.0, 5.0, 6.0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -73,9 +73,9 @@ public class ParameterSetTests
         paramSets.Get<ParamSet1>()[nameof(ParamSet1.StringValue)].ResetToDefault();
         paramSets.Get<ParamSet1>()[nameof(ParamSet1.PointValue)].ResetToDefault();
 
-        Assert.AreEqual( 1.0, paramSets.Get<ParamSet1>().DoubleValue );
-        Assert.AreEqual( "HelloWorld!", paramSets.Get<ParamSet1>().StringValue );
-        Assert.AreEqual( new Pnt(1.0, 2.0, 3.0), paramSets.Get<ParamSet1>().PointValue );
+        Assert.That(paramSets.Get<ParamSet1>().DoubleValue, Is.EqualTo(1.0));
+        Assert.That(paramSets.Get<ParamSet1>().StringValue, Is.EqualTo("HelloWorld!"));
+        Assert.That(paramSets.Get<ParamSet1>().PointValue, Is.EqualTo(new Pnt(1.0, 2.0, 3.0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -86,17 +86,17 @@ public class ParameterSetTests
         var paramSets = new ParameterSets();
 
         // Empty
-        Assert.AreEqual("{}", Serializer.Serialize(paramSets));
+        Assert.That(Serializer.Serialize(paramSets), Is.EqualTo("{}"));
 
         // Empty set
         paramSets.Get<ParamSet1>();
-        Assert.AreEqual("{}", Serializer.Serialize(paramSets));
+        Assert.That(Serializer.Serialize(paramSets), Is.EqualTo("{}"));
 
         // Overridden
         paramSets.Get<ParamSet1>().DoubleValue = 2.0;
         paramSets.Get<ParamSet1>().StringValue = "ByeByeWorld!";
         paramSets.Get<ParamSet1>().PointValue = new Pnt(4.0, 5.0, 6.0);
-        Assert.AreEqual("{Test.ParamSet1:{DoubleValue:2,StringValue:\"ByeByeWorld!\",PointValue:[4,5,6]}}", Serializer.Serialize(paramSets));
+        Assert.That(Serializer.Serialize(paramSets), Is.EqualTo("{Test.ParamSet1:{DoubleValue:2,StringValue:\"ByeByeWorld!\",PointValue:[4,5,6]}}"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -106,14 +106,14 @@ public class ParameterSetTests
     {
         // Empty set
         var paramSets = Serializer.Deserialize<ParameterSets>("{}");
-        Assert.IsNotNull(paramSets);
+        Assert.That(paramSets, Is.Not.Null);
 
         // Filled set
         paramSets = Serializer.Deserialize<ParameterSets>("{Test.ParamSet1:{DoubleValue:2,StringValue:\"ByeByeWorld!\",PointValue:[4,5,6]}}");
-        Assert.IsNotNull(paramSets);
-        Assert.AreEqual( 2.0, paramSets.Get<ParamSet1>().DoubleValue );
-        Assert.AreEqual( "ByeByeWorld!", paramSets.Get<ParamSet1>().StringValue );
-        Assert.AreEqual( new Pnt(4.0, 5.0, 6.0), paramSets.Get<ParamSet1>().PointValue );
+        Assert.That(paramSets, Is.Not.Null);
+        Assert.That(paramSets.Get<ParamSet1>().DoubleValue, Is.EqualTo(2.0));
+        Assert.That(paramSets.Get<ParamSet1>().StringValue, Is.EqualTo("ByeByeWorld!"));
+        Assert.That(paramSets.Get<ParamSet1>().PointValue, Is.EqualTo(new Pnt(4.0, 5.0, 6.0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -123,10 +123,10 @@ public class ParameterSetTests
     {
         // Unknown Set
         var paramSets = Serializer.Deserialize<ParameterSets>("{Test.ParamSet2:{UnknownValue:1},Test.ParamSet1:{DoubleValue:2,StringValue:\"ByeByeWorld!\",PointValue:[4,5,6]}}");
-        Assert.IsNotNull(paramSets);
-        Assert.AreEqual( 2.0, paramSets.Get<ParamSet1>().DoubleValue );
-        Assert.AreEqual( "ByeByeWorld!", paramSets.Get<ParamSet1>().StringValue );
-        Assert.AreEqual( new Pnt(4.0, 5.0, 6.0), paramSets.Get<ParamSet1>().PointValue );
+        Assert.That(paramSets, Is.Not.Null);
+        Assert.That(paramSets.Get<ParamSet1>().DoubleValue, Is.EqualTo(2.0));
+        Assert.That(paramSets.Get<ParamSet1>().StringValue, Is.EqualTo("ByeByeWorld!"));
+        Assert.That(paramSets.Get<ParamSet1>().PointValue, Is.EqualTo(new Pnt(4.0, 5.0, 6.0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -136,10 +136,10 @@ public class ParameterSetTests
     {
         // Unknown Set
         var paramSets = Serializer.Deserialize<ParameterSets>("{Test.ParamSet1:{UnknownValue:1,DoubleValue:2,StringValue:\"ByeByeWorld!\",PointValue:[4,5,6]}}");
-        Assert.IsNotNull(paramSets);
-        Assert.AreEqual( 2.0, paramSets.Get<ParamSet1>().DoubleValue );
-        Assert.AreEqual( "ByeByeWorld!", paramSets.Get<ParamSet1>().StringValue );
-        Assert.AreEqual( new Pnt(4.0, 5.0, 6.0), paramSets.Get<ParamSet1>().PointValue );
+        Assert.That(paramSets, Is.Not.Null);
+        Assert.That(paramSets.Get<ParamSet1>().DoubleValue, Is.EqualTo(2.0));
+        Assert.That(paramSets.Get<ParamSet1>().StringValue, Is.EqualTo("ByeByeWorld!"));
+        Assert.That(paramSets.Get<ParamSet1>().PointValue, Is.EqualTo(new Pnt(4.0, 5.0, 6.0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -149,7 +149,7 @@ public class ParameterSetTests
     {
         // Unknown Set
         var paramSets = Serializer.Deserialize<ParameterSets>("{Test.ParamSet1:{DoubleValue:\"ByeByeWorld\",StringValue:123,PointValue:[4,5]}}");
-        Assert.IsNotNull(paramSets);
+        Assert.That(paramSets, Is.Not.Null);
         Assert.That(paramSets.Get<ParamSet1>().DoubleValue, Is.EqualTo(1.0));
         Assert.That(paramSets.Get<ParamSet1>().StringValue, Is.EqualTo("HelloWorld!"));
         Assert.That(paramSets.Get<ParamSet1>().PointValue, Is.EqualTo(new Pnt(1.0, 2.0, 3.0)));

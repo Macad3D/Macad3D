@@ -23,51 +23,51 @@ public class UndoTests
         var box = TestGeomGenerator.CreateBox();
         var body = box.Body;
 
-        Assert.IsFalse(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.False);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state1 = Serializer.Serialize(body, new SerializationContext());
 
         // Change property -> State2
         box.DimensionX = 5.0f;
         Context.Current.UndoHandler.Commit();
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state2 = Serializer.Serialize(body, new SerializationContext());
 
         // Change property -> State3
         box.DimensionY = 5.0f;
         Context.Current.UndoHandler.Commit();
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state3 = Serializer.Serialize(body, new SerializationContext());
 
         // Undo -> State2
         Context.Current.UndoHandler.DoUndo(1);
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsTrue(Context.Current.UndoHandler.CanRedo);
-        var state2a = Serializer.Serialize(body, new SerializationContext()); 
-        Assert.AreEqual(state2, state2a);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.True);
+        var state2a = Serializer.Serialize(body, new SerializationContext());
+        Assert.That(state2a, Is.EqualTo(state2));
 
         // Redo -> State3
         Context.Current.UndoHandler.DoRedo(1);
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state3a = Serializer.Serialize(body, new SerializationContext());
-        Assert.AreEqual(state3, state3a);
+        Assert.That(state3a, Is.EqualTo(state3));
 
         // Undo, Undo -> State 1
         Context.Current.UndoHandler.DoUndo(2);
-        Assert.IsFalse(Context.Current.UndoHandler.CanUndo);
-        Assert.IsTrue(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.False);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.True);
         var state1a = Serializer.Serialize(body, new SerializationContext());
-        Assert.AreEqual(state1, state1a);
+        Assert.That(state1a, Is.EqualTo(state1));
 
         // Redo, Redo -> State 3
         Context.Current.UndoHandler.DoRedo(2);
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state3b = Serializer.Serialize(body, new SerializationContext());
-        Assert.AreEqual(state3, state3b);
+        Assert.That(state3b, Is.EqualTo(state3));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -79,8 +79,8 @@ public class UndoTests
         var box = TestGeomGenerator.CreateBox();
         var body = box.Body;
         var box2 = TestGeomGenerator.CreateBox();
-        Assert.IsFalse(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.False);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state1 = Serializer.Serialize(body, new SerializationContext());
 
         // Change topology -> State2
@@ -88,8 +88,8 @@ public class UndoTests
         var fillet = Fillet.Create(body);
         fillet.Radius = 1;
         Context.Current.UndoHandler.Commit();
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state2 = Serializer.Serialize(body, new SerializationContext());
 
         // Change topology -> State3
@@ -97,37 +97,37 @@ public class UndoTests
         body.SaveTopologyUndo();
         var boolean = BooleanCut.Create(body, box2);
         Context.Current.UndoHandler.Commit();
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state3 = Serializer.Serialize(body, new SerializationContext());
 
         // Undo -> State2
         Context.Current.UndoHandler.DoUndo(1);
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsTrue(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.True);
         var state2a = Serializer.Serialize(body, new SerializationContext());
-        Assert.AreEqual(state2, state2a);
+        Assert.That(state2a, Is.EqualTo(state2));
 
         // Redo -> State3
         Context.Current.UndoHandler.DoRedo(1);
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state3a = Serializer.Serialize(body, new SerializationContext());
-        Assert.AreEqual(state3, state3a);
+        Assert.That(state3a, Is.EqualTo(state3));
 
         // Undo, Undo -> State 1
         Context.Current.UndoHandler.DoUndo(2);
-        Assert.IsFalse(Context.Current.UndoHandler.CanUndo);
-        Assert.IsTrue(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.False);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.True);
         var state1a = Serializer.Serialize(body, new SerializationContext());
-        Assert.AreEqual(state1, state1a);
+        Assert.That(state1a, Is.EqualTo(state1));
 
         // Redo, Redo -> State 3
         Context.Current.UndoHandler.DoRedo(2);
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state3b = Serializer.Serialize(body, new SerializationContext());
-        Assert.AreEqual(state3, state3b);
+        Assert.That(state3b, Is.EqualTo(state3));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -140,53 +140,53 @@ public class UndoTests
         // Create some bodies -> State 1
         var body1 = TestGeomGenerator.CreateBox().Body;
         var body2 = TestGeomGenerator.CreateBox().Body;
-        Assert.IsFalse(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.False);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state1 = Serializer.Serialize(asm, new SerializationContext());
 
         // Add bodies -> State 2
         asm.Add(body1);
         asm.Add(body2);
         Context.Current.UndoHandler.Commit();
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state2 = Serializer.Serialize(asm, new SerializationContext());
 
         // Remove body -> State 3
         asm.Remove(body2);
         body2.Remove();
         Context.Current.UndoHandler.Commit();
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state3 = Serializer.Serialize(asm, new SerializationContext());
 
         // Undo -> State2
         Context.Current.UndoHandler.DoUndo(1);
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsTrue(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.True);
         var state2a = Serializer.Serialize(asm, new SerializationContext());
-        Assert.AreEqual(state2, state2a);
+        Assert.That(state2a, Is.EqualTo(state2));
 
         // Redo -> State3
         Context.Current.UndoHandler.DoRedo(1);
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state3a = Serializer.Serialize(asm, new SerializationContext());
-        Assert.AreEqual(state3, state3a);
+        Assert.That(state3a, Is.EqualTo(state3));
 
         // Undo, Undo -> State 1
         Context.Current.UndoHandler.DoUndo(2);
-        Assert.IsFalse(Context.Current.UndoHandler.CanUndo);
-        Assert.IsTrue(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.False);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.True);
         var state1a = Serializer.Serialize(asm, new SerializationContext());
-        Assert.AreEqual(state1, state1a);
+        Assert.That(state1a, Is.EqualTo(state1));
 
         // Redo, Redo -> State 3
         Context.Current.UndoHandler.DoRedo(2);
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
         var state3b = Serializer.Serialize(asm, new SerializationContext());
-        Assert.AreEqual(state3, state3b);
+        Assert.That(state3b, Is.EqualTo(state3));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -201,13 +201,13 @@ public class UndoTests
         box.DimensionX = 7.0;
         Context.Current.UndoHandler.Revert();
 
-        Assert.AreEqual(5.0, box.DimensionX, 1e-6);
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(box.DimensionX, Is.EqualTo(5.0).Within(1e-6));
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
 
         // The committed change must still be undoable
         Context.Current.UndoHandler.DoUndo(1);
-        Assert.AreEqual(10.0, box.DimensionX, 1e-6);
+        Assert.That(box.DimensionX, Is.EqualTo(10.0).Within(1e-6));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -219,9 +219,9 @@ public class UndoTests
         Context.Current.Document.Add(box.Body);
         Context.Current.UndoHandler.Revert();
 
-        Assert.AreEqual(0, Context.Current.Document.EntityCount);
-        Assert.IsFalse(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.Document.EntityCount, Is.EqualTo(0));
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.False);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -239,11 +239,11 @@ public class UndoTests
 
         box.DimensionX = 1.0;
         Context.Current.UndoHandler.Revert();
-        Assert.AreEqual(510.0, box.DimensionX, 1e-6);
+        Assert.That(box.DimensionX, Is.EqualTo(510.0).Within(1e-6));
 
         // All 500 committed changes must still be undoable, the oldest one included
         Context.Current.UndoHandler.DoUndo(500);
-        Assert.AreEqual(10.0, box.DimensionX, 1e-6);
+        Assert.That(box.DimensionX, Is.EqualTo(10.0).Within(1e-6));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -257,8 +257,8 @@ public class UndoTests
 
         Context.Current.UndoHandler.Revert();
 
-        Assert.AreEqual(5.0, box.DimensionX, 1e-6);
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
+        Assert.That(box.DimensionX, Is.EqualTo(5.0).Within(1e-6));
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------

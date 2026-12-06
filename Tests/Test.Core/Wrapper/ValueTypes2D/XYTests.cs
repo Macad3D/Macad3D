@@ -12,8 +12,8 @@ public class XYTests
     {
         var p1 = new XY(1, 2);
         var p2 = new XY(4, 5);
-        Assert.IsTrue(p1.IsEqual(p2, 3));
-        Assert.IsFalse(p1.IsEqual(p2, 2.99));
+        Assert.That(p1.IsEqual(p2, 3), Is.True);
+        Assert.That(p1.IsEqual(p2, 2.99), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -22,8 +22,8 @@ public class XYTests
     public void Modulus()
     {
         var p1 = new XY(1, 2);
-        Assert.AreEqual(5, p1.SquareModulus());
-        Assert.AreEqual(Math.Sqrt(5), p1.Modulus());
+        Assert.That(p1.SquareModulus(), Is.EqualTo(5));
+        Assert.That(p1.Modulus(), Is.EqualTo(Math.Sqrt(5)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -34,10 +34,10 @@ public class XYTests
         var p1 = new XY(1, 2);
         var p2 = p1;
         p2.Add(p1);
-        Assert.AreEqual(new XY(2, 4), p2);
-        Assert.AreEqual(new XY(2, 4), p1.Added(new XY(1, 2)));
+        Assert.That(p2, Is.EqualTo(new XY(2, 4)));
+        Assert.That(p1.Added(new XY(1, 2)), Is.EqualTo(new XY(2, 4)));
         p2 += new XY(1, 2);
-        Assert.AreEqual(new XY(3, 6), p2);
+        Assert.That(p2, Is.EqualTo(new XY(3, 6)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -46,7 +46,7 @@ public class XYTests
     public void Cross()
     {
         var p1 = new XY(1, 2);
-        Assert.AreEqual(-4, p1.Crossed(new XY(3, 2)));
+        Assert.That(p1.Crossed(new XY(3, 2)), Is.EqualTo(-4));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -55,8 +55,8 @@ public class XYTests
     public void CrossMagnitude()
     {
         var p1 = new XY(1, 2);
-        Assert.AreEqual(Math.Sqrt(16), p1.CrossMagnitude(new XY(3, 2)));
-        Assert.AreEqual(16, p1.CrossSquareMagnitude(new XY(3, 2)));
+        Assert.That(p1.CrossMagnitude(new XY(3, 2)), Is.EqualTo(Math.Sqrt(16)));
+        Assert.That(p1.CrossSquareMagnitude(new XY(3, 2)), Is.EqualTo(16));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -65,9 +65,9 @@ public class XYTests
     public void Divide()
     {
         var p2 = new XY(1, 2);
-        Assert.AreEqual(new XY(0.5, 1), p2.Divided(2));
+        Assert.That(p2.Divided(2), Is.EqualTo(new XY(0.5, 1)));
         p2.Divide(2);
-        Assert.AreEqual(new XY(0.5, 1), p2);
+        Assert.That(p2, Is.EqualTo(new XY(0.5, 1)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -76,7 +76,7 @@ public class XYTests
     public void Dot()
     {
         var p1 = new XY(1, 2);
-        Assert.AreEqual(5, p1.Dot(new XY(1, 2)));
+        Assert.That(p1.Dot(new XY(1, 2)), Is.EqualTo(5));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -85,10 +85,10 @@ public class XYTests
     public void MultiplyScalar()
     {
         var p2 = new XY(1, 2);
-        Assert.AreEqual(new XY(2, 4), p2.Multiplied(2));
-        Assert.AreEqual(new XY(2, 4), p2 * 2);
+        Assert.That(p2.Multiplied(2), Is.EqualTo(new XY(2, 4)));
+        Assert.That(p2 * 2, Is.EqualTo(new XY(2, 4)));
         p2.Multiply(2);
-        Assert.AreEqual(new XY(2, 4), p2);
+        Assert.That(p2, Is.EqualTo(new XY(2, 4)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -97,10 +97,10 @@ public class XYTests
     public void MultiplyXY()
     {
         var p2 = new XY(1, 2);
-        Assert.AreEqual(new XY(1, 4), p2.Multiplied(new XY(1, 2)));
-        Assert.AreEqual(new XY(1, 4), p2 * new XY(1, 2));
+        Assert.That(p2.Multiplied(new XY(1, 2)), Is.EqualTo(new XY(1, 4)));
+        Assert.That(p2 * new XY(1, 2), Is.EqualTo(new XY(1, 4)));
         p2.Multiply(new XY(1, 2));
-        Assert.AreEqual(new XY(1, 4), p2);
+        Assert.That(p2, Is.EqualTo(new XY(1, 4)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -134,9 +134,9 @@ public class XYTests
     public void Reverse()
     {
         var p2 = new XY(1, 2);
-        Assert.AreEqual(new XY(-1, -2), p2.Reversed());
+        Assert.That(p2.Reversed(), Is.EqualTo(new XY(-1, -2)));
         p2.Reverse();
-        Assert.AreEqual(new XY(-1, -2), p2);
+        Assert.That(p2, Is.EqualTo(new XY(-1, -2)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -147,9 +147,9 @@ public class XYTests
         var p1 = new XY(1, 2);
         var p2 = p1;
         p2.Subtract(new XY(3, 2));
-        Assert.AreEqual(new XY(-2, 0), p2);
-        Assert.AreEqual(new XY(-2, 0), p1.Subtracted(new XY(3, 2)));
-        Assert.AreEqual(new XY(-2, 0), p1 - new XY(3, 2));
+        Assert.That(p2, Is.EqualTo(new XY(-2, 0)));
+        Assert.That(p1.Subtracted(new XY(3, 2)), Is.EqualTo(new XY(-2, 0)));
+        Assert.That(p1 - new XY(3, 2), Is.EqualTo(new XY(-2, 0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -159,12 +159,12 @@ public class XYTests
     {
         var p2 = new XY(1, 2);
         p2.SetLinearForm(new XY(1, 2), new XY(4, 5));
-        Assert.AreEqual(new XY(5, 7), p2);
+        Assert.That(p2, Is.EqualTo(new XY(5, 7)));
         p2.SetLinearForm(2, new XY(1, 2), new XY(4, 5));
-        Assert.AreEqual(new XY(6, 9), p2);
+        Assert.That(p2, Is.EqualTo(new XY(6, 9)));
         p2.SetLinearForm(2, new XY(1, 2), 3, new XY(4, 5));
-        Assert.AreEqual(new XY(14, 19), p2);
+        Assert.That(p2, Is.EqualTo(new XY(14, 19)));
         p2.SetLinearForm(2, new XY(1, 2), 3, new XY(4, 5), new XY(7, 8));
-        Assert.AreEqual(new XY(21, 27), p2);
+        Assert.That(p2, Is.EqualTo(new XY(21, 27)));
     }
 }

@@ -61,9 +61,9 @@ public class BoxUITests : UITestBase
         _BoxPanel.EnterValue("BoxWidth", 7.0);
         _BoxPanel.EnterValue("BoxHeight", 2.0);
 
-        Assert.AreEqual(3.0, Pipe.GetValue<double>("$Selected.Shape.DimensionX"));
-        Assert.AreEqual(7.0, Pipe.GetValue<double>("$Selected.Shape.DimensionY"));
-        Assert.AreEqual(2.0, Pipe.GetValue<double>("$Selected.Shape.DimensionZ"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(3.0));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionY"), Is.EqualTo(7.0));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionZ"), Is.EqualTo(2.0));
 
         // Deselect
         _Viewport.ClickRelative(0.9, 0.5);

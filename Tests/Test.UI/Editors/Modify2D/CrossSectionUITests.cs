@@ -19,7 +19,7 @@ public class CrossSectionUITests : UITestBase
     {
         _CreateCrossSection();
 
-        Assert.AreEqual("CrossSection", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("CrossSection"));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -32,7 +32,7 @@ public class CrossSectionUITests : UITestBase
 
         // Create imprint on any face
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateCrossSection"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateCrossSection"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -57,13 +57,13 @@ public class CrossSectionUITests : UITestBase
         Assert.That(panel, Is.Not.Null);
 
         panel.Click("FilterOuter");
-        Assert.AreEqual("Outer", Pipe.GetValue("$Selected.Shape.Filter"));
+        Assert.That(Pipe.GetValue("$Selected.Shape.Filter"), Is.EqualTo("Outer"));
 
         panel.Click("FilterInner");
-        Assert.AreEqual("Inner", Pipe.GetValue("$Selected.Shape.Filter"));
+        Assert.That(Pipe.GetValue("$Selected.Shape.Filter"), Is.EqualTo("Inner"));
 
         panel.Click("FilterAll");
-        Assert.AreEqual("All", Pipe.GetValue("$Selected.Shape.Filter"));
+        Assert.That(Pipe.GetValue("$Selected.Shape.Filter"), Is.EqualTo("All"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -80,7 +80,7 @@ public class CrossSectionUITests : UITestBase
         var panel = MainWindow.PropertyView.FindPanelByClass("CrossSectionPropertyPanel");
         Assert.That(panel, Is.Not.Null);
 
-        Assert.AreEqual(0.0, panel.GetValue<double>(valueId));
+        Assert.That(panel.GetValue<double>(valueId), Is.EqualTo(0.0));
 
         panel.SetValue(valueId, 10.0);
 
@@ -89,7 +89,7 @@ public class CrossSectionUITests : UITestBase
         MainWindow.Document.SelectItem("Box_1");
         panel = MainWindow.PropertyView.FindPanelByClass("CrossSectionPropertyPanel");
         Assert.That(panel, Is.Not.Null);
-        Assert.AreEqual(10.0, panel.GetValue<double>(valueId));
+        Assert.That(panel.GetValue<double>(valueId), Is.EqualTo(10.0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -116,7 +116,7 @@ public class CrossSectionUITests : UITestBase
         var panel = MainWindow.PropertyView.FindPanelByClass("CrossSectionPropertyPanel");
         Assert.That(panel, Is.Not.Null);
         panel.Click("TakeWorkingPlane");
-        Assert.AreNotEqual(wpln, Pipe.GetValue("$Selected.Shape.Plane"));
+        Assert.That(Pipe.GetValue("$Selected.Shape.Plane"), Is.Not.EqualTo(wpln));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -129,7 +129,7 @@ public class CrossSectionUITests : UITestBase
 
         // Create imprint on any face
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateCrossSection"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateCrossSection"), Is.True);
         MainWindow.Ribbon.ClickButton("CreateCrossSection");
     }
 }

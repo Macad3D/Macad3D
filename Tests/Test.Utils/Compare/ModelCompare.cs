@@ -38,12 +38,12 @@ public static class ModelCompare
     public static bool CompareShape(TopoDS_Shape shape, string brepFile, CompareFlags flags = CompareFlags.CompareProperties)
     {
         // Get OCC Shape
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         // Save to BREP ASCII
         var bytes = Occt.Helper.BRepExchange.WriteAscii(shape, flags.HasFlag(CompareFlags.SaveTriangulation));
-        Assert.IsNotNull(bytes);
-        Assert.IsNotEmpty(bytes);
+        Assert.That(bytes, Is.Not.Null);
+        Assert.That(bytes, Is.Not.Empty);
 
         // Read file to compare
         var referenceBytes = TestData.GetTestData(brepFile + ".brep");
@@ -59,7 +59,7 @@ public static class ModelCompare
         if (flags.HasFlag(CompareFlags.CompareBytes) && !bytes.SequenceEqual(referenceBytes))
         {
             TestData.WriteTestResult(bytes, brepFile + "_TestResult.brep");
-            TestContext.WriteLine($"{brepFile}: Shape not equal to reference");
+            TestContext.Out.WriteLine($"{brepFile}: Shape not equal to reference");
             return false;
         }
                                     
@@ -85,7 +85,7 @@ public static class ModelCompare
                     if (!trsf2.Value(row, col).IsEqual(trsf1.Value(row, col), 0.00000000001))
                     {
                         TestData.WriteTestResult(bytes, brepFile + "_TestResult.brep");
-                        TestContext.WriteLine($"{brepFile}: Transformation is different at {col},{row}");
+                        TestContext.Out.WriteLine($"{brepFile}: Transformation is different at {col},{row}");
                         return false;
                     }
                 }                    
@@ -97,7 +97,7 @@ public static class ModelCompare
                || _CompareSurfaceProperties(shape, shape2, out message))
             {
                 TestData.WriteTestResult(bytes, brepFile + "_TestResult.brep");
-                TestContext.WriteLine($"{brepFile}: {message}");
+                TestContext.Out.WriteLine($"{brepFile}: {message}");
                 return false;
             }
         }
@@ -124,8 +124,8 @@ public static class ModelCompare
     {
         // Save to BREP ASCII
         var bytes = Occt.Helper.BRepExchange.WriteAscii(shape, false);
-        Assert.IsNotNull(bytes);
-        Assert.IsNotEmpty(bytes);
+        Assert.That(bytes, Is.Not.Null);
+        Assert.That(bytes, Is.Not.Empty);
 
         // Read file to compare
         var referenceBytes = TestData.GetTestData(brepFile + ".brep");
@@ -142,7 +142,7 @@ public static class ModelCompare
         if (shapeLines.Length != referenceLines.Length)
         {
             TestData.WriteTestResult(bytes, brepFile + "_TestResult.brep");
-            Assert.IsTrue(false, "Shape not equal to reference (Different line count).");
+            Assert.Fail("Shape not equal to reference (Different line count).");
         }
         for (int i = 0; i < shapeLines.Length; i++)
         {
@@ -155,7 +155,7 @@ public static class ModelCompare
             if (shapeLines.Length != referenceLines.Length)
             {
                 TestData.WriteTestResult(bytes, brepFile + "_TestResult.brep");
-                Assert.IsTrue(false, $"Shape not equal to reference (Different value count in line {i + 1}).");
+                Assert.Fail($"Shape not equal to reference (Different value count in line {i + 1}).");
             }
 
             for (int contentIndex = 0; contentIndex < shapeLineContent.Length; contentIndex++)
@@ -171,7 +171,7 @@ public static class ModelCompare
                 }
 
                 TestData.WriteTestResult(bytes, brepFile + "_TestResult.brep");
-                Assert.IsTrue(false, $"Shape not equal to reference (Values different in line {i + 1} at position {contentIndex + 1}).");
+                Assert.Fail($"Shape not equal to reference (Values different in line {i + 1} at position {contentIndex + 1}).");
             }
         }
 

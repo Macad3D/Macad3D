@@ -22,7 +22,7 @@ public class UnfoldSheetUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateUnfoldSheet");
         Assert.That(MainWindow.Ribbon.IsChecked("CreateUnfoldSheet"), Is.False);
-        Assert.AreEqual("Unfold Sheet", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Unfold Sheet"));
         Assert.That(MainWindow.PropertyView.FindPanelByClass("UnfoldSheetPropertyPanel"), Is.Not.Null);
     }
 

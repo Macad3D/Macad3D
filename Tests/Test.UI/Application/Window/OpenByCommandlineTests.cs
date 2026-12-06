@@ -70,9 +70,9 @@ public class OpenByCommandlineTests
         Wait.UntilResponsive(MainWindow.Window);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         var pipe = new DebugPipeClient();
         Assert.That(pipe.GetValue<int>("$Context.Document.EntityCount") > 0);
@@ -91,9 +91,9 @@ public class OpenByCommandlineTests
         Wait.UntilResponsive(MainWindow.Window);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         var pipe = new DebugPipeClient();
         Assert.That(pipe.GetValue<int>("$Context.Document.EntityCount") > 0);
@@ -112,9 +112,9 @@ public class OpenByCommandlineTests
         Wait.UntilResponsive(MainWindow.Window);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         var pipe = new DebugPipeClient();
         Assert.That(pipe.GetValue<int>("$Context.Document.EntityCount") > 0);
@@ -149,7 +149,7 @@ public class OpenByCommandlineTests
         Wait.UntilResponsive(MainWindow.Window);
 
         var pipe = new DebugPipeClient();
-        Assert.AreEqual(1, pipe.GetValue<int>("$Context.Document.EntityCount"));
+        Assert.That(pipe.GetValue<int>("$Context.Document.EntityCount"), Is.EqualTo(1));
            
     }
                 
@@ -166,7 +166,7 @@ public class OpenByCommandlineTests
         Wait.UntilResponsive(MainWindow.Window);
 
         var dlg = new TaskDialogAdaptor(MainWindow);
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
     }
                 
     //--------------------------------------------------------------------------------------------------
@@ -183,7 +183,7 @@ public class OpenByCommandlineTests
         Wait.UntilResponsive(MainWindow.Window);
 
         var pipe = new DebugPipeClient();
-        Assert.AreEqual(2, pipe.GetValue<int>("$Context.Document.EntityCount"));
+        Assert.That(pipe.GetValue<int>("$Context.Document.EntityCount"), Is.EqualTo(2));
            
     }
 }

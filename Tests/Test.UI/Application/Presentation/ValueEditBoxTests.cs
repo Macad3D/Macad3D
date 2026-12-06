@@ -26,7 +26,7 @@ public class ValueEditBoxTests : UITestBase
         Assert.That(boxPanel, Is.Not.Null);
 
         boxPanel.EnterValue("BoxLength", "1.5.5", true);
-        Assert.AreEqual(1.55, Pipe.GetValue<double>("$Selected.Shape.DimensionX"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(1.55));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -43,7 +43,7 @@ public class ValueEditBoxTests : UITestBase
         Assert.That(boxPanel, Is.Not.Null);
 
         boxPanel.EnterValue("BoxLength", "=1.5+1.5+1.5", true);
-        Assert.AreEqual(4.5, Pipe.GetValue<double>("$Selected.Shape.DimensionX"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(4.5));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -60,10 +60,10 @@ public class ValueEditBoxTests : UITestBase
         Assert.That(boxPanel, Is.Not.Null);
 
         boxPanel.EnterValue("BoxLength", "-1.5", true);
-        Assert.AreEqual(-1.5, Pipe.GetValue<double>("$Selected.Shape.DimensionX"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(-1.5));
 
         boxPanel.EnterValue("BoxLength", "-2.5-5", true);
-        Assert.AreEqual(-2.55, Pipe.GetValue<double>("$Selected.Shape.DimensionX"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(-2.55));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -80,6 +80,6 @@ public class ValueEditBoxTests : UITestBase
         Assert.That(boxPanel, Is.Not.Null);
 
         boxPanel.EnterValue("BoxLength", "=10-5-2", true);
-        Assert.AreEqual(3.0, Pipe.GetValue<double>("$Selected.Shape.DimensionX"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(3.0));
     }
 }

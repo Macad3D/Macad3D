@@ -20,7 +20,7 @@ public class PipeUITests : UITestBase
     {
         _CreatePipe();
 
-        Assert.AreEqual("Pipe", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Pipe"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -45,13 +45,13 @@ public class PipeUITests : UITestBase
         Assert.That(_Panel, Is.Not.Null);
 
         _Panel.Click("ProfileCustom");
-        Assert.AreEqual("SketchEditorTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
-        Assert.AreEqual("Profile", Pipe.GetValue<string>("$Sketch.Name"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("SketchEditorTool"));
+        Assert.That(Pipe.GetValue<string>("$Sketch.Name"), Is.EqualTo("Profile"));
         MainWindow.Ribbon.SelectTab(RibbonTabs.Sketch);
         MainWindow.Ribbon.ClickButton("CloseSketchEditor");
 
-        Assert.AreEqual("Custom", Pipe.GetValue("$Selected.Shape.Profile"));
-        Assert.AreEqual(2, Pipe.GetValue<int>("$Selected.Shape.Operands.Count"));
+        Assert.That(Pipe.GetValue("$Selected.Shape.Profile"), Is.EqualTo("Custom"));
+        Assert.That(Pipe.GetValue<int>("$Selected.Shape.Operands.Count"), Is.EqualTo(2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -62,7 +62,7 @@ public class PipeUITests : UITestBase
         _CreatePipe();
         Pipe.TypeKey(VirtualKeyShort.KEY_E);
 
-        Assert.AreEqual("SketchEditorTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("SketchEditorTool"));
         var sketchPanel = MainWindow.PropertyView.FindPanelByClass("SketchPointsPropertyPanel");
         Assert.That(sketchPanel, Is.Not.Null);
     }

@@ -39,7 +39,7 @@ public class RevolveToolTests
         var body = _CreateSketch();
         var tool = new CreateRevolveTool(body);
         ctx.WorkspaceController.StartTool(tool);
-        Assert.AreEqual(tool, ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.EqualTo(tool));
         ctx.ViewportController.ZoomFitAll();
 
         Assert.Multiple(() =>
@@ -51,7 +51,7 @@ public class RevolveToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateFromSketch03"));
             ctx.ClickAt(265, 241);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateFromSketch04"));
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
         });
     }
 
@@ -128,10 +128,10 @@ public class RevolveToolTests
 
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, $"LiveOffset{axis}03"));
-            Assert.Greater(revolve.Offset.Magnitude(), oldOffset);
-                            
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(revolve.Offset.Magnitude(), Is.GreaterThan(oldOffset));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -163,7 +163,7 @@ public class RevolveToolTests
             ctx.MoveTo(x2, y2);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, $"LiveOffsetRotated{axis}03"));
-            Assert.Greater(revolve.Offset.Magnitude(), oldOffset);
+            Assert.That(revolve.Offset.Magnitude(), Is.GreaterThan(oldOffset));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -195,7 +195,7 @@ public class RevolveToolTests
             ctx.MoveTo(x2, y2, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, $"LiveOffsetClamp{axis}Clamp02"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(0.0, Math.IEEERemainder(revolve.Offset.Subtracted(oldOffset).Magnitude().Abs(), 10.0), 0.00001);
+            Assert.That(Math.IEEERemainder(revolve.Offset.Subtracted(oldOffset).Magnitude().Abs(), 10.0), Is.EqualTo(0.0).Within(0.00001));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -218,7 +218,7 @@ public class RevolveToolTests
         ctx.WorkspaceController.Workspace.GridStep = 1.0;
 
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
         var oldOffset = revolve.Offset;
 
         ctx.MoveTo(x1, y1);
@@ -226,14 +226,14 @@ public class RevolveToolTests
         ctx.MoveTo(x2, y2);
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
-            
-        Assert.AreNotEqual(oldOffset, revolve.Offset);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+
+        Assert.That(revolve.Offset, Is.Not.EqualTo(oldOffset));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(oldOffset, revolve.Offset);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(revolve.Offset, Is.EqualTo(oldOffset));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------

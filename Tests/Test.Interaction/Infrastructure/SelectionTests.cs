@@ -244,7 +244,7 @@ public class SelectionTests
 
         ctx.ViewportController.MouseUp();
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "RubberbandSelection02"));
-        Assert.AreEqual(2, sel.SelectedEntities.Count);
+        Assert.That(sel.SelectedEntities.Count, Is.EqualTo(2));
 
         // Additional selection
         ctx.MoveTo(30, 120);
@@ -252,7 +252,7 @@ public class SelectionTests
         ctx.ViewportController.StartRubberbandSelection(ViewportController.RubberbandSelectionMode.Rectangle, false);
         ctx.MoveTo(290, 420);
         ctx.ViewportController.MouseUp(ModifierKeys.Shift);
-        Assert.AreEqual(3, sel.SelectedEntities.Count);
+        Assert.That(sel.SelectedEntities.Count, Is.EqualTo(3));
 
         // Reduce selection
         ctx.MoveTo(30, 120);
@@ -260,7 +260,7 @@ public class SelectionTests
         ctx.ViewportController.StartRubberbandSelection(ViewportController.RubberbandSelectionMode.Rectangle, false);
         ctx.MoveTo(290, 420);
         ctx.ViewportController.MouseUp(ModifierKeys.Control);
-        Assert.AreEqual(2, sel.SelectedEntities.Count);
+        Assert.That(sel.SelectedEntities.Count, Is.EqualTo(2));
             
         // Exclusive selection
         ctx.MoveTo(30, 120);
@@ -268,7 +268,7 @@ public class SelectionTests
         ctx.ViewportController.StartRubberbandSelection(ViewportController.RubberbandSelectionMode.Rectangle, false);
         ctx.MoveTo(290, 420);
         ctx.ViewportController.MouseUp();
-        Assert.AreEqual(1, sel.SelectedEntities.Count);
+        Assert.That(sel.SelectedEntities.Count, Is.EqualTo(1));
 
         // Empty selection
         ctx.MoveTo(10, 10);
@@ -276,7 +276,7 @@ public class SelectionTests
         ctx.ViewportController.StartRubberbandSelection(ViewportController.RubberbandSelectionMode.Rectangle, false);
         ctx.MoveTo(100, 100);
         ctx.ViewportController.MouseUp();
-        Assert.AreEqual(0, sel.SelectedEntities.Count);
+        Assert.That(sel.SelectedEntities.Count, Is.EqualTo(0));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -306,7 +306,7 @@ public class SelectionTests
 
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "RubberbandSelection32"));
-            Assert.AreEqual(2, sel.SelectedEntities.Count);
+            Assert.That(sel.SelectedEntities.Count, Is.EqualTo(2));
         });
     }
 
@@ -342,7 +342,7 @@ public class SelectionTests
 
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "RubberbandSelection12"));
-            Assert.AreEqual(2, sel.SelectedEntities.Count);
+            Assert.That(sel.SelectedEntities.Count, Is.EqualTo(2));
         });
     }
         
@@ -376,7 +376,7 @@ public class SelectionTests
 
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "RubberbandSelection22"));
-            Assert.AreEqual(2, sel.SelectedEntities.Count);
+            Assert.That(sel.SelectedEntities.Count, Is.EqualTo(2));
         });
     }
         
@@ -391,15 +391,15 @@ public class SelectionTests
 
         var sketch = TestSketchGenerator.CreateSketch(createBody: true);
         ctx.ViewportController.ZoomFitAll();
-            
+
         // Test if it works before sketch editing
-        Assert.AreEqual(0, sel.SelectedEntities.Count);
+        Assert.That(sel.SelectedEntities.Count, Is.EqualTo(0));
         ctx.MoveTo(10, 10);
         ctx.ViewportController.MouseDown();
         ctx.ViewportController.StartRubberbandSelection(ViewportController.RubberbandSelectionMode.Rectangle, false);
         ctx.MoveTo(490, 490);
         ctx.ViewportController.MouseUp();
-        Assert.AreEqual(1, sel.SelectedEntities.Count);
+        Assert.That(sel.SelectedEntities.Count, Is.EqualTo(1));
 
         // Enter and leave sketch editor
         var tool = new SketchEditorTool(sketch);
@@ -410,13 +410,13 @@ public class SelectionTests
 
         // Test if it works after sketch editing
         sel.SelectEntity(null);
-        Assert.AreEqual(0, sel.SelectedEntities.Count);
+        Assert.That(sel.SelectedEntities.Count, Is.EqualTo(0));
         ctx.MoveTo(10, 10);
         ctx.ViewportController.MouseDown();
         ctx.ViewportController.StartRubberbandSelection(ViewportController.RubberbandSelectionMode.Rectangle, false);
         ctx.MoveTo(490, 490);
         ctx.ViewportController.MouseUp();
-        Assert.AreEqual(1, sel.SelectedEntities.Count);
+        Assert.That(sel.SelectedEntities.Count, Is.EqualTo(1));
     }
         
 }

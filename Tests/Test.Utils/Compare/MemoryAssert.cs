@@ -29,9 +29,9 @@ public static class MemoryAssert
         GC.Collect();
         var memAfter = Process.GetCurrentProcess().PeakWorkingSet64;
 
-        TestContext.WriteLine($"MemBefore: {memBefore}");
-        TestContext.WriteLine($"MemAfter:  {memAfter}");
-        Assert.IsTrue( memAfter <= memBefore );
+        TestContext.Out.WriteLine($"MemBefore: {memBefore}");
+        TestContext.Out.WriteLine($"MemAfter:  {memAfter}");
+        Assert.That( memAfter <= memBefore, Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -68,9 +68,9 @@ public class ScaleToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSketchUniform02"));
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSketchUniform03"));
-                            
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
                     
             // Y
             ctx.MoveTo(309, 272);
@@ -80,9 +80,9 @@ public class ScaleToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSketchUniform12"));
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSketchUniform13"));
-                                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -144,7 +144,7 @@ public class ScaleToolTests
             ctx.MoveTo(305, 390);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSketchTransformedPlane02"));
-            Assert.Greater(scale.Factor.X, oldFactor.X);
+            Assert.That(scale.Factor.X, Is.GreaterThan(oldFactor.X));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -172,9 +172,9 @@ public class ScaleToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSolidUniform02"));
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSolidUniform03"));
-                                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Y
             ctx.MoveTo(409, 249);
@@ -184,9 +184,9 @@ public class ScaleToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSolidUniform12"));
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSolidUniform13"));
-                                              
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
               
             // Z
             ctx.MoveTo(250, 107);
@@ -196,9 +196,9 @@ public class ScaleToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSolidUniform22"));
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSolidUniform23"));
-                                        
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -265,7 +265,7 @@ public class ScaleToolTests
             ctx.MoveTo(374, 160);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSketchMinimum01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(0.001, scale.Factor.X);
+            Assert.That(scale.Factor.X, Is.EqualTo(0.001));
                     
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -291,7 +291,7 @@ public class ScaleToolTests
             ctx.MoveTo(213, 260, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleSketchClamp01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(1.55, scale.Factor.X);
+            Assert.That(scale.Factor.X, Is.EqualTo(1.55));
                     
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -309,7 +309,7 @@ public class ScaleToolTests
         ctx.WorkspaceController.StartEditor(scale);
 
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         ctx.ViewportController.ZoomFitAll();
         ctx.MoveTo(188, 272);
@@ -317,13 +317,13 @@ public class ScaleToolTests
         ctx.MoveTo(213, 260);
         ctx.ViewportController.MouseUp();
 
-        Assert.AreNotEqual(1.55, scale.Factor.X);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(scale.Factor.X, Is.Not.EqualTo(1.55));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(2.0, scale.Factor.X);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(scale.Factor.X, Is.EqualTo(2.0));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------

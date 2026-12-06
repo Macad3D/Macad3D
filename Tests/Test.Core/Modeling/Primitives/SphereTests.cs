@@ -20,9 +20,9 @@ public class SphereTests
             Radius = 10
         };
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
 
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Simple")));
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Simple")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -36,9 +36,9 @@ public class SphereTests
             MaxLatitude = 60
         };
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
 
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MaxLatitude")));
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MaxLatitude")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -52,9 +52,9 @@ public class SphereTests
             MinLatitude = 30
         };
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
 
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MinLatitude")));
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MinLatitude")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -69,9 +69,9 @@ public class SphereTests
             MaxLatitude = 60
         };
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
 
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MinMaxLatitude")));
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MinMaxLatitude")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -85,9 +85,9 @@ public class SphereTests
             SegmentAngle = 120
         };
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
 
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "SegmentAngle")));
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "SegmentAngle")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -103,9 +103,9 @@ public class SphereTests
             SegmentAngle = 120
         };
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
 
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "SegmentMinMaxLat")));
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "SegmentMinMaxLat")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -121,7 +121,7 @@ public class SphereTests
             MaxLatitude = 30
         };
 
-        Assert.IsFalse(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------

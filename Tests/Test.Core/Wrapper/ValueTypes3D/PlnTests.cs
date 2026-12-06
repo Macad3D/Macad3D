@@ -13,10 +13,10 @@ public class PlnTests
         Pln p1 = Pln.XOY;
         double a = 0, b = 0, c = 0, d = 0;
         p1.Coefficients(ref a, ref b, ref c, ref d);
-        Assert.AreEqual(0, a, 0.000001);
-        Assert.AreEqual(0, b, 0.000001);
-        Assert.AreEqual(1, c, 0.000001);
-        Assert.AreEqual(0, d, 0.000001);
+        Assert.That(a, Is.EqualTo(0).Within(0.000001));
+        Assert.That(b, Is.EqualTo(0).Within(0.000001));
+        Assert.That(c, Is.EqualTo(1).Within(0.000001));
+        Assert.That(d, Is.EqualTo(0).Within(0.000001));
     }
 
     //--------------------------------------------------------------------------------------------------

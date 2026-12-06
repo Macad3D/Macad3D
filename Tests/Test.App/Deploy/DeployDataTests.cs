@@ -45,7 +45,7 @@ public class DeployDataTests
         var ctx = Context.Current;
 
         // Load
-        Assert.IsTrue(ctx.DocumentController.OpenModel(Path.Combine(TestData.TestDataDirectory, @"..\Samples", filename)), $"OpenModel failed: {filename}");
+        Assert.That(ctx.DocumentController.OpenModel(Path.Combine(TestData.TestDataDirectory, @"..\Samples", filename)), Is.True, $"OpenModel failed: {filename}");
         Assert.That(ctx.Document.EntityCount > 0, $"Doc is empty: {filename}");
 
         // Reconstruct
@@ -57,7 +57,7 @@ public class DeployDataTests
         {
             if (!body.RootShape.IsValid)
             {
-                Assert.IsTrue(body.RootShape.Make(Shape.MakeFlags.None), $"Make failed: {filename} / {body.Name}::{body.RootShape.Name}");
+                Assert.That(body.RootShape.Make(Shape.MakeFlags.None), Is.True, $"Make failed: {filename} / {body.Name}::{body.RootShape.Name}");
             }
         }
 
@@ -76,12 +76,12 @@ public class DeployDataTests
         Assert.That(File.Exists(indexPath), $"Sample index not found: {indexPath}");
 
         var index = Serializer.Deserialize<List<SampleInfo>>(File.ReadAllText(indexPath), new SerializationContext(SerializationScope.Storage));
-        Assert.IsNotNull(index, "Sample index could not be deserialized.");
+        Assert.That(index, Is.Not.Null, "Sample index could not be deserialized.");
 
         // Every entry refers to an existing file and has a title and description
         foreach (var entry in index)
         {
-            Assert.IsNotNull(entry, "Sample index contains an empty entry.");
+            Assert.That(entry, Is.Not.Null, "Sample index contains an empty entry.");
             Assert.That(File.Exists(Path.Combine(samplesPath, entry.FileName ?? "")), $"Sample index refers to missing file: {entry.FileName}");
             Assert.That(!string.IsNullOrWhiteSpace(entry.Title), $"Sample has no title: {entry.FileName}");
             Assert.That(!string.IsNullOrWhiteSpace(entry.Description), $"Sample has no description: {entry.FileName}");
@@ -102,7 +102,7 @@ public class DeployDataTests
     public void DocScriptExamples(string file)
     {
         var script = ScriptInstance.LoadScriptFromFile(Path.Combine(TestData.TestDataDirectory, @"SourceData\ScriptSamples", file), InteractiveScriptContext.Default, true);
-        Assert.IsNotNull(script);
+        Assert.That(script, Is.Not.Null);
     }
 
     //--------------------------------------------------------------------------------------------------

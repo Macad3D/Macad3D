@@ -45,8 +45,8 @@ public class LinearArrayToolTests
 
         Assert.Multiple(() =>
         {
-            Assert.IsInstanceOf<LinearArray>(sketch.Body.Shape);
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(sketch.Body.Shape, Is.InstanceOf<LinearArray>());
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             ctx.ViewportController.ZoomFitAll();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateFromSketch01"));
         });
@@ -68,24 +68,24 @@ public class LinearArrayToolTests
         Assert.Multiple(() =>
         {
             var linearArray = imprint.Body.Shape as LinearArray;
-            Assert.IsNotNull(linearArray);
-            Assert.AreEqual(tool, ctx.WorkspaceController.CurrentTool);
+            Assert.That(linearArray, Is.Not.Null);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.EqualTo(tool));
             ctx.ViewportController.ZoomFitAll();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateFromSolid01"));
 
             ctx.MoveTo(209, 103);
-            Assert.AreEqual(LinearArray.PlaneType.ZX, linearArray.Plane);
+            Assert.That(linearArray.Plane, Is.EqualTo(LinearArray.PlaneType.ZX));
             ctx.ViewportController.ZoomFitAll();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateFromSolid02"));
 
             ctx.MoveTo(366, 147);
-            Assert.AreEqual(LinearArray.PlaneType.YZ, linearArray.Plane);
+            Assert.That(linearArray.Plane, Is.EqualTo(LinearArray.PlaneType.YZ));
             ctx.ViewportController.ZoomFitAll();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateFromSolid03"));
 
             ctx.ClickAt(180, 223);
-            Assert.AreEqual(LinearArray.PlaneType.XY, linearArray.Plane);
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(linearArray.Plane, Is.EqualTo(LinearArray.PlaneType.XY));
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             ctx.ViewportController.ZoomFitAll();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateFromSolid04"));
         });
@@ -197,10 +197,10 @@ public class LinearArrayToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, $"LiveDistance{plane}{direction}2"));
             
             ctx.ViewportController.MouseUp();
-            Assert.Less(oldDistance, direction == 0 ? array.Distance1 : array.Distance2);
+            Assert.That(oldDistance, Is.LessThan(direction == 0 ? array.Distance1 : array.Distance2));
 
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -227,7 +227,7 @@ public class LinearArrayToolTests
             ctx.MoveTo(427, 357, modifierKeys: ModifierKeys.Control);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDistanceClamp01"));
-            Assert.AreEqual(9.0, array.Distance2);
+            Assert.That(array.Distance2, Is.EqualTo(9.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -252,7 +252,7 @@ public class LinearArrayToolTests
             ctx.MoveTo(427, 357, modifierKeys: ModifierKeys.Shift);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDistanceUniform01"));
-            Assert.AreEqual(array.Distance1, array.Distance2);
+            Assert.That(array.Distance2, Is.EqualTo(array.Distance1));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -268,7 +268,7 @@ public class LinearArrayToolTests
         var array = _CreateSolidArray();
         ctx.WorkspaceController.StartEditor(array);
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         var oldDistance = array.Distance2;
         ctx.ViewportController.ZoomFitAll();
@@ -278,13 +278,13 @@ public class LinearArrayToolTests
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
 
-        Assert.Greater(array.Distance2, oldDistance);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(array.Distance2, Is.GreaterThan(oldDistance));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(oldDistance, array.Distance2);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(array.Distance2, Is.EqualTo(oldDistance));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -383,7 +383,7 @@ public class LinearArrayToolTests
             ctx.MoveTo(319, 430);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDistanceSketchTransformedPlane02"));
-            Assert.Greater(linearArray.Distance2, oldDistance);
+            Assert.That(linearArray.Distance2, Is.GreaterThan(oldDistance));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -411,7 +411,7 @@ public class LinearArrayToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(135, 365);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDistanceSnap01"));
-            Assert.AreEqual(1.0, array.Distance2);
+            Assert.That(array.Distance2, Is.EqualTo(1.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();

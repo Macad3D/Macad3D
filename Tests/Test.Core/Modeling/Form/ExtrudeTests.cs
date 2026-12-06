@@ -20,7 +20,7 @@ public class ExtrudeTests
     public void Simple()
     {
         var shape = TestGeomGenerator.CreateExtrude();
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
 
@@ -34,7 +34,7 @@ public class ExtrudeTests
     public void NoDepth()
     {
         var shape = TestGeomGenerator.CreateExtrude();
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 0;
 
@@ -48,7 +48,7 @@ public class ExtrudeTests
     public void Ring()
     {
         var shape = TestGeomGenerator.CreateExtrude(TestSketchGenerator.SketchType.Ring);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
 
@@ -62,7 +62,7 @@ public class ExtrudeTests
     public void MultiCircle()
     {
         var shape = TestGeomGenerator.CreateExtrude(TestSketchGenerator.SketchType.MultiCircle);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
 
@@ -76,7 +76,7 @@ public class ExtrudeTests
     public void TransformedSketch()
     {
         var shape = TestGeomGenerator.CreateExtrude();
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Body.Position = new Pnt(10, 0, 0);
@@ -139,7 +139,7 @@ public class ExtrudeTests
     public void Symmetric()
     {
         var shape = TestGeomGenerator.CreateExtrude();
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Symmetric = true;
@@ -155,7 +155,7 @@ public class ExtrudeTests
     public void TransformedSketchSymmetric()
     {
         var shape = TestGeomGenerator.CreateExtrude();
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Body.Position = new Pnt(10, 0, 0);
@@ -173,10 +173,10 @@ public class ExtrudeTests
     {
         var cyl = TestGeomGenerator.CreateCylinder();
         var extrude = Extrude.Create(cyl.Body, cyl.GetSubshapeReference(SubshapeType.Face, 0));
-        Assert.IsFalse(extrude.Make(Shape.MakeFlags.None));
+        Assert.That(extrude.Make(Shape.MakeFlags.None), Is.False);
 
         cyl.SegmentAngle = 160.0;
-        Assert.IsTrue(extrude.Make(Shape.MakeFlags.None));
+        Assert.That(extrude.Make(Shape.MakeFlags.None), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -207,9 +207,9 @@ public class ExtrudeTests
         sb.LineTo(12.0, 4.5);
         sb.ClosePath();
 
-        Assert.IsTrue(body.Shape.Make(Shape.MakeFlags.None));
+        Assert.That(body.Shape.Make(Shape.MakeFlags.None), Is.True);
         mirror.Invalidate();
-        Assert.IsTrue(body.Shape.Make(Shape.MakeFlags.None));
+        Assert.That(body.Shape.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel2D(mirror, Path.Combine(_BasePath, $"DoNotModifyEdges"));
     }
 
@@ -220,7 +220,7 @@ public class ExtrudeTests
     {
         var section = TestGeomGenerator.CreateCrossSection();
         var extrude = Extrude.Create(section.Body);
-        Assert.IsTrue(extrude.Make(Shape.MakeFlags.None));
+        Assert.That(extrude.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(extrude, Path.Combine(_BasePath, "TransformedPlane"));
     }
 
@@ -232,7 +232,7 @@ public class ExtrudeTests
         var body = TestData.GetBodyFromBRep(@"SourceData\BRep\WallWithWindows.brep");
         var crossSection = CrossSection.Create(body, new Pln(new Quaternion(0, 70.0.ToRad(), 0).ToAx3(new Pnt(-25, 0, 13.54))));
         var extrude = Extrude.Create(body);
-        Assert.IsTrue(extrude.Make(Shape.MakeFlags.None));
+        Assert.That(extrude.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(extrude, Path.Combine(_BasePath, "MultipleUnorderedPCurves"));
     }
 

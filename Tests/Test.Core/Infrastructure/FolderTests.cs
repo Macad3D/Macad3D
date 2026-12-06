@@ -24,10 +24,10 @@ public class FolderTests
     public void EmptyByDefault()
     {
         var fc = Context.Current.Document.Folders;
-        Assert.IsNotNull(fc);
+        Assert.That(fc, Is.Not.Null);
         Assert.That(fc.Count, Is.EqualTo(0));
-        Assert.IsNull(fc.Find(Guid.Empty));
-        Assert.IsNull(fc.Find(Guid.NewGuid()));
+        Assert.That(fc.Find(Guid.Empty), Is.Null);
+        Assert.That(fc.Find(Guid.NewGuid()), Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -37,7 +37,7 @@ public class FolderTests
     {
         var body = _CreateBodyInModel();
         Assert.That(body.FolderId, Is.EqualTo(Guid.Empty));
-        Assert.IsNull(body.Folder);
+        Assert.That(body.Folder, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -53,7 +53,7 @@ public class FolderTests
 
         Assert.That(fc.Find(parent.Guid), Is.EqualTo(parent));
         Assert.That(child.Parent, Is.EqualTo(parent));
-        Assert.IsNull(parent.Parent);
+        Assert.That(parent.Parent, Is.Null);
         Assert.That(fc.GetChildren(null), Is.EquivalentTo(new[] { parent }));
         Assert.That(fc.GetChildren(parent), Is.EquivalentTo(new[] { child }));
 
@@ -70,7 +70,7 @@ public class FolderTests
     {
         var body = _CreateBodyInModel();
         body.FolderId = Guid.NewGuid();
-        Assert.IsNull(body.Folder);
+        Assert.That(body.Folder, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -112,13 +112,13 @@ public class FolderTests
 
         fc.Remove(middle);
 
-        Assert.IsNull(fc.Find(middle.Guid));
+        Assert.That(fc.Find(middle.Guid), Is.Null);
         Assert.That(child.Parent, Is.EqualTo(parent));
         Assert.That(body.Folder, Is.EqualTo(parent));
 
         fc.Remove(parent);
-        Assert.IsNull(child.Parent);
-        Assert.IsNull(body.Folder);
+        Assert.That(child.Parent, Is.Null);
+        Assert.That(body.Folder, Is.Null);
         Assert.That(body.FolderId, Is.EqualTo(Guid.Empty));
     }
 
@@ -144,14 +144,14 @@ public class FolderTests
 
         var newParent = newModel.Folders.Find(parent.Guid);
         var newChild = newModel.Folders.Find(child.Guid);
-        Assert.IsNotNull(newParent);
-        Assert.IsNotNull(newChild);
+        Assert.That(newParent, Is.Not.Null);
+        Assert.That(newChild, Is.Not.Null);
         Assert.That(newParent.Name, Is.EqualTo("Parent"));
         Assert.That(newParent.IsExpanded, Is.False);
         Assert.That(newChild.IsExpanded, Is.True);
         Assert.That(newChild.Parent, Is.EqualTo(newParent));
         var newBody = newModel.FindInstance(body.Guid) as Body;
-        Assert.IsNotNull(newBody);
+        Assert.That(newBody, Is.Not.Null);
         Assert.That(newBody.Folder, Is.EqualTo(newChild));
     }
 
@@ -172,11 +172,11 @@ public class FolderTests
         Context.InitWithDefault();
         var newModel = Serializer.Deserialize<Model>(s, new SerializationContext());
         Context.Current.Document = newModel;
-        Assert.IsNotNull(newModel.Folders);
+        Assert.That(newModel.Folders, Is.Not.Null);
         Assert.That(newModel.Folders.Count, Is.EqualTo(0));
         var newBody = newModel.FindInstance(body.Guid) as Body;
-        Assert.IsNotNull(newBody);
-        Assert.IsNull(newBody.Folder);
+        Assert.That(newBody, Is.Not.Null);
+        Assert.That(newBody.Folder, Is.Null);
 
         // Folders can be added
         newModel.Folders.Add(new Folder());
@@ -200,7 +200,7 @@ public class FolderTests
 
         Context.Current.UndoHandler.DoUndo(1);
         Assert.That(folder.Name, Is.EqualTo("Old"));
-        Assert.IsNull(body.Folder);
+        Assert.That(body.Folder, Is.Null);
 
         Context.Current.UndoHandler.DoRedo(1);
         Assert.That(folder.Name, Is.EqualTo("New"));
@@ -239,24 +239,24 @@ public class FolderTests
 
         // Undo add
         Context.Current.UndoHandler.DoUndo(1);
-        Assert.IsNull(fc.Find(guid));
+        Assert.That(fc.Find(guid), Is.Null);
         Context.Current.UndoHandler.DoRedo(1);
-        Assert.IsNotNull(fc.Find(guid));
+        Assert.That(fc.Find(guid), Is.Not.Null);
         Assert.That(fc.Find(guid).Name, Is.EqualTo("Folder"));
         Assert.That(fc.Find(guid).Parent, Is.EqualTo(parent));
         // Redo recreated the body instance
         body = Context.Current.Document.FindInstance(body.Guid) as Body;
-        Assert.IsNotNull(body);
+        Assert.That(body, Is.Not.Null);
         Assert.That(body.Folder, Is.EqualTo(fc.Find(guid)));
 
         // Undo remove restores folder and membership
         fc.Remove(fc.Find(guid));
         Context.Current.UndoHandler.Commit();
-        Assert.IsNull(fc.Find(guid));
+        Assert.That(fc.Find(guid), Is.Null);
         Assert.That(body.Folder, Is.EqualTo(parent));
 
         Context.Current.UndoHandler.DoUndo(1);
-        Assert.IsNotNull(fc.Find(guid));
+        Assert.That(fc.Find(guid), Is.Not.Null);
         Assert.That(fc.Find(guid).Parent, Is.EqualTo(parent));
         Assert.That(body.Folder, Is.EqualTo(fc.Find(guid)));
     }

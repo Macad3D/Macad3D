@@ -112,7 +112,7 @@ public class ImprintToolTests
             ctx.WorkspaceController.StartTool(new CreateImprintTool(body.Shape as Imprint));
             ctx.SelectAt(300, 250);
             AssertHelper.IsSameViewport(@Path.Combine(_BasePath, "ReselectTargetFace3"));
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
         });
     }
 
@@ -133,10 +133,10 @@ public class ImprintToolTests
         var tool = new CreateImprintTool(body);
         Assert.That(ctx.WorkspaceController.StartTool(tool));
         ctx.SelectAt(90, 250);
-        Assert.IsInstanceOf<SketchEditorTool>(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.InstanceOf<SketchEditorTool>());
 
         // Body, BodyShape, Imprint, Sketch, SketchPoints, SketchSegments, SketchConstraints
-        Assert.AreEqual(7, propPanels.Count);
+        Assert.That(propPanels.Count, Is.EqualTo(7));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -210,10 +210,10 @@ public class ImprintToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthRaise03"));
-            Assert.Greater(imprint.Depth, oldDepth);
-                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(imprint.Depth, Is.GreaterThan(oldDepth));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -246,10 +246,10 @@ public class ImprintToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthLower03"));
-            Assert.Greater(imprint.Depth, oldDepth);
-                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(imprint.Depth, Is.GreaterThan(oldDepth));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -308,7 +308,7 @@ public class ImprintToolTests
             ctx.ViewportController.MouseUp();
 
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthRotate01"));
-            Assert.Greater(imprint.Depth, oldDepth);
+            Assert.That(imprint.Depth, Is.GreaterThan(oldDepth));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -336,7 +336,7 @@ public class ImprintToolTests
             ctx.MoveTo(250, 170);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthChangeMode01"));
-            Assert.AreEqual(Imprint.ImprintMode.Raise, imprint.Mode);
+            Assert.That(imprint.Mode, Is.EqualTo(Imprint.ImprintMode.Raise));
                 
             // Raise to Lower
             ctx.MoveTo(250, 170);
@@ -344,7 +344,7 @@ public class ImprintToolTests
             ctx.MoveTo(250, 208);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthChangeMode02"));
-            Assert.AreEqual(Imprint.ImprintMode.Lower, imprint.Mode);
+            Assert.That(imprint.Mode, Is.EqualTo(Imprint.ImprintMode.Lower));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -374,7 +374,7 @@ public class ImprintToolTests
             ctx.MoveTo(300, 166, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthClamp02"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(2.0, imprint.Depth);
+            Assert.That(imprint.Depth, Is.EqualTo(2.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -391,7 +391,7 @@ public class ImprintToolTests
         var imprint = TestGeomGenerator.CreateImprint();
         ctx.WorkspaceController.StartEditor(imprint);
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         var oldDepth = imprint.Depth;
         ctx.ViewportController.ZoomFitAll();
@@ -401,13 +401,13 @@ public class ImprintToolTests
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
 
-        Assert.Greater(imprint.Depth, oldDepth);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(imprint.Depth, Is.GreaterThan(oldDepth));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(imprint.Depth, oldDepth);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(oldDepth, Is.EqualTo(imprint.Depth));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -479,10 +479,10 @@ public class ImprintToolTests
 
         var propPanel = panelMgr.FindFirst<ImprintPropertyPanel>();
         propPanel.ReselectFaceCommand.Execute(null);
-        Assert.IsAssignableFrom<CreateImprintTool>(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.AssignableFrom<CreateImprintTool>());
 
         ctx.WorkspaceController.StopEditor();
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------

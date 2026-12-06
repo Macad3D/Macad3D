@@ -18,9 +18,9 @@ public class ExceptionsTests
         {
             var info = ExceptionHelper.GetNativeExceptionInfo(Marshal.GetExceptionPointers());
 
-            Assert.IsNotNull(info);
-            Assert.AreEqual(ExceptionInfo.ExceptionSource.OCCT, info.Source);
-            Assert.AreEqual("This is a OCCT exception of type Standard_Failure.", info.Message);
+            Assert.That(info, Is.Not.Null);
+            Assert.That(info.Source, Is.EqualTo(ExceptionInfo.ExceptionSource.OCCT));
+            Assert.That(info.Message, Is.EqualTo("This is a OCCT exception of type Standard_Failure."));
         }
     }
 
@@ -37,9 +37,9 @@ public class ExceptionsTests
         {
             var info = ExceptionHelper.GetNativeExceptionInfo(Marshal.GetExceptionPointers());
 
-            Assert.IsNotNull(info);
-            Assert.AreEqual(ExceptionInfo.ExceptionSource.STL, info.Source);
-            Assert.AreEqual("This is a STL exception of type std::exception.", info.Message);
+            Assert.That(info, Is.Not.Null);
+            Assert.That(info.Source, Is.EqualTo(ExceptionInfo.ExceptionSource.STL));
+            Assert.That(info.Message, Is.EqualTo("This is a STL exception of type std::exception."));
         }
     }
 
@@ -56,7 +56,7 @@ public class ExceptionsTests
         {
             var info = ExceptionHelper.GetNativeExceptionInfo(Marshal.GetExceptionPointers());
 
-            Assert.IsNull(info);
+            Assert.That(info, Is.Null);
         }
     }
 

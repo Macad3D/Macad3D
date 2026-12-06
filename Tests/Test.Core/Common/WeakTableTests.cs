@@ -14,12 +14,12 @@ public class WeakTableTests
         var obj1 = new BaseObject();
 
         table.SetValue(obj1, "obj1");
-        Assert.IsTrue(table.HasValue(obj1));
-        Assert.AreEqual("obj1", table.GetValue(obj1));
+        Assert.That(table.HasValue(obj1), Is.True);
+        Assert.That(table.GetValue(obj1), Is.EqualTo("obj1"));
 
         string s;
-        Assert.IsTrue(table.TryGetValue(obj1, out s));
-        Assert.AreEqual("obj1", s);
+        Assert.That(table.TryGetValue(obj1, out s), Is.True);
+        Assert.That(s, Is.EqualTo("obj1"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -31,8 +31,8 @@ public class WeakTableTests
         var obj1 = new BaseObject();
 
         table[obj1] = "obj1";
-        Assert.IsTrue(table.HasValue(obj1));
-        Assert.AreEqual("obj1", table[obj1]);
+        Assert.That(table.HasValue(obj1), Is.True);
+        Assert.That(table[obj1], Is.EqualTo("obj1"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -43,9 +43,9 @@ public class WeakTableTests
         var table = new WeakTable<BaseObject, string>();
         var obj1 = new BaseObject();
 
-        Assert.IsFalse(table.HasValue(obj1));
-        Assert.IsNull(table.GetValue(obj1));
-        Assert.IsFalse(table.TryGetValue(obj1, out _));
+        Assert.That(table.HasValue(obj1), Is.False);
+        Assert.That(table.GetValue(obj1), Is.Null);
+        Assert.That(table.TryGetValue(obj1, out _), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -55,14 +55,14 @@ public class WeakTableTests
     {
         var table = new WeakTable<BaseObject, string>();
 
-        Assert.IsFalse(table.HasValue(null));
-        Assert.IsNull(table.GetValue(null));
-        Assert.IsFalse(table.TryGetValue(null, out _));
+        Assert.That(table.HasValue(null), Is.False);
+        Assert.That(table.GetValue(null), Is.Null);
+        Assert.That(table.TryGetValue(null, out _), Is.False);
 
         table.SetValue(null, "obj0");
         string s;
-        Assert.IsTrue(table.TryGetValue(null, out s));
-        Assert.AreEqual("obj0", s);
+        Assert.That(table.TryGetValue(null, out s), Is.True);
+        Assert.That(s, Is.EqualTo("obj0"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -78,8 +78,8 @@ public class WeakTableTests
             var obj1 = new BaseObject();
 
             table[obj1] = "obj1";
-            Assert.IsTrue(table.HasValue(obj1));
-            Assert.AreEqual("obj1", table[obj1]);
+            Assert.That(table.HasValue(obj1), Is.True);
+            Assert.That(table[obj1], Is.EqualTo("obj1"));
 
             weakref = new WeakReference(obj1);
             obj1 = null;
@@ -88,8 +88,8 @@ public class WeakTableTests
         _WorkWithObj1();
 
         GC.Collect();
-        Assert.IsFalse(table.HasValue(weakref.Target as BaseObject));
-        Assert.IsNull(table.GetValue(weakref.Target as BaseObject));
+        Assert.That(table.HasValue(weakref.Target as BaseObject), Is.False);
+        Assert.That(table.GetValue(weakref.Target as BaseObject), Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------

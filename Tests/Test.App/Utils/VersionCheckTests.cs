@@ -13,7 +13,7 @@ public class VersionCheckTests
     [Test]
     public void NoLastCheckInfo()
     {
-        Assert.IsTrue(new VersionCheck().BeginCheckForUpdate(true, null));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(true, null), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -29,7 +29,7 @@ public class VersionCheckTests
 
         Context.Current.SaveLocalSettings("LastVersionCheck", info);
 
-        Assert.IsFalse(new VersionCheck().BeginCheckForUpdate(false, null));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(false, null), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -45,10 +45,10 @@ public class VersionCheckTests
 
         Context.Current.SaveLocalSettings("LastVersionCheck", info);
 
-        Assert.IsTrue(new VersionCheck().BeginCheckForUpdate(false, null));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(false, null), Is.True);
 
         // The second time, it should not check again
-        Assert.IsFalse(new VersionCheck().BeginCheckForUpdate(false, null));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(false, null), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -64,7 +64,7 @@ public class VersionCheckTests
 
         Context.Current.SaveLocalSettings("LastVersionCheck", info);
 
-        Assert.IsTrue(new VersionCheck().BeginCheckForUpdate(true, null));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(true, null), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -80,13 +80,13 @@ public class VersionCheckTests
 
         Context.Current.SaveLocalSettings("LastVersionCheck", info);
 
-        Assert.IsTrue(new VersionCheck().BeginCheckForUpdate(true, null));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(true, null), Is.True);
 
         info = Context.Current.LoadLocalSettings<VersionCheckInfo>("LastVersionCheck");
-        Assert.AreEqual(LocalVersion, info.LocalVersion);
+        Assert.That(info.LocalVersion, Is.EqualTo(LocalVersion));
 
         // The second time, it should not check again
-        Assert.IsFalse(new VersionCheck().BeginCheckForUpdate(false, null));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(false, null), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -99,14 +99,14 @@ public class VersionCheckTests
         Context.Current.SaveLocalSettings("LastVersionCheck", info);
         var request = new VersionCheckTestRequest("100.1.0.0");
 
-        Assert.IsTrue(new VersionCheck().BeginCheckForUpdate(true, request));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(true, request), Is.True);
 
         info = Context.Current.LoadLocalSettings<VersionCheckInfo>("LastVersionCheck");
-        Assert.IsTrue(info.UpdateAvailable);
-        Assert.AreEqual("100.1.0.0", info.UpdateVersion);
+        Assert.That(info.UpdateAvailable, Is.True);
+        Assert.That(info.UpdateVersion, Is.EqualTo("100.1.0.0"));
 
         // The second time, it should not check again
-        Assert.IsFalse(new VersionCheck().BeginCheckForUpdate(false, request));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(false, request), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -119,14 +119,14 @@ public class VersionCheckTests
         Context.Current.SaveLocalSettings("LastVersionCheck", info);
         var request = new VersionCheckTestRequest("0.0.1.0");
 
-        Assert.IsTrue(new VersionCheck().BeginCheckForUpdate(true, request));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(true, request), Is.True);
 
         info = Context.Current.LoadLocalSettings<VersionCheckInfo>("LastVersionCheck");
-        Assert.IsFalse(info.UpdateAvailable);
-        Assert.AreEqual("0.0.1.0", info.UpdateVersion);
+        Assert.That(info.UpdateAvailable, Is.False);
+        Assert.That(info.UpdateVersion, Is.EqualTo("0.0.1.0"));
 
         // The second time, it should not check again
-        Assert.IsFalse(new VersionCheck().BeginCheckForUpdate(false, request));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(false, request), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -145,13 +145,13 @@ public class VersionCheckTests
 
         var request = new VersionCheckTestRequest("100.1.0.0");
 
-        Assert.IsTrue(new VersionCheck().BeginCheckForUpdate(true, request));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(true, request), Is.True);
 
         info = Context.Current.LoadLocalSettings<VersionCheckInfo>("LastVersionCheck");
-        Assert.IsFalse(info.UpdateAvailable);
+        Assert.That(info.UpdateAvailable, Is.False);
 
         // The second time, it should not check again
-        Assert.IsFalse(new VersionCheck().BeginCheckForUpdate(false, request));
+        Assert.That(new VersionCheck().BeginCheckForUpdate(false, request), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------

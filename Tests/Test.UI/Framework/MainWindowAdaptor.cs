@@ -101,7 +101,7 @@ public class MainWindowAdaptor : WindowAdaptor
     public void ClickCloseButton(bool jump = true)
     {
         var button = Window.FindAllChildren(cf => cf.ByControlType(ControlType.Button)).LastOrDefault()?.AsButton();
-        Assert.IsNotNull(button, $"Closebutton not found in main window.");
+        Assert.That(button, Is.Not.Null, $"Closebutton not found in main window.");
         button.Click(!jump);
         Wait.UntilInputIsProcessed();
     }

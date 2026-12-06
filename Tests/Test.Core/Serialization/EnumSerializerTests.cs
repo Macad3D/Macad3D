@@ -21,21 +21,21 @@ public class ClassEnumTests
         var cs = new EnumSerializer(typeof(SimpleEnum));
         w.BeginList();
         w.BeginListValue();
-        Assert.True(cs.Write(w, SimpleEnum.Third, null));
+        Assert.That(cs.Write(w, SimpleEnum.Third, null), Is.True);
         w.BeginListValue();
-        Assert.True(cs.Write(w, SimpleEnum.Fifth, null));
+        Assert.That(cs.Write(w, SimpleEnum.Fifth, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[Third,Fifth]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[Third,Fifth]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(SimpleEnum.Third, (SimpleEnum)cs.Read(r, null, null));
+        Assert.That((SimpleEnum)cs.Read(r, null, null), Is.EqualTo(SimpleEnum.Third));
         r.BeginListValue();
-        Assert.AreEqual(SimpleEnum.Fifth, (SimpleEnum)cs.Read(r, null, null));
+        Assert.That((SimpleEnum)cs.Read(r, null, null), Is.EqualTo(SimpleEnum.Fifth));
         r.EndList();
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -47,25 +47,25 @@ public class ClassEnumTests
         var cs = new EnumSerializer(typeof(FlagsEnum));
         w.BeginList();
         w.BeginListValue();
-        Assert.True(cs.Write(w, FlagsEnum.One | FlagsEnum.Seven, null));
+        Assert.That(cs.Write(w, FlagsEnum.One | FlagsEnum.Seven, null), Is.True);
         w.BeginListValue();
-        Assert.True(cs.Write(w, FlagsEnum.Four, null));
+        Assert.That(cs.Write(w, FlagsEnum.Four, null), Is.True);
         w.BeginListValue();
-        Assert.True(cs.Write(w, (FlagsEnum)0, null));
+        Assert.That(cs.Write(w, (FlagsEnum)0, null), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
-        Assert.AreEqual("[One|Seven,Four,0]", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("[One|Seven,Four,0]"));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(FlagsEnum.One | FlagsEnum.Seven, (FlagsEnum)cs.Read(r, null, null));
+        Assert.That((FlagsEnum)cs.Read(r, null, null), Is.EqualTo(FlagsEnum.One | FlagsEnum.Seven));
         r.BeginListValue();
-        Assert.AreEqual(FlagsEnum.Four, (FlagsEnum)cs.Read(r, null, null));
+        Assert.That((FlagsEnum)cs.Read(r, null, null), Is.EqualTo(FlagsEnum.Four));
         r.BeginListValue();
-        Assert.AreEqual((FlagsEnum)0, (FlagsEnum)cs.Read(r, null, null));
+        Assert.That((FlagsEnum)cs.Read(r, null, null), Is.EqualTo((FlagsEnum)0));
         r.EndList();
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
     }
 
 }

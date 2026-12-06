@@ -168,7 +168,7 @@ public static class SubshapeReferenceStabilityCheck
             {
                 var pos = getPosition(subshape);
                 var dir = getDirection(subshape);
-                TestContext.WriteLine($"[baseline] reference does not resolve to its own {typeName}: {reference}"
+                TestContext.Out.WriteLine($"[baseline] reference does not resolve to its own {typeName}: {reference}"
                                       + $" - taken from {typeName} {(dir.HasValue ? _Describe(new Ax1(pos, dir.Value)) : _Describe(pos))}"
                                       + (resolved is { Count: > 0 }
                                           ? $", resolves to {(getDirection(resolved[0] as TShape).HasValue ? _Describe(new Ax1(getPosition(resolved[0] as TShape), getDirection(resolved[0] as TShape).Value)) : _Describe(getPosition(resolved[0] as TShape)))}"
@@ -207,7 +207,7 @@ public static class SubshapeReferenceStabilityCheck
             var found = shape.FindSubshape(reference, null);
             if (found == null || found.Count == 0)
             {
-                TestContext.WriteLine($"Reference no longer resolves after the change: {reference}");
+                TestContext.Out.WriteLine($"Reference no longer resolves after the change: {reference}");
                 unresolved++;
                 result = false;
                 continue;
@@ -216,7 +216,7 @@ public static class SubshapeReferenceStabilityCheck
             int actual = subshapesAfter.FindIndex(s => s.IsSame(found[0]));
             if (actual < 0)
             {
-                TestContext.WriteLine($"Reference resolved to a shape that is not a {typeName} of the result: {reference}");
+                TestContext.Out.WriteLine($"Reference resolved to a shape that is not a {typeName} of the result: {reference}");
                 result = false;
                 continue;
             }
@@ -228,9 +228,9 @@ public static class SubshapeReferenceStabilityCheck
                 var posActual = positionsAfter[actual];
                 var dirActual = directionsAfter[actual];
 
-                TestContext.WriteLine($"Reference slid onto a different {typeName}: {reference}");
-                TestContext.WriteLine($"    expected {typeName} {(dirExpected.HasValue ? _Describe(new Ax1(posExpected, dirExpected.Value)) : _Describe(posExpected))}");
-                TestContext.WriteLine($"    resolved {typeName} {(dirActual.HasValue ? _Describe(new Ax1(posActual, dirActual.Value)) : _Describe(posActual))}");
+                TestContext.Out.WriteLine($"Reference slid onto a different {typeName}: {reference}");
+                TestContext.Out.WriteLine($"    expected {typeName} {(dirExpected.HasValue ? _Describe(new Ax1(posExpected, dirExpected.Value)) : _Describe(posExpected))}");
+                TestContext.Out.WriteLine($"    resolved {typeName} {(dirActual.HasValue ? _Describe(new Ax1(posActual, dirActual.Value)) : _Describe(posActual))}");
                 slid++;
                 result = false;
                 continue;
@@ -239,7 +239,7 @@ public static class SubshapeReferenceStabilityCheck
             // Two references must never end up on the same subshape.
             if (resolvedTo.TryGetValue(actual, out var other))
             {
-                TestContext.WriteLine($"Two references resolve to the same {typeName}: {reference} and {other}");
+                TestContext.Out.WriteLine($"Two references resolve to the same {typeName}: {reference} and {other}");
                 result = false;
             }
             else
@@ -316,7 +316,7 @@ public static class SubshapeReferenceStabilityCheck
         Assume.That(refs.All(r => r.Type == SubshapeType.Edge));
         var chamfer = Chamfer.Create(target, refs);
         chamfer.Guid = TestData.CreateGuid(20);
-        Assert.IsTrue(chamfer.Make(Shape.MakeFlags.None));
+        Assert.That(chamfer.Make(Shape.MakeFlags.None), Is.True);
 
         var before = __TargetedEdgeSignatures(chamfer);
         Assert.That(before, Is.Not.Empty, "Chamfer targeted no edges before reload");

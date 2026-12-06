@@ -68,7 +68,7 @@ public class RibbonAdaptor : FormAdaptor
                        ?? _ButtonBarControl.FindFirstDescendant(cf => cf.ByAutomationId(id).And(cf.ByControlType(ControlType.SplitButton)))
                        ?? _ButtonBarControl.FindFirstDescendant(cf => cf.ByAutomationId(id).And(cf.ByControlType(ControlType.Custom)));
 
-        Assert.IsNotNull(listItem, $"Item {id} not found in current ribbon group.");
+        Assert.That(listItem, Is.Not.Null, $"Item {id} not found in current ribbon group.");
 
         var btn = listItem.FindFirstDescendant(cf => cf.ByAutomationId("PART_Button"));
 
@@ -105,11 +105,11 @@ public class RibbonAdaptor : FormAdaptor
         Assert.That(_ButtonBarControl != null, "Select ribbon group prior to use any button.");
         var listItem = _ButtonBarControl.FindFirstDescendant(cf => cf.ByAutomationId(id).And(cf.ByControlType(ControlType.SplitButton)))
                        ?? _ButtonBarControl.FindFirstDescendant(cf => cf.ByAutomationId(id).And(cf.ByControlType(ControlType.ListItem)));
-        Assert.IsNotNull(listItem, $"Item {id} not found in current ribbon group.");
+        Assert.That(listItem, Is.Not.Null, $"Item {id} not found in current ribbon group.");
 
         if (!listItem.Patterns.ExpandCollapse.IsSupported)
         {
-            Assert.IsNotNull(listItem, $"Button {id} does not support the toggle pattern.");
+            Assert.That(listItem, Is.Not.Null, $"Button {id} does not support the toggle pattern.");
         }
 
         listItem.Patterns.ExpandCollapse.Pattern.Expand();
@@ -142,7 +142,7 @@ public class RibbonAdaptor : FormAdaptor
         {
             _MainWindow.CaptureToFile(@$"{TestContext.CurrentContext.TestDirectory}\TestResults\{TestContext.CurrentContext.Test.Name}.png");
         }
-        Assert.IsNotNull(menuItem1, $"Parent MenuItem AppMenu{id1} not found.");
+        Assert.That(menuItem1, Is.Not.Null, $"Parent MenuItem AppMenu{id1} not found.");
 
         if(id2 == null)
             menuItem1.Click(!jump);
@@ -154,7 +154,7 @@ public class RibbonAdaptor : FormAdaptor
         if (!id2.IsNullOrEmpty())
         {
             var menuItem2 = popup.FindFirstDescendant(cf => cf.ByAutomationId($"AppMenu{id2}"))?.AsMenuItem();
-            Assert.IsNotNull(menuItem2, $"Child MenuItem AppMenu{id2} not found.");
+            Assert.That(menuItem2, Is.Not.Null, $"Child MenuItem AppMenu{id2} not found.");
             menuItem2.Click(!jump);
             Wait.UntilInputIsProcessed();
             Wait.UntilResponsive(_FormControl);

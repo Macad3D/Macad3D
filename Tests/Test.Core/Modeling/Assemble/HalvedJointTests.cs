@@ -34,10 +34,10 @@ public class HalvedJointTests
         var body2 = TestGeomGenerator.CreateBody(Box.Create( 2, 10, 2), new Pnt(-1, -5, 0));
 
         var (first, second) = HalvedJoint.Create(body1, body2);
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, "CrossSameHeight01"));
 
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, "CrossSameHeight02"));
     }
     
@@ -55,9 +55,9 @@ public class HalvedJointTests
         var (first, second) = order2 ? HalvedJoint.Create(body1, body2) 
                                      : HalvedJoint.Create(body2, body1);
 
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, $"CrossDiffHeight{filePrefix}1"));
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, $"CrossDiffHeight{filePrefix}2"));
     }    
         
@@ -75,10 +75,10 @@ public class HalvedJointTests
         var (first, second) = order2 ? HalvedJoint.Create(body1, body2) 
                                      : HalvedJoint.Create(body2, body1);
 
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, $"CrossDiffPosition{filePrefix}1"));
 
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, $"CrossDiffPosition{filePrefix}2"));
     }
 
@@ -91,10 +91,10 @@ public class HalvedJointTests
         var body2 = TestGeomGenerator.CreateBody(Box.Create( 2, 10, 6), new Pnt(-1, -5, -1));
 
         var (first, second) = HalvedJoint.Create(body1, body2);
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         var messages = Context.Current.MessageHandler.GetEntityMessages(first);
-        Assert.IsNotNull(messages);
-        Assert.IsTrue(messages[0].Text.Contains("Both shapes need to have a side to be opened by the common."));
+        Assert.That(messages, Is.Not.Null);
+        Assert.That(messages[0].Text.Contains("Both shapes need to have a side to be opened by the common."), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -112,10 +112,10 @@ public class HalvedJointTests
         var body2 = TestGeomGenerator.CreateBody(Box.Create(22, 2, 2), new Pnt(-11, 0, 0));
 
         var (first, second) = HalvedJoint.Create(body1, body2);
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, "CrossTwoTimes01"));
 
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, "CrossTwoTimes02"));
     }
 
@@ -128,10 +128,10 @@ public class HalvedJointTests
         var body2 = TestGeomGenerator.CreateBody(Box.Create(2, 10, 2), new Pnt(-1, -1, 0));
 
         var (first, second) = HalvedJoint.Create(body1, body2);
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, "CornerSameHeight01"));
 
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, "CornerSameHeight02"));
     }
     
@@ -149,10 +149,10 @@ public class HalvedJointTests
         var (first, second) = order2 ? HalvedJoint.Create(body1, body2) 
                                      : HalvedJoint.Create(body2, body1);
 
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, $"CornerDiffHeight{filePrefix}1"));
 
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, $"CornerDiffHeight{filePrefix}2"));
     }
     
@@ -170,10 +170,10 @@ public class HalvedJointTests
         var (first, second) = order2 ? HalvedJoint.Create(body1, body2) 
                                      : HalvedJoint.Create(body2, body1);
 
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, $"CornerDiffPosition{filePrefix}1"));
 
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, $"CornerDiffPosition{filePrefix}2"));
     }
             
@@ -186,10 +186,10 @@ public class HalvedJointTests
         var body2 = TestGeomGenerator.CreateBody(Box.Create(2, 10, 2), new Pnt(-1, -1, 0));
 
         var (first, second) = HalvedJoint.Create(body1, body2);
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, "TeeSameHeight01"));
 
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, "TeeSameHeight02"));
     }
                 
@@ -207,10 +207,10 @@ public class HalvedJointTests
         var (first, second) = order2 ? HalvedJoint.Create(body1, body2) 
                                      : HalvedJoint.Create(body2, body1);
 
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, $"TeeDiffHeight{filePrefix}1"));
 
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, $"TeeDiffHeight{filePrefix}2"));
     }
                     
@@ -228,10 +228,10 @@ public class HalvedJointTests
         var (first, second) = order2 ? HalvedJoint.Create(body1, body2) 
                                      : HalvedJoint.Create(body2, body1);
 
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, $"TeeDiffPosition{filePrefix}1"));
 
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, $"TeeDiffPosition{filePrefix}2"));
     }
 
@@ -244,10 +244,10 @@ public class HalvedJointTests
         var body2 = TestGeomGenerator.CreateBody(Box.Create(10, 2, 2), new Pnt( 8, 0, 0));
 
         var (first, second) = HalvedJoint.Create(body1, body2);
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, "ParallelSameHeight01"));
 
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, "ParallelSameHeight02"));
     }
     
@@ -262,7 +262,7 @@ public class HalvedJointTests
         var body2 = TestGeomGenerator.CreateBody(Box.Create( 2, 10, 2), new Pnt(-1, -5, 0));
 
         var (first, second) = HalvedJoint.Create(body1, body2);
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, "MultifaceSameHeight01"));
     }
     
@@ -276,10 +276,10 @@ public class HalvedJointTests
 
         var (first, second) = HalvedJoint.Create(body1, body2);
         first.Ratio = 0.2;
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, "Ratio01"));
 
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, "Ratio02"));
     }
     
@@ -292,10 +292,10 @@ public class HalvedJointTests
         var body2 = TestGeomGenerator.CreateBody(Box.Create( 2, 10, 2), new Pnt(-1, -5, 0));
 
         var (first, second) = HalvedJoint.Create(body1, body2);
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, "CrossRollAngle01"));
 
-        Assert.IsTrue(second.Make(Shape.MakeFlags.None));
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(second, Path.Combine(_BasePath, "CrossRollAngle02"));
     }
     
@@ -310,7 +310,7 @@ public class HalvedJointTests
         var (first, second) = HalvedJoint.Create(body1, body2);
         first.ReferenceFaces = new [] { faceIndex };
 
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(first, Path.Combine(_BasePath, $"OrientationRef{faceIndex}1"));
     }
         
@@ -325,10 +325,10 @@ public class HalvedJointTests
         var (first, second) = HalvedJoint.Create(body1, body2);
         first.ReferenceFaces = new [] { 5 };
 
-        Assert.IsTrue(first.Make(Shape.MakeFlags.None));
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
         var messages = Context.Current.MessageHandler.GetEntityMessages(first);
-        Assert.IsNotNull(messages);
-        Assert.IsTrue(messages[0].Text.Contains("The orientation reference is not valid anymore."));
+        Assert.That(messages, Is.Not.Null);
+        Assert.That(messages[0].Text.Contains("The orientation reference is not valid anymore."), Is.True);
     }
     //--------------------------------------------------------------------------------------------------
     
@@ -347,13 +347,13 @@ public class HalvedJointTests
         Assert.That(third != null);
         third.Body.Position = new Pnt(-5, -5, 0);
 
-        Assert.AreEqual(body1, (third.Operands[1] as BodyShapeOperand)?.Body);
-        Assert.AreEqual(third.Body, ((body1.Shape as ModifierBase)?.Operands[1] as BodyShapeOperand)?.Body);
+        Assert.That((third.Operands[1] as BodyShapeOperand)?.Body, Is.EqualTo(body1));
+        Assert.That(((body1.Shape as ModifierBase)?.Operands[1] as BodyShapeOperand)?.Body, Is.EqualTo(third.Body));
 
-        Assert.IsTrue(body1.Shape.Make(Shape.MakeFlags.None));
+        Assert.That(body1.Shape.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(body1.Shape, Path.Combine(_BasePath, "Clone01"));
 
-        Assert.IsTrue(third.Make(Shape.MakeFlags.None));
+        Assert.That(third.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(third, Path.Combine(_BasePath, "Clone03"));
     }
 

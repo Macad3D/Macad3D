@@ -28,19 +28,19 @@ public class SliceContourUITests : UITestBase
         // Click button to start tool
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
         MainWindow.Ribbon.ClickButton("CreateSliceContour");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateSliceContour"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSliceContour"), Is.True);
 
-        Assert.AreEqual("\"SliceContourEditTool\"", Pipe.GetValue("$Context.WorkspaceController.CurrentTool.Id"));
+        Assert.That(Pipe.GetValue("$Context.WorkspaceController.CurrentTool.Id"), Is.EqualTo("\"SliceContourEditTool\""));
         var propPanel = MainWindow.PropertyView.FindPanelByClass("SliceContourPropertyPanel");
-        Assert.IsNotNull(propPanel);
+        Assert.That(propPanel, Is.Not.Null);
 
         // Click button to stop tool
         MainWindow.Ribbon.ClickButton("CreateSliceContour");
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateSliceContour"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSliceContour"), Is.False);
 
-        Assert.AreEqual("?null", Pipe.GetValue("$Context.WorkspaceController.CurrentTool"));
+        Assert.That(Pipe.GetValue("$Context.WorkspaceController.CurrentTool"), Is.EqualTo("?null"));
         propPanel = MainWindow.PropertyView.FindPanelByClass("SliceContourPropertyPanel");
-        Assert.IsNull(propPanel);
+        Assert.That(propPanel, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -56,11 +56,11 @@ public class SliceContourUITests : UITestBase
         // Click button to start tool
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
         MainWindow.Ribbon.ClickButton("CreateSliceContour");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateSliceContour"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSliceContour"), Is.True);
 
-        Assert.AreEqual("\"SliceContourEditTool\"", Pipe.GetValue("$Context.WorkspaceController.CurrentTool.Id"));
+        Assert.That(Pipe.GetValue("$Context.WorkspaceController.CurrentTool.Id"), Is.EqualTo("\"SliceContourEditTool\""));
         var propPanel = MainWindow.PropertyView.FindPanelByClass("SliceContourPropertyPanel");
-        Assert.IsNotNull(propPanel);
+        Assert.That(propPanel, Is.Not.Null);
 
         propPanel.Click("ExportVectorFile");
             
@@ -71,7 +71,7 @@ public class SliceContourUITests : UITestBase
 
         var settingsDlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
         settingsDlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
         FileDialogAdaptor.CheckFileExists(path);
     }
 
@@ -88,39 +88,39 @@ public class SliceContourUITests : UITestBase
         // Click button to start tool
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
         MainWindow.Ribbon.ClickButton("CreateSliceContour");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateSliceContour"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSliceContour"), Is.True);
 
-        Assert.AreEqual("\"SliceContourEditTool\"", Pipe.GetValue("$Context.WorkspaceController.CurrentTool.Id"));
+        Assert.That(Pipe.GetValue("$Context.WorkspaceController.CurrentTool.Id"), Is.EqualTo("\"SliceContourEditTool\""));
         var propPanel = MainWindow.PropertyView.FindPanelByClass("SliceContourPropertyPanel");
-        Assert.IsNotNull(propPanel);
-        Assert.AreEqual(4, MainWindow.PropertyView.GetPanelCount());
+        Assert.That(propPanel, Is.Not.Null);
+        Assert.That(MainWindow.PropertyView.GetPanelCount(), Is.EqualTo(4));
 
         // Complete reselection
         propPanel.Click("ReselectBaseFace");
-        Assert.IsTrue(propPanel.IsChecked("ReselectBaseFace"));
+        Assert.That(propPanel.IsChecked("ReselectBaseFace"), Is.True);
         viewport.ClickRelative(0.5, 0.5);
-        Assert.IsFalse(propPanel.IsChecked("ReselectBaseFace"));
-        Assert.AreEqual(4, MainWindow.PropertyView.GetPanelCount());
+        Assert.That(propPanel.IsChecked("ReselectBaseFace"), Is.False);
+        Assert.That(MainWindow.PropertyView.GetPanelCount(), Is.EqualTo(4));
 
         // Cancel by button
         propPanel.Click("ReselectBaseFace");
-        Assert.IsTrue(propPanel.IsChecked("ReselectBaseFace"));
+        Assert.That(propPanel.IsChecked("ReselectBaseFace"), Is.True);
         propPanel.Click("ReselectBaseFace");
-        Assert.IsFalse(propPanel.IsChecked("ReselectBaseFace"));
-        Assert.AreEqual(4, MainWindow.PropertyView.GetPanelCount());
+        Assert.That(propPanel.IsChecked("ReselectBaseFace"), Is.False);
+        Assert.That(MainWindow.PropertyView.GetPanelCount(), Is.EqualTo(4));
 
         // Cancel by Escape, tool should still be active
         propPanel.Click("ReselectBaseFace");
-        Assert.IsTrue(propPanel.IsChecked("ReselectBaseFace"));
+        Assert.That(propPanel.IsChecked("ReselectBaseFace"), Is.True);
         viewport.ClickRelative(0.1, 0.1);
         Pipe.TypeKey(VirtualKeyShort.ESCAPE);
-        Assert.AreEqual("\"SliceContourEditTool\"", Pipe.GetValue("$Context.WorkspaceController.CurrentTool.Id"));
-        Assert.IsFalse(propPanel.IsChecked("ReselectBaseFace"));
-        Assert.AreEqual(4, MainWindow.PropertyView.GetPanelCount());
+        Assert.That(Pipe.GetValue("$Context.WorkspaceController.CurrentTool.Id"), Is.EqualTo("\"SliceContourEditTool\""));
+        Assert.That(propPanel.IsChecked("ReselectBaseFace"), Is.False);
+        Assert.That(MainWindow.PropertyView.GetPanelCount(), Is.EqualTo(4));
 
         // Second Escape cancels tool
         Pipe.TypeKey(VirtualKeyShort.ESCAPE);
-        Assert.AreEqual("?null", Pipe.GetValue("$Context.WorkspaceController.CurrentTool"));
+        Assert.That(Pipe.GetValue("$Context.WorkspaceController.CurrentTool"), Is.EqualTo("?null"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -136,36 +136,36 @@ public class SliceContourUITests : UITestBase
         // Click button to start tool
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
         MainWindow.Ribbon.ClickButton("CreateSliceContour");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateSliceContour"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSliceContour"), Is.True);
 
-        Assert.AreEqual("\"SliceContourEditTool\"", Pipe.GetValue("$Context.WorkspaceController.CurrentTool.Id"));
+        Assert.That(Pipe.GetValue("$Context.WorkspaceController.CurrentTool.Id"), Is.EqualTo("\"SliceContourEditTool\""));
         var propPanel = MainWindow.PropertyView.FindPanelByClass("SliceContourPropertyPanel");
-        Assert.IsNotNull(propPanel);
-        Assert.IsFalse(propPanel.IsCollapsed());
+        Assert.That(propPanel, Is.Not.Null);
+        Assert.That(propPanel.IsCollapsed(), Is.False);
 
         var boxPropPanel = MainWindow.PropertyView.FindPanelByClass("BoxPropertyPanel");
-        Assert.IsNull(boxPropPanel);
+        Assert.That(boxPropPanel, Is.Null);
 
         var bodyShapePropPanel = MainWindow.PropertyView.FindPanelByClass("BodyShapePropertyPanel");
-        Assert.IsNull(bodyShapePropPanel);
+        Assert.That(bodyShapePropPanel, Is.Null);
 
         var bodyPropPanel = MainWindow.PropertyView.FindPanelByClass("BodyPropertyPanel");
-        Assert.IsNotNull(bodyPropPanel);
-        Assert.IsFalse(bodyPropPanel.IsCollapsed());
+        Assert.That(bodyPropPanel, Is.Not.Null);
+        Assert.That(bodyPropPanel.IsCollapsed(), Is.False);
 
         // Cancel tool
         Pipe.TypeKey(VirtualKeyShort.ESCAPE);
-        Assert.AreEqual("?null", Pipe.GetValue("$Context.WorkspaceController.CurrentTool"));
+        Assert.That(Pipe.GetValue("$Context.WorkspaceController.CurrentTool"), Is.EqualTo("?null"));
             
         boxPropPanel = MainWindow.PropertyView.FindPanelByClass("BoxPropertyPanel");
-        Assert.IsNotNull(boxPropPanel);
-        Assert.IsFalse(boxPropPanel.IsCollapsed());
+        Assert.That(boxPropPanel, Is.Not.Null);
+        Assert.That(boxPropPanel.IsCollapsed(), Is.False);
 
         bodyShapePropPanel = MainWindow.PropertyView.FindPanelByClass("BodyShapePropertyPanel");
-        Assert.IsNotNull(bodyShapePropPanel);
-        Assert.IsFalse(bodyShapePropPanel.IsCollapsed());
+        Assert.That(bodyShapePropPanel, Is.Not.Null);
+        Assert.That(bodyShapePropPanel.IsCollapsed(), Is.False);
 
-        Assert.IsFalse(bodyPropPanel.IsCollapsed());
+        Assert.That(bodyPropPanel.IsCollapsed(), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -180,17 +180,17 @@ public class SliceContourUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
         MainWindow.Ribbon.ClickButton("CreateSliceContour");
         var propPanel = MainWindow.PropertyView.FindPanelByClass("SliceContourPropertyPanel");
-        Assert.IsNotNull(propPanel);
+        Assert.That(propPanel, Is.Not.Null);
 
         // Select Custom
         propPanel.Click("CustomInterval");
-        Assert.IsNotNull(Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval"));
-        Assert.IsTrue(propPanel.Exists("CustomIntervalValue0"));
+        Assert.That(Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval"), Is.Not.Null);
+        Assert.That(propPanel.Exists("CustomIntervalValue0"), Is.True);
 
         // Select Auto
         propPanel.Click("AutoInterval");
-        Assert.IsNull(Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval"));
-        Assert.IsFalse(propPanel.Exists("CustomIntervalValue0"));
+        Assert.That(Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval"), Is.Null);
+        Assert.That(propPanel.Exists("CustomIntervalValue0"), Is.False);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -205,23 +205,23 @@ public class SliceContourUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
         MainWindow.Ribbon.ClickButton("CreateSliceContour");
         var propPanel = MainWindow.PropertyView.FindPanelByClass("SliceContourPropertyPanel");
-        Assert.IsNotNull(propPanel);
+        Assert.That(propPanel, Is.Not.Null);
 
         // Select Custom
         propPanel.Click("CustomInterval");
-        Assert.AreEqual(1, Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval").Length);
-        Assert.IsTrue(propPanel.Exists("CustomIntervalValue0"));
-        Assert.IsFalse(propPanel.Exists("CustomIntervalValue1"));
+        Assert.That(Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval").Length, Is.EqualTo(1));
+        Assert.That(propPanel.Exists("CustomIntervalValue0"), Is.True);
+        Assert.That(propPanel.Exists("CustomIntervalValue1"), Is.False);
 
         // Inc 
         propPanel.EnterValue("LayerCount", 2);
-        Assert.AreEqual(2, Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval").Length);
-        Assert.IsTrue(propPanel.Exists("CustomIntervalValue1"));
+        Assert.That(Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval").Length, Is.EqualTo(2));
+        Assert.That(propPanel.Exists("CustomIntervalValue1"), Is.True);
 
         // Dec
         propPanel.EnterValue("LayerCount", 1);
-        Assert.AreEqual(1, Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval").Length);
-        Assert.IsFalse(propPanel.Exists("CustomIntervalValue1"));
+        Assert.That(Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval").Length, Is.EqualTo(1));
+        Assert.That(propPanel.Exists("CustomIntervalValue1"), Is.False);
     }
                 
     //--------------------------------------------------------------------------------------------------
@@ -236,30 +236,30 @@ public class SliceContourUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
         MainWindow.Ribbon.ClickButton("CreateSliceContour");
         var propPanel = MainWindow.PropertyView.FindPanelByClass("SliceContourPropertyPanel");
-        Assert.IsNotNull(propPanel);
+        Assert.That(propPanel, Is.Not.Null);
 
         // Select Custom
         propPanel.EnterValue("LayerCount", 2);
         propPanel.Click("CustomInterval");
-        Assert.AreEqual(2, Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval").Length);
+        Assert.That(Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval").Length, Is.EqualTo(2));
 
         // Set Values
         propPanel.EnterValue("CustomIntervalValue0", 2);
-        Assert.AreEqual(2, Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval")[0]);
-        Assert.AreEqual(2, propPanel.GetValue<double>("CustomIntervalOffset0"));
+        Assert.That(Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval")[0], Is.EqualTo(2));
+        Assert.That(propPanel.GetValue<double>("CustomIntervalOffset0"), Is.EqualTo(2));
 
         propPanel.EnterValue("CustomIntervalValue1", 3);
-        Assert.AreEqual(3, Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval")[1]);
-        Assert.AreEqual(5, propPanel.GetValue<double>("CustomIntervalOffset1"));
+        Assert.That(Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval")[1], Is.EqualTo(3));
+        Assert.That(propPanel.GetValue<double>("CustomIntervalOffset1"), Is.EqualTo(5));
 
         // Set Offset
         propPanel.EnterValue("CustomIntervalOffset0", 3);
-        Assert.AreEqual(3, Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval")[0]);
-        Assert.AreEqual(3, propPanel.GetValue<double>("CustomIntervalValue0"));
+        Assert.That(Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval")[0], Is.EqualTo(3));
+        Assert.That(propPanel.GetValue<double>("CustomIntervalValue0"), Is.EqualTo(3));
 
         propPanel.EnterValue("CustomIntervalOffset1", 5);
-        Assert.AreEqual(2, Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval")[1]);
-        Assert.AreEqual(2, propPanel.GetValue<double>("CustomIntervalValue1"));
+        Assert.That(Pipe.GetValue<double[]>("$Selected.Components.[0].CustomLayerInterval")[1], Is.EqualTo(2));
+        Assert.That(propPanel.GetValue<double>("CustomIntervalValue1"), Is.EqualTo(2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -274,18 +274,18 @@ public class SliceContourUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
         MainWindow.Ribbon.ClickButton("CreateSliceContour");
         var propPanel = MainWindow.PropertyView.FindPanelByClass("SliceContourPropertyPanel");
-        Assert.IsNotNull(propPanel);
+        Assert.That(propPanel, Is.Not.Null);
 
-        Assert.IsTrue(Pipe.GetValue<bool>("$Tool.ShowReconstruction"));
-        Assert.IsTrue(propPanel.IsChecked("ShowReconstruction"));
-
-        propPanel.Click("ShowReconstruction");
-        Assert.IsFalse(Pipe.GetValue<bool>("$Tool.ShowReconstruction"));
-        Assert.IsFalse(propPanel.IsChecked("ShowReconstruction"));
+        Assert.That(Pipe.GetValue<bool>("$Tool.ShowReconstruction"), Is.True);
+        Assert.That(propPanel.IsChecked("ShowReconstruction"), Is.True);
 
         propPanel.Click("ShowReconstruction");
-        Assert.IsTrue(Pipe.GetValue<bool>("$Tool.ShowReconstruction"));
-        Assert.IsTrue(propPanel.IsChecked("ShowReconstruction"));
+        Assert.That(Pipe.GetValue<bool>("$Tool.ShowReconstruction"), Is.False);
+        Assert.That(propPanel.IsChecked("ShowReconstruction"), Is.False);
+
+        propPanel.Click("ShowReconstruction");
+        Assert.That(Pipe.GetValue<bool>("$Tool.ShowReconstruction"), Is.True);
+        Assert.That(propPanel.IsChecked("ShowReconstruction"), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -302,7 +302,7 @@ public class SliceContourUITests : UITestBase
         MainWindow.Ribbon.ClickButton("CreateSliceContour");
 
         var propPanel = MainWindow.PropertyView.FindPanelByClass("SliceContourPropertyPanel");
-        Assert.IsNotNull(propPanel);
+        Assert.That(propPanel, Is.Not.Null);
         propPanel.Click("ShapeGuidSelectButton");
         var buttonMenu = MainWindow.FindContextMenu();
         Assert.That(buttonMenu, Is.Not.Null);

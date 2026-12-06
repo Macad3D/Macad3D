@@ -115,8 +115,8 @@ public class SketchToolsTests
         var body = TestGeomGenerator.CreateBody(sketch);
         ctx.ViewportController.ZoomFitAll();
 
-        Assert.IsFalse(ctx.UndoHandler.CanUndo);
-        Assert.IsFalse(ctx.UndoHandler.CanRedo);
+        Assert.That(ctx.UndoHandler.CanUndo, Is.False);
+        Assert.That(ctx.UndoHandler.CanRedo, Is.False);
 
         var tool = new SketchEditorTool(sketch);
         ctx.WorkspaceController.StartTool(tool);
@@ -132,21 +132,21 @@ public class SketchToolsTests
 
             // Split
             ctx.ClickAt(150, 88);
-            Assert.AreEqual(5, tool.Sketch.Segments.Count);
-            Assert.IsTrue(ctx.UndoHandler.CanUndo);
-            Assert.IsFalse(ctx.UndoHandler.CanRedo);
+            Assert.That(tool.Sketch.Segments.Count, Is.EqualTo(5));
+            Assert.That(ctx.UndoHandler.CanUndo, Is.True);
+            Assert.That(ctx.UndoHandler.CanRedo, Is.False);
 
             // Undo
             ctx.UndoHandler.DoUndo(1);
-            Assert.AreEqual(4, tool.Sketch.Segments.Count);
-            Assert.IsFalse(ctx.UndoHandler.CanUndo);
-            Assert.IsTrue(ctx.UndoHandler.CanRedo);
+            Assert.That(tool.Sketch.Segments.Count, Is.EqualTo(4));
+            Assert.That(ctx.UndoHandler.CanUndo, Is.False);
+            Assert.That(ctx.UndoHandler.CanRedo, Is.True);
 
             // Redo
             ctx.UndoHandler.DoRedo(1);
-            Assert.AreEqual(5, tool.Sketch.Segments.Count);
-            Assert.IsTrue(ctx.UndoHandler.CanUndo);
-            Assert.IsFalse(ctx.UndoHandler.CanRedo);
+            Assert.That(tool.Sketch.Segments.Count, Is.EqualTo(5));
+            Assert.That(ctx.UndoHandler.CanUndo, Is.True);
+            Assert.That(ctx.UndoHandler.CanRedo, Is.False);
 
             // Cleanup
             tool.StopTool();
@@ -208,8 +208,8 @@ public class SketchToolsTests
         var body = TestGeomGenerator.CreateBody(sketch);
         ctx.ViewportController.ZoomFitAll();
 
-        Assert.IsFalse(ctx.UndoHandler.CanUndo);
-        Assert.IsFalse(ctx.UndoHandler.CanRedo);
+        Assert.That(ctx.UndoHandler.CanUndo, Is.False);
+        Assert.That(ctx.UndoHandler.CanRedo, Is.False);
 
         var tool = new SketchEditorTool(sketch);
         ctx.WorkspaceController.StartTool(tool);
@@ -223,21 +223,21 @@ public class SketchToolsTests
             var splitTool = new SplitElementSketchTool();
             tool.StartTool(splitTool);
             ctx.ClickAt(88, 88);
-            Assert.AreEqual(5, tool.Sketch.Points.Count);
-            Assert.IsTrue(ctx.UndoHandler.CanUndo);
-            Assert.IsFalse(ctx.UndoHandler.CanRedo);
+            Assert.That(tool.Sketch.Points.Count, Is.EqualTo(5));
+            Assert.That(ctx.UndoHandler.CanUndo, Is.True);
+            Assert.That(ctx.UndoHandler.CanRedo, Is.False);
 
             // Undo
             ctx.UndoHandler.DoUndo(1);
-            Assert.AreEqual(4, tool.Sketch.Points.Count);
-            Assert.IsFalse(ctx.UndoHandler.CanUndo);
-            Assert.IsTrue(ctx.UndoHandler.CanRedo);
+            Assert.That(tool.Sketch.Points.Count, Is.EqualTo(4));
+            Assert.That(ctx.UndoHandler.CanUndo, Is.False);
+            Assert.That(ctx.UndoHandler.CanRedo, Is.True);
 
             // Redo
             ctx.UndoHandler.DoRedo(1);
-            Assert.AreEqual(5, tool.Sketch.Points.Count);
-            Assert.IsTrue(ctx.UndoHandler.CanUndo);
-            Assert.IsFalse(ctx.UndoHandler.CanRedo);
+            Assert.That(tool.Sketch.Points.Count, Is.EqualTo(5));
+            Assert.That(ctx.UndoHandler.CanUndo, Is.True);
+            Assert.That(ctx.UndoHandler.CanRedo, Is.False);
 
             // Cleanup
             tool.StopTool();
@@ -415,15 +415,15 @@ public class SketchToolsTests
             ctx.ClickAt(250, 300);
             ctx.ClickAt(400, 250);
             sketchEditTool.StopTool();
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(2, sketchEditTool.Sketch.Segments.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(2));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "DeletePointLineLine01"), 0.1);
 
             // Delete Point
             ctx.ClickAt(250, 300);
             sketchEditTool.Delete();
-            Assert.AreEqual(2, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(2));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "DeletePointLineLine02"), 0.1);
 
             //Cleanup
@@ -452,15 +452,15 @@ public class SketchToolsTests
             ctx.ClickAt(250, 250); 
             ctx.ClickAt(250, 50);
             ctx.ClickAt(400, 250);
-            Assert.AreEqual(5, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(2, sketchEditTool.Sketch.Segments.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(5));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(2));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "DeletePointArcArc01"), 0.1);
 
             // Delete Point
             ctx.ClickAt(250, 50);
             sketchEditTool.Delete();
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "DeletePointArcArc02"), 0.1);
 
             //Cleanup
@@ -490,15 +490,15 @@ public class SketchToolsTests
             ctx.ClickAt(450, 250);
             ctx.ClickAt(320, 300);
             ctx.ClickAt(400, 220);
-            Assert.AreEqual(6, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(2, sketchEditTool.Sketch.Segments.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(6));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(2));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "DeletePointBezierBezier01"), 0.1);
 
             // Delete Point
             ctx.ClickAt(250, 250);
             sketchEditTool.Delete();
-            Assert.AreEqual(4, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(4));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "DeletePointBezierBezier02"), 0.1);
 
             //Cleanup
@@ -517,37 +517,37 @@ public class SketchToolsTests
         var sketchEditTool = ctx.WorkspaceController.CurrentTool as SketchEditorTool;
         Assert.That(sketchEditTool, Is.Not.Null);
 
-        Assert.IsFalse(SketchCommands.ConvertSegment.CanExecute(SketchCommands.Segments.Line));
+        Assert.That(SketchCommands.ConvertSegment.CanExecute(SketchCommands.Segments.Line), Is.False);
 
         sketchEditTool.StartSegmentCreation<SketchSegmentBezier3Creator>();
         ctx.ClickAt(250, 250); 
         ctx.ClickAt(450, 250);
         ctx.ClickAt(320, 300);
         ctx.ClickAt(400, 220);
-        Assert.AreEqual(4, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-        Assert.IsTrue(SketchCommands.ConvertSegment.CanExecute(SketchCommands.Segments.Line));
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(4));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(SketchCommands.ConvertSegment.CanExecute(SketchCommands.Segments.Line), Is.True);
 
         SketchCommands.ConvertSegment.Execute(SketchCommands.Segments.Line);
-        Assert.AreEqual(2, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentLine>(sketchEditTool.Sketch.Segments[1]);
-        Assert.IsTrue(ctx.UndoHandler.CanUndo);
-        Assert.IsFalse(SketchCommands.ConvertSegment.CanExecute(SketchCommands.Segments.Line));
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.Sketch.Segments[1], Is.InstanceOf<SketchSegmentLine>());
+        Assert.That(ctx.UndoHandler.CanUndo, Is.True);
+        Assert.That(SketchCommands.ConvertSegment.CanExecute(SketchCommands.Segments.Line), Is.False);
 
         // Undo
         ctx.UndoHandler.DoUndo(1);
-        Assert.AreEqual(4, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentBezier>(sketchEditTool.Sketch.Segments[0]);
-        Assert.IsTrue(ctx.UndoHandler.CanRedo);
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(4));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.Sketch.Segments[0], Is.InstanceOf<SketchSegmentBezier>());
+        Assert.That(ctx.UndoHandler.CanRedo, Is.True);
 
         // Redo
         ctx.UndoHandler.DoRedo(1);
-        Assert.AreEqual(2, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentLine>(sketchEditTool.Sketch.Segments[1]);
-        Assert.IsFalse(ctx.UndoHandler.CanRedo);
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.Sketch.Segments[1], Is.InstanceOf<SketchSegmentLine>());
+        Assert.That(ctx.UndoHandler.CanRedo, Is.False);
 
         //Cleanup
         sketchEditTool.Stop();
@@ -672,7 +672,7 @@ public class SketchToolsTests
         ctx.ViewportController.ZoomFitAll();
 
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
         Dictionary<int, Pnt2d> savedPoints = new(sketch.Points);
 
         var tool = new SketchEditorTool(sketch);
@@ -684,11 +684,11 @@ public class SketchToolsTests
         ctx.ViewportController.MouseDown();
         ctx.MoveTo(316, 404);
         ctx.ViewportController.MouseUp();
-        CollectionAssert.AreNotEqual(savedPoints, sketch.Points);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(sketch.Points, Is.Not.EqualTo(savedPoints).AsCollection);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
         ctx.UndoHandler.DoUndo(1);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
-        CollectionAssert.AreEqual(savedPoints, sketch.Points);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
+        Assert.That(sketch.Points, Is.EqualTo(savedPoints).AsCollection);
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ScaleElementsUndo01"), 0.1);
         tool.StopTool();
     }
@@ -797,7 +797,7 @@ public class SketchToolsTests
             ctx.ClickAt(319, 95);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "OffsetSegmentsClosed04"), 0.1);
 
-            Assert.IsNull(tool.CurrentTool);
+            Assert.That(tool.CurrentTool, Is.Null);
         });
     }
 
@@ -830,7 +830,7 @@ public class SketchToolsTests
             ctx.ClickAt(319, 95);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "OffsetSegmentsOpen03"), 0.1);
 
-            Assert.IsNull(tool.CurrentTool);
+            Assert.That(tool.CurrentTool, Is.Null);
         });
     }
     
@@ -861,7 +861,7 @@ public class SketchToolsTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "OffsetSegmentsMultiple02"), 0.1);
             ctx.ClickAt(130, 180);
 
-            Assert.IsNull(tool.CurrentTool);
+            Assert.That(tool.CurrentTool, Is.Null);
         });
     }
 
@@ -898,7 +898,7 @@ public class SketchToolsTests
             tool.Cancel(false);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "OffsetSegmentsCancel01"), 0.1);
 
-            Assert.IsNull(tool.CurrentTool);
+            Assert.That(tool.CurrentTool, Is.Null);
         });
     }
     
@@ -913,7 +913,7 @@ public class SketchToolsTests
         var body = TestGeomGenerator.CreateBody(sketch);
         ctx.ViewportController.ZoomFitAll();
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         var tool = new SketchEditorTool(sketch);
         ctx.WorkspaceController.StartTool(tool);
@@ -924,13 +924,13 @@ public class SketchToolsTests
             tool.StartTool(new OffsetSegmentSketchTool());
             ctx.ClickAt(332, 70);
             ctx.ClickAt(359, 30);
-            Assert.IsNull(tool.CurrentTool);
-            Assert.AreEqual(6, sketch.Segments.Count);
-            Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+            Assert.That(tool.CurrentTool, Is.Null);
+            Assert.That(sketch.Segments.Count, Is.EqualTo(6));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
             ctx.UndoHandler.DoUndo(1);
-            Assert.AreEqual(3, sketch.Segments.Count);
-            Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+            Assert.That(sketch.Segments.Count, Is.EqualTo(3));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
         });
     }
 
@@ -957,7 +957,7 @@ public class SketchToolsTests
             ctx.ClickAt(319, 95, ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "OffsetSegmentsRound01"), 0.1);
 
-            Assert.IsNull(tool.CurrentTool);
+            Assert.That(tool.CurrentTool, Is.Null);
         });
     }
 
@@ -984,7 +984,7 @@ public class SketchToolsTests
             ctx.ClickAt(130, 108);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "OffsetSegments_Circle01"), 0.1);
 
-            Assert.IsNull(tool.CurrentTool);
+            Assert.That(tool.CurrentTool, Is.Null);
         });
     }
 
@@ -1017,7 +1017,7 @@ public class SketchToolsTests
             ctx.ClickAt(410 + 10 * direction, 175);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, $"OffsetSegments_WithHoles_{TestContext.CurrentContext.Test.Name}"), 0.1);
 
-            Assert.IsNull(tool.CurrentTool);
+            Assert.That(tool.CurrentTool, Is.Null);
         });
     }
 
@@ -1222,7 +1222,7 @@ public class SketchToolsTests
             tool.Cancel(false);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "MirrorElementsCancel01"), 0.1);
 
-            Assert.IsNull(tool.CurrentTool);
+            Assert.That(tool.CurrentTool, Is.Null);
         });
     }
     
@@ -1239,7 +1239,7 @@ public class SketchToolsTests
         ctx.ViewportController.ZoomFitAll();
 
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
         Dictionary<int, Pnt2d> savedPoints = new(sketch.Points);
 
         var tool = new SketchEditorTool(sketch);
@@ -1251,11 +1251,11 @@ public class SketchToolsTests
         ctx.MoveTo(345, 104);
         ctx.ClickAt(345, 104);
 
-        CollectionAssert.AreNotEqual(savedPoints, sketch.Points);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(sketch.Points, Is.Not.EqualTo(savedPoints).AsCollection);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
         ctx.UndoHandler.DoUndo(1);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
-        CollectionAssert.AreEqual(savedPoints, sketch.Points);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
+        Assert.That(sketch.Points, Is.EqualTo(savedPoints).AsCollection);
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "MirrorElementsUndo01"), 0.1);
         tool.StopTool();
     }

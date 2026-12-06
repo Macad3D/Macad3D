@@ -41,8 +41,8 @@ public class WelcomeDialogTests
         Wait.UntilResponsive(WelcomeDialog.Window);
         Wait.UntilResponsive(MainWindow.Window);
 
-        Assert.IsFalse(WelcomeDialog.IsWindowEnabled());
-        Assert.AreEqual(0, MainWindow.Document.GetItems().Count());
+        Assert.That(WelcomeDialog.IsWindowEnabled(), Is.False);
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -52,9 +52,9 @@ public class WelcomeDialogTests
     {
         WelcomeDialog.Click("OpenExistingButton");
         var fileDlg = new FileDialogAdaptor(WelcomeDialog);
-        Assert.AreEqual("Open Model...", fileDlg.Title);
+        Assert.That(fileDlg.Title, Is.EqualTo("Open Model..."));
         fileDlg.ClickButton(FileDialogAdaptor.Button.Cancel);
-        Assert.IsTrue(WelcomeDialog.IsWindowEnabled());
+        Assert.That(WelcomeDialog.IsWindowEnabled(), Is.True);
 
         WelcomeDialog.Click("OpenExistingButton");
         string path = Path.GetFullPath(Path.Combine(TestContext.CurrentContext.TestDirectory, @"..\..\Data\UITests\SourceData\Cylinder.model"));
@@ -63,8 +63,8 @@ public class WelcomeDialogTests
         Wait.UntilResponsive(WelcomeDialog.Window);
         Wait.UntilResponsive(MainWindow.Window);
 
-        Assert.IsFalse(WelcomeDialog.IsWindowEnabled());
-        Assert.Greater(MainWindow.Document.GetItems().Count(), 0);
+        Assert.That(WelcomeDialog.IsWindowEnabled(), Is.False);
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.GreaterThan(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -73,18 +73,18 @@ public class WelcomeDialogTests
     public void OpenSampleModel()
     {
         WelcomeDialog.Click("OpenSampleButton");
-        Assert.IsTrue(WelcomeDialog.IsVisible("SampleList"));
+        Assert.That(WelcomeDialog.IsVisible("SampleList"), Is.True);
 
         string samplesPath = Path.GetFullPath(Path.Combine(TestContext.CurrentContext.TestDirectory, @"..\..\Data\Samples"));
         int sampleCount = Directory.GetFiles(samplesPath, "*.model").Length;
         var items = WelcomeDialog.GetListBoxItems("SampleList").ToArray();
-        Assert.AreEqual(sampleCount, items.Length);
+        Assert.That(items.Length, Is.EqualTo(sampleCount));
         Assert.That(items, Contains.Item("Woodpecker Case (Milling)"));
 
         // Single click only selects
         WelcomeDialog.ClickListBoxItem("SampleList", "Woodpecker Case (Milling)", doubleClick: false);
-        Assert.IsTrue(WelcomeDialog.IsWindowEnabled());
-        Assert.IsTrue(WelcomeDialog.IsVisible("SampleList"));
+        Assert.That(WelcomeDialog.IsWindowEnabled(), Is.True);
+        Assert.That(WelcomeDialog.IsVisible("SampleList"), Is.True);
 
         // Double click opens
         WelcomeDialog.ClickListBoxItem("SampleList", "Woodpecker Case (Milling)", doubleClick: true);
@@ -92,8 +92,8 @@ public class WelcomeDialogTests
         Wait.UntilResponsive(WelcomeDialog.Window);
         Wait.UntilResponsive(MainWindow.Window);
 
-        Assert.IsFalse(WelcomeDialog.IsWindowEnabled());
-        Assert.Greater(MainWindow.Document.GetItems().Count(), 0);
+        Assert.That(WelcomeDialog.IsWindowEnabled(), Is.False);
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.GreaterThan(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -101,16 +101,16 @@ public class WelcomeDialogTests
     [Test]
     public void SampleGalleryBack()
     {
-        Assert.IsTrue(WelcomeDialog.IsVisible("RecentList"));
+        Assert.That(WelcomeDialog.IsVisible("RecentList"), Is.True);
 
         WelcomeDialog.Click("OpenSampleButton");
-        Assert.IsTrue(WelcomeDialog.IsVisible("SampleList"));
-        Assert.IsFalse(WelcomeDialog.IsVisible("RecentList"));
+        Assert.That(WelcomeDialog.IsVisible("SampleList"), Is.True);
+        Assert.That(WelcomeDialog.IsVisible("RecentList"), Is.False);
 
         WelcomeDialog.Click("SamplesBackButton");
-        Assert.IsTrue(WelcomeDialog.IsVisible("RecentList"));
-        Assert.IsFalse(WelcomeDialog.IsVisible("SampleList"));
-        Assert.IsTrue(WelcomeDialog.IsWindowEnabled());
+        Assert.That(WelcomeDialog.IsVisible("RecentList"), Is.True);
+        Assert.That(WelcomeDialog.IsVisible("SampleList"), Is.False);
+        Assert.That(WelcomeDialog.IsWindowEnabled(), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------

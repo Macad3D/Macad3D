@@ -21,7 +21,7 @@ public class ExportPipeDrawingTests : UITestBase
         TestDataGenerator.GenerateBox(MainWindow);
             
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("ExportPipeDrawing"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("ExportPipeDrawing"), Is.False);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -39,7 +39,7 @@ public class ExportPipeDrawingTests : UITestBase
         MainWindow.Ribbon.ClickButton("CreatePipe");
             
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("ExportPipeDrawing"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("ExportPipeDrawing"), Is.True);
         MainWindow.Ribbon.ClickButton("ExportPipeDrawing");
         
         var exportDlg = new WindowAdaptor(MainWindow, "ExportDrawingDialog");
@@ -48,14 +48,14 @@ public class ExportPipeDrawingTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType("*.svg");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"), Is.False);
 
-        Assert.IsTrue(File.Exists(path));
+        Assert.That(File.Exists(path), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -73,7 +73,7 @@ public class ExportPipeDrawingTests : UITestBase
         MainWindow.Ribbon.ClickButton("CreatePipe");
             
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("ExportPipeDrawing"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("ExportPipeDrawing"), Is.True);
         MainWindow.Ribbon.ClickButton("ExportPipeDrawing");
 
         var exportDlg = new WindowAdaptor(MainWindow, "ExportDrawingDialog");
@@ -82,16 +82,16 @@ public class ExportPipeDrawingTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType("*.svg");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
         dlg.Click("Cancel");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
-        Assert.IsTrue(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"), Is.True);
         exportDlg.Click("Cancel");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"), Is.False);
 
-        Assert.IsFalse(File.Exists(path));
+        Assert.That(File.Exists(path), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -107,7 +107,7 @@ public class ExportPipeDrawingTests : UITestBase
         MainWindow.Ribbon.ClickButton("CreatePipe");
             
         MainWindow.Ribbon.SelectTab(RibbonTabs.Toolbox);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("ExportPipeDrawing"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("ExportPipeDrawing"), Is.True);
         MainWindow.Ribbon.ClickButton("ExportPipeDrawing");
 
         var exportDlg = new WindowAdaptor(MainWindow, "ExportDrawingDialog");
@@ -115,10 +115,10 @@ public class ExportPipeDrawingTests : UITestBase
 
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.ClickButton(FileDialogAdaptor.Button.Cancel);
-        Assert.IsTrue(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"), Is.True);
         exportDlg.Click("Cancel");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"));
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExportDrawingDialog"), Is.False);
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------

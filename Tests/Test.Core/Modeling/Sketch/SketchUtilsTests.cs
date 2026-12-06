@@ -18,10 +18,10 @@ public class SketchUtilsTests
         int s2 = sketch.AddSegment(new SketchSegmentLine(p2, p3));
 
         SketchUtils.DeletePointsTrySubstituteSegments(sketch, [p2]);
-        Assert.AreEqual(2, sketch.Points.Count);
-        Assert.AreEqual(1, sketch.Segments.Count);
-        Assert.AreEqual(p1, sketch.Segments[s2+1].StartPoint);
-        Assert.AreEqual(p3, sketch.Segments[s2+1].EndPoint);
+        Assert.That(sketch.Points.Count, Is.EqualTo(2));
+        Assert.That(sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketch.Segments[s2+1].StartPoint, Is.EqualTo(p1));
+        Assert.That(sketch.Segments[s2+1].EndPoint, Is.EqualTo(p3));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -43,10 +43,10 @@ public class SketchUtilsTests
         Assert.That(arc1.Center(sketch.Points).IsEqual(arc2.Center(sketch.Points), 0.001));
 
         SketchUtils.DeletePointsTrySubstituteSegments(sketch, [p2]);
-        Assert.AreEqual(3, sketch.Points.Count);
-        Assert.AreEqual(1, sketch.Segments.Count);
-        Assert.AreEqual(p1, sketch.Segments[s2+1].StartPoint);
-        Assert.AreEqual(p4, sketch.Segments[s2+1].EndPoint);
+        Assert.That(sketch.Points.Count, Is.EqualTo(3));
+        Assert.That(sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketch.Segments[s2+1].StartPoint, Is.EqualTo(p1));
+        Assert.That(sketch.Segments[s2+1].EndPoint, Is.EqualTo(p4));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -64,10 +64,10 @@ public class SketchUtilsTests
         int s2 = sketch.AddSegment(new SketchSegmentBezier(p3, p4, p5));
 
         SketchUtils.DeletePointsTrySubstituteSegments(sketch, [p3]);
-        Assert.AreEqual(3, sketch.Points.Count);
-        Assert.AreEqual(1, sketch.Segments.Count);
-        Assert.AreEqual(p1, sketch.Segments[s2+1].StartPoint);
-        Assert.AreEqual(p5, sketch.Segments[s2+1].EndPoint);
+        Assert.That(sketch.Points.Count, Is.EqualTo(3));
+        Assert.That(sketch.Segments.Count, Is.EqualTo(1));
+        Assert.That(sketch.Segments[s2+1].StartPoint, Is.EqualTo(p1));
+        Assert.That(sketch.Segments[s2+1].EndPoint, Is.EqualTo(p5));
     }
 
     //--------------------------------------------------------------------------------------------------

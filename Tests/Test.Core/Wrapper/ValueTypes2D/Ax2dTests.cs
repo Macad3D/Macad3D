@@ -10,8 +10,8 @@ public class Ax2dTests
     [Test]
     public void Origins()
     {
-        Assert.AreEqual(new Ax2d(Pnt2d.Origin, Dir2d.DX), Ax2d.OX);
-        Assert.AreEqual(new Ax2d(Pnt2d.Origin, Dir2d.DY), Ax2d.OY);
+        Assert.That(Ax2d.OX, Is.EqualTo(new Ax2d(Pnt2d.Origin, Dir2d.DX)));
+        Assert.That(Ax2d.OY, Is.EqualTo(new Ax2d(Pnt2d.Origin, Dir2d.DY)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -21,9 +21,9 @@ public class Ax2dTests
     {
         var p1 = new Ax2d(new Pnt2d(1, 2), new Dir2d(1, 0));
         var p2 = new Ax2d(new Pnt2d(2, 3), new Dir2d(0, 1));
-        Assert.IsFalse(p1.IsCoaxial(p2, 0.1, 0.1));
-        Assert.IsFalse(p1.IsCoaxial(p2, Math.PI / 2, 0.1));
-        Assert.IsTrue(p1.IsCoaxial(p2, Math.PI / 2, 2.0));
+        Assert.That(p1.IsCoaxial(p2, 0.1, 0.1), Is.False);
+        Assert.That(p1.IsCoaxial(p2, Math.PI / 2, 0.1), Is.False);
+        Assert.That(p1.IsCoaxial(p2, Math.PI / 2, 2.0), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -33,7 +33,7 @@ public class Ax2dTests
     {
         var p1 = new Ax2d(new Pnt2d(1, 2), new Dir2d(1, 0));
         var p2 = new Ax2d(new Pnt2d(2, 3), new Dir2d(0, 1));
-        Assert.IsTrue(p1.IsNormal(p2, 0.1));
+        Assert.That(p1.IsNormal(p2, 0.1), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -43,8 +43,8 @@ public class Ax2dTests
     {
         var p1 = new Ax2d(new Pnt2d(1, 2), new Dir2d(1, 0));
         var p2 = new Ax2d(new Pnt2d(2, 3), new Dir2d(0, 1));
-        Assert.IsFalse(p1.IsOpposite(p2, 0.1));
-        Assert.IsTrue(p1.IsOpposite(p2, Math.PI / 2));
+        Assert.That(p1.IsOpposite(p2, 0.1), Is.False);
+        Assert.That(p1.IsOpposite(p2, Math.PI / 2), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -54,8 +54,8 @@ public class Ax2dTests
     {
         var p1 = new Ax2d(new Pnt2d(1, 2), new Dir2d(1, 0));
         var p2 = new Ax2d(new Pnt2d(2, 3), new Dir2d(0, 1));
-        Assert.IsFalse(p1.IsParallel(p2, 0.1));
-        Assert.IsTrue(p1.IsParallel(p2, Math.PI / 2));
+        Assert.That(p1.IsParallel(p2, 0.1), Is.False);
+        Assert.That(p1.IsParallel(p2, Math.PI / 2), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -65,7 +65,7 @@ public class Ax2dTests
     {
         var p1 = new Ax2d(new Pnt2d(1, 2), new Dir2d(1, 0));
         var p2 = new Ax2d(new Pnt2d(2, 3), new Dir2d(0, 1));
-        Assert.AreEqual(Math.PI / 2, p1.Angle(p2));
+        Assert.That(p1.Angle(p2), Is.EqualTo(Math.PI / 2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -75,9 +75,9 @@ public class Ax2dTests
     {
         var p2 = new Ax2d(new Pnt2d(1, 2), new Dir2d(1, 0));
         var m1 = new Ax2d(new Pnt2d(1, 2), new Dir2d(-1, 0));
-        Assert.AreEqual(m1, p2.Reversed());
+        Assert.That(p2.Reversed(), Is.EqualTo(m1));
         p2.Reverse();
-        Assert.AreEqual(m1, p2);
+        Assert.That(p2, Is.EqualTo(m1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -87,9 +87,9 @@ public class Ax2dTests
     {
         var m1 = new Ax2d(new Pnt2d(-1, 0), new Dir2d(-1, 0));
         var p2 = new Ax2d(new Pnt2d(1, 2), new Dir2d(1, 0));
-        Assert.AreEqual(m1, p2.Mirrored(new Pnt2d(0, 1)));
+        Assert.That(p2.Mirrored(new Pnt2d(0, 1)), Is.EqualTo(m1));
         p2.Mirror(new Pnt2d(0, 1));
-        Assert.AreEqual(m1, p2);
+        Assert.That(p2, Is.EqualTo(m1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -100,9 +100,9 @@ public class Ax2dTests
         var m1 = new Ax2d(new Pnt2d(-1, 2), new Dir2d(-1, 0));
         var m2 = new Ax2d(new Pnt2d(0, 1), new Dir2d(0, 1));
         var p2 = new Ax2d(new Pnt2d(1, 2), new Dir2d(1, 0));
-        Assert.AreEqual(m1, p2.Mirrored(m2));
+        Assert.That(p2.Mirrored(m2), Is.EqualTo(m1));
         p2.Mirror(m2);
-        Assert.AreEqual(m1, p2);
+        Assert.That(p2, Is.EqualTo(m1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -126,9 +126,9 @@ public class Ax2dTests
     {
         var m1 = new Ax2d(new Pnt2d(-1, 0), new Dir2d(1, 0));
         var p2 = new Ax2d(new Pnt2d(1, 2), new Dir2d(1, 0));
-        Assert.AreEqual(m1, p2.Scaled(new Pnt2d(2, 3), 3));
+        Assert.That(p2.Scaled(new Pnt2d(2, 3), 3), Is.EqualTo(m1));
         p2.Scale(new Pnt2d(2, 3), 3);
-        Assert.AreEqual(m1, p2);
+        Assert.That(p2, Is.EqualTo(m1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -138,9 +138,9 @@ public class Ax2dTests
     {
         var m1 = new Ax2d(new Pnt2d(-1, -1), new Dir2d(1, 0));
         var p2 = new Ax2d(new Pnt2d(1, 2), new Dir2d(1, 0));
-        Assert.AreEqual(m1, p2.Translated(new Pnt2d(3, 5), new Pnt2d(1, 2)));
+        Assert.That(p2.Translated(new Pnt2d(3, 5), new Pnt2d(1, 2)), Is.EqualTo(m1));
         p2.Translate(new Pnt2d(3, 5), new Pnt2d(1, 2));
-        Assert.AreEqual(m1, p2);
+        Assert.That(p2, Is.EqualTo(m1));
 
     }
 
@@ -151,9 +151,9 @@ public class Ax2dTests
     {
         var m1 = new Ax2d(new Pnt2d(3, 5), new Dir2d(1, 0));
         var p2 = new Ax2d(new Pnt2d(1, 2), new Dir2d(1, 0));
-        Assert.AreEqual(m1, p2.Translated(new Vec2d(2, 3)));
+        Assert.That(p2.Translated(new Vec2d(2, 3)), Is.EqualTo(m1));
         p2.Translate(new Vec2d(2, 3));
-        Assert.AreEqual(m1, p2);
+        Assert.That(p2, Is.EqualTo(m1));
 
     }
 

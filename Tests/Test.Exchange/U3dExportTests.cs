@@ -33,7 +33,7 @@ public class U3dExportTests
         Context.Current.ViewportController.ZoomFitAll();
 
         var u3d = U3dBodyExporter.Export(bodies);
-        Assert.IsNotNull(u3d);
+        Assert.That(u3d, Is.Not.Null);
         Assert.That(u3d.Length > 0);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "MeshWrite.u3d"), u3d, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -66,7 +66,7 @@ public class U3dExportTests
         Context.Current.ViewportController.ZoomFitAll();
 
         var u3d = U3dBodyExporter.Export(bodies);
-        Assert.IsNotNull(u3d);
+        Assert.That(u3d, Is.Not.Null);
         Assert.That(u3d.Length > 0);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "MultiLayer.u3d"), u3d, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -81,7 +81,7 @@ public class U3dExportTests
         Context.Current.ViewportController.ZoomFitAll();
 
         var u3d = U3dBodyExporter.Export(new []{body});
-        Assert.IsNotNull(u3d);
+        Assert.That(u3d, Is.Not.Null);
         Assert.That(u3d.Length > 0);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "OrientedNormals.u3d"), u3d, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -96,7 +96,7 @@ public class U3dExportTests
         var exchanger = new PdfExchanger();
         var path = Path.Combine(TestData.TempDirectory, $"U3d_Unicode_{TestData.UnicodeTestString}.u3d");
         File.Delete(path);
-        Assert.IsTrue((exchanger as IBodyExporter).DoExport(path, new []{body}));
+        Assert.That((exchanger as IBodyExporter).DoExport(path, new []{body}), Is.True);
         Assert.That(File.Exists(path));
         File.Delete(path);
     }

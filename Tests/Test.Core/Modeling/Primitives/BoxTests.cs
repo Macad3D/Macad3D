@@ -22,8 +22,8 @@ public class BoxTests
             DimensionZ = 2
         };
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Simple")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Simple")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -44,7 +44,7 @@ public class BoxTests
     public void SubshapeReferencesSurvivesDimensionChange()
     {
         var shape = Box.Create(10, 10, 10);
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.AreSubshapeReferencesStableAfterChange(shape, () => shape.DimensionZ = 14);
     }

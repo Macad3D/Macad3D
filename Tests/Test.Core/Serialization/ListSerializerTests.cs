@@ -31,14 +31,14 @@ public class ListSerializerTests
         var value = new IntListClass();
         var w = new Writer();
         var cs = new ClassSerializer(typeof(IntListClass));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.IntListClass{List1:?null}", w.ToString());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.IntListClass{List1:?null}"));
 
         var r = new Reader(w.ToString());
         var result = cs.Read(r, null, null) as IntListClass;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsTrue(value.IsSame(result), "Read back value is not the same.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(value.IsSame(result), Is.True, "Read back value is not the same.");
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -49,14 +49,14 @@ public class ListSerializerTests
         var value = new IntListClass(false);
         var w = new Writer();
         var cs = new ClassSerializer(typeof(IntListClass));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.IntListClass{List1:[]}", w.ToString());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.IntListClass{List1:[]}"));
 
         var r = new Reader(w.ToString());
         var result = cs.Read(r, null, null) as IntListClass;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsTrue(value.IsSame(result), "Read back value is not the same.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(value.IsSame(result), Is.True, "Read back value is not the same.");
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -67,14 +67,14 @@ public class ListSerializerTests
         var value = new IntListClass(true);
         var w = new Writer();
         var cs = new ClassSerializer(typeof(IntListClass));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.IntListClass{List1:[11,42,65]}", w.ToString());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.IntListClass{List1:[11,42,65]}"));
 
         var r = new Reader(w.ToString());
         var result = cs.Read(r, null, null) as IntListClass;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsTrue(value.IsSame(result), "Read back value is not the same.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(value.IsSame(result), Is.True, "Read back value is not the same.");
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -85,14 +85,14 @@ public class ListSerializerTests
         var value = new IntListClassInitialized(true);
         var w = new Writer();
         var cs = new ClassSerializer(typeof(IntListClassInitialized));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.IntListClassInitialized{List1:[11,42,65]}", w.ToString());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.IntListClassInitialized{List1:[11,42,65]}"));
 
         var r = new Reader(w.ToString());
         var result = cs.Read(r, null, null) as IntListClassInitialized;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsTrue(value.IsSame(result), "Read back value is not the same.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(value.IsSame(result), Is.True, "Read back value is not the same.");
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -103,14 +103,14 @@ public class ListSerializerTests
         var value = new IntListClassReferenced(true);
         var w = new Writer();
         var cs = new ClassSerializer(typeof(IntListClassReferenced));
-        Assert.True(cs.Write(w, value, null));
-        Assert.AreEqual("!Test.IntListClassReferenced{List1:[11,42,65],List2:[11,42,65]}", w.ToString());
+        Assert.That(cs.Write(w, value, null), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("!Test.IntListClassReferenced{List1:[11,42,65],List2:[11,42,65]}"));
 
         var r = new Reader(w.ToString());
         var result = cs.Read(r, null, null) as IntListClassReferenced;
-        Assert.IsNotNull(result);
-        Assert.IsFalse(r.AnyLeft, "Any characters left.");
-        Assert.IsFalse(value.IsSame(result), "Read back value is not the same.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
+        Assert.That(value.IsSame(result), Is.False, "Read back value is not the same.");
     }
     
     //--------------------------------------------------------------------------------------------------

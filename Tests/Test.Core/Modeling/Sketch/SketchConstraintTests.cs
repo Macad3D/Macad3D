@@ -23,8 +23,8 @@ public class SketchConstraintTests
         var s1 = sketch.AddSegment(new SketchSegmentLine(p1, p2));
         var c1 = sketch.AddConstraint(new SketchConstraintHorizontalDistance(p2, 30));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(30.0, sketch.Points[p2].X, MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(sketch.Points[p2].X, Is.EqualTo(30.0).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -38,8 +38,8 @@ public class SketchConstraintTests
         var s1 = sketch.AddSegment(new SketchSegmentLine(p1, p2));
         var c1 = sketch.AddConstraint(new SketchConstraintVerticalDistance(p2, 30));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(30.0, sketch.Points[p2].Y, MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(sketch.Points[p2].Y, Is.EqualTo(30.0).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -53,8 +53,8 @@ public class SketchConstraintTests
         var s1 = sketch.AddSegment(new SketchSegmentLine(p1, p2));
         var c1 = sketch.AddConstraint(new SketchConstraintHorizontal(s1));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(sketch.Points[p1].Y, sketch.Points[p2].Y, MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(sketch.Points[p2].Y, Is.EqualTo(sketch.Points[p1].Y).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -66,9 +66,9 @@ public class SketchConstraintTests
         var p1 = sketch.AddPoint(new(10, 10));
         var p2 = sketch.AddPoint(new(10, -10));
         var s1 = sketch.AddSegment(new SketchSegmentLine(p1, p2));
-        Assert.IsFalse(SketchConstraintHorizontal.CanCreate(sketch, [], [s1]));
+        Assert.That(SketchConstraintHorizontal.CanCreate(sketch, [], [s1]), Is.False);
         sketch.Points[p1] = new(11, 10);
-        Assert.IsTrue(SketchConstraintHorizontal.CanCreate(sketch, [], [s1]));
+        Assert.That(SketchConstraintHorizontal.CanCreate(sketch, [], [s1]), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -82,8 +82,8 @@ public class SketchConstraintTests
         var s1 = sketch.AddSegment(new SketchSegmentLine(p1, p2));
         var c1 = sketch.AddConstraint(new SketchConstraintVertical(s1));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(sketch.Points[p1].X, sketch.Points[p2].X, MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(sketch.Points[p2].X, Is.EqualTo(sketch.Points[p1].X).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -95,9 +95,9 @@ public class SketchConstraintTests
         var p1 = sketch.AddPoint(new(10, 10));
         var p2 = sketch.AddPoint(new(-10, 10));
         var s1 = sketch.AddSegment(new SketchSegmentLine(p1, p2));
-        Assert.IsFalse(SketchConstraintVertical.CanCreate(sketch, [], [s1]));
+        Assert.That(SketchConstraintVertical.CanCreate(sketch, [], [s1]), Is.False);
         sketch.Points[p1] = new(10, 11);
-        Assert.IsTrue(SketchConstraintVertical.CanCreate(sketch, [], [s1]));
+        Assert.That(SketchConstraintVertical.CanCreate(sketch, [], [s1]), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -111,8 +111,8 @@ public class SketchConstraintTests
         var s1 = sketch.AddSegment(new SketchSegmentLine(p1, p2));
         var c1 = sketch.AddConstraint(new SketchConstraintLength(s1, 10.0));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(10.0, sketch.Points[p1].Distance(sketch.Points[p2]), MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(sketch.Points[p1].Distance(sketch.Points[p2]), Is.EqualTo(10.0).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -126,8 +126,8 @@ public class SketchConstraintTests
         var s1 = sketch.AddSegment(new SketchSegmentCircle(p1, p2));
         var c1 = sketch.AddConstraint(new SketchConstraintRadius(s1, 10.0));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(10.0, sketch.Points[p1].Distance(sketch.Points[p2]), MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(sketch.Points[p1].Distance(sketch.Points[p2]), Is.EqualTo(10.0).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -144,8 +144,8 @@ public class SketchConstraintTests
         var center = arc.Center(sketch.Points);
         var c1 = sketch.AddConstraint(new SketchConstraintRadius(s1, 10.0));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(10.0, arc.Radius(sketch.Points), MaxAngleDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(arc.Radius(sketch.Points), Is.EqualTo(10.0).Within(MaxAngleDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -162,9 +162,9 @@ public class SketchConstraintTests
         var s2 = sketch.AddSegment(new SketchSegmentCircle(p3, p4));
         var c1 = sketch.AddConstraint(new SketchConstraintConcentric(s1, s2));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(sketch.Points[p1].X, sketch.Points[p3].X, MaxLengthDelta);
-        Assert.AreEqual(sketch.Points[p1].Y, sketch.Points[p3].Y, MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(sketch.Points[p3].X, Is.EqualTo(sketch.Points[p1].X).Within(MaxLengthDelta));
+        Assert.That(sketch.Points[p3].Y, Is.EqualTo(sketch.Points[p1].Y).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -183,8 +183,8 @@ public class SketchConstraintTests
         var s2 = sketch.AddSegment(line2);
         var c1 = sketch.AddConstraint(new SketchConstraintParallel(s1, s2));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(0, line1.GetLine(sketch.Points).Angle(line2.GetLine(sketch.Points)).ToDeg().Abs(), MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(line1.GetLine(sketch.Points).Angle(line2.GetLine(sketch.Points)).ToDeg().Abs(), Is.EqualTo(0).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -202,8 +202,8 @@ public class SketchConstraintTests
         var s2 = sketch.AddSegment(line2);
         var c1 = sketch.AddConstraint(new SketchConstraintPerpendicular(s1, s2));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(90, line1.GetLine(sketch.Points).Angle(line2.GetLine(sketch.Points)).ToDeg().Abs(), MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(line1.GetLine(sketch.Points).Angle(line2.GetLine(sketch.Points)).ToDeg().Abs(), Is.EqualTo(90).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -221,8 +221,8 @@ public class SketchConstraintTests
         var s2 = sketch.AddSegment(line2);
         var c1 = sketch.AddConstraint(new SketchConstraintAngle(s1, s2, 90.0));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(90, line1.GetLine(sketch.Points).Angle(line2.GetLine(sketch.Points)).ToDeg().Abs(), MaxAngleDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(line1.GetLine(sketch.Points).Angle(line2.GetLine(sketch.Points)).ToDeg().Abs(), Is.EqualTo(90).Within(MaxAngleDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -240,17 +240,17 @@ public class SketchConstraintTests
         var s2 = sketch.AddSegment(new SketchSegmentLine(p3, p4));
         var c1 = sketch.AddConstraint(new SketchConstraintPointOnSegment(p3, s1));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
+        Assert.That(sketch.SolveConstraints(true), Is.True);
         var pointOnCurve = new Geom2dAPI_ProjectPointOnCurve(sketch.Points[p3], line.MakeCurve(sketch.Points));
-        Assert.AreEqual(1, pointOnCurve.NbPoints());
-        Assert.AreEqual(0.0, pointOnCurve.Distance(1), MaxLengthDelta);
+        Assert.That(pointOnCurve.NbPoints(), Is.EqualTo(1));
+        Assert.That(pointOnCurve.Distance(1), Is.EqualTo(0.0).Within(MaxLengthDelta));
 
         // Out of range
         sketch.Points[p3] = new Pnt2d(18, 18);
-        Assert.IsTrue(sketch.SolveConstraints(true));
+        Assert.That(sketch.SolveConstraints(true), Is.True);
         pointOnCurve = new Geom2dAPI_ProjectPointOnCurve(sketch.Points[p3], new Geom2d_Line(line.GetLine(sketch.Points)));
-        Assert.AreEqual(1, pointOnCurve.NbPoints());
-        Assert.AreEqual(0.0, pointOnCurve.Distance(1), MaxLengthDelta);
+        Assert.That(pointOnCurve.NbPoints(), Is.EqualTo(1));
+        Assert.That(pointOnCurve.Distance(1), Is.EqualTo(0.0).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -268,17 +268,17 @@ public class SketchConstraintTests
         var s2 = sketch.AddSegment(new SketchSegmentLine(p3, p4));
         var c1 = sketch.AddConstraint(new SketchConstraintPointOnSegment(p3, s1));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
+        Assert.That(sketch.SolveConstraints(true), Is.True);
         var pointOnCurve = new Geom2dAPI_ProjectPointOnCurve(sketch.Points[p3], circle.MakeCurve(sketch.Points));
-        Assert.AreEqual(2, pointOnCurve.NbPoints());
-        Assert.AreEqual(0.0, pointOnCurve.Distance(2), MaxLengthDelta);
+        Assert.That(pointOnCurve.NbPoints(), Is.EqualTo(2));
+        Assert.That(pointOnCurve.Distance(2), Is.EqualTo(0.0).Within(MaxLengthDelta));
 
         // Out of range
         sketch.Points[p3] = new Pnt2d(18, 18);
-        Assert.IsTrue(sketch.SolveConstraints(true));
+        Assert.That(sketch.SolveConstraints(true), Is.True);
         pointOnCurve = new Geom2dAPI_ProjectPointOnCurve(sketch.Points[p3], circle.MakeCurve(sketch.Points));
-        Assert.AreEqual(2, pointOnCurve.NbPoints());
-        Assert.AreEqual(0.0, pointOnCurve.Distance(2), MaxLengthDelta);
+        Assert.That(pointOnCurve.NbPoints(), Is.EqualTo(2));
+        Assert.That(pointOnCurve.Distance(2), Is.EqualTo(0.0).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -297,8 +297,8 @@ public class SketchConstraintTests
         var s2 = sketch.AddSegment(circle2);
         var c1 = sketch.AddConstraint(new SketchConstraintEqual(s1, s2));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(circle1.Radius(sketch.Points), circle2.Radius(sketch.Points), MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(circle2.Radius(sketch.Points), Is.EqualTo(circle1.Radius(sketch.Points)).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -316,8 +316,8 @@ public class SketchConstraintTests
         var s2 = sketch.AddSegment(line2);
         var c1 = sketch.AddConstraint(new SketchConstraintEqual(s1, s2));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(line1.Length(sketch.Points), line2.Length(sketch.Points), MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(line2.Length(sketch.Points), Is.EqualTo(line1.Length(sketch.Points)).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -332,8 +332,8 @@ public class SketchConstraintTests
         var c1 = sketch.AddConstraint(new SketchConstraintFixed(SketchConstraintFixed.TargetType.Point, p1));
         var c2 = sketch.AddConstraint(new SketchConstraintLength(s1, 10.0));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(0.0, sketch.Points[p1].Distance(new Pnt2d(-10, -5)), MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(sketch.Points[p1].Distance(new Pnt2d(-10, -5)), Is.EqualTo(0.0).Within(MaxLengthDelta));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -347,9 +347,9 @@ public class SketchConstraintTests
         var s1 = sketch.AddSegment(new SketchSegmentLine(p1, p2));
         var c1 = sketch.AddConstraint(new SketchConstraintFixed(SketchConstraintFixed.TargetType.Segment, s1));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
-        Assert.AreEqual(0.0, sketch.Points[p1].Distance(new Pnt2d(-10, -5)), MaxLengthDelta);
-        Assert.AreEqual(0.0, sketch.Points[p2].Distance(new Pnt2d(20, 10)), MaxLengthDelta);
+        Assert.That(sketch.SolveConstraints(true), Is.True);
+        Assert.That(sketch.Points[p1].Distance(new Pnt2d(-10, -5)), Is.EqualTo(0.0).Within(MaxLengthDelta));
+        Assert.That(sketch.Points[p2].Distance(new Pnt2d(20, 10)), Is.EqualTo(0.0).Within(MaxLengthDelta));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -367,13 +367,13 @@ public class SketchConstraintTests
         var circ = new SketchSegmentCircle(cp1, cp2);
         var s2 = sketch.AddSegment(circ);
         var c1 = sketch.AddConstraint(new SketchConstraintTangent(s1, s2));
-            
-        Assert.IsTrue(sketch.SolveConstraints(true));
+
+        Assert.That(sketch.SolveConstraints(true), Is.True);
         var intersec = new IntAna2d_AnaIntersection(line.GetLine(sketch.Points), circ.GetCircle(sketch.Points));
-        Assert.IsTrue(intersec.IsDone());
+        Assert.That(intersec.IsDone(), Is.True);
         if (intersec.NbPoints() > 1)
         {
-            Assert.AreEqual(0.0, intersec.Point(1).Value().Distance(intersec.Point(2).Value()), MaxLengthDelta);
+            Assert.That(intersec.Point(1).Value().Distance(intersec.Point(2).Value()), Is.EqualTo(0.0).Within(MaxLengthDelta));
         }
     }
 
@@ -393,13 +393,13 @@ public class SketchConstraintTests
         var circ = new SketchSegmentArc(ap1, ap3, ap2);
         var s2 = sketch.AddSegment(circ);
         var c1 = sketch.AddConstraint(new SketchConstraintTangent(s1, s2));
-            
-        Assert.IsTrue(sketch.SolveConstraints(true));
+
+        Assert.That(sketch.SolveConstraints(true), Is.True);
         var intersec = new IntAna2d_AnaIntersection(line.GetLine(sketch.Points), circ.GetCircle(sketch.Points));
-        Assert.IsTrue(intersec.IsDone());
+        Assert.That(intersec.IsDone(), Is.True);
         if (intersec.NbPoints() > 1)
         {
-            Assert.AreEqual(0.0, intersec.Point(1).Value().Distance(intersec.Point(2).Value()), MaxLengthDelta);
+            Assert.That(intersec.Point(1).Value().Distance(intersec.Point(2).Value()), Is.EqualTo(0.0).Within(MaxLengthDelta));
         }
     }
 
@@ -418,17 +418,17 @@ public class SketchConstraintTests
         var s2 = sketch.AddSegment(new SketchSegmentLine(p3, p4));
         var c1 = sketch.AddConstraint(new SketchConstraintPointOnMidpoint(p3, s1));
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
+        Assert.That(sketch.SolveConstraints(true), Is.True);
         var pointOnCurve = new Geom2dAPI_ProjectPointOnCurve(sketch.Points[p3], line.MakeCurve(sketch.Points));
-        Assert.AreEqual(1, pointOnCurve.NbPoints());
-        Assert.AreEqual(0.0, pointOnCurve.Distance(1), MaxLengthDelta);
+        Assert.That(pointOnCurve.NbPoints(), Is.EqualTo(1));
+        Assert.That(pointOnCurve.Distance(1), Is.EqualTo(0.0).Within(MaxLengthDelta));
 
         sketch.Points[p3] = new Pnt2d(18, 18);
-        Assert.IsTrue(sketch.SolveConstraints(true));
+        Assert.That(sketch.SolveConstraints(true), Is.True);
         pointOnCurve = new Geom2dAPI_ProjectPointOnCurve(sketch.Points[p3], new Geom2d_Line(line.GetLine(sketch.Points)));
-        Assert.AreEqual(1, pointOnCurve.NbPoints());
-        Assert.AreEqual(0.0, pointOnCurve.Distance(1), MaxLengthDelta);
-        Assert.AreEqual(pointOnCurve.Point(1).Distance(sketch.Points[p1]), pointOnCurve.Point(1).Distance(sketch.Points[p2]), MaxLengthDelta);
+        Assert.That(pointOnCurve.NbPoints(), Is.EqualTo(1));
+        Assert.That(pointOnCurve.Distance(1), Is.EqualTo(0.0).Within(MaxLengthDelta));
+        Assert.That(pointOnCurve.Point(1).Distance(sketch.Points[p2]), Is.EqualTo(pointOnCurve.Point(1).Distance(sketch.Points[p1])).Within(MaxLengthDelta));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -450,12 +450,12 @@ public class SketchConstraintTests
         var constraint1 = new SketchConstraintSmoothCorner(p3, false);
         var c1 = sketch.AddConstraint(constraint1);
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
+        Assert.That(sketch.SolveConstraints(true), Is.True);
 
         var tan1 = new Vec2d(sketch.Points[p2], sketch.Points[p3]);
         var tan2 = new Vec2d(sketch.Points[p3], sketch.Points[p4]);
-        Assert.IsTrue(tan1.IsParallel(tan2, 0.1));
-        Assert.AreNotEqual(tan1.Magnitude(), tan2.Magnitude());
+        Assert.That(tan1.IsParallel(tan2, 0.1), Is.True);
+        Assert.That(tan2.Magnitude(), Is.Not.EqualTo(tan1.Magnitude()));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -477,12 +477,12 @@ public class SketchConstraintTests
         var constraint1 = new SketchConstraintSmoothCorner(p3, true);
         var c1 = sketch.AddConstraint(constraint1);
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
+        Assert.That(sketch.SolveConstraints(true), Is.True);
 
         var tan1 = new Vec2d(sketch.Points[p2], sketch.Points[p3]);
         var tan2 = new Vec2d(sketch.Points[p3], sketch.Points[p4]);
-        Assert.IsTrue(tan1.IsParallel(tan2, 0.1));
-        Assert.AreEqual(tan1.Magnitude(), tan2.Magnitude(), 0.0001);
+        Assert.That(tan1.IsParallel(tan2, 0.1), Is.True);
+        Assert.That(tan2.Magnitude(), Is.EqualTo(tan1.Magnitude()).Within(0.0001));
     }
                 
     //--------------------------------------------------------------------------------------------------
@@ -502,11 +502,11 @@ public class SketchConstraintTests
         var constraint1 = new SketchConstraintSmoothCorner(p3, true);
         var c1 = sketch.AddConstraint(constraint1);
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
+        Assert.That(sketch.SolveConstraints(true), Is.True);
 
         var tan1 = new Vec2d(sketch.Points[p2], sketch.Points[p3]);
         var tan2 = new Vec2d(sketch.Points[p3], sketch.Points[p4]);
-        Assert.IsTrue(tan1.IsParallel(tan2, 0.01));
+        Assert.That(tan1.IsParallel(tan2, 0.01), Is.True);
     }
                         
     //--------------------------------------------------------------------------------------------------
@@ -527,7 +527,7 @@ public class SketchConstraintTests
         var constraint1 = new SketchConstraintSmoothCorner(p3, true);
         var c1 = sketch.AddConstraint(constraint1);
 
-        Assert.IsTrue(sketch.SolveConstraints(true));
+        Assert.That(sketch.SolveConstraints(true), Is.True);
 
         var tan1 = new Vec2d(sketch.Points[p2], sketch.Points[p3]);
         var parameter = new double[2];
@@ -535,6 +535,6 @@ public class SketchConstraintTests
         var pnt = new Pnt2d();
         var tan2 = new Vec2d();
         ElCLib.D1(parameter[0], circle, ref pnt, ref tan2);
-        Assert.IsTrue(tan1.IsParallel(tan2, 0.01));
+        Assert.That(tan1.IsParallel(tan2, 0.01), Is.True);
     }
 }

@@ -52,7 +52,8 @@ public class McpHostTests
     [Test]
     public void GetToolList_IsDeterministic()
     {
-        Assert.That(Macad.Mcp.McpHost.GetToolList(), Is.EqualTo(Macad.Mcp.McpHost.GetToolList()));
+        var expected = Macad.Mcp.McpHost.GetToolList();
+        Assert.That(Macad.Mcp.McpHost.GetToolList(), Is.EqualTo(expected));
     }
 
     //--------------------------------------------------------------------------------------------------

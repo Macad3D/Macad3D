@@ -39,7 +39,7 @@ public class ModelFileTests : UITestBase
         dlg.ClickButton(TaskDialogAdaptor.Button.Cancel);
 
         // Check that button box is still there
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -56,7 +56,7 @@ public class ModelFileTests : UITestBase
         dlg.ClickButton(TaskDialogAdaptor.Button.No);
 
         // Check that button box is away
-        Assert.AreEqual(0, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -77,7 +77,7 @@ public class ModelFileTests : UITestBase
         fileDlg.ClickButton(FileDialogAdaptor.Button.Cancel);
 
         // Check that button box is still there
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -96,7 +96,7 @@ public class ModelFileTests : UITestBase
         FileDialogAdaptor.DoSaveModel(MainWindow);
 
         // Check that button box is away
-        Assert.AreEqual(0, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(0));
     }
 
     //--------------------------------------------------------------------------------------------------

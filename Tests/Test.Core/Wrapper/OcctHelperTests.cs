@@ -63,17 +63,17 @@ public class OcctHelperTests
 
         // Convert to Pixmap
         var pixmap = Occt.Helper.PixMapHelper.ConvertFromBitmap(bitmap);
-        Assert.IsNotNull(pixmap);
+        Assert.That(pixmap, Is.Not.Null);
 
         // Compare
         var refPixMap = new Image_AlienPixMap();
         refPixMap.Load(new TCollection_AsciiString(refFile));
 
         var differ = new Image_Diff();
-        Assert.True(differ.Init(refPixMap, pixmap, false), "Images comparison init failed");
+        Assert.That(differ.Init(refPixMap, pixmap, false), Is.True, "Images comparison init failed");
         differ.SetColorTolerance(0.0);
         differ.SetBorderFilterOn(false);
-        Assert.AreEqual(0, differ.Compare());
+        Assert.That(differ.Compare(), Is.EqualTo(0));
             
         File.Delete(resultFile);
     }
@@ -91,17 +91,17 @@ public class OcctHelperTests
 
         // Convert to Pixmap
         var pixmap = Occt.Helper.PixMapHelper.ConvertFromBitmap(bitmap);
-        Assert.IsNotNull(pixmap);
+        Assert.That(pixmap, Is.Not.Null);
 
         // Compare
         var refPixMap = new Image_AlienPixMap();
         refPixMap.Load(new TCollection_AsciiString(refFile));
 
         var differ = new Image_Diff();
-        Assert.True(differ.Init(refPixMap, pixmap, false), "Images comparison init failed");
+        Assert.That(differ.Init(refPixMap, pixmap, false), Is.True, "Images comparison init failed");
         differ.SetColorTolerance(0.0);
         differ.SetBorderFilterOn(false);
-        Assert.AreEqual(0, differ.Compare());
+        Assert.That(differ.Compare(), Is.EqualTo(0));
 
         File.Delete(resultFile);
     }
@@ -120,12 +120,12 @@ public class OcctHelperTests
         op.BuildBOP(listOfShapes, listOfShapes, BOPAlgo_Operation.FUSE, new Message_ProgressRange());
         var report = op.GetReport();
         var alerts = report.GetAlerts(Message_Gravity.Fail);
-        Assert.AreEqual(1, alerts.Size());
+        Assert.That(alerts.Size(), Is.EqualTo(1));
 
         report.SendMessages(Message.DefaultMessenger());
-        Assert.AreEqual(initialCount + 1, Context.Current.MessageHandler.MessageItems.Count);
+        Assert.That(Context.Current.MessageHandler.MessageItems.Count, Is.EqualTo(initialCount + 1));
 
         Messages.Report(report);
-        Assert.AreEqual(initialCount + 2, Context.Current.MessageHandler.MessageItems.Count);
+        Assert.That(Context.Current.MessageHandler.MessageItems.Count, Is.EqualTo(initialCount + 2));
     }
 }

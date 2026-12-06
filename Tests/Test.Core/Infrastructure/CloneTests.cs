@@ -31,10 +31,10 @@ public class CloneTests
         context.SetInstance(ReadOptions.RecreateGuids);
         var body2 = Serializer.Deserialize<Entity>(serialized, context) as Body;
 
-        Assert.IsNotNull(body2);
-        Assert.AreNotEqual(body1.Guid, body2.Guid);
-        Assert.AreNotEqual(body1.Shape.Guid, body2.Shape.Guid);
-        Assert.AreNotEqual(body1.Shape.Guid, body2.RootShape.Guid);
+        Assert.That(body2, Is.Not.Null);
+        Assert.That(body2.Guid, Is.Not.EqualTo(body1.Guid));
+        Assert.That(body2.Shape.Guid, Is.Not.EqualTo(body1.Shape.Guid));
+        Assert.That(body2.RootShape.Guid, Is.Not.EqualTo(body1.Shape.Guid));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -113,7 +113,7 @@ public class CloneTests
         imprint.Depth = 2.5;
         imprint.Mode = Imprint.ImprintMode.Raise;
         var body = Body.Create(imprint);
-        Assert.IsTrue(body.Shape.Make(Shape.MakeFlags.None));
+        Assert.That(body.Shape.Make(Shape.MakeFlags.None), Is.True);
 
         var serialized = Serializer.Serialize(body, new SerializationContext());
 
@@ -121,15 +121,15 @@ public class CloneTests
         context.SetInstance(ReadOptions.RecreateGuids);
         context.SetInstance(new CloneOptions(true));
         var clonedBody = Serializer.Deserialize<Entity>(serialized, context) as Body;
-        Assert.IsNotNull(clonedBody);
-        Assert.IsTrue(clonedBody.Shape.Make(Shape.MakeFlags.None));
+        Assert.That(clonedBody, Is.Not.Null);
+        Assert.That(clonedBody.Shape.Make(Shape.MakeFlags.None), Is.True);
 
         context = new SerializationContext(SerializationScope.CopyPaste);
         context.SetInstance(ReadOptions.RecreateGuids);
         context.SetInstance(new CloneOptions(false));
         clonedBody = Serializer.Deserialize<Entity>(serialized, context) as Body;
-        Assert.IsNotNull(clonedBody);
-        Assert.IsTrue(clonedBody.Shape.Make(Shape.MakeFlags.None));
+        Assert.That(clonedBody, Is.Not.Null);
+        Assert.That(clonedBody.Shape.Make(Shape.MakeFlags.None), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -154,11 +154,11 @@ public class CloneTests
         context.SetInstance(ReadOptions.RecreateGuids);
         context.SetInstance(new CloneOptions(true));
         var targetBody2 = Serializer.Deserialize<Entity>(serialized, context) as Body;
-        Assert.IsNotNull(targetBody2);
+        Assert.That(targetBody2, Is.Not.Null);
         var imprint = targetBody2.Shape as Imprint;
-        Assert.IsNotNull(imprint);
-        Assert.AreEqual(targetBody2, imprint.Body);
-        Assert.AreEqual(targetBody2, imprint.Sketch.Body);
+        Assert.That(imprint, Is.Not.Null);
+        Assert.That(imprint.Body, Is.EqualTo(targetBody2));
+        Assert.That(imprint.Sketch.Body, Is.EqualTo(targetBody2));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -176,12 +176,12 @@ public class CloneTests
         Assert.That(context.WorkspaceController.CanPasteFromClipboard());
 
         var newContent = context.WorkspaceController.PasteFromClipboard();
-        Assert.IsNotNull(newContent);
+        Assert.That(newContent, Is.Not.Null);
         var body2 = newContent.FirstOrDefault() as Body;
-        Assert.IsNotNull(body2);
-        Assert.AreNotEqual(body1.Guid, body2.Guid);
-        Assert.AreNotEqual(body1.Shape.Guid, body2.Shape.Guid);
-        Assert.AreNotEqual(body1.Shape.Guid, body2.RootShape.Guid);
+        Assert.That(body2, Is.Not.Null);
+        Assert.That(body2.Guid, Is.Not.EqualTo(body1.Guid));
+        Assert.That(body2.Shape.Guid, Is.Not.EqualTo(body1.Shape.Guid));
+        Assert.That(body2.RootShape.Guid, Is.Not.EqualTo(body1.Shape.Guid));
     }
 
     //--------------------------------------------------------------------------------------------------

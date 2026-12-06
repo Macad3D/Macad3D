@@ -20,19 +20,19 @@ public class SelectionTests : UITestBase
     {
         TestDataGenerator.GenerateBox(MainWindow);
         MainWindow.Ribbon.SelectTab(RibbonTabs.Edit);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("Duplicate"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("Duplicate"), Is.True);
         MainWindow.Ribbon.ClickButton("Duplicate");
 
         // Check that box is duplicated
-        Assert.AreEqual(2, MainWindow.Document.GetItems().Count());
-        Assert.AreEqual(1, MainWindow.Document.GetSelectedItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(2));
+        Assert.That(MainWindow.Document.GetSelectedItems().Count(), Is.EqualTo(1));
 
         // Select first item
         MainWindow.Document.SelectItem("Box_1");
 
         // Only one item should be selected
-        Assert.AreEqual(1, MainWindow.Document.GetSelectedItems().Count());
-        Assert.AreEqual("Box_1", Pipe.GetValue<string>("$Selected.Name"));
+        Assert.That(MainWindow.Document.GetSelectedItems().Count(), Is.EqualTo(1));
+        Assert.That(Pipe.GetValue<string>("$Selected.Name"), Is.EqualTo("Box_1"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -44,21 +44,21 @@ public class SelectionTests : UITestBase
         MainWindow.Ribbon.ClickButton("RubberbandMode");
         var menu = new ContextMenuAdaptor(MainWindow);
         menu.ClickMenuItem("RubberbandModeRectangle");
-        Assert.AreEqual("Rectangle", Pipe.GetValue("$Context.EditorState.RubberbandSelectionMode"));
+        Assert.That(Pipe.GetValue("$Context.EditorState.RubberbandSelectionMode"), Is.EqualTo("Rectangle"));
 
         MainWindow.Ribbon.ClickButton("RubberbandMode");
         menu = new ContextMenuAdaptor(MainWindow);
         menu.ClickMenuItem("RubberbandModeFreehand");
-        Assert.AreEqual("Freehand", Pipe.GetValue("$Context.EditorState.RubberbandSelectionMode"));
+        Assert.That(Pipe.GetValue("$Context.EditorState.RubberbandSelectionMode"), Is.EqualTo("Freehand"));
 
         var boolState = Pipe.GetValue<bool>("$Context.EditorState.RubberbandIncludeTouched");
         MainWindow.Ribbon.ClickButton("RubberbandMode");
         menu = new ContextMenuAdaptor(MainWindow);
         menu.ClickMenuItem("RubberbandIncludeTouched");
-        Assert.AreEqual(!boolState, Pipe.GetValue<bool>("$Context.EditorState.RubberbandIncludeTouched"));
+        Assert.That(Pipe.GetValue<bool>("$Context.EditorState.RubberbandIncludeTouched"), Is.EqualTo(!boolState));
         MainWindow.Ribbon.ClickButton("RubberbandMode");
         menu = new ContextMenuAdaptor(MainWindow);
         menu.ClickMenuItem("RubberbandIncludeTouched");
-        Assert.AreEqual(boolState, Pipe.GetValue<bool>("$Context.EditorState.RubberbandIncludeTouched"));
+        Assert.That(Pipe.GetValue<bool>("$Context.EditorState.RubberbandIncludeTouched"), Is.EqualTo(boolState));
     }
 }

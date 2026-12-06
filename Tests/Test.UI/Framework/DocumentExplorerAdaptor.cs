@@ -46,7 +46,7 @@ public class DocumentExplorerAdaptor : FormAdaptor
     public void SelectItem(string name)
     {
         var item = _TreeControl.Items.First(ti => ti.Text == name);
-        Assert.NotNull(item, $"Item {name} not found");
+        Assert.That(item, Is.Not.Null, $"Item {name} not found");
         SelectItem(item);
     }
         

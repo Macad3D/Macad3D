@@ -18,7 +18,7 @@ public class MirrorUITests : UITestBase
     public void CreateFromSketch()
     {
         _CreateSketchBased();
-        Assert.AreEqual("Mirror", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Mirror"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -27,7 +27,7 @@ public class MirrorUITests : UITestBase
     public void CreateFromSolid()
     {
         _CreateSolidBased();
-        Assert.AreEqual("Mirror", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Mirror"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -37,9 +37,9 @@ public class MirrorUITests : UITestBase
     {
         _CreateSolidBased();
         var panel = MainWindow.PropertyView.FindPanelByClass("MirrorPropertyPanel");
-        Assert.IsNotNull(panel);
+        Assert.That(panel, Is.Not.Null);
         panel.EnterValue("Offset", 5.0);
-        Assert.AreEqual(5.0, Pipe.GetValue<double>("$Selected.Shape.Offset"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Offset"), Is.EqualTo(5.0));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -49,12 +49,12 @@ public class MirrorUITests : UITestBase
     {
         _CreateSolidBased();
         var panel = MainWindow.PropertyView.FindPanelByClass("MirrorPropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"), Is.EqualTo(true));
         panel.Click("KeepOriginal");
-        Assert.AreEqual(false, Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"), Is.EqualTo(false));
         panel.Click("KeepOriginal");
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"), Is.EqualTo(true));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -64,11 +64,11 @@ public class MirrorUITests : UITestBase
     {
         _CreateSolidBased();
         var panel = MainWindow.PropertyView.FindPanelByClass("MirrorPropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.IsTrue(panel.Exists("ReselectReference"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(panel.Exists("ReselectReference"), Is.True);
         panel.Click("ReselectReference");
         MainWindow.Viewport.ClickRelative(0.45, 0.45);
-        Assert.AreEqual("Axis", Pipe.GetValue("$Selected.Shape.Mode"));
+        Assert.That(Pipe.GetValue("$Selected.Shape.Mode"), Is.EqualTo("Axis"));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -78,15 +78,15 @@ public class MirrorUITests : UITestBase
     {
         _CreateSketchBased();
         var panel = MainWindow.PropertyView.FindPanelByClass("MirrorPropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"));
-        Assert.IsFalse(panel.Exists("MergeFaces"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"), Is.EqualTo(true));
+        Assert.That(panel.Exists("MergeFaces"), Is.False);
         panel.Click("KeepOriginal");
-        Assert.AreEqual(false, Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"));
-        Assert.IsFalse(panel.Exists("MergeFaces"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"), Is.EqualTo(false));
+        Assert.That(panel.Exists("MergeFaces"), Is.False);
         panel.Click("KeepOriginal");
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"));
-        Assert.IsFalse(panel.Exists("MergeFaces"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"), Is.EqualTo(true));
+        Assert.That(panel.Exists("MergeFaces"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -96,15 +96,15 @@ public class MirrorUITests : UITestBase
     {
         _CreateSolidBased();
         var panel = MainWindow.PropertyView.FindPanelByClass("MirrorPropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"));
-        Assert.IsTrue(panel.Exists("MergeFaces"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"), Is.EqualTo(true));
+        Assert.That(panel.Exists("MergeFaces"), Is.True);
         panel.Click("KeepOriginal");
-        Assert.AreEqual(false, Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"));
-        Assert.IsFalse(panel.Exists("MergeFaces"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"), Is.EqualTo(false));
+        Assert.That(panel.Exists("MergeFaces"), Is.False);
         panel.Click("KeepOriginal");
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"));
-        Assert.IsTrue(panel.Exists("MergeFaces"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"), Is.EqualTo(true));
+        Assert.That(panel.Exists("MergeFaces"), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -114,12 +114,12 @@ public class MirrorUITests : UITestBase
     {
         _CreateSolidBased();
         var panel = MainWindow.PropertyView.FindPanelByClass("MirrorPropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"), Is.EqualTo(true));
         panel.Click("MergeFaces");
-        Assert.AreEqual(false, Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"), Is.EqualTo(false));
         panel.Click("MergeFaces");
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"), Is.EqualTo(true));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -129,11 +129,11 @@ public class MirrorUITests : UITestBase
     {
         _CreateSolidBased();
         var panel = MainWindow.PropertyView.FindPanelByClass("MirrorPropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.IsTrue(panel.Exists("Offset"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(panel.Exists("Offset"), Is.True);
         panel.Click("ReselectReference");
         MainWindow.Viewport.ClickRelative(0.45, 0.45);
-        Assert.IsFalse(panel.Exists("Offset"));
+        Assert.That(panel.Exists("Offset"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -146,11 +146,11 @@ public class MirrorUITests : UITestBase
 
         // Create on existing sketch
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateMirror"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateMirror"), Is.True);
         MainWindow.Ribbon.ClickButton("CreateMirror");
 
         MainWindow.Viewport.ClickRelative(0.6, 0.41);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateMirror"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateMirror"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -160,11 +160,11 @@ public class MirrorUITests : UITestBase
         TestDataGenerator.GenerateBox(MainWindow);
 
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateMirror"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateMirror"), Is.True);
         MainWindow.Ribbon.ClickButton("CreateMirror");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateMirror"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateMirror"), Is.True);
 
         MainWindow.Viewport.ClickRelative(0.3, 0.33);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateMirror"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateMirror"), Is.False);
     }
 }

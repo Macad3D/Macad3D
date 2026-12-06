@@ -44,7 +44,7 @@ public class PolyAlgoTests
 
         var triangulator = new EarClippingTriangulator();
         var result = triangulator.DoTriangulation(vertices, indices);
-        Assert.NotNull(result);
+        Assert.That(result, Is.Not.Null);
         Assert.That(expected.SequenceEqual(result));
 
         // Change direction
@@ -60,7 +60,7 @@ public class PolyAlgoTests
         };
 
         result = triangulator.DoTriangulation(vertices, indices);
-        Assert.NotNull(result);
+        Assert.That(result, Is.Not.Null);
         Assert.That(expected.SequenceEqual(result));
     }
 }

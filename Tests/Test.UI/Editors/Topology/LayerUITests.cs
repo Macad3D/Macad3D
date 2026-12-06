@@ -22,17 +22,17 @@ public class LayerUITests : UITestBase
     {
         MainWindow.Ribbon.SelectTab(RibbonTabs.Edit);
         MainWindow.Ribbon.ClickButton("ActiveLayerVisual");
-        Assert.IsTrue(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "LayerVisualPanel"));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "LayerVisualPanel"), Is.True);
         var visualPanel = new ContextMenuAdaptor(MainWindow, "LayerVisualPanel");
         visualPanel.ExpandComboBox("ColorPicker");
-        Assert.IsTrue(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ColorPickerPopup"));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ColorPickerPopup"), Is.True);
         var colorPicker = new ContextMenuAdaptor(MainWindow, "ColorPickerPopup");
         var colors = colorPicker.GetListBoxItems("ColorList").ToList();
-        Assert.Less(10, colors.Count());
+        Assert.That(colors.Count(), Is.GreaterThan(10));
         colorPicker.SelectListBoxItem("ColorList", 10);
         var color = new Color( colors[10].Split(',')[2] );
         var layerValue = Pipe.GetValue("$Context.Layers.ActiveLayer.Color");
-        Assert.AreEqual(color.ToString(), layerValue);
+        Assert.That(layerValue, Is.EqualTo(color.ToString()));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -100,8 +100,8 @@ public class LayerUITests : UITestBase
         layerPanel.GetLayerItem(2).Drag(-52);
 
         // Positions should be kept
-        Assert.AreEqual(layer1, Pipe.GetValue("$Context.Layers.[1]"));
-        Assert.AreEqual(layer2, Pipe.GetValue("$Context.Layers.[2]"));
+        Assert.That(Pipe.GetValue("$Context.Layers.[1]"), Is.EqualTo(layer1));
+        Assert.That(Pipe.GetValue("$Context.Layers.[2]"), Is.EqualTo(layer2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -121,8 +121,8 @@ public class LayerUITests : UITestBase
         layerPanel.GetLayerItem(0).Drag(34);
 
         // Positions should be swapped
-        Assert.AreEqual(layer1, Pipe.GetValue("$Context.Layers.[1]"));
-        Assert.AreEqual(layer2, Pipe.GetValue("$Context.Layers.[2]"));
+        Assert.That(Pipe.GetValue("$Context.Layers.[1]"), Is.EqualTo(layer1));
+        Assert.That(Pipe.GetValue("$Context.Layers.[2]"), Is.EqualTo(layer2));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -141,7 +141,7 @@ public class LayerUITests : UITestBase
         layerPanel.Click("RenameLayer");
         layerItem.SetValue("LayerRenameBox", "MyLayer");
         Pipe.PressKey(VirtualKeyShort.ENTER);
-        Assert.AreEqual("MyLayer", layerPanel.GetLayerItem(1).Text);
+        Assert.That(layerPanel.GetLayerItem(1).Text, Is.EqualTo("MyLayer"));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -164,11 +164,11 @@ public class LayerUITests : UITestBase
 
         // Stop editing
         layerPanel.SelectItem(2);
-        Assert.IsFalse(layerPanel.GetLayerItem(1).IsSelected);
+        Assert.That(layerPanel.GetLayerItem(1).IsSelected, Is.False);
 
         // Can reselect item?
         layerPanel.SelectItem(1);
-        Assert.IsTrue(layerPanel.GetLayerItem(1).IsSelected);
+        Assert.That(layerPanel.GetLayerItem(1).IsSelected, Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -185,11 +185,11 @@ public class LayerUITests : UITestBase
         // Autostart name editing
         layerItem.SetValue("LayerRenameBox", "MyLayer");
         Pipe.PressKey(VirtualKeyShort.ENTER);
-        Assert.AreEqual("MyLayer", layerPanel.GetLayerItem(1).Text);
+        Assert.That(layerPanel.GetLayerItem(1).Text, Is.EqualTo("MyLayer"));
 
         // Auto-Activated
         var layerGuid = Pipe.GetValue("$Context.Layers.[1].Guid");
-        Assert.AreEqual(layerGuid, Pipe.GetValue("$Context.Layers.ActiveLayer.Guid"));
+        Assert.That(Pipe.GetValue("$Context.Layers.ActiveLayer.Guid"), Is.EqualTo(layerGuid));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -204,7 +204,7 @@ public class LayerUITests : UITestBase
         var layerItem = layerPanel.GetLayerItem(1);
         layerItem.Click(doubleClick: true);
         var layerGuid = Pipe.GetValue("$Context.Layers.[1].Guid");
-        Assert.AreEqual(layerGuid, Pipe.GetValue("$Context.Layers.ActiveLayer.Guid"));
+        Assert.That(Pipe.GetValue("$Context.Layers.ActiveLayer.Guid"), Is.EqualTo(layerGuid));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -220,6 +220,6 @@ public class LayerUITests : UITestBase
         layerItem.Click();
         layerItem.Click("ToggleIsVisible", doubleClick: true);
         var layerGuid = Pipe.GetValue("$Context.Layers.[1].Guid");
-        Assert.AreNotEqual(layerGuid, Pipe.GetValue("$Context.Layers.ActiveLayer.Guid"));
+        Assert.That(Pipe.GetValue("$Context.Layers.ActiveLayer.Guid"), Is.Not.EqualTo(layerGuid));
     }
 }

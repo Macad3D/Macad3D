@@ -27,8 +27,8 @@ public class LinearArrayTests
         array.Quantity2 = 3;
         array.Distance2 = 25;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchDefault"));
 
         // Ensure that original shape is still unmodified
@@ -49,8 +49,8 @@ public class LinearArrayTests
         array.Quantity2 = 3;
         array.Distance2 = 50;
         array.DistanceMode2 = LinearArray.DistanceMode.Extent;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchExtent"));
     }
 
@@ -68,8 +68,8 @@ public class LinearArrayTests
         array.Quantity2 = 3;
         array.Distance2 = 5;
         array.DistanceMode2 = LinearArray.DistanceMode.Spacing;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchSpacing"));
     }
 
@@ -87,8 +87,8 @@ public class LinearArrayTests
         array.Quantity2 = 3;
         array.Distance2 = 100;
         array.DistanceMode2 = LinearArray.DistanceMode.OverallExtent;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchOverallExtent"));
     }
 
@@ -107,8 +107,8 @@ public class LinearArrayTests
         array.Distance2 = 25;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
         array.Border = true;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchBorder"));
     }
 
@@ -128,8 +128,8 @@ public class LinearArrayTests
         array.Distance2 = 25;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
         array.Alignment2 = LinearArray.AlignmentMode.Center;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchAlignCenter"));
     }
         
@@ -149,8 +149,8 @@ public class LinearArrayTests
         array.Distance2 = 25;
         array.Alignment2 = LinearArray.AlignmentMode.Last;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchAlignLast"));
     }
 
@@ -169,8 +169,8 @@ public class LinearArrayTests
         array.Distance2 = 25;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
         array.Rotation = 45;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchRotation"));
     }
 
@@ -191,8 +191,8 @@ public class LinearArrayTests
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
         array.Alignment2 = LinearArray.AlignmentMode.Center;
         array.Rotation = 45;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchRotationAlignCenter"));
     }
 
@@ -209,7 +209,7 @@ public class LinearArrayTests
         array.Quantity2 = 3;
         array.Distance2 = 25;
         array.DistanceMode2 = LinearArray.DistanceMode.Spacing;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel2D(array, Path.Combine(_BasePath, "SketchTransformedPlane"));
     }
 
@@ -230,7 +230,7 @@ public class LinearArrayTests
         array.Quantity2 = 2;
         array.Distance2 = 30;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(array);
         AssertHelper.IsSameSubshapeReferences(array, Path.Combine(_BasePath, "SketchSubshapeReferences"));
@@ -253,10 +253,10 @@ public class LinearArrayTests
         array.Distance2 = 30;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
         array.Guid = TestData.CreateGuid(2);
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         var subshapes = array.FindSubshape(new SubshapeReference(SubshapeType.Edge, sketch.Guid, "seg", 0), null);
-        Assert.IsNotNull(subshapes);
+        Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(6));
     }
 
@@ -274,7 +274,7 @@ public class LinearArrayTests
         array.Distance1 = 25;
         array.DistanceMode1 = LinearArray.DistanceMode.Interval;
         array.Guid = TestData.CreateGuid(2);
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.AreSubshapeReferencesStableAfterChange(array, () => array.Distance1 = 26);
     }
@@ -297,8 +297,8 @@ public class LinearArrayTests
         array.Quantity2 = 3;
         array.Distance2 = 30;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidDefault"));
     }
 
@@ -317,8 +317,8 @@ public class LinearArrayTests
         array.Quantity2 = 3;
         array.Distance2 = 30;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidPlaneZX"));
     }
 
@@ -337,8 +337,8 @@ public class LinearArrayTests
         array.Quantity2 = 3;
         array.Distance2 = 30;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidPlaneYZ"));
     }
 
@@ -356,8 +356,8 @@ public class LinearArrayTests
         array.Quantity2 = 3;
         array.Distance2 = 100;
         array.DistanceMode2 = LinearArray.DistanceMode.Extent;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidExtent"));
     }
 
@@ -375,8 +375,8 @@ public class LinearArrayTests
         array.Quantity2 = 3;
         array.Distance2 = 10;
         array.DistanceMode2 = LinearArray.DistanceMode.Spacing;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidSpacing"));
     }
 
@@ -394,8 +394,8 @@ public class LinearArrayTests
         array.Quantity2 = 3;
         array.Distance2 = 100;
         array.DistanceMode2 = LinearArray.DistanceMode.OverallExtent;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidOverallExtent"));
     }
 
@@ -414,13 +414,13 @@ public class LinearArrayTests
         array.Quantity2 = 3;
         array.Distance2 = 10;
         array.DistanceMode2 = LinearArray.DistanceMode.Spacing;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidSpacingYZ"));
 
         array.Plane = LinearArray.PlaneType.ZX;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidSpacingZX"));
     }
 
@@ -439,8 +439,8 @@ public class LinearArrayTests
         array.Distance2 = 30;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
         array.Border = true;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidBorder"));
     }
 
@@ -460,8 +460,8 @@ public class LinearArrayTests
         array.Distance2 = 30;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
         array.Alignment2 = LinearArray.AlignmentMode.Center;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidAlignCenter"));
     }
 
@@ -481,8 +481,8 @@ public class LinearArrayTests
         array.Distance2 = 30;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
         array.Alignment2 = LinearArray.AlignmentMode.Last;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidAlignLast"));
     }
 
@@ -501,8 +501,8 @@ public class LinearArrayTests
         array.Distance2 = 30;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
         array.Rotation = 45;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidRotation"));
     }
 
@@ -523,8 +523,8 @@ public class LinearArrayTests
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
         array.Alignment2 = LinearArray.AlignmentMode.Center;
         array.Rotation = 45;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, array.ShapeType);
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(array.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(array, Path.Combine(_BasePath, "SolidRotationAlignCenter"));
     }
 
@@ -545,7 +545,7 @@ public class LinearArrayTests
         array.Distance2 = 30;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
         array.Guid = TestData.CreateGuid(2);
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(array);
         AssertHelper.IsSameSubshapeReferences(array, Path.Combine(_BasePath, "SolidSubshapeReferences"));
@@ -566,10 +566,10 @@ public class LinearArrayTests
         array.Distance2 = 30;
         array.DistanceMode2 = LinearArray.DistanceMode.Interval;
         array.Guid = TestData.CreateGuid(2);
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         var subshapes = array.FindSubshape(new SubshapeReference(SubshapeType.Face, solid.Guid, "ZMax", 0), null);
-        Assert.IsNotNull(subshapes);
+        Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(6));
     }
 
@@ -585,7 +585,7 @@ public class LinearArrayTests
         array.Distance1 = 25;
         array.DistanceMode1 = LinearArray.DistanceMode.Interval;
         array.Guid = TestData.CreateGuid(2);
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.AreSubshapeReferencesStableAfterChange(array, () => array.Distance1 = 26);
     }
@@ -603,7 +603,7 @@ public class LinearArrayTests
         array.Quantity1 = 3;
         array.Distance1 = 25;
         array.DistanceMode1 = LinearArray.DistanceMode.Interval;
-        Assert.IsTrue(array.Make(Shape.MakeFlags.None));
+        Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.CheckReferenceSurvivesReload(array.Body, [new SubshapeReference(SubshapeType.Edge, box.Guid, "ZMaxXMin", 0)]);
     }

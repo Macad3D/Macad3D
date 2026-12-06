@@ -20,11 +20,11 @@ public class TransformTests : UITestBase
     {
         TestDataGenerator.GenerateBox(MainWindow);
         MainWindow.Ribbon.SelectTab(RibbonTabs.Edit);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("Transform"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("Transform"), Is.True);
         MainWindow.Ribbon.ClickButton("Transform");
-        Assert.AreEqual("TransformTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("TransformTool"));
         MainWindow.Viewport.ClickRelative(0.1, 0.1);
-        Assert.AreNotEqual("TransformTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.Not.EqualTo("TransformTool"));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -34,17 +34,17 @@ public class TransformTests : UITestBase
     {
         TestDataGenerator.GenerateBox(MainWindow);
         MainWindow.Ribbon.SelectTab(RibbonTabs.Edit);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("Transform"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("Transform"), Is.True);
         MainWindow.Ribbon.ClickButton("Transform");
-        Assert.AreEqual("TransformTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("TransformTool"));
 
         // Open context menu via RMB
         MainWindow.Viewport.ClickRelative(0.4, 0.4, MouseButton.Right);
-        Assert.IsTrue(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.True);
 
         // Close context menu via LMB, tool should keep active
         MainWindow.Viewport.ClickRelative(0.4, 0.4);
-        Assert.IsFalse(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"));
-        Assert.AreEqual("TransformTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False);
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("TransformTool"));
     }
 }

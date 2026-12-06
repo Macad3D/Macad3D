@@ -23,15 +23,15 @@ public class DocumentExplorerTests : UITestBase
     public void FilterByName()
     {
         TestDataGenerator.GenerateBodyReference(MainWindow);
-        Assert.AreEqual(2, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(2));
 
         MainWindow.Document.EnterValue("FilterStringBox", "box", true);
         Thread.Sleep(500); // Filter string is processed deferred
-        Assert.AreEqual(2, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(2));
 
         MainWindow.Document.EnterValue("FilterStringBox", "_1", true);
         Thread.Sleep(500); // Filter string is processed deferred
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -45,7 +45,7 @@ public class DocumentExplorerTests : UITestBase
         Assert.That(MainWindow.Document.GetItems().Count() == 1);
 
         MainWindow.Document.Click("ResetNameFilter");
-        Assert.AreEqual(2, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(2));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -59,10 +59,10 @@ public class DocumentExplorerTests : UITestBase
         Assert.That(MainWindow.Document.GetItems().Count() == 1);
 
         var bodyPanel = MainWindow.PropertyView.FindPanelByClass("BodyPropertyPanel");
-        Assert.IsNotNull(bodyPanel);
+        Assert.That(bodyPanel, Is.Not.Null);
         bodyPanel.EnterValue("EntityName", "_1", true);
 
-        Assert.AreEqual(2, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(2));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -74,11 +74,11 @@ public class DocumentExplorerTests : UITestBase
 
         var menu = _GetFilterMenu();
         menu.ClickMenuItem("FilterVisible");
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
 
         menu = _GetFilterMenu();
         menu.ClickMenuItem("FilterVisible");
-        Assert.AreEqual(2, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(2));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -91,12 +91,12 @@ public class DocumentExplorerTests : UITestBase
 
         var menu = _GetFilterMenu();
         menu.ClickMenuItem("FilterVisible");
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
 
         var bodyPanel = MainWindow.PropertyView.FindPanelByClass("BodyPropertyPanel");
-        Assert.IsNotNull(bodyPanel);
+        Assert.That(bodyPanel, Is.Not.Null);
         bodyPanel.Click("VisibilityToggle");
-        Assert.AreEqual(2, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -108,13 +108,13 @@ public class DocumentExplorerTests : UITestBase
         MainWindow.Layers.AddLayer();
         
         var bodyPanel = MainWindow.PropertyView.FindPanelByClass("BodyPropertyPanel");
-        Assert.IsNotNull(bodyPanel);
+        Assert.That(bodyPanel, Is.Not.Null);
         bodyPanel.SelectComboBoxItem("LayerBox", "Unnamed");
-        Assert.AreEqual(2, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(2));
 
         var menu = _GetFilterMenu();
         menu.ClickMenuItem("FilterActiveLayer");
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -127,16 +127,16 @@ public class DocumentExplorerTests : UITestBase
 
         var menu = _GetFilterMenu();
         menu.ClickMenuItem("FilterActiveLayer");
-        Assert.AreEqual(0, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(0));
 
         MainWindow.Ribbon.SelectTab(RibbonTabs.Edit);
         MainWindow.Ribbon.SelectComboBoxItem("ActiveLayerSelect", "0");
-        Assert.AreEqual(2, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(2));
 
         var bodyPanel = MainWindow.PropertyView.FindPanelByClass("BodyPropertyPanel");
-        Assert.IsNotNull(bodyPanel);
+        Assert.That(bodyPanel, Is.Not.Null);
         bodyPanel.SelectComboBoxItem("LayerBox", "Unnamed");
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -146,29 +146,29 @@ public class DocumentExplorerTests : UITestBase
     {
         TestDataGenerator.GenerateBox(MainWindow);
         var bodyPanel = MainWindow.PropertyView.FindPanelByClass("BodyPropertyPanel");
-        Assert.IsNotNull(bodyPanel);
+        Assert.That(bodyPanel, Is.Not.Null);
         bodyPanel.SetValue("EntityName", "Second");
 
         TestDataGenerator.GenerateBox(MainWindow);
         bodyPanel = MainWindow.PropertyView.FindPanelByClass("BodyPropertyPanel");
-        Assert.IsNotNull(bodyPanel);
+        Assert.That(bodyPanel, Is.Not.Null);
         bodyPanel.SetValue("EntityName", "Third");
 
         TestDataGenerator.GenerateBox(MainWindow);
         bodyPanel = MainWindow.PropertyView.FindPanelByClass("BodyPropertyPanel");
-        Assert.IsNotNull(bodyPanel);
+        Assert.That(bodyPanel, Is.Not.Null);
         bodyPanel.SetValue("EntityName", "First");
 
         MainWindow.Viewport.ClickRelative(0.1, 0.1); // Deselect
-        CollectionAssert.AreEqual(new []{"Second", "Third", "First"}, MainWindow.Document.GetItems().Select(ti => ti.Text));
+        Assert.That(MainWindow.Document.GetItems().Select(ti => ti.Text), Is.EqualTo(new []{"Second", "Third", "First"}).AsCollection);
         
         var menu = _GetFilterMenu();
         menu.ClickMenuItem("SortByName");
-        CollectionAssert.AreEqual(new []{"First", "Second", "Third"}, MainWindow.Document.GetItems().Select(ti => ti.Text));
+        Assert.That(MainWindow.Document.GetItems().Select(ti => ti.Text), Is.EqualTo(new []{"First", "Second", "Third"}).AsCollection);
         
         menu = _GetFilterMenu();
         menu.ClickMenuItem("SortDescending");
-        CollectionAssert.AreEqual(new []{"Third", "Second", "First"}, MainWindow.Document.GetItems().Select(ti => ti.Text));
+        Assert.That(MainWindow.Document.GetItems().Select(ti => ti.Text), Is.EqualTo(new []{"Third", "Second", "First"}).AsCollection);
     }
 
     
@@ -182,15 +182,15 @@ public class DocumentExplorerTests : UITestBase
         TestDataGenerator.GenerateBox(MainWindow);
         MainWindow.Viewport.ClickRelative(0.1, 0.1); // Deselect
 
-        CollectionAssert.AreEqual(new []{"Box_1", "DatumPlane_1", "Box_2"}, MainWindow.Document.GetItems().Select(ti => ti.Text));
+        Assert.That(MainWindow.Document.GetItems().Select(ti => ti.Text), Is.EqualTo(new []{"Box_1", "DatumPlane_1", "Box_2"}).AsCollection);
         
         var menu = _GetFilterMenu();
         menu.ClickMenuItem("SortByType");
-        CollectionAssert.AreEqual(new []{"Box_1", "Box_2", "DatumPlane_1"}, MainWindow.Document.GetItems().Select(ti => ti.Text));
+        Assert.That(MainWindow.Document.GetItems().Select(ti => ti.Text), Is.EqualTo(new []{"Box_1", "Box_2", "DatumPlane_1"}).AsCollection);
         
         menu = _GetFilterMenu();
         menu.ClickMenuItem("SortDescending");
-        CollectionAssert.AreEqual(new []{"DatumPlane_1", "Box_2", "Box_1"}, MainWindow.Document.GetItems().Select(ti => ti.Text));
+        Assert.That(MainWindow.Document.GetItems().Select(ti => ti.Text), Is.EqualTo(new []{"DatumPlane_1", "Box_2", "Box_1"}).AsCollection);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -199,20 +199,20 @@ public class DocumentExplorerTests : UITestBase
     public void SortByType_Exclusive()
     {
         var menu = _GetFilterMenu();
-        Assert.IsFalse(menu.IsMenuItemChecked("SortByName"));
-        Assert.IsFalse(menu.IsMenuItemChecked("SortByType"));
+        Assert.That(menu.IsMenuItemChecked("SortByName"), Is.False);
+        Assert.That(menu.IsMenuItemChecked("SortByType"), Is.False);
         menu.ClickMenuItem("SortByName");
         menu = _GetFilterMenu();
-        Assert.IsTrue(menu.IsMenuItemChecked("SortByName"));
-        Assert.IsFalse(menu.IsMenuItemChecked("SortByType"));
+        Assert.That(menu.IsMenuItemChecked("SortByName"), Is.True);
+        Assert.That(menu.IsMenuItemChecked("SortByType"), Is.False);
         menu.ClickMenuItem("SortByType");
         menu = _GetFilterMenu();
-        Assert.IsFalse(menu.IsMenuItemChecked("SortByName"));
-        Assert.IsTrue(menu.IsMenuItemChecked("SortByType"));
+        Assert.That(menu.IsMenuItemChecked("SortByName"), Is.False);
+        Assert.That(menu.IsMenuItemChecked("SortByType"), Is.True);
         menu.ClickMenuItem("SortByType");
         menu = _GetFilterMenu();
-        Assert.IsFalse(menu.IsMenuItemChecked("SortByName"));
-        Assert.IsFalse(menu.IsMenuItemChecked("SortByType"));
+        Assert.That(menu.IsMenuItemChecked("SortByName"), Is.False);
+        Assert.That(menu.IsMenuItemChecked("SortByType"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -275,13 +275,13 @@ public class DocumentExplorerTests : UITestBase
         Keyboard.Press(VirtualKeyShort.SHIFT);
         MainWindow.Document.SelectItem(0);
         Keyboard.Release(VirtualKeyShort.SHIFT);
-        Assert.AreEqual(1, Pipe.GetValue<int>("$Context.WorkspaceController.Selection.SelectedEntities.Count"));
+        Assert.That(Pipe.GetValue<int>("$Context.WorkspaceController.Selection.SelectedEntities.Count"), Is.EqualTo(1));
 
         MainWindow.Viewport.ClickRelative(0.3, 0.1);
         Keyboard.Press(VirtualKeyShort.CONTROL);
         MainWindow.Document.SelectItem(0);
         Keyboard.Release(VirtualKeyShort.CONTROL);
-        Assert.AreEqual(2, Pipe.GetValue<int>("$Context.WorkspaceController.Selection.SelectedEntities.Count"));
+        Assert.That(Pipe.GetValue<int>("$Context.WorkspaceController.Selection.SelectedEntities.Count"), Is.EqualTo(2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -292,7 +292,7 @@ public class DocumentExplorerTests : UITestBase
     ContextMenuAdaptor _GetFilterMenu()
     {
         MainWindow.Document.Click("FilterMenu");
-        Assert.IsTrue(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "DocumentFilterContextMenu"));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "DocumentFilterContextMenu"), Is.True);
         var menu = new ContextMenuAdaptor(MainWindow, "DocumentFilterContextMenu");
         return menu;
     }

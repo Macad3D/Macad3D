@@ -42,7 +42,7 @@ public class MultiViewportTests
     {
         IViewportFrame frame = ViewportLayoutBuilder.Build(ViewportLayoutBuilder.Layout.Single, InteractiveContext.Current.Workspace);
         string serialized = Serializer.Serialize(frame);
-        Assert.That(serialized, Is.Not.Null.Or.Empty);
+        Assert.That(serialized, Is.Not.Null.And.Not.Empty);
 
         IViewportFrame deserialized = Serializer.Deserialize<IViewportFrame>(serialized);
         Assert.That(deserialized, Is.Not.Null);
@@ -58,7 +58,7 @@ public class MultiViewportTests
     {
         IViewportFrame frame = ViewportLayoutBuilder.Build(ViewportLayoutBuilder.Layout.DualHorizontal, InteractiveContext.Current.Workspace);
         string serialized = Serializer.Serialize(frame);
-        Assert.That(serialized, Is.Not.Null.Or.Empty);
+        Assert.That(serialized, Is.Not.Null.And.Not.Empty);
 
         IViewportFrame deserialized = Serializer.Deserialize<IViewportFrame>(serialized);
         Assert.That(deserialized, Is.Not.Null);
@@ -75,7 +75,7 @@ public class MultiViewportTests
     {
         IViewportFrame frame = ViewportLayoutBuilder.Build(ViewportLayoutBuilder.Layout.DualVertical, InteractiveContext.Current.Workspace);
         string serialized = Serializer.Serialize(frame);
-        Assert.That(serialized, Is.Not.Null.Or.Empty);
+        Assert.That(serialized, Is.Not.Null.And.Not.Empty);
 
         IViewportFrame deserialized = Serializer.Deserialize<IViewportFrame>(serialized);
         Assert.That(deserialized, Is.Not.Null);
@@ -92,7 +92,7 @@ public class MultiViewportTests
     {
         IViewportFrame frame = ViewportLayoutBuilder.Build(ViewportLayoutBuilder.Layout.Quad, InteractiveContext.Current.Workspace);
         string serialized = Serializer.Serialize(frame);
-        Assert.That(serialized, Is.Not.Null.Or.Empty);
+        Assert.That(serialized, Is.Not.Null.And.Not.Empty);
 
         IViewportFrame deserialized = Serializer.Deserialize<IViewportFrame>(serialized);
         Assert.That(deserialized, Is.Not.Null);

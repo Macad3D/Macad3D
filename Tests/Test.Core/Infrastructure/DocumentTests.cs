@@ -18,17 +18,17 @@ public class DocumentTests
 
         var ctx = Context.InitWithDefault();
         ctx.DocumentController.NewModel();
-        Assert.IsFalse(ctx.Document.HasUnsavedChanges);
+        Assert.That(ctx.Document.HasUnsavedChanges, Is.False);
 
         var body = TestGeomGenerator.CreateBox().Body;
         ctx.Document.Add(body);
-        Assert.IsTrue(ctx.Document.HasUnsavedChanges);
+        Assert.That(ctx.Document.HasUnsavedChanges, Is.True);
         ctx.Document.SaveToFile(fileName);
 
         ctx.DocumentController.NewModel();
-        Assert.IsFalse(ctx.Document.HasUnsavedChanges);
+        Assert.That(ctx.Document.HasUnsavedChanges, Is.False);
         ctx.Document = Model.CreateFromFile(fileName, new SerializationContext());
-        Assert.IsFalse(ctx.Document.HasUnsavedChanges);
+        Assert.That(ctx.Document.HasUnsavedChanges, Is.False);
 
         File.Delete(fileName);
     }

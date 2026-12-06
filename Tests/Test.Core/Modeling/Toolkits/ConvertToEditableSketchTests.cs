@@ -185,11 +185,11 @@ public class ConvertToEditableSketchTests
     {
         var body = TestGeomGenerator.CreateHollowCylinder()?.Body;
         var section = CrossSection.Create(body, Pln.XOY.Translated(new Vec(0, 0, 5)).Rotated(Ax1.OY, 20.0.ToRad()));
-        Assert.IsNotNull(section);
+        Assert.That(section, Is.Not.Null);
         //AssertHelper.IsSameModel(body.RootShape, Path.Combine(_BasePath, "CollapseBodyS"));
 
-        Assert.IsTrue(ConvertToEditableSketch.CollapseShapeStack([body]));
-        Assert.IsInstanceOf<Macad.Core.Shapes.Sketch>(body.RootShape);
+        Assert.That(ConvertToEditableSketch.CollapseShapeStack([body]), Is.True);
+        Assert.That(body.RootShape, Is.InstanceOf<Macad.Core.Shapes.Sketch>());
         AssertHelper.IsSameModel2D(body.RootShape, Path.Combine(_BasePath, "CollapseBody"));
     }
     
@@ -214,11 +214,11 @@ public class ConvertToEditableSketchTests
         Quaternion rotation = new Quaternion(0.0, -43.0.ToRad(), -34.0.ToRad());
         var plane = new Pln(rotation.ToAx3(new Pnt(0, 0, 22.5)));
         var section = CrossSection.Create(body, plane, true);
-        Assert.IsNotNull(section);
+        Assert.That(section, Is.Not.Null);
         //AssertHelper.IsSameModel(body.RootShape, Path.Combine(_BasePath, "CrossSectionEllipseS"));
 
-        Assert.IsTrue(ConvertToEditableSketch.CollapseShapeStack([body]));
-        Assert.IsInstanceOf<Macad.Core.Shapes.Sketch>(body.RootShape);
+        Assert.That(ConvertToEditableSketch.CollapseShapeStack([body]), Is.True);
+        Assert.That(body.RootShape, Is.InstanceOf<Macad.Core.Shapes.Sketch>());
         AssertHelper.IsSameModel2D(body.RootShape, Path.Combine(_BasePath, "CrossSectionEllipse"));
     }
         
@@ -248,11 +248,11 @@ public class ConvertToEditableSketchTests
         Quaternion rotation = new Quaternion(0.0, -43.0.ToRad(), -34.0.ToRad());
         var plane = new Pln(rotation.ToAx3(new Pnt(0, 0, 50)));
         var section = CrossSection.Create(body, plane, true);
-        Assert.IsNotNull(section);
+        Assert.That(section, Is.Not.Null);
         //AssertHelper.IsSameModel(body.RootShape, Path.Combine(_BasePath, "CrossSectionEllipticalArcS"));
 
-        Assert.IsTrue(ConvertToEditableSketch.CollapseShapeStack([body]));
-        Assert.IsInstanceOf<Macad.Core.Shapes.Sketch>(body.RootShape);
+        Assert.That(ConvertToEditableSketch.CollapseShapeStack([body]), Is.True);
+        Assert.That(body.RootShape, Is.InstanceOf<Macad.Core.Shapes.Sketch>());
         AssertHelper.IsSameModel2D(body.RootShape, Path.Combine(_BasePath, "CrossSectionEllipticalArc"));
     }
 
@@ -263,8 +263,8 @@ public class ConvertToEditableSketchTests
     {
         var body = TestData.GetBodyFromBRep(@"SourceData\BRep\WallWithWindows.brep");
         var crossSection = CrossSection.Create(body, new Pln(new Quaternion(0, 70.0.ToRad(), 0).ToAx3(new Pnt(-25, 0, 13.54))));
-        Assert.IsTrue(ConvertToEditableSketch.CollapseShapeStack([body]));
-        Assert.IsInstanceOf<Macad.Core.Shapes.Sketch>(body.RootShape);
+        Assert.That(ConvertToEditableSketch.CollapseShapeStack([body]), Is.True);
+        Assert.That(body.RootShape, Is.InstanceOf<Macad.Core.Shapes.Sketch>());
         AssertHelper.IsSameModel2D(body.RootShape, Path.Combine(_BasePath, "MultipleUnorderedPCurves"));
     }
 
@@ -276,8 +276,8 @@ public class ConvertToEditableSketchTests
     {
         var body = TestData.GetTestDataSerialized<Body>(Path.Combine(_BasePath, "ConvertOffsettedBeziers_Source.txt"));
         Assume.That(body, Is.Not.Null);
-        Assert.IsTrue(ConvertToEditableSketch.CollapseShapeStack([body]));
-        Assert.IsInstanceOf<Macad.Core.Shapes.Sketch>(body.RootShape);
+        Assert.That(ConvertToEditableSketch.CollapseShapeStack([body]), Is.True);
+        Assert.That(body.RootShape, Is.InstanceOf<Macad.Core.Shapes.Sketch>());
         AssertHelper.IsSameModel2D(body.RootShape, Path.Combine(_BasePath, "ConvertOffsettedBeziers"));
     }
 

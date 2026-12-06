@@ -12,9 +12,9 @@ public class VecTests
     {
         var p1 = new Vec(1, 0, 0);
         var p2 = new Vec(0, 1, 0);
-        Assert.IsFalse(p1.IsEqual(p2, 0.99, 0.1));
-        Assert.IsTrue(p1.IsEqual(p2, 1.01, 0.1));
-        Assert.IsTrue(p1.IsEqual(p2, 0.99, Math.PI / 2));
+        Assert.That(p1.IsEqual(p2, 0.99, 0.1), Is.False);
+        Assert.That(p1.IsEqual(p2, 1.01, 0.1), Is.True);
+        Assert.That(p1.IsEqual(p2, 0.99, Math.PI / 2), Is.True);
 
     }
 
@@ -25,7 +25,7 @@ public class VecTests
     {
         var p1 = new Vec(1, 0, 0);
         var p2 = new Vec(0, 1, 0);
-        Assert.IsTrue(p1.IsNormal(p2, 0.1));
+        Assert.That(p1.IsNormal(p2, 0.1), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -35,8 +35,8 @@ public class VecTests
     {
         var p1 = new Vec(1, 0, 0);
         var p2 = new Vec(0, 1, 0);
-        Assert.IsFalse(p1.IsOpposite(p2, 0.1));
-        Assert.IsTrue(p1.IsOpposite(p2, Math.PI / 2));
+        Assert.That(p1.IsOpposite(p2, 0.1), Is.False);
+        Assert.That(p1.IsOpposite(p2, Math.PI / 2), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -46,8 +46,8 @@ public class VecTests
     {
         var p1 = new Vec(1, 0, 0);
         var p2 = new Vec(0, 1, 0);
-        Assert.IsFalse(p1.IsParallel(p2, 0.1));
-        Assert.IsTrue(p1.IsParallel(p2, Math.PI / 2));
+        Assert.That(p1.IsParallel(p2, 0.1), Is.False);
+        Assert.That(p1.IsParallel(p2, Math.PI / 2), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -56,8 +56,8 @@ public class VecTests
     public void Magnitude()
     {
         var p1 = new Vec(1, 2, 3);
-        Assert.AreEqual(14, p1.SquareMagnitude());
-        Assert.AreEqual(Math.Sqrt(14), p1.Magnitude());
+        Assert.That(p1.SquareMagnitude(), Is.EqualTo(14));
+        Assert.That(p1.Magnitude(), Is.EqualTo(Math.Sqrt(14)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -66,9 +66,9 @@ public class VecTests
     public void Add()
     {
         var p1 = new Vec(1, 2, 3);
-        Assert.AreEqual(new Vec(2, 4, 6), p1.Added(new Vec(1, 2, 3)));
+        Assert.That(p1.Added(new Vec(1, 2, 3)), Is.EqualTo(new Vec(2, 4, 6)));
         p1.Add(new Vec(1, 2, 3));
-        Assert.AreEqual(new Vec(2, 4, 6), p1);
+        Assert.That(p1, Is.EqualTo(new Vec(2, 4, 6)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -77,9 +77,9 @@ public class VecTests
     public void Subtract()
     {
         var p1 = new Vec(1, 2, 3);
-        Assert.AreEqual(new Vec(-2, 0, 2), p1.Subtracted(new Vec(3, 2, 1)));
+        Assert.That(p1.Subtracted(new Vec(3, 2, 1)), Is.EqualTo(new Vec(-2, 0, 2)));
         p1.Subtract(new Vec(3, 2, 1));
-        Assert.AreEqual(new Vec(-2, 0, 2), p1);
+        Assert.That(p1, Is.EqualTo(new Vec(-2, 0, 2)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -88,11 +88,11 @@ public class VecTests
     public void Cross()
     {
         var p1 = new Vec(1, 2, 3);
-        Assert.AreEqual(Math.Sqrt(96), p1.CrossMagnitude(new Vec(3, 2, 1)));
-        Assert.AreEqual(96, p1.CrossSquareMagnitude(new Vec(3, 2, 1)));
-        Assert.AreEqual(new Vec(-4, 8, -4), p1.Crossed(new Vec(3, 2, 1)));
+        Assert.That(p1.CrossMagnitude(new Vec(3, 2, 1)), Is.EqualTo(Math.Sqrt(96)));
+        Assert.That(p1.CrossSquareMagnitude(new Vec(3, 2, 1)), Is.EqualTo(96));
+        Assert.That(p1.Crossed(new Vec(3, 2, 1)), Is.EqualTo(new Vec(-4, 8, -4)));
         p1.Cross(new Vec(3, 2, 1));
-        Assert.AreEqual(new Vec(-4, 8, -4), p1);
+        Assert.That(p1, Is.EqualTo(new Vec(-4, 8, -4)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -101,9 +101,9 @@ public class VecTests
     public void CrossCross()
     {
         var p1 = new Vec(1, 2, 3);
-        Assert.AreEqual(new Vec(-24, -6, 12), p1.CrossCrossed(new Vec(1, 2, 3), new Vec(4, 5, 6)));
+        Assert.That(p1.CrossCrossed(new Vec(1, 2, 3), new Vec(4, 5, 6)), Is.EqualTo(new Vec(-24, -6, 12)));
         p1.CrossCross(new Vec(1, 2, 3), new Vec(4, 5, 6));
-        Assert.AreEqual(new Vec(-24, -6, 12), p1);
+        Assert.That(p1, Is.EqualTo(new Vec(-24, -6, 12)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -112,8 +112,8 @@ public class VecTests
     public void Dot()
     {
         var p1 = new Vec(1, 2, 3);
-        Assert.AreEqual(14, p1.Dot(new Vec(1, 2, 3)));
-        Assert.AreEqual(0, p1.DotCross(new Vec(4, 5, 6), new Vec(4, 5, 6)));
+        Assert.That(p1.Dot(new Vec(1, 2, 3)), Is.EqualTo(14));
+        Assert.That(p1.DotCross(new Vec(4, 5, 6), new Vec(4, 5, 6)), Is.EqualTo(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -122,9 +122,9 @@ public class VecTests
     public void Divide()
     {
         var p1 = new Vec(1, 2, 3);
-        Assert.AreEqual(new Vec(0.5, 1, 1.5), p1.Divided(2));
+        Assert.That(p1.Divided(2), Is.EqualTo(new Vec(0.5, 1, 1.5)));
         p1.Divide(2);
-        Assert.AreEqual(new Vec(0.5, 1, 1.5), p1);
+        Assert.That(p1, Is.EqualTo(new Vec(0.5, 1, 1.5)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -133,9 +133,9 @@ public class VecTests
     public void Multiply()
     {
         var p1 = new Vec(1, 2, 3);
-        Assert.AreEqual(new Vec(2, 4, 6), p1.Multiplied(2));
+        Assert.That(p1.Multiplied(2), Is.EqualTo(new Vec(2, 4, 6)));
         p1.Multiply(2);
-        Assert.AreEqual(new Vec(2, 4, 6), p1);
+        Assert.That(p1, Is.EqualTo(new Vec(2, 4, 6)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -144,9 +144,9 @@ public class VecTests
     public void Scale()
     {
         var p1 = new Vec(1, 2, 3);
-        Assert.AreEqual(new Vec(2, 4, 6), p1.Scaled(2));
+        Assert.That(p1.Scaled(2), Is.EqualTo(new Vec(2, 4, 6)));
         p1.Scale(2);
-        Assert.AreEqual(new Vec(2, 4, 6), p1);
+        Assert.That(p1, Is.EqualTo(new Vec(2, 4, 6)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -155,9 +155,9 @@ public class VecTests
     public void Normalize()
     {
         var p1 = new Vec(1, 2, 3);
-        Assert.IsTrue(p1.Normalized().IsEqual(new Vec(0.26726, 0.53452, 0.80178), 0.00001, 0.00001));
+        Assert.That(p1.Normalized().IsEqual(new Vec(0.26726, 0.53452, 0.80178), 0.00001, 0.00001), Is.True);
         p1.Normalize();
-        Assert.IsTrue(p1.IsEqual(new Vec(0.26726, 0.53452, 0.80178), 0.00001, 0.00001));
+        Assert.That(p1.IsEqual(new Vec(0.26726, 0.53452, 0.80178), 0.00001, 0.00001), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -166,9 +166,9 @@ public class VecTests
     public void Reverse()
     {
         var p1 = new Vec(1, 2, 3);
-        Assert.AreEqual(new Vec(-1, -2, -3), p1.Reversed());
+        Assert.That(p1.Reversed(), Is.EqualTo(new Vec(-1, -2, -3)));
         p1.Reverse();
-        Assert.AreEqual(new Vec(-1, -2, -3), p1);
+        Assert.That(p1, Is.EqualTo(new Vec(-1, -2, -3)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -178,17 +178,17 @@ public class VecTests
     {
         var p2 = new Vec();
         p2.SetLinearForm(new Vec(1, 2, 3), new Vec(4, 5, 6));
-        Assert.AreEqual(new Vec(5, 7, 9), p2);
+        Assert.That(p2, Is.EqualTo(new Vec(5, 7, 9)));
         p2.SetLinearForm(2, new Vec(1, 2, 3), new Vec(4, 5, 6));
-        Assert.AreEqual(new Vec(6, 9, 12), p2);
+        Assert.That(p2, Is.EqualTo(new Vec(6, 9, 12)));
         p2.SetLinearForm(2, new Vec(1, 2, 3), 3, new Vec(4, 5, 6));
-        Assert.AreEqual(new Vec(14, 19, 24), p2);
+        Assert.That(p2, Is.EqualTo(new Vec(14, 19, 24)));
         p2.SetLinearForm(2, new Vec(1, 2, 3), 3, new Vec(4, 5, 6), new Vec(7, 8, 9));
-        Assert.AreEqual(new Vec(21, 27, 33), p2);
+        Assert.That(p2, Is.EqualTo(new Vec(21, 27, 33)));
         p2.SetLinearForm(2, new Vec(1, 2, 3), 3, new Vec(4, 5, 6), 4, new Vec(7, 8, 9));
-        Assert.AreEqual(new Vec(42, 51, 60), p2);
+        Assert.That(p2, Is.EqualTo(new Vec(42, 51, 60)));
         p2.SetLinearForm(2, new Vec(1, 2, 3), 3, new Vec(4, 5, 6), 4, new Vec(7, 8, 9), new Vec(10, 11, 12));
-        Assert.AreEqual(new Vec(52, 62, 72), p2);
+        Assert.That(p2, Is.EqualTo(new Vec(52, 62, 72)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -198,8 +198,8 @@ public class VecTests
     {
         var p1 = new Vec(2, 0, 0);
         p1.Mirror(new Vec(0, 1, 0));
-        Assert.AreEqual(new Vec(-2, 0, 0), p1);
-        Assert.AreEqual(new Vec(2, 0, 0), p1.Mirrored(new Vec(0, 1, 0)));
+        Assert.That(p1, Is.EqualTo(new Vec(-2, 0, 0)));
+        Assert.That(p1.Mirrored(new Vec(0, 1, 0)), Is.EqualTo(new Vec(2, 0, 0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -209,9 +209,9 @@ public class VecTests
     {
         var m2 = new Ax1(new Pnt(-1, 2, -3), new Dir(-1, 0, 0));
         var p2 = new Vec(2, 1, 3);
-        Assert.AreEqual(new Vec(2, -1, -3), p2.Mirrored(m2));
+        Assert.That(p2.Mirrored(m2), Is.EqualTo(new Vec(2, -1, -3)));
         p2.Mirror(m2);
-        Assert.AreEqual(new Vec(2, -1, -3), p2);
+        Assert.That(p2, Is.EqualTo(new Vec(2, -1, -3)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -233,9 +233,9 @@ public class VecTests
     {
         var m2 = new Ax1(new Pnt(-1, 2, -3), new Dir(-1, 0, 0));
         var p2 = new Vec(2, 1, 3);
-        Assert.IsTrue(new Vec(2, 3, -1).IsEqual(p2.Rotated(m2, Math.PI / 2), 0.0001, 0.0001));
+        Assert.That(new Vec(2, 3, -1).IsEqual(p2.Rotated(m2, Math.PI / 2), 0.0001, 0.0001), Is.True);
         p2.Rotate(m2, Math.PI / 2);
-        Assert.IsTrue(new Vec(2, 3, -1).IsEqual(p2, 0.0001, 0.0001));
+        Assert.That(new Vec(2, 3, -1).IsEqual(p2, 0.0001, 0.0001), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------

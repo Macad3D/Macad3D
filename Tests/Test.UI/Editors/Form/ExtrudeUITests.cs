@@ -19,7 +19,7 @@ public class ExtrudeUITests: UITestBase
     public void CreateFromSketch()
     {
         _CreateSketchBased();
-        Assert.AreEqual("Extrude", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Extrude"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -28,7 +28,7 @@ public class ExtrudeUITests: UITestBase
     public void CreateFromSolid()
     {
         _CreateSolidBased();
-        Assert.AreEqual("Extrude", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Extrude"));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -38,13 +38,13 @@ public class ExtrudeUITests: UITestBase
     {
         _CreateSketchBased();
         var panel = MainWindow.PropertyView.FindPanelByClass("ExtrudePropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.IsTrue(panel.Exists("Symmetric"));
-        Assert.AreEqual(false, Pipe.GetValue<bool>("$Selected.Shape.Symmetric"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(panel.Exists("Symmetric"), Is.True);
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.Symmetric"), Is.EqualTo(false));
         panel.Click("Symmetric");
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.Symmetric"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.Symmetric"), Is.EqualTo(true));
         panel.Click("Symmetric");
-        Assert.AreEqual(false, Pipe.GetValue<bool>("$Selected.Shape.Symmetric"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.Symmetric"), Is.EqualTo(false));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -54,8 +54,8 @@ public class ExtrudeUITests: UITestBase
     {
         _CreateSolidBased();
         var panel = MainWindow.PropertyView.FindPanelByClass("ExtrudePropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.IsFalse(panel.Exists("Symmetric"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(panel.Exists("Symmetric"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -65,8 +65,8 @@ public class ExtrudeUITests: UITestBase
     {
         _CreateSketchBased();
         var panel = MainWindow.PropertyView.FindPanelByClass("ExtrudePropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.IsFalse(panel.Exists("MergeFaces"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(panel.Exists("MergeFaces"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -76,13 +76,13 @@ public class ExtrudeUITests: UITestBase
     {
         _CreateSolidBased();
         var panel = MainWindow.PropertyView.FindPanelByClass("ExtrudePropertyPanel");
-        Assert.IsNotNull(panel);
-        Assert.IsTrue(panel.Exists("MergeFaces"));
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"));
+        Assert.That(panel, Is.Not.Null);
+        Assert.That(panel.Exists("MergeFaces"), Is.True);
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"), Is.EqualTo(true));
         panel.Click("MergeFaces");
-        Assert.AreEqual(false, Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"), Is.EqualTo(false));
         panel.Click("MergeFaces");
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.MergeFaces"), Is.EqualTo(true));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -93,7 +93,7 @@ public class ExtrudeUITests: UITestBase
         _CreateSketchBased();
         Pipe.TypeKey(VirtualKeyShort.KEY_E);
 
-        Assert.AreEqual("SketchEditorTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("SketchEditorTool"));
         var sketchPanel = MainWindow.PropertyView.FindPanelByClass("SketchPointsPropertyPanel");
         Assert.That(sketchPanel, Is.Not.Null);
     }
@@ -108,7 +108,7 @@ public class ExtrudeUITests: UITestBase
 
         // Create on existing sketch
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateExtrude"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateExtrude"), Is.True);
         MainWindow.Ribbon.ClickButton("CreateExtrude");
     }
 
@@ -119,11 +119,11 @@ public class ExtrudeUITests: UITestBase
         TestDataGenerator.GenerateBox(MainWindow);
 
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateExtrude"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateExtrude"), Is.True);
         MainWindow.Ribbon.ClickButton("CreateExtrude");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateExtrude"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateExtrude"), Is.True);
 
         MainWindow.Viewport.ClickRelative(0.3, 0.33);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateExtrude"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateExtrude"), Is.False);
     }
 }

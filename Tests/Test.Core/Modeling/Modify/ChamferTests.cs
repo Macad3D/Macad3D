@@ -30,8 +30,8 @@ public class ChamferTests
         shape.Mode = Chamfer.ChamferModes.Symmetric;
         shape.Distance = 3;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Box")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Box")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -51,8 +51,8 @@ public class ChamferTests
         shape.Mode = Chamfer.ChamferModes.Symmetric;
         shape.Distance = 3;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Cylinder")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Cylinder")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -74,8 +74,8 @@ public class ChamferTests
         shape.Distance = 3;
         shape.Angle = 20;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "DistanceAngle")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "DistanceAngle")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -98,8 +98,8 @@ public class ChamferTests
         shape.Angle = 20;
         shape.ReverseOrientation = true;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "DistanceAngleSwapped")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "DistanceAngleSwapped")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -121,8 +121,8 @@ public class ChamferTests
         shape.Distance = 3;
         shape.SecondDistance = 1;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "TwoDistances")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "TwoDistances")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -140,8 +140,8 @@ public class ChamferTests
         shape.Distance = 0.2;
         shape.SecondDistance = 1;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "FaceSelection")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "FaceSelection")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -160,8 +160,8 @@ public class ChamferTests
         shape.SecondDistance = 1;
         shape.ReverseOrientation = true;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "FaceSelectionSwapped")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "FaceSelectionSwapped")), Is.True);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -172,16 +172,16 @@ public class ChamferTests
         var extrude = TestGeomGenerator.CreateExtrude(TestSketchGenerator.SketchType.Rectangle);
         var fillet = Fillet.Create(extrude.Body);
         fillet.AddEdge(extrude.GetSubshapeReference(SubshapeType.Edge, 11));
-        Assert.IsTrue(fillet.Make(Shape.MakeFlags.None));
+        Assert.That(fillet.Make(Shape.MakeFlags.None), Is.True);
 
         // Remove segment by merging points
         var sketch = extrude.Predecessor as Macad.Core.Shapes.Sketch;
         sketch.Constraints.Clear();
         sketch.DeleteSegment(sketch.Segments[1]);
         sketch.MergePoints(1, 2);
-            
+
         // It is ok to fail, it just should not crash
-        Assert.IsFalse(fillet.Make(Shape.MakeFlags.None)); 
+        Assert.That(fillet.Make(Shape.MakeFlags.None), Is.False); 
     }
 
      //--------------------------------------------------------------------------------------------------
@@ -201,10 +201,10 @@ public class ChamferTests
         shape.AddAllEdges();
         shape.Mode = Chamfer.ChamferModes.Symmetric;
         shape.Distance = 6;
-        Assert.IsFalse(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.False);
 
         shape.Distance = 4.5;
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------

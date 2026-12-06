@@ -65,7 +65,7 @@ public class LoftToolTests
             // Finish
             ctx.WorkspaceController.CancelTool(ctx.WorkspaceController.CurrentTool, false);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "SelectSections03"));
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
         });
     }
 
@@ -137,7 +137,7 @@ public class LoftToolTests
             ctx.SelectAt(349, 164);
             ctx.WorkspaceController.CancelTool(ctx.WorkspaceController.CurrentTool, false);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "AddSections00"));
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
         });
     }
 
@@ -174,7 +174,7 @@ public class LoftToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "MultipleSections02"));
 
             // Finish
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
         });
     }
 
@@ -192,10 +192,10 @@ public class LoftToolTests
 
         var propPanel = panelMgr.FindFirst<LoftPropertyPanel>();
         propPanel.AddSectionCommand.Execute(null);
-        Assert.IsAssignableFrom<CreateLoftTool>(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.AssignableFrom<CreateLoftTool>());
 
         ctx.WorkspaceController.StopEditor();
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------

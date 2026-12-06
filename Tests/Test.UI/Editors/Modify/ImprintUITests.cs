@@ -21,7 +21,7 @@ public class ImprintUITests : UITestBase
 
         // Check panel count, must be 7
         // Body, BodyShape, Imprint, Sketch, SketchPoints, SketchSegments, SketchConstraints
-        Assert.AreEqual(7, MainWindow.PropertyView.GetPanelCount());
+        Assert.That(MainWindow.PropertyView.GetPanelCount(), Is.EqualTo(7));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -32,7 +32,7 @@ public class ImprintUITests : UITestBase
         _CreateImprint();
         Pipe.TypeKey(VirtualKeyShort.KEY_E);
 
-        Assert.AreEqual("SketchEditorTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("SketchEditorTool"));
         var sketchPanel = MainWindow.PropertyView.FindPanelByClass("SketchPointsPropertyPanel");
         Assert.That(sketchPanel, Is.Not.Null);
     }

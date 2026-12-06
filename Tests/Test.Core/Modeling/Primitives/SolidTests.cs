@@ -20,20 +20,20 @@ public class SolidTests
 
         var ctx = Context.InitWithDefault();
         ctx.DocumentController.NewModel();
-        Assert.IsFalse(ctx.Document.HasUnsavedChanges);
+        Assert.That(ctx.Document.HasUnsavedChanges, Is.False);
 
         var body = TestData.GetBodyFromBRep("SourceData\\Brep\\ImprintRingFace.brep");
-        Assert.IsTrue(ConvertToSolid.CollapseShapeStack(new []{body})); // This creates a solid
+        Assert.That(ConvertToSolid.CollapseShapeStack(new []{body}), Is.True); // This creates a solid
         ctx.Document.Add(body);
-        Assert.IsTrue(ctx.Document.HasUnsavedChanges);
+        Assert.That(ctx.Document.HasUnsavedChanges, Is.True);
         ctx.Document.SaveToFile(fileName);
 
         ctx.DocumentController.NewModel();
-        Assert.IsFalse(ctx.Document.HasUnsavedChanges);
+        Assert.That(ctx.Document.HasUnsavedChanges, Is.False);
         ctx.Document = Model.CreateFromFile(fileName, new SerializationContext());
         var newBody = ctx.Document.FindInstance(body.Guid) as Body;
-        Assert.IsNotNull(newBody?.Shape.GetBRep());
-        Assert.IsFalse(ctx.Document.HasUnsavedChanges);
+        Assert.That(newBody?.Shape.GetBRep(), Is.Not.Null);
+        Assert.That(ctx.Document.HasUnsavedChanges, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -43,19 +43,19 @@ public class SolidTests
     {
         var body = TestData.GetBodyFromBRep("SourceData\\Brep\\ImprintRingFace.brep");
         body.Position = new Pnt(0, 10, 0);
-        Assert.IsTrue(ConvertToSolid.CollapseShapeStack(new []{body})); // This creates a solid
+        Assert.That(ConvertToSolid.CollapseShapeStack(new []{body}), Is.True); // This creates a solid
         Solid solid = body.Shape as Solid;
-        Assert.IsNotNull(solid);
+        Assert.That(solid, Is.Not.Null);
 
         TopLoc_Location location = new(new Trsf(Pnt.Origin, new Pnt(10, 0, 0)));
         var brep = solid.GetBRep().Located(location);
         solid.UpdateShape(brep);
 
-        Assert.AreEqual(location, solid.GetBRep().Location());
-        Assert.AreEqual(new XYZ(10, 10, 0), solid.GetTransformedBRep().Location().Transformation().TranslationPart());
+        Assert.That(solid.GetBRep().Location(), Is.EqualTo(location));
+        Assert.That(solid.GetTransformedBRep().Location().Transformation().TranslationPart(), Is.EqualTo(new XYZ(10, 10, 0)));
 
         // Don't overwrite if only transformation is updated
         solid.InvalidateTransformation();
-        Assert.AreEqual(new XYZ(10, 10, 0), solid.GetTransformedBRep().Location().Transformation().TranslationPart());
+        Assert.That(solid.GetTransformedBRep().Location().Transformation().TranslationPart(), Is.EqualTo(new XYZ(10, 10, 0)));
     }
 }

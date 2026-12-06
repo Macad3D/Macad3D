@@ -23,14 +23,14 @@ public class DocumentControllerTests
         documentController.AddToMruList(FileName1);
         documentController.AddToMruList(FileName2);
         documentController.AddToMruList(FileName3);
-        Assert.AreEqual(2, documentController.MruList.IndexOf(FileName1));
-        Assert.AreEqual(1, documentController.MruList.IndexOf(FileName2));
-        Assert.AreEqual(0, documentController.MruList.IndexOf(FileName3));
+        Assert.That(documentController.MruList.IndexOf(FileName1), Is.EqualTo(2));
+        Assert.That(documentController.MruList.IndexOf(FileName2), Is.EqualTo(1));
+        Assert.That(documentController.MruList.IndexOf(FileName3), Is.EqualTo(0));
 
         documentController.AddToMruList(FileName1);
-        Assert.AreEqual(0, documentController.MruList.IndexOf(FileName1));
-        Assert.AreEqual(2, documentController.MruList.IndexOf(FileName2));
-        Assert.AreEqual(1, documentController.MruList.IndexOf(FileName3));
+        Assert.That(documentController.MruList.IndexOf(FileName1), Is.EqualTo(0));
+        Assert.That(documentController.MruList.IndexOf(FileName2), Is.EqualTo(2));
+        Assert.That(documentController.MruList.IndexOf(FileName3), Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -44,9 +44,9 @@ public class DocumentControllerTests
         documentController.AddToMruList(FileName1);
         documentController.AddToMruList(FileName2);
         documentController.AddToMruList(FileNameCaseInsensitiv);
-        Assert.AreEqual(-1, documentController.MruList.IndexOf(FileName1));
-        Assert.AreEqual(1, documentController.MruList.IndexOf(FileName2));
-        Assert.AreEqual(0, documentController.MruList.IndexOf(FileNameCaseInsensitiv));
+        Assert.That(documentController.MruList.IndexOf(FileName1), Is.EqualTo(-1));
+        Assert.That(documentController.MruList.IndexOf(FileName2), Is.EqualTo(1));
+        Assert.That(documentController.MruList.IndexOf(FileNameCaseInsensitiv), Is.EqualTo(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -62,9 +62,9 @@ public class DocumentControllerTests
         documentController.AddToMruList(FileName3);
 
         documentController.RemoveFromMruList(FileName1);
-        Assert.AreEqual(-1, documentController.MruList.IndexOf(FileName1));
-        Assert.AreEqual(1, documentController.MruList.IndexOf(FileName2));
-        Assert.AreEqual(0, documentController.MruList.IndexOf(FileName3));
+        Assert.That(documentController.MruList.IndexOf(FileName1), Is.EqualTo(-1));
+        Assert.That(documentController.MruList.IndexOf(FileName2), Is.EqualTo(1));
+        Assert.That(documentController.MruList.IndexOf(FileName3), Is.EqualTo(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -79,7 +79,7 @@ public class DocumentControllerTests
         documentController.AddToMruList(FileName2);
 
         var data = Serializer.Serialize(documentController.MruList, new SerializationContext());
-        Assert.AreEqual($"[\"{FileName2.Replace(@"\", @"\\")}\",\"{FileName1.Replace(@"\", @"\\")}\"]", data);
+        Assert.That(data, Is.EqualTo($"[\"{FileName2.Replace(@"\", @"\\")}\",\"{FileName1.Replace(@"\", @"\\")}\"]"));
     }
 
     //--------------------------------------------------------------------------------------------------

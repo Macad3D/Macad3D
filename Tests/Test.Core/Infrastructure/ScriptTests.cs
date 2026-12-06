@@ -21,12 +21,12 @@ public class ScriptTests
     public void RunScript()
     {
         var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("HelloWorld.csx"));
-        Assert.IsNotNull(script);
+        Assert.That(script, Is.Not.Null);
 
         using (var output = new ConsoleOutput())
         {
-            Assert.IsTrue(script.Run());
-            Assert.AreEqual("Hello World", output.GetOutput());
+            Assert.That(script.Run(), Is.True);
+            Assert.That(output.GetOutput(), Is.EqualTo("Hello World"));
         }
     }
 
@@ -36,7 +36,7 @@ public class ScriptTests
     public void CompilerError()
     {
         var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("CompilerError.csx"));
-        Assert.IsNull(script);
+        Assert.That(script, Is.Null);
 
         Assert.That(Context.Current.MessageHandler.MessageItems.Any(m => m.Severity == MessageSeverity.Error 
                                                                          && m.Explanation != null
@@ -49,7 +49,7 @@ public class ScriptTests
     public void CompilerWarning()
     {
         var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("CompilerWarning.csx"));
-        Assert.IsNotNull(script);
+        Assert.That(script, Is.Not.Null);
 
         Assert.That(Context.Current.MessageHandler.MessageItems.Any(m => m.Severity == MessageSeverity.Warning 
                                                                          && m.Explanation.Any(s => s.Contains("CompilerWarning.csx (4,5): Warning CS0162"))));
@@ -62,9 +62,9 @@ public class ScriptTests
     {
         var script1 = ScriptInstance.LoadScriptFromFile(GetScriptFilename("HelloWorld.csx"));
         var script2 = ScriptInstance.LoadScriptFromFile(GetScriptFilename("HelloWorld.csx"));
-        Assert.IsNotNull(script1);
-        Assert.IsNotNull(script2);
-        Assert.AreSame(script1, script2); // Cache hit
+        Assert.That(script1, Is.Not.Null);
+        Assert.That(script2, Is.Not.Null);
+        Assert.That(script2, Is.SameAs(script1)); // Cache hit
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -80,9 +80,9 @@ public class ScriptTests
         var script2 = ScriptInstance.LoadScriptFromFile(filename);
         File.Delete(filename);
 
-        Assert.IsNotNull(script1);
-        Assert.IsNotNull(script2);
-        Assert.AreNotSame(script1, script2); // Cache miss
+        Assert.That(script1, Is.Not.Null);
+        Assert.That(script2, Is.Not.Null);
+        Assert.That(script2, Is.Not.SameAs(script1)); // Cache miss
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -99,9 +99,9 @@ public class ScriptTests
         var script2 = ScriptInstance.LoadScriptFromFile(basefilename);
         File.Delete(tempfilename);
 
-        Assert.IsNotNull(script1);
-        Assert.IsNotNull(script2);
-        Assert.AreNotSame(script1, script2); // Cache miss
+        Assert.That(script1, Is.Not.Null);
+        Assert.That(script2, Is.Not.Null);
+        Assert.That(script2, Is.Not.SameAs(script1)); // Cache miss
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -110,14 +110,14 @@ public class ScriptTests
     public void CallAnotherScript()
     {
         var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("CallAnotherScript.csx"));
-        Assert.IsNotNull(script);
+        Assert.That(script, Is.Not.Null);
 
         using (var output = new ConsoleOutput())
         {
-            Assert.IsTrue(script.Run());
-            Assert.AreEqual("Hello World", output.GetOutput());
+            Assert.That(script.Run(), Is.True);
+            Assert.That(output.GetOutput(), Is.EqualTo("Hello World"));
         }
-        Assert.IsNull(ScriptInstance.Current);
+        Assert.That(ScriptInstance.Current, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -126,8 +126,8 @@ public class ScriptTests
     public void CustomReference()
     {
         var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("CustomReference.csx"));
-        Assert.IsNotNull(script);
-        Assert.IsTrue(script.Run());
+        Assert.That(script, Is.Not.Null);
+        Assert.That(script.Run(), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -136,8 +136,8 @@ public class ScriptTests
     public void GacReference()
     {
         var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("GacReference.csx"));
-        Assert.IsNotNull(script);
-        Assert.IsTrue(script.Run());
+        Assert.That(script, Is.Not.Null);
+        Assert.That(script.Run(), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -146,8 +146,8 @@ public class ScriptTests
     public void PreProcessorComments()
     {
         var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("PreProcessorComments.csx"));
-        Assert.IsNotNull(script);
-        Assert.IsTrue(script.Run());
+        Assert.That(script, Is.Not.Null);
+        Assert.That(script.Run(), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -156,14 +156,14 @@ public class ScriptTests
     public void ImportSecondFile()
     {
         var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("ImportSecondFile.csx"));
-        Assert.IsNotNull(script);
+        Assert.That(script, Is.Not.Null);
 
         using (var output = new ConsoleOutput())
         {
-            Assert.IsTrue(script.Run());
-            Assert.AreEqual("Hello World to the other file", output.GetOutput());
+            Assert.That(script.Run(), Is.True);
+            Assert.That(output.GetOutput(), Is.EqualTo("Hello World to the other file"));
         }
-        Assert.IsNull(ScriptInstance.Current);
+        Assert.That(ScriptInstance.Current, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -183,20 +183,20 @@ public class ScriptTests
 
         // Run Script -> State 2
         var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("CreateBoxBody.csx"));
-        Assert.IsNotNull(script);
-        Assert.IsTrue(script.Run());
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsFalse(Context.Current.UndoHandler.CanRedo);
+        Assert.That(script, Is.Not.Null);
+        Assert.That(script.Run(), Is.True);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.False);
 
         // Undo -> State 1
         Context.Current.UndoHandler.DoUndo(1);
-        Assert.IsTrue(Context.Current.UndoHandler.CanUndo);
-        Assert.IsTrue(Context.Current.UndoHandler.CanRedo);
+        Assert.That(Context.Current.UndoHandler.CanUndo, Is.True);
+        Assert.That(Context.Current.UndoHandler.CanRedo, Is.True);
         var state1a = Serializer.Serialize(asm, new SerializationContext());
 
         // LastNameSuffix has changed, this is intended. Decrement it to match again in serialization string.
         state1a = state1a.Replace("LastNameSuffices:{\"Box\":2}", "LastNameSuffices:{\"Box\":1}");
-        Assert.AreEqual(state1, state1a);
+        Assert.That(state1a, Is.EqualTo(state1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -208,36 +208,36 @@ public class ScriptTests
         using (var output = new ConsoleOutput())
         {
             var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("VersionDefines.csx"), true);
-            Assert.IsNotNull(script);
-            Assert.IsTrue(script.Run());
-            Assert.AreEqual("-Version >= 2.0-", output.GetOutput());
+            Assert.That(script, Is.Not.Null);
+            Assert.That(script.Run(), Is.True);
+            Assert.That(output.GetOutput(), Is.EqualTo("-Version >= 2.0-"));
         }
 
         ScriptCompiler.OverrideVersion(2.1f);
         using (var output = new ConsoleOutput())
         {
             var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("VersionDefines.csx"), true);
-            Assert.IsNotNull(script);
-            Assert.IsTrue(script.Run());
-            Assert.AreEqual("-Version >= 2.0-", output.GetOutput());
+            Assert.That(script, Is.Not.Null);
+            Assert.That(script.Run(), Is.True);
+            Assert.That(output.GetOutput(), Is.EqualTo("-Version >= 2.0-"));
         }
 
         ScriptCompiler.OverrideVersion(1.0f);
         using (var output = new ConsoleOutput())
         {
             var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("VersionDefines.csx"), true);
-            Assert.IsNotNull(script);
-            Assert.IsTrue(script.Run());
-            Assert.AreEqual("-Version < 1.1-", output.GetOutput());
+            Assert.That(script, Is.Not.Null);
+            Assert.That(script.Run(), Is.True);
+            Assert.That(output.GetOutput(), Is.EqualTo("-Version < 1.1-"));
         }
 
         ScriptCompiler.OverrideVersion(1.1f);
         using (var output = new ConsoleOutput())
         {
             var script = ScriptInstance.LoadScriptFromFile(GetScriptFilename("VersionDefines.csx"), true);
-            Assert.IsNotNull(script);
-            Assert.IsTrue(script.Run());
-            Assert.AreEqual("-Version Else-", output.GetOutput());
+            Assert.That(script, Is.Not.Null);
+            Assert.That(script.Run(), Is.True);
+            Assert.That(output.GetOutput(), Is.EqualTo("-Version Else-"));
         }
     }
 

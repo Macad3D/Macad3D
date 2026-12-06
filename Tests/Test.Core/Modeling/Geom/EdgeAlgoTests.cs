@@ -17,15 +17,15 @@ public class EdgeAlgoTests
         var edges = face.Edges();
         var result = EdgeAlgo.FindLongestEdge(face);
 
-        Assert.NotNull(result.edge);
-        Assert.NotNull(result.axis);
-        Assert.NotNull(result.opEdge);
-        Assert.NotNull(result.opAxis);
+        Assert.That(result.edge, Is.Not.Null);
+        Assert.That(result.axis, Is.Not.Null);
+        Assert.That(result.opEdge, Is.Not.Null);
+        Assert.That(result.opAxis, Is.Not.Null);
 
-        Assert.AreEqual(edges[1], result.edge);
-        Assert.AreEqual(edges[3], result.opEdge);
+        Assert.That(result.edge, Is.EqualTo(edges[1]));
+        Assert.That(result.opEdge, Is.EqualTo(edges[3]));
 
-        Assert.IsTrue(result.axis.Value.IsParallel(result.opAxis.Value, Double.Epsilon));
+        Assert.That(result.axis.Value.IsParallel(result.opAxis.Value, Double.Epsilon), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -38,11 +38,11 @@ public class EdgeAlgoTests
         var faces = box.GetBRep().Faces();
         var (face1, face2) = EdgeAlgo.FindAdjacentFaces(box.GetBRep(), edge);
 
-        Assert.NotNull(face1);
-        Assert.NotNull(face2);
+        Assert.That(face1, Is.Not.Null);
+        Assert.That(face2, Is.Not.Null);
 
-        Assert.AreEqual(faces[0], face1);
-        Assert.AreEqual(faces[5], face2);
+        Assert.That(face1, Is.EqualTo(faces[0]));
+        Assert.That(face2, Is.EqualTo(faces[5]));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -55,11 +55,11 @@ public class EdgeAlgoTests
         var faces = box.GetBRep().Faces();
         var result = EdgeAlgo.FindSmallestAndLargestAdjacentFaces(box.GetBRep(), edge);
 
-        Assert.NotNull(result.smallestFace);
-        Assert.NotNull(result.largestFace);
+        Assert.That(result.smallestFace, Is.Not.Null);
+        Assert.That(result.largestFace, Is.Not.Null);
 
-        Assert.AreEqual(faces[0], result.smallestFace);
-        Assert.AreEqual(faces[5], result.largestFace);
+        Assert.That(result.smallestFace, Is.EqualTo(faces[0]));
+        Assert.That(result.largestFace, Is.EqualTo(faces[5]));
     }
 
     //--------------------------------------------------------------------------------------------------

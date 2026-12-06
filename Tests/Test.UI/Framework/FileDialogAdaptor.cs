@@ -64,7 +64,7 @@ public class FileDialogAdaptor : WindowAdaptor
     public void Load(string path, bool jump = true)
     {
         var fileNameCtrl = Window.FindFirstDescendant(cf => cf.ByAutomationId("1148").And(cf.ByControlType(ControlType.Edit)));
-        Assert.IsNotNull(fileNameCtrl, $"ComboBox FileNameControlHost not found in file dialog.");
+        Assert.That(fileNameCtrl, Is.Not.Null, $"ComboBox FileNameControlHost not found in file dialog.");
         Assert.That(fileNameCtrl.Patterns.Value.IsSupported, $"Value pattern not supported on element FileNameControlHost.");
         fileNameCtrl.Patterns.Value.Pattern.SetValue(path);
         Wait.UntilInputIsProcessed();
@@ -98,7 +98,7 @@ public class FileDialogAdaptor : WindowAdaptor
         if(File.Exists(path))
             File.Delete(path);
         var fileNameCtrl = Window.FindFirstDescendant(cf => cf.ByAutomationId("FileNameControlHost"))?.AsComboBox();
-        Assert.IsNotNull(fileNameCtrl, $"ComboBox FileNameControlHost not found in file dialog.");
+        Assert.That(fileNameCtrl, Is.Not.Null, $"ComboBox FileNameControlHost not found in file dialog.");
         Assert.That(fileNameCtrl.Patterns.Value.IsSupported, $"Value pattern not supported on element FileNameControlHost.");
         fileNameCtrl.Patterns.Value.Pattern.SetValue(path);
         Wait.UntilInputIsProcessed();
@@ -125,7 +125,7 @@ public class FileDialogAdaptor : WindowAdaptor
             // File Open
             boxCtrl = _FormControl.FindFirstDescendant(cf => cf.ByControlType(ControlType.ComboBox).And(cf.ByAutomationId("1136")))?.AsComboBox();
         }
-        Assert.IsNotNull(boxCtrl, $"ComboBox not found in dialog.");
+        Assert.That(boxCtrl, Is.Not.Null, $"ComboBox not found in dialog.");
 
         SelectComboBoxItem(boxCtrl.AutomationId, pattern);
     }
@@ -151,7 +151,7 @@ public class FileDialogAdaptor : WindowAdaptor
 
     public static void CheckFileExists(string path)
     {
-        Assert.That(path, Does.Exist.After(3).Seconds.PollEvery(100));
+        Assert.That(() => path, Does.Exist.After(3).Seconds.PollEvery(100));
     }
 
     //--------------------------------------------------------------------------------------------------

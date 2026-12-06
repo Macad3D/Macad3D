@@ -24,7 +24,7 @@ public class FlangeSheetTests
         var body = Body.Create(box);
         var flangeSheet = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, box.Guid, 1), 45.0, 5.0);
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "Simple")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "Simple")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -63,7 +63,7 @@ public class FlangeSheetTests
         var flangeSheet = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, box.Guid, 1), 45.0, 5.0);
         flangeSheet.Reverse = true;
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "Reverse")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "Reverse")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -75,7 +75,7 @@ public class FlangeSheetTests
         var body = Body.Create(box);
         var flangeSheet = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, box.Guid, 1), 45.0, 5.0, 0.0);
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "NoRadius")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "NoRadius")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -91,7 +91,7 @@ public class FlangeSheetTests
         var flangeSheet4 = FlangeSheet.Create(body, box.GetSubshapeReference(SubshapeType.Face, 2), 80.0, 5.0);
         var flangeSheet5 = FlangeSheet.Create(body, flangeSheet4.GetSubshapeReference(SubshapeType.Face, 7), 30.0, 5.0);
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet5, Path.Combine(_BasePath, "Multiple")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet5, Path.Combine(_BasePath, "Multiple")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -103,7 +103,7 @@ public class FlangeSheetTests
         var body = Body.Create(box);
         var flangeSheet = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, box.Guid, 1), 45.0, 0);
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "NoLength")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "NoLength")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -115,7 +115,7 @@ public class FlangeSheetTests
         var body = Body.Create(box);
         var flangeSheet = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, box.Guid, 1), 0.0, 5);
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "NoBend")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "NoBend")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -128,7 +128,7 @@ public class FlangeSheetTests
         var flangeSheet = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, box.Guid, 1), 45.0, 5.0, 1.0);
         flangeSheet.Relief = FlangeSheet.ReliefFlags.Rectangular;
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "ReliefRectangular")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "ReliefRectangular")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -142,7 +142,7 @@ public class FlangeSheetTests
         flangeSheet.Reverse = true;
         flangeSheet.Relief = FlangeSheet.ReliefFlags.Rectangular;
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "ReliefRectangularReversed")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "ReliefRectangularReversed")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -155,7 +155,7 @@ public class FlangeSheetTests
         var flangeSheet = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, box.Guid, 1), 45.0, 5.0, 1.0);
         flangeSheet.Relief = FlangeSheet.ReliefFlags.Rectangular | FlangeSheet.ReliefFlags.OppositeSide;
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "ReliefRectangularOutside")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "ReliefRectangularOutside")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -168,7 +168,7 @@ public class FlangeSheetTests
         var flangeSheet = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, box.Guid, 1), 45.0, 5.0);
         flangeSheet.StartGap = 2.5;
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "GapStart")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "GapStart")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -181,7 +181,7 @@ public class FlangeSheetTests
         var flangeSheet = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, box.Guid, 1), 45.0, 5.0);
         flangeSheet.EndGap = 2.5;
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "GapEnd")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "GapEnd")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -195,7 +195,7 @@ public class FlangeSheetTests
         flangeSheet.StartGap = 2.0;
         flangeSheet.EndGap = 5.0;
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "GapStartEnd")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "GapStartEnd")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -209,7 +209,7 @@ public class FlangeSheetTests
         flangeSheet.StartGap = 5.0;
         flangeSheet.EndGap = 5.0;
 
-        Assert.IsFalse(flangeSheet.Make(Shape.MakeFlags.None));
+        Assert.That(flangeSheet.Make(Shape.MakeFlags.None), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -224,7 +224,7 @@ public class FlangeSheetTests
         flangeSheet.EndGap = 5.0;
         flangeSheet.Relief = FlangeSheet.ReliefFlags.Rectangular;
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "GapAndRelief")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "GapAndRelief")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -239,7 +239,7 @@ public class FlangeSheetTests
         flangeSheet.EndGap = 5.0;
         flangeSheet.Relief = FlangeSheet.ReliefFlags.Rectangular;
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "SwappedEdgeDirection")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "SwappedEdgeDirection")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -274,7 +274,7 @@ public class FlangeSheetTests
 
         var flangeSheet = FlangeSheet.Create(source, new SubshapeReference(SubshapeType.Face, source.Shape.Guid, 2), 45.0, 5.0);
 
-        Assert.IsTrue(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "SecondFlangeOnFlangeSide")));
+        Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "SecondFlangeOnFlangeSide")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------

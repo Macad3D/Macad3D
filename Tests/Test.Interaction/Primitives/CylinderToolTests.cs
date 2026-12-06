@@ -89,8 +89,8 @@ public class CylinderToolTests
             // Create
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateCylinderClamp3"));
             var cyl = (ctx.WorkspaceController.Selection.SelectedEntities.FirstOrDefault() as Body)?.Shape as Cylinder;
-            Assert.AreEqual(4.5, cyl.Radius);
-            Assert.AreEqual(1.5, cyl.Height);
+            Assert.That(cyl.Radius, Is.EqualTo(4.5));
+            Assert.That(cyl.Height, Is.EqualTo(1.5));
         });
     }
 
@@ -116,8 +116,8 @@ public class CylinderToolTests
 
             // Create
             var cyl = (ctx.WorkspaceController.Selection.SelectedEntities.FirstOrDefault() as Body)?.Shape as Cylinder;
-            Assert.AreEqual(4.5, cyl.Radius);
-            Assert.AreEqual(-1.5, cyl.Height);
+            Assert.That(cyl.Radius, Is.EqualTo(4.5));
+            Assert.That(cyl.Height, Is.EqualTo(-1.5));
         });
     }
 
@@ -187,9 +187,9 @@ public class CylinderToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleHeight03"));
-                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -217,9 +217,9 @@ public class CylinderToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleRadius03"));
-                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -247,9 +247,9 @@ public class CylinderToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScaleCorner03"));
-                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -300,7 +300,7 @@ public class CylinderToolTests
         ctx.ViewportController.MouseDown();
         ctx.MoveTo(249, 112);
         ctx.ViewportController.MouseUp();
-        Assert.Greater(cylinder.Height, startHeight);
+        Assert.That(cylinder.Height, Is.GreaterThan(startHeight));
 
         // Cleanup
         ctx.WorkspaceController.StopEditor();

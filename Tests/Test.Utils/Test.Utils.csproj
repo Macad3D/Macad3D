@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit.Analyzers" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
@@ -30,4 +31,8 @@
   <ItemGroup>
     <None Remove="Test.Utils.csproj.DotSettings" />
   </ItemGroup>
+
+  <!-- Import the custom build targets -->
+
+  <Import Project="$(MMBuildPropsDir)Macad.Test.targets" />
 </Project>

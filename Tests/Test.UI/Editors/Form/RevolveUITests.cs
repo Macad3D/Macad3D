@@ -19,7 +19,7 @@ public class RevolveUITests : UITestBase
     public void CreateFromSketch()
     {
         _CreateSketchBased();
-        Assert.AreEqual("Revolve", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Revolve"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -30,7 +30,7 @@ public class RevolveUITests : UITestBase
         _CreateSketchBased();
         Pipe.TypeKey(VirtualKeyShort.KEY_E);
 
-        Assert.AreEqual("SketchEditorTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("SketchEditorTool"));
         var sketchPanel = MainWindow.PropertyView.FindPanelByClass("SketchPointsPropertyPanel");
         Assert.That(sketchPanel, Is.Not.Null);
     }
@@ -46,9 +46,9 @@ public class RevolveUITests : UITestBase
         // Create on existing sketch
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateRevolve");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateRevolve"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateRevolve"), Is.True);
 
         MainWindow.Viewport.ClickRelative(0.5, 0.4);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateRevolve"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateRevolve"), Is.False);
     }
 }

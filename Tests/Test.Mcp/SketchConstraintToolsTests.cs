@@ -415,7 +415,8 @@ public class SketchConstraintToolsTests
         Assert.ThrowsAsync<McpException>(async () => await _Tools.MovePoints(_Sketch, []));
         Assert.ThrowsAsync<McpException>(async () => await _Tools.MovePoints(_Sketch, [new SketchTools.PointMove { Index = 42 }]));
         Assert.ThrowsAsync<McpException>(async () => await _Tools.MovePoints(_Sketch, [new SketchTools.PointMove { Index = 0, X = double.NaN }]));
-        Assert.That(P(FindPoint(10, 0)), Is.Not.Null);
+        // The point is still in place (FindPoint throws if not exactly one point is found).
+        Assert.That(() => FindPoint(10, 0), Throws.Nothing);
     }
 
     //--------------------------------------------------------------------------------------------------

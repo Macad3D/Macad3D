@@ -243,22 +243,22 @@ public class BodyTests
 
         var boolOp = BooleanCut.Create(boxBody, new BodyShapeOperand(cylBody));
         model.UndoHandler.Commit();
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(boxBody.Shape, Path.Combine(_BasePath, "DeleteReferencedBody")));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(boxBody.Shape, Path.Combine(_BasePath, "DeleteReferencedBody")), Is.True);
 
         model.SafeDelete(new[] {cylBody});
         model.UndoHandler.Commit();
-        Assert.AreEqual(1, CoreContext.Current.Document.EntityCount);
-        Assert.IsFalse(boxBody.Shape.IsValid);
+        Assert.That(CoreContext.Current.Document.EntityCount, Is.EqualTo(1));
+        Assert.That(boxBody.Shape.IsValid, Is.False);
         Assert.That((boxBody.Shape as ModifierBase)?.Operands[1] is Solid);
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(boxBody.Shape, Path.Combine(_BasePath, "DeleteReferencedBody")));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(boxBody.Shape, Path.Combine(_BasePath, "DeleteReferencedBody")), Is.True);
 
         // Check Undo
         CoreContext.Current.UndoHandler.DoUndo(1);
-        Assert.AreEqual(2, CoreContext.Current.Document.EntityCount);
+        Assert.That(CoreContext.Current.Document.EntityCount, Is.EqualTo(2));
         Assert.That((boxBody.Shape as ModifierBase)?.Operands[1] is BodyShapeOperand);
-        Assert.IsTrue(ModelCompare.CompareShape(boxBody.Shape, Path.Combine(_BasePath, "DeleteReferencedBody")));
+        Assert.That(ModelCompare.CompareShape(boxBody.Shape, Path.Combine(_BasePath, "DeleteReferencedBody")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -281,9 +281,9 @@ public class BodyTests
 
         // Undo should link to the SAME body as before
         CoreContext.Current.UndoHandler.DoUndo(1);
-        Assert.AreEqual(2, model.EntityCount);
+        Assert.That(model.EntityCount, Is.EqualTo(2));
         var newBody2 = model.Get(1) as Body;
-        Assert.AreSame(body1, ((newBody2.RootShape as ModifierBase)?.Operands[1] as BodyShapeOperand)?.Body);
+        Assert.That(((newBody2.RootShape as ModifierBase)?.Operands[1] as BodyShapeOperand)?.Body, Is.SameAs(body1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -316,7 +316,7 @@ public class BodyTests
         var body1 = Body.Create(new Box());
         var body2 = Body.Create(new Box());
         var boolean = BooleanFuse.Create(body1, body2.Shape);
-        Assert.IsInstanceOf<BodyShapeOperand>(boolean.Operands[1]);
+        Assert.That(boolean.Operands[1], Is.InstanceOf<BodyShapeOperand>());
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -347,15 +347,15 @@ public class BodyTests
         Context.InitWithDefault();
         model = Serializer.Deserialize<Model>(serialized, new SerializationContext());
         body1 = model.FindInstance(body1.Guid) as Body;
-        Assert.IsNotNull(body1);
+        Assert.That(body1, Is.Not.Null);
         body2 = model.FindInstance(body2.Guid) as Body;
-        Assert.IsNotNull(body2);
+        Assert.That(body2, Is.Not.Null);
 
         // The imprint shape and it's sketch must be part of body1, even if the context changed to body2
         // while deserializing the second boolean fuse operand.
         imprint = body1.Shape as Imprint;
-        Assert.AreEqual(body1, imprint.Body);
-        Assert.AreEqual(body1, imprint.Sketch.Body);
+        Assert.That(imprint.Body, Is.EqualTo(body1));
+        Assert.That(imprint.Sketch.Body, Is.EqualTo(body1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -368,7 +368,7 @@ public class BodyTests
         body2.Position = new Pnt(20, 0, 0);
 
         BooleanFuse.Create(body1, new BodyShapeOperand(body2));
-        Assert.IsFalse(body2.Shape.Make(Shape.MakeFlags.None));
+        Assert.That(body2.Shape.Make(Shape.MakeFlags.None), Is.False);
         Assert.That(Context.Current.MessageHandler.GetEntityMessages(body1.Shape).Any(msg => msg.Text.Contains("Circular dependency detected.")));
     }
 }

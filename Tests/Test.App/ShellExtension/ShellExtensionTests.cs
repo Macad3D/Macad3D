@@ -15,11 +15,11 @@ public class ShellExtensionTests
     public void GetModelThumbnail()
     {
         var server = ComServer.CreateByModule(Path.Combine(TestContext.CurrentContext.TestDirectory, @"Macad.ShellExtension.dll"));
-        Assert.IsNotNull(server);
+        Assert.That(server, Is.Not.Null);
         var thumbnailProvider = server.CreateInstance<IThumbnailProvider>(new Guid("{E8984C18-85E9-4AEB-8662-26F3C7323D92}"));
-        Assert.IsNotNull(thumbnailProvider);
+        Assert.That(thumbnailProvider, Is.Not.Null);
         var initializeWithStream = thumbnailProvider as IInitializeWithStream;
-        Assert.IsNotNull(initializeWithStream);
+        Assert.That(initializeWithStream, Is.Not.Null);
 
         IStream inputStream = null;
         Win32Api.SHCreateStreamOnFileEx(Path.Combine(TestData.TestDataDirectory, @"App\ShellExtension\ShellExtension_Source.model"),
@@ -28,13 +28,13 @@ public class ShellExtensionTests
         initializeWithStream.Initialize(inputStream, Win32Api.Stgm.STGM_READ);
 
         thumbnailProvider.GetThumbnail(500, out var hBitmap, out var alphaType );
-        Assert.IsNotNull(hBitmap);
+        Assert.That(hBitmap, Is.Not.EqualTo(IntPtr.Zero));
 
         var refFile = Path.Combine(TestData.TestDataDirectory, @"App\ShellExtension\ShellExtension_ModelThumbnail.png");
         var resultFile = Path.Combine(TestData.TestDataDirectory, @"App\ShellExtension\ShellExtension_ModelThumbnail_TestResult.png");
         using (var bitmap = Image.FromHbitmap(hBitmap))
         {
-            Assert.IsNotNull(bitmap);
+            Assert.That(bitmap, Is.Not.Null);
             bitmap.Save(resultFile);
         }
 

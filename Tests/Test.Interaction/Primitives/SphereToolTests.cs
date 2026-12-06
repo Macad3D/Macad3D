@@ -77,7 +77,7 @@ public class SphereToolTests
             ctx.ClickAt(450, 250, ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateSphereClamp2"));
             var sphere = ((ctx.WorkspaceController.Selection.SelectedEntities.FirstOrDefault() as Body)?.Shape as Sphere);
-            Assert.AreEqual(4.5, sphere.Radius);
+            Assert.That(sphere.Radius, Is.EqualTo(4.5));
         });
     }
 
@@ -148,9 +148,9 @@ public class SphereToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveScale03"));
-                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();

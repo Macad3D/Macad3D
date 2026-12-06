@@ -23,7 +23,7 @@ public class LoftTests
         body2.Rotation = new(20.0.ToRad(), 20.0.ToRad(), 0.0);
 
         var loft = Loft.Create(body1, [new BodyShapeOperand(body2)]);
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "SimpleRect"));
     }
 
@@ -40,7 +40,7 @@ public class LoftTests
         body3.Position = body2.Position.Translated(new(0, 0, 20.0));
 
         var loft = Loft.Create(body1, [new BodyShapeOperand(body2), new BodyShapeOperand(body3)]);
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "DifferentEdgeCount"));
     }
 
@@ -60,7 +60,7 @@ public class LoftTests
         body3.Rotation = new(40.0.ToRad(), 40.0.ToRad(), 0.0);
 
         var loft = Loft.Create(body1, [new BodyShapeOperand(body2), new BodyShapeOperand(body3)]);
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "MultipleSorted"));
     }
         
@@ -80,7 +80,7 @@ public class LoftTests
         body3.Rotation = new(40.0.ToRad(), 40.0.ToRad(), 0.0);
 
         var loft = Loft.Create(body1, [new BodyShapeOperand(body3), new BodyShapeOperand(body2)]);
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "MultipleUnsorted"));
     }
 
@@ -100,7 +100,7 @@ public class LoftTests
         body3.Rotation = new(40.0.ToRad(), 40.0.ToRad(), 0.0);
 
         var loft = Loft.Create(body2, [new BodyShapeOperand(body3), new BodyShapeOperand(body1)]);
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "MultipleUnsorted2"));
     }
 
@@ -135,7 +135,7 @@ public class LoftTests
             new BodyShapeOperand(body2), new BodyShapeOperand(body6), 
                                    new BodyShapeOperand(body3), new BodyShapeOperand(body5), new BodyShapeOperand(body1)
         ]);
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "MultipleUnsorted3"));
     }
 
@@ -169,7 +169,7 @@ public class LoftTests
 
         loft.ThickenDirection = direction;
         loft.ThickenCornerType = cornerType;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, $"OpenWiresRect_{direction}_{cornerType}"));
     }
 
@@ -197,7 +197,7 @@ public class LoftTests
         body3.Rotation = new(40.0.ToRad(), 40.0.ToRad(), 0.0);
 
         var loft = Loft.Create(body1, [new BodyShapeOperand(body2), new BodyShapeOperand(body3)]);
-        Assert.IsFalse(loft.Make(Shape.MakeFlags.None)); // Sections must be all closed or all open
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.False); // Sections must be all closed or all open
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -214,7 +214,7 @@ public class LoftTests
         sketch1.AddSegment(new SketchSegmentLine(sketch1.AddPoint(new(20, 20)), sketch1.AddPoint(new(22, 22))));
 
         var loft = Loft.Create(body1, [new BodyShapeOperand(body2)]);
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "SimpleRect"));
     }
 
@@ -233,17 +233,17 @@ public class LoftTests
             
         loft.StartCapping = Loft.CappingMode.None;
         loft.EndCapping = Loft.CappingMode.None;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneBoth"));
             
         loft.StartCapping = Loft.CappingMode.None;
         loft.EndCapping = Loft.CappingMode.Flat;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneStart"));
 
         loft.StartCapping = Loft.CappingMode.Flat;
         loft.EndCapping = Loft.CappingMode.None;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneEnd"));
     }
         
@@ -263,17 +263,17 @@ public class LoftTests
 
         loft.StartCapping = Loft.CappingMode.None;
         loft.EndCapping = Loft.CappingMode.None;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneBoth_Out"));
             
         loft.StartCapping = Loft.CappingMode.None;
         loft.EndCapping = Loft.CappingMode.Flat;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneStart_Out"));
 
         loft.StartCapping = Loft.CappingMode.Flat;
         loft.EndCapping = Loft.CappingMode.None;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneEnd_Out"));
     }
         
@@ -294,17 +294,17 @@ public class LoftTests
             
         loft.StartCapping = Loft.CappingMode.None;
         loft.EndCapping = Loft.CappingMode.None;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneBoth_OutAngular"));
             
         loft.StartCapping = Loft.CappingMode.None;
         loft.EndCapping = Loft.CappingMode.Flat;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneStart_OutAngular"));
 
         loft.StartCapping = Loft.CappingMode.Flat;
         loft.EndCapping = Loft.CappingMode.None;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneEnd_OutAngular"));
     }
 
@@ -328,7 +328,7 @@ public class LoftTests
 
         loft.StartCapping = Loft.CappingMode.None;
         loft.EndCapping = Loft.CappingMode.None;
-        Assert.IsFalse(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.False);
         Assert.That(Context.Current.MessageHandler.GetEntityMessages(loft)[0].Explanation[0].Contains("geometric continuity"));
     }
 
@@ -362,11 +362,11 @@ public class LoftTests
         loft.EndCapping = Loft.CappingMode.None;
 
         loft.ThickenDirection = Loft.Direction.Inwards;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneWithBezierSegmentsIn"));
 
         loft.ThickenDirection = Loft.Direction.Outwards;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneWithBezierSegmentsOut"));
     }
 
@@ -421,11 +421,11 @@ public class LoftTests
         loft.EndCapping = Loft.CappingMode.None;
 
         loft.ThickenDirection = Loft.Direction.Inwards;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneWithConcaveSectionIn"));
 
         loft.ThickenDirection = Loft.Direction.Outwards;
-        Assert.IsTrue(loft.Make(Shape.MakeFlags.None));
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneWithConcaveSectionOut"));
     }
 

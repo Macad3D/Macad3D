@@ -28,28 +28,28 @@ public class BlobSerializerTests
         var b2 = new byte[] {0xf1, 0xf2, 0xf3, 0x13, 0x45, 0x24, 0xe1, 0xe2, 0x3, 0x13, 0x45, 0x24};
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(byte[]));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         w.BeginList();
         w.BeginListValue();
-        Assert.True(serializer.Write(w, b1, context));
+        Assert.That(serializer.Write(w, b1, context), Is.True);
         w.BeginListValue();
-        Assert.True(serializer.Write(w, b2, context));
+        Assert.That(serializer.Write(w, b2, context), Is.True);
         w.EndList();
-        Assert.True(w.IsValid());
+        Assert.That(w.IsValid(), Is.True);
 
-        Assert.AreEqual("[blob_42,blob_43]", w.ToString());
-        Assert.AreEqual(b1, archive.SavedBytes[0]);
-        Assert.AreEqual(b2, archive.SavedBytes[1]);
+        Assert.That(w.ToString(), Is.EqualTo("[blob_42,blob_43]"));
+        Assert.That(archive.SavedBytes[0], Is.EqualTo(b1));
+        Assert.That(archive.SavedBytes[1], Is.EqualTo(b2));
 
         var r = new Reader(w.ToString());
         r.BeginList();
         r.BeginListValue();
-        Assert.AreEqual(b1, (byte[]) serializer.Read(r, null, context));
+        Assert.That((byte[]) serializer.Read(r, null, context), Is.EqualTo(b1));
         r.BeginListValue();
-        Assert.AreEqual(b2, (byte[]) serializer.Read(r, null, context));
+        Assert.That((byte[]) serializer.Read(r, null, context), Is.EqualTo(b2));
         r.BeginListValue();
         r.EndList();
-        Assert.False(r.AnyLeft);
+        Assert.That(r.AnyLeft, Is.False);
     }
 }
 

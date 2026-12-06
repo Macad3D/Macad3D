@@ -24,7 +24,7 @@ public class OffsetUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateOffset");
 
-        Assert.AreEqual("Offset", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Offset"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -38,7 +38,7 @@ public class OffsetUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateOffset");
 
-        Assert.AreEqual("Offset", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Offset"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -55,22 +55,22 @@ public class OffsetUITests : UITestBase
 
         var _Panel = MainWindow.PropertyView.FindPanelByClass("OffsetPropertyPanel");
         Assert.That(_Panel, Is.Not.Null);
-        Assert.AreEqual(1.0, Pipe.GetValue<double>("$Selected.Shape.Distance"));
-        Assert.AreEqual("Round", Pipe.GetValue("$Selected.Shape.Corner"));
-        Assert.AreEqual(false, Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Distance"), Is.EqualTo(1.0));
+        Assert.That(Pipe.GetValue("$Selected.Shape.Corner"), Is.EqualTo("Round"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"), Is.EqualTo(false));
 
         _Panel.SetValue("Distance", 2.0);
-        Assert.AreEqual(1.0, Pipe.GetValue<double>("$Selected.Shape.Distance"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Distance"), Is.EqualTo(1.0));
 
         _Panel.Click("CornerAngularBtn");
-        Assert.AreEqual("Angular", Pipe.GetValue("$Selected.Shape.Corner"));
+        Assert.That(Pipe.GetValue("$Selected.Shape.Corner"), Is.EqualTo("Angular"));
 
         _Panel.Click("CornerRoundBtn");
-        Assert.AreEqual("Round", Pipe.GetValue("$Selected.Shape.Corner"));
+        Assert.That(Pipe.GetValue("$Selected.Shape.Corner"), Is.EqualTo("Round"));
 
-        Assert.IsTrue(_Panel.Exists("KeepOriginal"));
+        Assert.That(_Panel.Exists("KeepOriginal"), Is.True);
         _Panel.Click("KeepOriginal");
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"), Is.EqualTo(true));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -86,20 +86,20 @@ public class OffsetUITests : UITestBase
 
         var _Panel = MainWindow.PropertyView.FindPanelByClass("OffsetPropertyPanel");
         Assert.That(_Panel, Is.Not.Null);
-        Assert.AreEqual(1.0, Pipe.GetValue<double>("$Selected.Shape.Distance"));
-        Assert.AreEqual("Round", Pipe.GetValue("$Selected.Shape.Corner"));
-        Assert.AreEqual(false, Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Distance"), Is.EqualTo(1.0));
+        Assert.That(Pipe.GetValue("$Selected.Shape.Corner"), Is.EqualTo("Round"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.KeepOriginal"), Is.EqualTo(false));
 
         _Panel.SetValue("Distance", 2.0);
-        Assert.AreEqual(1.0, Pipe.GetValue<double>("$Selected.Shape.Distance"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Distance"), Is.EqualTo(1.0));
 
         _Panel.Click("CornerAngularBtn");
-        Assert.AreEqual("Angular", Pipe.GetValue("$Selected.Shape.Corner"));
+        Assert.That(Pipe.GetValue("$Selected.Shape.Corner"), Is.EqualTo("Angular"));
 
         _Panel.Click("CornerRoundBtn");
-        Assert.AreEqual("Round", Pipe.GetValue("$Selected.Shape.Corner"));
+        Assert.That(Pipe.GetValue("$Selected.Shape.Corner"), Is.EqualTo("Round"));
 
-        Assert.IsFalse(_Panel.Exists("KeepOriginal"));
+        Assert.That(_Panel.Exists("KeepOriginal"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------

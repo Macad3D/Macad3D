@@ -59,10 +59,10 @@ public class CylinderUITests : UITestBase
         _CylinderPanel.EnterValue("CylinderRadius", 3.0);
         _CylinderPanel.EnterValue("CylinderHeight", 2.0);
         _CylinderPanel.EnterValue("CylinderSegment", 180.0);
-            
-        Assert.AreEqual(3.0, Pipe.GetValue<double>("$Selected.Shape.Radius"));
-        Assert.AreEqual(2.0, Pipe.GetValue<double>("$Selected.Shape.Height"));
-        Assert.AreEqual(180.0, Pipe.GetValue<double>("$Selected.Shape.SegmentAngle"));
+
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Radius"), Is.EqualTo(3.0));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Height"), Is.EqualTo(2.0));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.SegmentAngle"), Is.EqualTo(180.0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -92,8 +92,8 @@ public class CylinderUITests : UITestBase
 
         // Set new values
         _CylinderPanel.EnterValue("CylinderHeight", -2.0);
-        Assert.AreEqual(-2.0, _CylinderPanel.GetValue<double>("CylinderHeight"));
-        Assert.AreEqual(-2.0, Pipe.GetValue<double>("$Selected.Shape.Height"));
+        Assert.That(_CylinderPanel.GetValue<double>("CylinderHeight"), Is.EqualTo(-2.0));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Height"), Is.EqualTo(-2.0));
     }
 
     //--------------------------------------------------------------------------------------------------

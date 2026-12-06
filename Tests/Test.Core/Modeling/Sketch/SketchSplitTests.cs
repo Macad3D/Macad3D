@@ -24,18 +24,18 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentLine(p1, p2));
 
         (int p3, int[] segs) = SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 5.0);
-        Assert.AreNotEqual(SketchUtils.SplitSegmentFailed, (p3, segs));
+        Assert.That((p3, segs), Is.Not.EqualTo(SketchUtils.SplitSegmentFailed));
 
-        Assert.AreEqual(3, sketch.Points.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(3));
         Assert.That(new Pnt2d(5.0, 0).IsEqual(sketch.Points[p3], 0.01));
 
-        Assert.AreEqual(2, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentLine>(sketch.Segments[segs[0]]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(2));
+        Assert.That(sketch.Segments[segs[0]], Is.InstanceOf<SketchSegmentLine>());
         Assert.That(sketch.Segments[segs[0]].Points.SequenceEqual(new[] { p1, p3 }));
-        Assert.IsInstanceOf<SketchSegmentLine>(sketch.Segments[segs[1]]);
+        Assert.That(sketch.Segments[segs[1]], Is.InstanceOf<SketchSegmentLine>());
         Assert.That(sketch.Segments[segs[1]].Points.SequenceEqual(new[] { p3, p2 }));
 
-        Assert.IsTrue(sketch.Make(Shape.MakeFlags.None));
+        Assert.That(sketch.Make(Shape.MakeFlags.None), Is.True);
         ModelCompare.CompareShape2D(sketch, Path.Combine(_BasePath, "SplitLine"));
     }
 
@@ -51,12 +51,12 @@ public class SketchSplitTests
         int s2 = sketch.AddSegment(new SketchSegmentLine(p2, p1));
 
         // U is out of bound
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], -1.0));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.0));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 10.0));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 11.0));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s2], -1.0));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s2], 11.0));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], -1.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 10.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 11.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s2], -1.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s2], 11.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -70,18 +70,18 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentCircle(p1, p2));
 
         (int p3, int[] segs) = SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.PI);
-        Assert.AreNotEqual(SketchUtils.SplitSegmentFailed, (p3, segs));
+        Assert.That((p3, segs), Is.Not.EqualTo(SketchUtils.SplitSegmentFailed));
 
-        Assert.AreEqual(4, sketch.Points.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(4));
         Assert.That(new Pnt2d(-10.0, 0).IsEqual(sketch.Points[p3], 0.01));
 
-        Assert.AreEqual(2, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentArc>(sketch.Segments[segs[0]]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(2));
+        Assert.That(sketch.Segments[segs[0]], Is.InstanceOf<SketchSegmentArc>());
         Assert.That(sketch.Segments[segs[0]].Points.SequenceEqual(new[] { p2, p3, p3 + 1 }));
-        Assert.IsInstanceOf<SketchSegmentArc>(sketch.Segments[segs[1]]);
+        Assert.That(sketch.Segments[segs[1]], Is.InstanceOf<SketchSegmentArc>());
         Assert.That(sketch.Segments[segs[1]].Points.SequenceEqual(new[] { p3, p2, p3 + 2 }));
 
-        Assert.IsTrue(sketch.Make(Shape.MakeFlags.None));
+        Assert.That(sketch.Make(Shape.MakeFlags.None), Is.True);
         ModelCompare.CompareShape2D(sketch, Path.Combine(_BasePath, "SplitCircle"));
 
     }
@@ -97,9 +97,9 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentCircle(p1, p2));
 
         // U is on rim point
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.0));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.DoublePI));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], -Maths.DoublePI));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.DoublePI), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], -Maths.DoublePI), Is.EqualTo(SketchUtils.SplitSegmentFailed));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -113,11 +113,11 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentCircle(p1, p2));
 
         (int p3, int[] segs) = SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.PI*0.75 );
-        Assert.AreNotEqual(SketchUtils.SplitSegmentFailed, (p3, segs));
+        Assert.That((p3, segs), Is.Not.EqualTo(SketchUtils.SplitSegmentFailed));
 
-        Assert.AreEqual(4, sketch.Points.Count);
-        Assert.AreEqual(2, sketch.Segments.Count);
-        Assert.IsTrue(sketch.Make(Shape.MakeFlags.None));
+        Assert.That(sketch.Points.Count, Is.EqualTo(4));
+        Assert.That(sketch.Segments.Count, Is.EqualTo(2));
+        Assert.That(sketch.Make(Shape.MakeFlags.None), Is.True);
         ModelCompare.CompareShape2D(sketch, Path.Combine(_BasePath, "SplitCircleRimOffset"));
 
     }
@@ -134,17 +134,17 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentArc(p1, p2, pr));
 
         (int p3, int[] segs) = SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.PI * 0.25);
-        Assert.AreNotEqual(SketchUtils.SplitSegmentFailed, (p3, segs));
+        Assert.That((p3, segs), Is.Not.EqualTo(SketchUtils.SplitSegmentFailed));
 
-        Assert.AreEqual(5, sketch.Points.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(5));
 
-        Assert.AreEqual(2, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentArc>(sketch.Segments[segs[0]]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(2));
+        Assert.That(sketch.Segments[segs[0]], Is.InstanceOf<SketchSegmentArc>());
         Assert.That(sketch.Segments[segs[0]].Points.SequenceEqual(new[] { p1, p3, p3 + 1 }));
-        Assert.IsInstanceOf<SketchSegmentArc>(sketch.Segments[segs[1]]);
+        Assert.That(sketch.Segments[segs[1]], Is.InstanceOf<SketchSegmentArc>());
         Assert.That(sketch.Segments[segs[1]].Points.SequenceEqual(new[] { p3, p2, p3 + 2 }));
 
-        Assert.IsTrue(sketch.Make(Shape.MakeFlags.None));
+        Assert.That(sketch.Make(Shape.MakeFlags.None), Is.True);
         ModelCompare.CompareShape2D(sketch, Path.Combine(_BasePath, "SplitArc"));
 
     }
@@ -161,17 +161,17 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentArc(p1, p2, pr));
 
         (int p3, int[] segs) = SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.PI * 0.25);
-        Assert.AreNotEqual(SketchUtils.SplitSegmentFailed, (p3, segs));
+        Assert.That((p3, segs), Is.Not.EqualTo(SketchUtils.SplitSegmentFailed));
 
-        Assert.AreEqual(5, sketch.Points.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(5));
 
-        Assert.AreEqual(2, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentArc>(sketch.Segments[segs[0]]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(2));
+        Assert.That(sketch.Segments[segs[0]], Is.InstanceOf<SketchSegmentArc>());
         Assert.That(sketch.Segments[segs[0]].Points.SequenceEqual(new[] { p1, p3, p3 + 1 }));
-        Assert.IsInstanceOf<SketchSegmentArc>(sketch.Segments[segs[1]]);
+        Assert.That(sketch.Segments[segs[1]], Is.InstanceOf<SketchSegmentArc>());
         Assert.That(sketch.Segments[segs[1]].Points.SequenceEqual(new[] { p3, p2, p3 + 2 }));
 
-        Assert.IsTrue(sketch.Make(Shape.MakeFlags.None));
+        Assert.That(sketch.Make(Shape.MakeFlags.None), Is.True);
         ModelCompare.CompareShape2D(sketch, Path.Combine(_BasePath, "SplitArcReverse"));
 
     }
@@ -188,9 +188,9 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentArc(p1, p2, pr));
 
         // U is on rim point
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.0));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], -0.5));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 2.0));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], -0.5), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 2.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -205,17 +205,17 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentEllipse(pc, p1, p2));
 
         (int p3, int[] segs) = SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.HalfPI);
-        Assert.AreNotEqual(SketchUtils.SplitSegmentFailed, (p3, segs));
+        Assert.That((p3, segs), Is.Not.EqualTo(SketchUtils.SplitSegmentFailed));
 
-        Assert.AreEqual(3, sketch.Points.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(3));
 
-        Assert.AreEqual(2, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentEllipticalArc>(sketch.Segments[segs[0]]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(2));
+        Assert.That(sketch.Segments[segs[0]], Is.InstanceOf<SketchSegmentEllipticalArc>());
         Assert.That(sketch.Segments[segs[0]].Points.SequenceEqual(new[] { p2, p3, pc }));
-        Assert.IsInstanceOf<SketchSegmentEllipticalArc>(sketch.Segments[segs[1]]);
+        Assert.That(sketch.Segments[segs[1]], Is.InstanceOf<SketchSegmentEllipticalArc>());
         Assert.That(sketch.Segments[segs[1]].Points.SequenceEqual(new[] { p3, p2, pc }));
 
-        Assert.IsTrue(sketch.Make(Shape.MakeFlags.None));
+        Assert.That(sketch.Make(Shape.MakeFlags.None), Is.True);
         ModelCompare.CompareShape2D(sketch, Path.Combine(_BasePath, "SplitEllipse"));
 
     }
@@ -232,9 +232,9 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentEllipse(pc, p1, p2));
 
         // U is on major x axis
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.0));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.DoublePI));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], -Maths.DoublePI));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.DoublePI), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], -Maths.DoublePI), Is.EqualTo(SketchUtils.SplitSegmentFailed));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -249,17 +249,17 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentEllipticalArc(p1, p2, pc));
 
         (int p3, int[] segs) = SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.PI * 1.75);
-        Assert.AreNotEqual(SketchUtils.SplitSegmentFailed, (p3, segs));
+        Assert.That((p3, segs), Is.Not.EqualTo(SketchUtils.SplitSegmentFailed));
 
-        Assert.AreEqual(6, sketch.Points.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(6));
 
-        Assert.AreEqual(2, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentEllipticalArc>(sketch.Segments[segs[0]]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(2));
+        Assert.That(sketch.Segments[segs[0]], Is.InstanceOf<SketchSegmentEllipticalArc>());
         Assert.That(sketch.Segments[segs[0]].Points.SequenceEqual(new[] { p3, p2, pc }));
-        Assert.IsInstanceOf<SketchSegmentBezier>(sketch.Segments[segs[1]]);
+        Assert.That(sketch.Segments[segs[1]], Is.InstanceOf<SketchSegmentBezier>());
         Assert.That(sketch.Segments[segs[1]].Points.SequenceEqual(new[] { p1, p3 + 1, p3 + 2, p3 }));
 
-        Assert.IsTrue(sketch.Make(Shape.MakeFlags.None));
+        Assert.That(sketch.Make(Shape.MakeFlags.None), Is.True);
         ModelCompare.CompareShape2D(sketch, Path.Combine(_BasePath, "SplitEllipticalArc"));
 
     }
@@ -276,21 +276,21 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentEllipticalArc(p1, p2, pc));
 
         (int p3, int[] segs) = SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.PI * 0.25);
-        Assert.AreNotEqual(SketchUtils.SplitSegmentFailed, (p3, segs));
+        Assert.That((p3, segs), Is.Not.EqualTo(SketchUtils.SplitSegmentFailed));
 
-        Assert.AreEqual(12, sketch.Points.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(12));
 
-        Assert.AreEqual(4, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentEllipticalArc>(sketch.Segments[segs[0]]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(4));
+        Assert.That(sketch.Segments[segs[0]], Is.InstanceOf<SketchSegmentEllipticalArc>());
         Assert.That(sketch.Segments[segs[0]].Points.SequenceEqual(new[] { p1, p3, pc }));
-        Assert.IsInstanceOf<SketchSegmentBezier>(sketch.Segments[segs[1]]);
+        Assert.That(sketch.Segments[segs[1]], Is.InstanceOf<SketchSegmentBezier>());
         Assert.That(sketch.Segments[segs[1]].Points.SequenceEqual(new[] { p3, p3 + 1, p3 + 2, p3 + 3 }));
-        Assert.IsInstanceOf<SketchSegmentBezier>(sketch.Segments[segs[2]]);
+        Assert.That(sketch.Segments[segs[2]], Is.InstanceOf<SketchSegmentBezier>());
         Assert.That(sketch.Segments[segs[2]].Points.SequenceEqual(new[] { p3 + 3, p3 + 4, p3 + 5, p3 + 6 }));
-        Assert.IsInstanceOf<SketchSegmentBezier>(sketch.Segments[segs[3]]);
+        Assert.That(sketch.Segments[segs[3]], Is.InstanceOf<SketchSegmentBezier>());
         Assert.That(sketch.Segments[segs[3]].Points.SequenceEqual(new[] { p3 + 6, p3 + 7, p3 + 8, p2 }));
 
-        Assert.IsTrue(sketch.Make(Shape.MakeFlags.None));
+        Assert.That(sketch.Make(Shape.MakeFlags.None), Is.True);
         ModelCompare.CompareShape2D(sketch, Path.Combine(_BasePath, "SplitEllipticalArcReversed"));
 
     }
@@ -306,8 +306,8 @@ public class SketchSplitTests
         int pc = sketch.AddPoint(new Pnt2d(0, 0));
         int s1 = sketch.AddSegment(new SketchSegmentEllipticalArc(p1, p2, pc));
 
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.0));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.DoublePI));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], Maths.DoublePI), Is.EqualTo(SketchUtils.SplitSegmentFailed));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -322,17 +322,17 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentBezier(p1, p2, p3));
 
         (int ps, int[] segs) = SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.3);
-        Assert.AreNotEqual(SketchUtils.SplitSegmentFailed, (ps, segs));
+        Assert.That((ps, segs), Is.Not.EqualTo(SketchUtils.SplitSegmentFailed));
 
-        Assert.AreEqual(5, sketch.Points.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(5));
 
-        Assert.AreEqual(2, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentBezier>(sketch.Segments[segs[0]]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(2));
+        Assert.That(sketch.Segments[segs[0]], Is.InstanceOf<SketchSegmentBezier>());
         Assert.That(sketch.Segments[segs[0]].Points.SequenceEqual(new[] { p1, ps + 1, ps }));
-        Assert.IsInstanceOf<SketchSegmentBezier>(sketch.Segments[segs[1]]);
+        Assert.That(sketch.Segments[segs[1]], Is.InstanceOf<SketchSegmentBezier>());
         Assert.That(sketch.Segments[segs[1]].Points.SequenceEqual(new[] { ps, ps + 2, p3 }));
 
-        Assert.IsTrue(sketch.Make(Shape.MakeFlags.None));
+        Assert.That(sketch.Make(Shape.MakeFlags.None), Is.True);
         ModelCompare.CompareShape2D(sketch, Path.Combine(_BasePath, "SplitBezier2"));
 
     }
@@ -350,17 +350,17 @@ public class SketchSplitTests
         int s1 = sketch.AddSegment(new SketchSegmentBezier(p1, p2, p3, p4));
 
         (int ps, int[] segs) = SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.3);
-        Assert.AreNotEqual(SketchUtils.SplitSegmentFailed, (ps, segs));
+        Assert.That((ps, segs), Is.Not.EqualTo(SketchUtils.SplitSegmentFailed));
 
-        Assert.AreEqual(7, sketch.Points.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(7));
 
-        Assert.AreEqual(2, sketch.Segments.Count);
-        Assert.IsInstanceOf<SketchSegmentBezier>(sketch.Segments[segs[0]]);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(2));
+        Assert.That(sketch.Segments[segs[0]], Is.InstanceOf<SketchSegmentBezier>());
         Assert.That(sketch.Segments[segs[0]].Points.SequenceEqual(new[] { p1, ps + 1, ps + 2, ps }));
-        Assert.IsInstanceOf<SketchSegmentBezier>(sketch.Segments[segs[1]]);
+        Assert.That(sketch.Segments[segs[1]], Is.InstanceOf<SketchSegmentBezier>());
         Assert.That(sketch.Segments[segs[1]].Points.SequenceEqual(new[] { ps, ps + 3, ps + 4, p4 }));
 
-        Assert.IsTrue(sketch.Make(Shape.MakeFlags.None));
+        Assert.That(sketch.Make(Shape.MakeFlags.None), Is.True);
         ModelCompare.CompareShape2D(sketch, Path.Combine(_BasePath, "SplitBezier3"));
 
     }
@@ -376,8 +376,8 @@ public class SketchSplitTests
         int p3 = sketch.AddPoint(new Pnt2d(3, 2));
         int s1 = sketch.AddSegment(new SketchSegmentBezier(p1, p2, p3));
 
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.0));
-        Assert.AreEqual(SketchUtils.SplitSegmentFailed, SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 1.0));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 0.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
+        Assert.That(SketchUtils.SplitSegment(sketch, sketch.Segments[s1], 1.0), Is.EqualTo(SketchUtils.SplitSegmentFailed));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -387,14 +387,14 @@ public class SketchSplitTests
     {
         var sketch = TestSketchGenerator.CreateSketch(TestSketchGenerator.SketchType.Rectangle);
 
-        Assert.IsTrue(SketchUtils.CanSplitPoint(sketch, 0));
+        Assert.That(SketchUtils.CanSplitPoint(sketch, 0), Is.True);
         var newPoints = SketchUtils.SplitPoint(sketch, 0);
         Assert.That(newPoints.SequenceEqual(new[] { 4 }));
-        Assert.AreEqual(5, sketch.Points.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(5));
 
-        Assert.AreEqual(4, sketch.Segments[0].StartPoint);
-        Assert.AreEqual(0, sketch.Segments[3].EndPoint);
-        Assert.IsFalse(SketchUtils.CanSplitPoint(sketch, 0));
+        Assert.That(sketch.Segments[0].StartPoint, Is.EqualTo(4));
+        Assert.That(sketch.Segments[3].EndPoint, Is.EqualTo(0));
+        Assert.That(SketchUtils.CanSplitPoint(sketch, 0), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------

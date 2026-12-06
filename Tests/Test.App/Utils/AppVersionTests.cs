@@ -37,8 +37,7 @@ public class AppVersionTests
     [Test]
     public void UserGuideUrl_Release()
     {
-        Assert.AreEqual("https://macad3d.net/userguide/go/?version=5.0&guid=6d66b830-344b-4400-a50c-ba31459287d9",
-                        AppVersion.GetUserGuideUrl(new Version(5, 0, 4097), false, "6d66b830-344b-4400-a50c-ba31459287d9"));
+        Assert.That(AppVersion.GetUserGuideUrl(new Version(5, 0, 4097), false, "6d66b830-344b-4400-a50c-ba31459287d9"), Is.EqualTo("https://macad3d.net/userguide/go/?version=5.0&guid=6d66b830-344b-4400-a50c-ba31459287d9"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -46,8 +45,7 @@ public class AppVersionTests
     [Test]
     public void UserGuideUrl_Develop()
     {
-        Assert.AreEqual("https://macad3d.net/userguide-dev/go/?version=5.0&guid=6d66b830-344b-4400-a50c-ba31459287d9",
-                        AppVersion.GetUserGuideUrl(new Version(5, 0, 4097), true, "6d66b830-344b-4400-a50c-ba31459287d9"));
+        Assert.That(AppVersion.GetUserGuideUrl(new Version(5, 0, 4097), true, "6d66b830-344b-4400-a50c-ba31459287d9"), Is.EqualTo("https://macad3d.net/userguide-dev/go/?version=5.0&guid=6d66b830-344b-4400-a50c-ba31459287d9"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -55,7 +53,6 @@ public class AppVersionTests
     [Test]
     public void UserGuideUrl_NoTopic()
     {
-        Assert.AreEqual("https://macad3d.net/userguide/go/?version=5.0&guid=",
-                        AppVersion.GetUserGuideUrl(new Version(5, 0, 4097), false, null));
+        Assert.That(AppVersion.GetUserGuideUrl(new Version(5, 0, 4097), false, null), Is.EqualTo("https://macad3d.net/userguide/go/?version=5.0&guid="));
     }
 }

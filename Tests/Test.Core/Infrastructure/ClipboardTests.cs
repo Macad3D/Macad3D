@@ -22,9 +22,9 @@ public class ClipboardTests
     {
         var clipboard = new BusyClipboard();
 
-        Assert.IsFalse(clipboard.ContainsData("Macad.Test"));
-        Assert.IsNull(clipboard.GetDataStream("Macad.Test"));
-        Assert.IsNull(clipboard.GetDataAsString("Macad.Test"));
+        Assert.That(clipboard.ContainsData("Macad.Test"), Is.False);
+        Assert.That(clipboard.GetDataStream("Macad.Test"), Is.Null);
+        Assert.That(clipboard.GetDataAsString("Macad.Test"), Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -36,7 +36,7 @@ public class ClipboardTests
         Context.Current.MessageHandler.MessageItems.Clear();
 
         Assert.DoesNotThrow(() => clipboard.SetData("Macad.Test", "Hello"));
-        Assert.AreEqual(1, Context.Current.MessageHandler.MessageItems.Count);
+        Assert.That(Context.Current.MessageHandler.MessageItems.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -46,7 +46,7 @@ public class ClipboardTests
     {
         var clipboard = new TestClipboard();
 
-        Assert.IsNull(clipboard.GetDataAsString("Macad.Test"));
+        Assert.That(clipboard.GetDataAsString("Macad.Test"), Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -57,8 +57,8 @@ public class ClipboardTests
         var clipboard = new TestClipboard();
         clipboard.SetData("Macad.Test", "Hello");
 
-        Assert.IsTrue(clipboard.ContainsData("Macad.Test"));
-        Assert.AreEqual("Hello", clipboard.GetDataAsString("Macad.Test"));
+        Assert.That(clipboard.ContainsData("Macad.Test"), Is.True);
+        Assert.That(clipboard.GetDataAsString("Macad.Test"), Is.EqualTo("Hello"));
     }
 
     //--------------------------------------------------------------------------------------------------

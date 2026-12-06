@@ -32,7 +32,7 @@ public class HlrDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
         var ocShape = imprint.GetTransformedBRep();
 
         // Create HLR Algo
@@ -42,12 +42,12 @@ public class HlrDrawingTests
 
         // Get Hlr Shape
         var visibleSharp = hlrAlgo.GetResult(HlrEdgeTypes.VisibleSharp);
-        Assert.IsNotNull(visibleSharp);
-        Assert.IsTrue(ModelCompare.CompareShape(visibleSharp, Path.Combine(_BasePath, "VisSharp")));
+        Assert.That(visibleSharp, Is.Not.Null);
+        Assert.That(ModelCompare.CompareShape(visibleSharp, Path.Combine(_BasePath, "VisSharp")), Is.True);
 
         var hiddenSharp = hlrAlgo.GetResult(HlrEdgeTypes.HiddenSharp);
-        Assert.IsNotNull(hiddenSharp);
-        Assert.IsTrue(ModelCompare.CompareShape(hiddenSharp, Path.Combine(_BasePath, "HidSharp")));
+        Assert.That(hiddenSharp, Is.Not.Null);
+        Assert.That(ModelCompare.CompareShape(hiddenSharp, Path.Combine(_BasePath, "HidSharp")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -58,7 +58,7 @@ public class HlrDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
         var ocShape = imprint.GetTransformedBRep();
 
         // Create HLR Algo
@@ -68,12 +68,12 @@ public class HlrDrawingTests
 
         // Get Hlr Shape
         var visibleSharp = hlrAlgo.GetResult(HlrEdgeTypes.VisibleSharp);
-        Assert.IsNotNull(visibleSharp);
-        Assert.IsTrue(ModelCompare.CompareShape(visibleSharp, Path.Combine(_BasePath, "Poly_VisSharp")));
+        Assert.That(visibleSharp, Is.Not.Null);
+        Assert.That(ModelCompare.CompareShape(visibleSharp, Path.Combine(_BasePath, "Poly_VisSharp")), Is.True);
 
         var hiddenSharp = hlrAlgo.GetResult(HlrEdgeTypes.HiddenSharp);
-        Assert.IsNotNull(hiddenSharp);
-        Assert.IsTrue(ModelCompare.CompareShape(hiddenSharp, Path.Combine(_BasePath, "Poly_HidSharp")));
+        Assert.That(hiddenSharp, Is.Not.Null);
+        Assert.That(ModelCompare.CompareShape(hiddenSharp, Path.Combine(_BasePath, "Poly_HidSharp")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -83,11 +83,11 @@ public class HlrDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
         var ocShape = imprint.GetTransformedBRep();
 
         var box = new Box() { DimensionX = 10, DimensionY = 10, DimensionZ = 10 };
-        Assert.IsTrue(box.Make(Shape.MakeFlags.None));
+        Assert.That(box.Make(Shape.MakeFlags.None), Is.True);
         var ocBoxShape = box.GetBRep();
 
         // Create HLR Algo
@@ -97,8 +97,8 @@ public class HlrDrawingTests
 
         // Get Hlr Shape
         var visibleSharp = hlrAlgo.GetResult(HlrEdgeTypes.VisibleSharp);
-        Assert.IsNotNull(visibleSharp);
-        Assert.IsTrue(ModelCompare.CompareShape(visibleSharp, Path.Combine(_BasePath, "MultiShape_VisSharp")));
+        Assert.That(visibleSharp, Is.Not.Null);
+        Assert.That(ModelCompare.CompareShape(visibleSharp, Path.Combine(_BasePath, "MultiShape_VisSharp")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -109,11 +109,11 @@ public class HlrDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
         var ocShape = imprint.GetTransformedBRep();
 
         var box = new Box() { DimensionX = 10, DimensionY = 10, DimensionZ = 10 };
-        Assert.IsTrue(box.Make(Shape.MakeFlags.None));
+        Assert.That(box.Make(Shape.MakeFlags.None), Is.True);
         var ocBoxShape = box.GetBRep();
 
         // Create HLR Algo
@@ -123,8 +123,8 @@ public class HlrDrawingTests
 
         // Get Hlr Shape
         var visibleSharp = hlrAlgo.GetResult(HlrEdgeTypes.VisibleSharp);
-        Assert.IsNotNull(visibleSharp);
-        Assert.IsTrue(ModelCompare.CompareShape(visibleSharp, Path.Combine(_BasePath, "PolyMultiShape_VisSharp")));
+        Assert.That(visibleSharp, Is.Not.Null);
+        Assert.That(ModelCompare.CompareShape(visibleSharp, Path.Combine(_BasePath, "PolyMultiShape_VisSharp")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -160,8 +160,8 @@ public class HlrDrawingTests
 
         // Get Hlr Shape
         var visibleSharp = hlrAlgo.GetResult(HlrEdgeTypes.VisibleSharp);
-        Assert.IsNotNull(visibleSharp);
-        Assert.IsTrue(ModelCompare.CompareShape(visibleSharp, Path.Combine(_BasePath, "IgnoreInvisible")));
+        Assert.That(visibleSharp, Is.Not.Null);
+        Assert.That(ModelCompare.CompareShape(visibleSharp, Path.Combine(_BasePath, "IgnoreInvisible")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -171,7 +171,7 @@ public class HlrDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
         var ocShape = imprint.GetTransformedBRep();
 
         // Rotate the shape around the same axis as the projection, but in the opposite direction
@@ -185,8 +185,8 @@ public class HlrDrawingTests
 
         // Get Hlr Shape
         var visibleSharp = hlrAlgo.GetResult(HlrEdgeTypes.VisibleSharp);
-        Assert.IsNotNull(visibleSharp);
-        Assert.IsTrue(ModelCompare.CompareShape2D(visibleSharp, Path.Combine(_BasePath, "RolledView01")));
+        Assert.That(visibleSharp, Is.Not.Null);
+        Assert.That(ModelCompare.CompareShape2D(visibleSharp, Path.Combine(_BasePath, "RolledView01")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------

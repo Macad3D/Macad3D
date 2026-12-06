@@ -13,7 +13,7 @@ public class Mat2dTests
         m1.SetIdentity();
         Mat2d m2 = new Mat2d(new XY(0, 2), new XY(3, 0));
         Mat2d res = new Mat2d(new XY(1, 2), new XY(3, 1));
-        Assert.AreEqual(res, m1.Added(m2));
+        Assert.That(m1.Added(m2), Is.EqualTo(res));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -22,6 +22,6 @@ public class Mat2dTests
     public void Determinant()
     {
         Mat2d m2 = new Mat2d(new XY(0, 2), new XY(3, 0));
-        Assert.AreEqual(-6, m2.Determinant());
+        Assert.That(m2.Determinant(), Is.EqualTo(-6));
     }
 }

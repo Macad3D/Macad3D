@@ -30,8 +30,8 @@ public class FileDropTests : UITestBase
         dlg.ClickButton(TaskDialogAdaptor.Button.Cancel);
 
         // Check that box is still there
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
-        Assert.AreEqual("Box_1", MainWindow.Document.GetItems().First().Name);
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
+        Assert.That(MainWindow.Document.GetItems().First().Name, Is.EqualTo("Box_1"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -49,13 +49,13 @@ public class FileDropTests : UITestBase
         dlg.ClickButton(TaskDialogAdaptor.Button.Command2);
 
         // Check that data was imported
-        Assert.AreEqual(2, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(2));
 
         // Undo action
         MainWindow.Ribbon.SelectTab(RibbonTabs.Edit);
         MainWindow.Ribbon.ClickButton("Undo");
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
-        Assert.AreEqual("Box_1", MainWindow.Document.GetItems().First().Name);
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
+        Assert.That(MainWindow.Document.GetItems().First().Name, Is.EqualTo("Box_1"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -79,13 +79,13 @@ public class FileDropTests : UITestBase
         dlg.ClickButton(TaskDialogAdaptor.Button.No);
 
         // Check that button box is not there
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
-        Assert.AreEqual("ImprintRingFace", MainWindow.Document.GetItems().First().Name);
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
+        Assert.That(MainWindow.Document.GetItems().First().Name, Is.EqualTo("ImprintRingFace"));
 
         // Undo action not available, box is not there
         MainWindow.Ribbon.SelectTab(RibbonTabs.Edit);
         MainWindow.Ribbon.ClickButton("Undo");
-        Assert.AreEqual(0, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -110,8 +110,8 @@ public class FileDropTests : UITestBase
         dlg.ClickButton(TaskDialogAdaptor.Button.Cancel, false);
 
         // Check that box is still there
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
-        Assert.AreEqual("Box_1", MainWindow.Document.GetItems().First().Name);
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
+        Assert.That(MainWindow.Document.GetItems().First().Name, Is.EqualTo("Box_1"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -129,8 +129,8 @@ public class FileDropTests : UITestBase
         dlg.ClickButton(TaskDialogAdaptor.Button.No);
 
         // Check that box is not selectable anymore
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
-        Assert.AreEqual("Cylinder", MainWindow.Document.GetItems().First().Name);
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
+        Assert.That(MainWindow.Document.GetItems().First().Name, Is.EqualTo("Cylinder"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -148,8 +148,8 @@ public class FileDropTests : UITestBase
         dlg.ClickButton(TaskDialogAdaptor.Button.Cancel);
 
         // Check that box is still here
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
-        Assert.AreEqual("Box_1", MainWindow.Document.GetItems().First().Name);
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
+        Assert.That(MainWindow.Document.GetItems().First().Name, Is.EqualTo("Box_1"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -161,20 +161,20 @@ public class FileDropTests : UITestBase
         Assert.That(MainWindow.SendFileDrop(path));
             
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         // Check that data was imported
-        Assert.AreEqual(2, MainWindow.Document.GetItems().Count());
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(2));
 
         // Undo action
         MainWindow.Ribbon.SelectTab(RibbonTabs.Edit);
         MainWindow.Ribbon.ClickButton("Undo");
 
         // Check that box is still here
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
-        Assert.AreEqual("Box_1", MainWindow.Document.GetItems().First().Name);
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
+        Assert.That(MainWindow.Document.GetItems().First().Name, Is.EqualTo("Box_1"));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -186,12 +186,12 @@ public class FileDropTests : UITestBase
         Assert.That(MainWindow.SendFileDrop(path));
             
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Cancel");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         // Check that box is still alone
-        Assert.AreEqual(1, MainWindow.Document.GetItems().Count());
-        Assert.AreEqual("Box_1", MainWindow.Document.GetItems().First().Name);
+        Assert.That(MainWindow.Document.GetItems().Count(), Is.EqualTo(1));
+        Assert.That(MainWindow.Document.GetItems().First().Name, Is.EqualTo("Box_1"));
     }
 }

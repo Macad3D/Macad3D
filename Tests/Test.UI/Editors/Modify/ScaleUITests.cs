@@ -24,7 +24,7 @@ public class ScaleUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateScale");
 
-        Assert.AreEqual("Scale", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Scale"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -38,7 +38,7 @@ public class ScaleUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateScale");
 
-        Assert.AreEqual("Scale", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Scale"));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -52,7 +52,7 @@ public class ScaleUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateScale");
 
-        Assert.AreEqual("Scale", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Scale"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -69,34 +69,34 @@ public class ScaleUITests : UITestBase
 
         var _Panel = MainWindow.PropertyView.FindPanelByClass("ScalePropertyPanel");
         Assert.That(_Panel, Is.Not.Null);
-        Assert.AreEqual(1.0, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.Uniform"));
-        Assert.IsTrue(_Panel.Exists("FactorUniform"));
-        Assert.IsTrue(_Panel.Exists("RatioL"));
-        Assert.IsTrue(_Panel.Exists("RatioR"));
-        Assert.IsFalse(_Panel.Exists("FactorX"));
-        Assert.IsFalse(_Panel.Exists("FactorY"));
-        Assert.IsFalse(_Panel.Exists("FactorZ"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(1.0));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.Uniform"), Is.EqualTo(true));
+        Assert.That(_Panel.Exists("FactorUniform"), Is.True);
+        Assert.That(_Panel.Exists("RatioL"), Is.True);
+        Assert.That(_Panel.Exists("RatioR"), Is.True);
+        Assert.That(_Panel.Exists("FactorX"), Is.False);
+        Assert.That(_Panel.Exists("FactorY"), Is.False);
+        Assert.That(_Panel.Exists("FactorZ"), Is.False);
 
         _Panel.EnterValue("FactorUniform", 200);
-        Assert.AreEqual(2.0, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(2.0, _Panel.GetValue<double>("RatioL"));
-        Assert.AreEqual(1.0, _Panel.GetValue<double>("RatioR"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(2.0));
+        Assert.That(_Panel.GetValue<double>("RatioL"), Is.EqualTo(2.0));
+        Assert.That(_Panel.GetValue<double>("RatioR"), Is.EqualTo(1.0));
 
         _Panel.EnterValue("FactorUniform", 50);
-        Assert.AreEqual(0.5, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(1.0, _Panel.GetValue<double>("RatioL"));
-        Assert.AreEqual(2.0, _Panel.GetValue<double>("RatioR"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(0.5));
+        Assert.That(_Panel.GetValue<double>("RatioL"), Is.EqualTo(1.0));
+        Assert.That(_Panel.GetValue<double>("RatioR"), Is.EqualTo(2.0));
 
         _Panel.EnterValue("RatioR", 4);
-        Assert.AreEqual(0.25, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(1.0, _Panel.GetValue<double>("RatioL"));
-        Assert.AreEqual(4.0, _Panel.GetValue<double>("RatioR"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(0.25));
+        Assert.That(_Panel.GetValue<double>("RatioL"), Is.EqualTo(1.0));
+        Assert.That(_Panel.GetValue<double>("RatioR"), Is.EqualTo(4.0));
 
         _Panel.EnterValue("RatioL", 2);
-        Assert.AreEqual(0.5, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(1.0, _Panel.GetValue<double>("RatioL"));
-        Assert.AreEqual(2.0, _Panel.GetValue<double>("RatioR"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(0.5));
+        Assert.That(_Panel.GetValue<double>("RatioL"), Is.EqualTo(1.0));
+        Assert.That(_Panel.GetValue<double>("RatioR"), Is.EqualTo(2.0));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -112,22 +112,22 @@ public class ScaleUITests : UITestBase
 
         var _Panel = MainWindow.PropertyView.FindPanelByClass("ScalePropertyPanel");
         Assert.That(_Panel, Is.Not.Null);
-        Assert.AreEqual(1.0, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.Uniform"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(1.0));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.Uniform"), Is.EqualTo(true));
         _Panel.Click("IsUniform");
-        Assert.AreEqual(false, Pipe.GetValue<bool>("$Selected.Shape.Uniform"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.Uniform"), Is.EqualTo(false));
 
-        Assert.IsFalse(_Panel.Exists("FactorUniform"));
-        Assert.IsFalse(_Panel.Exists("RatioL"));
-        Assert.IsFalse(_Panel.Exists("RatioR"));
-        Assert.IsTrue(_Panel.Exists("FactorX"));
-        Assert.IsTrue(_Panel.Exists("FactorY"));
-        Assert.IsFalse(_Panel.Exists("FactorZ"));
+        Assert.That(_Panel.Exists("FactorUniform"), Is.False);
+        Assert.That(_Panel.Exists("RatioL"), Is.False);
+        Assert.That(_Panel.Exists("RatioR"), Is.False);
+        Assert.That(_Panel.Exists("FactorX"), Is.True);
+        Assert.That(_Panel.Exists("FactorY"), Is.True);
+        Assert.That(_Panel.Exists("FactorZ"), Is.False);
 
         _Panel.EnterValue("FactorX", 200);
         _Panel.EnterValue("FactorY", 300);
-        Assert.AreEqual(2.0, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(3.0, Pipe.GetValue<double>("$Selected.Shape.Factor.Y"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(2.0));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.Y"), Is.EqualTo(3.0));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -142,34 +142,34 @@ public class ScaleUITests : UITestBase
 
         var _Panel = MainWindow.PropertyView.FindPanelByClass("ScalePropertyPanel");
         Assert.That(_Panel, Is.Not.Null);
-        Assert.AreEqual(1.0, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.Uniform"));
-        Assert.IsTrue(_Panel.Exists("FactorUniform"));
-        Assert.IsTrue(_Panel.Exists("RatioL"));
-        Assert.IsTrue(_Panel.Exists("RatioR"));
-        Assert.IsFalse(_Panel.Exists("FactorX"));
-        Assert.IsFalse(_Panel.Exists("FactorY"));
-        Assert.IsFalse(_Panel.Exists("FactorZ"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(1.0));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.Uniform"), Is.EqualTo(true));
+        Assert.That(_Panel.Exists("FactorUniform"), Is.True);
+        Assert.That(_Panel.Exists("RatioL"), Is.True);
+        Assert.That(_Panel.Exists("RatioR"), Is.True);
+        Assert.That(_Panel.Exists("FactorX"), Is.False);
+        Assert.That(_Panel.Exists("FactorY"), Is.False);
+        Assert.That(_Panel.Exists("FactorZ"), Is.False);
 
         _Panel.EnterValue("FactorUniform", 200);
-        Assert.AreEqual(2.0, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(2.0, _Panel.GetValue<double>("RatioL"));
-        Assert.AreEqual(1.0, _Panel.GetValue<double>("RatioR"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(2.0));
+        Assert.That(_Panel.GetValue<double>("RatioL"), Is.EqualTo(2.0));
+        Assert.That(_Panel.GetValue<double>("RatioR"), Is.EqualTo(1.0));
 
         _Panel.EnterValue("FactorUniform", 50);
-        Assert.AreEqual(0.5, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(1.0, _Panel.GetValue<double>("RatioL"));
-        Assert.AreEqual(2.0, _Panel.GetValue<double>("RatioR"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(0.5));
+        Assert.That(_Panel.GetValue<double>("RatioL"), Is.EqualTo(1.0));
+        Assert.That(_Panel.GetValue<double>("RatioR"), Is.EqualTo(2.0));
 
         _Panel.EnterValue("RatioR", 4);
-        Assert.AreEqual(0.25, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(1.0, _Panel.GetValue<double>("RatioL"));
-        Assert.AreEqual(4.0, _Panel.GetValue<double>("RatioR"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(0.25));
+        Assert.That(_Panel.GetValue<double>("RatioL"), Is.EqualTo(1.0));
+        Assert.That(_Panel.GetValue<double>("RatioR"), Is.EqualTo(4.0));
 
         _Panel.EnterValue("RatioL", 2);
-        Assert.AreEqual(0.5, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(1.0, _Panel.GetValue<double>("RatioL"));
-        Assert.AreEqual(2.0, _Panel.GetValue<double>("RatioR"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(0.5));
+        Assert.That(_Panel.GetValue<double>("RatioL"), Is.EqualTo(1.0));
+        Assert.That(_Panel.GetValue<double>("RatioR"), Is.EqualTo(2.0));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -184,24 +184,24 @@ public class ScaleUITests : UITestBase
 
         var _Panel = MainWindow.PropertyView.FindPanelByClass("ScalePropertyPanel");
         Assert.That(_Panel, Is.Not.Null);
-        Assert.AreEqual(1.0, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(true, Pipe.GetValue<bool>("$Selected.Shape.Uniform"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(1.0));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.Uniform"), Is.EqualTo(true));
         _Panel.Click("IsUniform");
-        Assert.AreEqual(false, Pipe.GetValue<bool>("$Selected.Shape.Uniform"));
+        Assert.That(Pipe.GetValue<bool>("$Selected.Shape.Uniform"), Is.EqualTo(false));
 
-        Assert.IsFalse(_Panel.Exists("FactorUniform"));
-        Assert.IsFalse(_Panel.Exists("RatioL"));
-        Assert.IsFalse(_Panel.Exists("RatioR"));
-        Assert.IsTrue(_Panel.Exists("FactorX"));
-        Assert.IsTrue(_Panel.Exists("FactorY"));
-        Assert.IsTrue(_Panel.Exists("FactorZ"));
+        Assert.That(_Panel.Exists("FactorUniform"), Is.False);
+        Assert.That(_Panel.Exists("RatioL"), Is.False);
+        Assert.That(_Panel.Exists("RatioR"), Is.False);
+        Assert.That(_Panel.Exists("FactorX"), Is.True);
+        Assert.That(_Panel.Exists("FactorY"), Is.True);
+        Assert.That(_Panel.Exists("FactorZ"), Is.True);
 
         _Panel.EnterValue("FactorX", 200);
         _Panel.EnterValue("FactorY", 300);
         _Panel.EnterValue("FactorZ", 400);
-        Assert.AreEqual(2.0, Pipe.GetValue<double>("$Selected.Shape.Factor.X"));
-        Assert.AreEqual(3.0, Pipe.GetValue<double>("$Selected.Shape.Factor.Y"));
-        Assert.AreEqual(4.0, Pipe.GetValue<double>("$Selected.Shape.Factor.Z"));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.X"), Is.EqualTo(2.0));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.Y"), Is.EqualTo(3.0));
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.Factor.Z"), Is.EqualTo(4.0));
     }
 
     //--------------------------------------------------------------------------------------------------

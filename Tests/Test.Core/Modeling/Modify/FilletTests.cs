@@ -29,8 +29,8 @@ public class FilletTests
         shape.AddAllEdges();
         shape.Radius = 3;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Box")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Box")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -49,8 +49,8 @@ public class FilletTests
         shape.AddAllEdges();
         shape.Radius = 3;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Cylinder")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Cylinder")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -82,7 +82,7 @@ public class FilletTests
 
         var shape = Fillet.Create(body);
         shape.Edges = new[] {edge, edge};
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -93,15 +93,15 @@ public class FilletTests
         var extrude = TestGeomGenerator.CreateExtrude(TestSketchGenerator.SketchType.Rectangle);
         var fillet = Fillet.Create(extrude.Body);
         fillet.AddEdge(extrude.GetSubshapeReference(SubshapeType.Edge, 11));
-        Assert.IsTrue(fillet.Make(Shape.MakeFlags.None));
+        Assert.That(fillet.Make(Shape.MakeFlags.None), Is.True);
 
         // Remove segment by merging points
         var sketch = extrude.Predecessor as Macad.Core.Shapes.Sketch;
         sketch.Constraints.Clear();
         sketch.DeleteSegment(sketch.Segments[1]);
         sketch.MergePoints(1, 2);
-            
+
         // It is ok to fail, it just should not crash
-        Assert.IsFalse(fillet.Make(Shape.MakeFlags.None)); 
+        Assert.That(fillet.Make(Shape.MakeFlags.None), Is.False); 
     }
 }

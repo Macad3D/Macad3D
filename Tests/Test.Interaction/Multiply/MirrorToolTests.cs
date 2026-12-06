@@ -47,7 +47,7 @@ public class MirrorToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateByFace01"));
 
             ctx.ClickAt(300, 375);
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             Assert.That(body.Shape is Mirror);
 
             ctx.MoveTo(0, 0);
@@ -73,7 +73,7 @@ public class MirrorToolTests
 
         ctx.ClickAt(300, 350);
         var mirrorShape = body.Shape as Mirror;
-        Assert.IsNotNull(mirrorShape);
+        Assert.That(mirrorShape, Is.Not.Null);
 
         ctx.WorkspaceController.StartTool(new CreateMirrorTool(mirrorShape));
         ctx.ClickAt(140, 320);
@@ -101,7 +101,7 @@ public class MirrorToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateByEdge01"));
 
             ctx.ClickAt(300, 209);
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             Assert.That(body.Shape is Mirror);
 
             ctx.MoveTo(0, 0);
@@ -127,7 +127,7 @@ public class MirrorToolTests
 
         ctx.ClickAt(300, 209);
         var mirrorShape = body.Shape as Mirror;
-        Assert.IsNotNull(mirrorShape);
+        Assert.That(mirrorShape, Is.Not.Null);
 
         ctx.WorkspaceController.StartTool(new CreateMirrorTool(mirrorShape));
         ctx.ClickAt(397, 311);
@@ -242,10 +242,10 @@ public class MirrorToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOffset03"));
-            Assert.Greater(mirror.Offset, oldOffset);
+            Assert.That(mirror.Offset, Is.GreaterThan(oldOffset));
 
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -271,7 +271,7 @@ public class MirrorToolTests
             ctx.MoveTo(177, 186, modifierKeys: ModifierKeys.Control);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOffsetClamp01"));
-            Assert.AreEqual(11.0, mirror.Offset);
+            Assert.That(mirror.Offset, Is.EqualTo(11.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -366,10 +366,10 @@ public class MirrorToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOffsetSketch03"));
-            Assert.Greater(mirror.Offset, oldOffset);
+            Assert.That(mirror.Offset, Is.GreaterThan(oldOffset));
 
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -395,7 +395,7 @@ public class MirrorToolTests
             ctx.MoveTo(170, 140, modifierKeys: ModifierKeys.Control);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOffsetSketchClamp01"));
-            Assert.AreEqual(5.0, mirror.Offset);
+            Assert.That(mirror.Offset, Is.EqualTo(5.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -411,7 +411,7 @@ public class MirrorToolTests
         var mirror = _CreateSimpleMirrorSketch();
         ctx.WorkspaceController.StartEditor(mirror);
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         var oldOffset = mirror.Offset;
         ctx.ViewportController.ZoomFitAll();
@@ -421,13 +421,13 @@ public class MirrorToolTests
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
 
-        Assert.Greater(mirror.Offset, oldOffset);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(mirror.Offset, Is.GreaterThan(oldOffset));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(mirror.Offset, oldOffset);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(oldOffset, Is.EqualTo(mirror.Offset));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -452,7 +452,7 @@ public class MirrorToolTests
             ctx.MoveTo(373, 393);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOffsetSketchTransformedPlane02"));
-            Assert.Greater(mirror.Offset, oldOffset);
+            Assert.That(mirror.Offset, Is.GreaterThan(oldOffset));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -510,10 +510,10 @@ public class MirrorToolTests
 
         var propPanel = panelMgr.FindFirst<MirrorPropertyPanel>();
         propPanel.ReselectCommand.Execute(null);
-        Assert.IsAssignableFrom<CreateMirrorTool>(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.AssignableFrom<CreateMirrorTool>());
 
         ctx.WorkspaceController.StopEditor();
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------

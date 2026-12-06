@@ -30,10 +30,10 @@ public class SketchExchangerTests : UITestBase
 
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.Cancel();
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
-        Assert.IsFalse(System.IO.File.Exists(path));
+        Assert.That(System.IO.File.Exists(path), Is.False);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -53,14 +53,14 @@ public class SketchExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType("*.svg");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Cancel");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
-        Assert.IsFalse(System.IO.File.Exists(path));
+        Assert.That(System.IO.File.Exists(path), Is.False);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -80,12 +80,12 @@ public class SketchExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType("*.svg");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         FileDialogAdaptor.CheckFileExists(path);
     }
@@ -107,12 +107,12 @@ public class SketchExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType("*.dxf");
         fileDlg.Save(path, checkFile:false);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         FileDialogAdaptor.CheckFileExists(path);
     }
@@ -131,10 +131,10 @@ public class SketchExchangerTests : UITestBase
 
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.Cancel();
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
-        Assert.AreEqual(4, Pipe.GetValue<int>("$Sketch.Segments.Count"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(4));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -153,14 +153,14 @@ public class SketchExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType("*.svg");
         fileDlg.Load(path);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Cancel");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
-        Assert.AreEqual(4, Pipe.GetValue<int>("$Sketch.Segments.Count"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(4));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -179,14 +179,14 @@ public class SketchExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType("*.svg");
         fileDlg.Load(path);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
-        Assert.AreEqual(5, Pipe.GetValue<int>("$Sketch.Segments.Count"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(5));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -205,14 +205,14 @@ public class SketchExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType("*.svg");
         fileDlg.Load(path);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
-        Assert.AreEqual(1, Pipe.GetValue<int>("$Sketch.Segments.Count"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(1));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -231,14 +231,14 @@ public class SketchExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType("*.dxf");
         fileDlg.Load(path);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
-        Assert.AreEqual(5, Pipe.GetValue<int>("$Sketch.Segments.Count"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(5));
     }
                                        
     //--------------------------------------------------------------------------------------------------
@@ -253,12 +253,12 @@ public class SketchExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".svg");
         fileDlg.Load(path);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         Assert.That(Pipe.GetValue<int>("$Context.Document.EntityCount") > 0);
     }
@@ -275,12 +275,12 @@ public class SketchExchangerTests : UITestBase
         var fileDlg = new FileDialogAdaptor(MainWindow);
         fileDlg.SelectFileType(".dxf");
         fileDlg.Load(path);
-        Assert.IsFalse(FileDialogAdaptor.IsDialogOpen(MainWindow));
+        Assert.That(FileDialogAdaptor.IsDialogOpen(MainWindow), Is.False);
 
         var dlg = new WindowAdaptor(MainWindow, "ExchangerSettings");
-        Assert.IsNotNull(dlg);
+        Assert.That(dlg, Is.Not.Null);
         dlg.Click("Ok");
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "ExchangerSettings"), Is.False);
 
         Assert.That(Pipe.GetValue<int>("$Context.Document.EntityCount") > 0);
     }

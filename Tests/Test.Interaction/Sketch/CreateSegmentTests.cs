@@ -52,9 +52,9 @@ public class CreateSegmentTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateLine1"), 0.1);
             ctx.ClickAt(450, 450); // Right point
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateLine2"), 0.1);
-            Assert.AreEqual(2, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(2));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -83,9 +83,9 @@ public class CreateSegmentTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateLineContinued2"), 0.1);
             ctx.ClickAt(250, 50); // top point
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateLineContinued3"), 0.1);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(2, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(2));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -184,9 +184,9 @@ public class CreateSegmentTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateBezier22"), 0.1);
             ctx.ClickAt(150, 300); // Control point
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateBezier23"), 0.1);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -218,9 +218,9 @@ public class CreateSegmentTests
             ctx.ClickAt(50, 50); // End point 3 -> Merge
             ctx.ClickAt(250, 200); // Control point 3
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateBezier2Continued02"), 0.1);
-            Assert.AreEqual(6, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(6));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -252,9 +252,9 @@ public class CreateSegmentTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateBezier33"), 0.1);
             ctx.ClickAt(250, 50); // Control point 2
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateBezier34"), 0.1);
-            Assert.AreEqual(4, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(4));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -289,9 +289,9 @@ public class CreateSegmentTests
             ctx.ClickAt(240, 200); // Control point 3
             ctx.ClickAt(260, 20); // Control point 3
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateBezier3Continued02"), 0.1);
-            Assert.AreEqual(9, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(9));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -317,8 +317,8 @@ public class CreateSegmentTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateRectangle1"), 0.1);
             ctx.ClickAt(450, 450); // BottomRight point
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateRectangle2"), 0.1);
-            Assert.AreEqual(4, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(4, sketchEditTool.Sketch.Segments.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(4));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(4));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -345,9 +345,9 @@ public class CreateSegmentTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateCircle1"), 0.1);
             ctx.ClickAt(100, 250); // Rim point
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateCircle2"), 0.1);
-            Assert.AreEqual(2, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(2));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -377,9 +377,9 @@ public class CreateSegmentTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateArcCenter2"), 0.1);
             ctx.ClickAt(100, 250); // Edge point 2
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateArcCenter3"), 0.1);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -411,9 +411,9 @@ public class CreateSegmentTests
             ctx.ClickAt(250, 250); // Center point 3
             ctx.ClickAt(150, 300); // End point 3 -> Merge
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateArcCenterContinued02"), 0.1);
-            Assert.AreEqual(6, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(6));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -442,9 +442,9 @@ public class CreateSegmentTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateArcRim2"), 0.1);
             ctx.ClickAt(150, 150); // Rim point
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateArcRim3"), 0.1);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -476,9 +476,9 @@ public class CreateSegmentTests
             ctx.ClickAt(50, 50); // End point 3 -> Merge
             ctx.ClickAt(250, 200); // Rim point 3
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateArcRimContinued02"), 0.1);
-            Assert.AreEqual(6, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(6));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -507,9 +507,9 @@ public class CreateSegmentTests
             ctx.MoveTo(400, 247);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateArcCenterSnapping01"), 0.1);
             ctx.ClickAt(100, 250); // Edge point 2
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -538,9 +538,9 @@ public class CreateSegmentTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateEllipseCenter2"), 0.1);
             ctx.ClickAt(150, 200); // Rim point2
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateEllipseCenter3"), 0.1);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -570,9 +570,9 @@ public class CreateSegmentTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateEllipticalArcCenter2"), 0.1);
             ctx.ClickAt(150, 200); // Rim point2
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateEllipticalArcCenter3"), 0.1);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -604,9 +604,9 @@ public class CreateSegmentTests
             ctx.ClickAt(250, 250); // Center point 3
             ctx.ClickAt(150, 300); // End point 3 -> Merge
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateEllipticalArcCenterContinued02"), 0.1);
-            Assert.AreEqual(4, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(4));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -724,14 +724,14 @@ public class CreateSegmentTests
         sketchEditTool.StartSegmentCreation<SketchSegmentLineCreator>();
         ctx.ClickAt(100, 100); // Left point
         ctx.ClickAt(100, 100); // Right point, not valid
-        Assert.IsNotNull(sketchEditTool.CurrentTool);
+        Assert.That(sketchEditTool.CurrentTool, Is.Not.Null);
         ctx.ClickAt(101, 101); // Right point, valid
-        Assert.IsNull(sketchEditTool.CurrentTool);
-        Assert.AreEqual(2, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
+        Assert.That(sketchEditTool.CurrentTool, Is.Null);
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
 
         // Can make
-        Assert.AreEqual(1, sketchEditTool.Sketch.GetBRep()?.Edges().Count);
+        Assert.That(sketchEditTool.Sketch.GetBRep()?.Edges().Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -749,15 +749,15 @@ public class CreateSegmentTests
         sketchEditTool.StartSegmentCreation<SketchSegmentBezier2Creator>();
         ctx.ClickAt(100, 100); // Left point
         ctx.ClickAt(100, 100); // Right point, not valid
-        Assert.IsNotNull(sketchEditTool.CurrentTool);
+        Assert.That(sketchEditTool.CurrentTool, Is.Not.Null);
         ctx.ClickAt(101, 101); // Right point, valid
         ctx.ClickAt(101, 101); // Bezier point, valid
-        Assert.IsNull(sketchEditTool.CurrentTool);
-        Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
+        Assert.That(sketchEditTool.CurrentTool, Is.Null);
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
 
         // Can make
-        Assert.AreEqual(1, sketchEditTool.Sketch.GetBRep()?.Edges().Count);
+        Assert.That(sketchEditTool.Sketch.GetBRep()?.Edges().Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -775,16 +775,16 @@ public class CreateSegmentTests
         sketchEditTool.StartSegmentCreation<SketchSegmentBezier3Creator>();
         ctx.ClickAt(100, 100); // Left point
         ctx.ClickAt(100, 100); // Right point, not valid
-        Assert.IsNotNull(sketchEditTool.CurrentTool);
+        Assert.That(sketchEditTool.CurrentTool, Is.Not.Null);
         ctx.ClickAt(101, 101); // Right point, valid
         ctx.ClickAt(101, 101); // Bezier point 1, valid
         ctx.ClickAt(101, 101); // Bezier point 2, valid
-        Assert.IsNull(sketchEditTool.CurrentTool);
-        Assert.AreEqual(4, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
+        Assert.That(sketchEditTool.CurrentTool, Is.Null);
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(4));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
 
         // Can make
-        Assert.AreEqual(1, sketchEditTool.Sketch.GetBRep()?.Edges().Count);
+        Assert.That(sketchEditTool.Sketch.GetBRep()?.Edges().Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -802,14 +802,14 @@ public class CreateSegmentTests
         sketchEditTool.StartSegmentCreation<SketchSegmentRectangleCreator>();
         ctx.ClickAt(100, 100); // first point
         ctx.ClickAt(100, 100); // second point, not valid
-        Assert.IsNotNull(sketchEditTool.CurrentTool);
+        Assert.That(sketchEditTool.CurrentTool, Is.Not.Null);
         ctx.ClickAt(101, 101); // second point, valid
-        Assert.IsNull(sketchEditTool.CurrentTool);
-        Assert.AreEqual(4, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(4, sketchEditTool.Sketch.Segments.Count);
+        Assert.That(sketchEditTool.CurrentTool, Is.Null);
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(4));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(4));
 
         // Can make
-        Assert.AreEqual(4, sketchEditTool.Sketch.GetBRep()?.Edges().Count);
+        Assert.That(sketchEditTool.Sketch.GetBRep()?.Edges().Count, Is.EqualTo(4));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -827,14 +827,14 @@ public class CreateSegmentTests
         sketchEditTool.StartSegmentCreation<SketchSegmentCircleCreator>();
         ctx.ClickAt(100, 100); // Center point
         ctx.ClickAt(100, 100); // Rim point, not valid
-        Assert.IsNotNull(sketchEditTool.CurrentTool);
+        Assert.That(sketchEditTool.CurrentTool, Is.Not.Null);
         ctx.ClickAt(101, 101); // Rim point, valid
-        Assert.IsNull(sketchEditTool.CurrentTool);
-        Assert.AreEqual(2, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
+        Assert.That(sketchEditTool.CurrentTool, Is.Null);
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
 
         // Can make
-        Assert.AreEqual(1, sketchEditTool.Sketch.GetBRep()?.Edges().Count);
+        Assert.That(sketchEditTool.Sketch.GetBRep()?.Edges().Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -854,14 +854,14 @@ public class CreateSegmentTests
         ctx.ClickAt(100, 100); // Start point, not valid
         ctx.ClickAt(110, 110); // Start point, valid
         ctx.ClickAt(110, 110); // End point, not valid
-        Assert.IsNotNull(sketchEditTool.CurrentTool);
+        Assert.That(sketchEditTool.CurrentTool, Is.Not.Null);
         ctx.ClickAt(110, 120); // End point, valid
-        Assert.IsNull(sketchEditTool.CurrentTool);
-        Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
+        Assert.That(sketchEditTool.CurrentTool, Is.Null);
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
 
         // Can make
-        Assert.AreEqual(1, sketchEditTool.Sketch.GetBRep()?.Edges().Count);
+        Assert.That(sketchEditTool.Sketch.GetBRep()?.Edges().Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -882,14 +882,14 @@ public class CreateSegmentTests
         ctx.ClickAt(110, 100); // End point, valid
         ctx.ClickAt(100, 100); // Rim point, not valid
         ctx.ClickAt(110, 100); // Rim point, not valid
-        Assert.IsNotNull(sketchEditTool.CurrentTool);
+        Assert.That(sketchEditTool.CurrentTool, Is.Not.Null);
         ctx.ClickAt(105, 105); // Rim point, valid
-        Assert.IsNull(sketchEditTool.CurrentTool);
-        Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
+        Assert.That(sketchEditTool.CurrentTool, Is.Null);
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
 
         // Can make
-        Assert.AreEqual(1, sketchEditTool.Sketch.GetBRep()?.Edges().Count);
+        Assert.That(sketchEditTool.Sketch.GetBRep()?.Edges().Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -909,16 +909,16 @@ public class CreateSegmentTests
         ctx.ClickAt(100, 100); // Rim point 1, not valid
         ctx.ClickAt(110, 110); // Rim point 1, valid
         ctx.ClickAt(100, 100); // Rim point 2, not valid
-        Assert.IsNotNull(sketchEditTool.CurrentTool);
+        Assert.That(sketchEditTool.CurrentTool, Is.Not.Null);
         ctx.ClickAt(110, 110); // Rim point 2, not valid
-        Assert.IsNotNull(sketchEditTool.CurrentTool);
+        Assert.That(sketchEditTool.CurrentTool, Is.Not.Null);
         ctx.ClickAt(120, 120); // Rim point 2, valid
-        Assert.IsNull(sketchEditTool.CurrentTool);
-        Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
+        Assert.That(sketchEditTool.CurrentTool, Is.Null);
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
 
         // Can make
-        Assert.AreEqual(1, sketchEditTool.Sketch.GetBRep()?.Edges().Count);
+        Assert.That(sketchEditTool.Sketch.GetBRep()?.Edges().Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -938,16 +938,16 @@ public class CreateSegmentTests
         ctx.ClickAt(100, 100); // Rim point 1, not valid
         ctx.ClickAt(110, 110); // Rim point 1, valid
         ctx.ClickAt(100, 100); // Rim point 2, not valid
-        Assert.IsNotNull(sketchEditTool.CurrentTool);
+        Assert.That(sketchEditTool.CurrentTool, Is.Not.Null);
         ctx.ClickAt(110, 110); // Rim point 2, not valid
-        Assert.IsNotNull(sketchEditTool.CurrentTool);
+        Assert.That(sketchEditTool.CurrentTool, Is.Not.Null);
         ctx.ClickAt(120, 120); // Rim point 2, valid
-        Assert.IsNull(sketchEditTool.CurrentTool);
-        Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
+        Assert.That(sketchEditTool.CurrentTool, Is.Null);
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
 
         // Can make
-        Assert.AreEqual(1, sketchEditTool.Sketch.GetBRep()?.Edges().Count);
+        Assert.That(sketchEditTool.Sketch.GetBRep()?.Edges().Count, Is.EqualTo(1));
     }
                 
     //--------------------------------------------------------------------------------------------------
@@ -1043,10 +1043,10 @@ public class CreateSegmentTests
         ctx.ClickAt(450, 450); 
         ctx.ClickAt(250, 50);
         ctx.ClickAt(50, 50); // Close
-        Assert.IsNull(sketchEditTool.CurrentTool);
-        Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-        Assert.AreEqual(3, sketchEditTool.Sketch.Segments.Count);
-        Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+        Assert.That(sketchEditTool.CurrentTool, Is.Null);
+        Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+        Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(3));
+        Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -1064,50 +1064,50 @@ public class CreateSegmentTests
         {
             sketchEditTool.StartSegmentCreation<SketchSegmentLineCreator>(true);
             ctx.ClickAt(10, 10);
-            ctx.ClickAt(100, 50); 
-            Assert.AreEqual(2, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
+            ctx.ClickAt(100, 50);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(2));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
             ctx.MoveTo(200, 70);
 
             sketchEditTool.StartSegmentCreation<SketchSegmentBezier2Creator>(true);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ChangePolylineType01"), 0.1);
             ctx.ClickAt(200, 70);
-            ctx.ClickAt(150, 30); 
-            Assert.AreEqual(4, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(2, sketchEditTool.Sketch.Segments.Count);
+            ctx.ClickAt(150, 30);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(4));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(2));
             ctx.MoveTo(300, 30); 
 
             sketchEditTool.StartSegmentCreation<SketchSegmentBezier3Creator>(true);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ChangePolylineType02"), 0.1);
             ctx.ClickAt(300, 150);
             ctx.ClickAt(220, 140); 
-            ctx.ClickAt(270, 30); 
-            Assert.AreEqual(7, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Segments.Count);
+            ctx.ClickAt(270, 30);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(7));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(3));
             ctx.MoveTo(400, 50); 
 
             sketchEditTool.StartSegmentCreation<SketchSegmentArcRimCreator>(true);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ChangePolylineType03"), 0.1);
             ctx.ClickAt(400, 150);
-            ctx.ClickAt(350, 100); 
-            Assert.AreEqual(9, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(4, sketchEditTool.Sketch.Segments.Count);
+            ctx.ClickAt(350, 100);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(9));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(4));
             ctx.MoveTo(400, 200); 
 
             sketchEditTool.StartSegmentCreation<SketchSegmentArcCenterCreator>(true);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ChangePolylineType04"), 0.1);
             ctx.ClickAt(400, 200);
-            ctx.ClickAt(400, 250); 
-            Assert.AreEqual(11, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(5, sketchEditTool.Sketch.Segments.Count);
+            ctx.ClickAt(400, 250);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(11));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(5));
             ctx.MoveTo(400, 270); 
             
             sketchEditTool.StartSegmentCreation<SketchSegmentEllipticalArcCenterCreator>(true);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ChangePolylineType05"), 0.1);
             ctx.ClickAt(350, 220);
-            ctx.ClickAt(300, 350); 
-            Assert.AreEqual(13, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(6, sketchEditTool.Sketch.Segments.Count);
+            ctx.ClickAt(300, 350);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(13));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(6));
             ctx.MoveTo(400, 270); 
 
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ChangePolylineType06"), 0.1);
@@ -1181,9 +1181,9 @@ public class CreateSegmentTests
             ctx.ClickAt(50, 50); // Left point
             ctx.MoveTo(300, 300);
             ctx.TestHudManager.EnterValue(2.0);
-            Assert.AreEqual(2, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(2));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateLine_ViaHudElement01"), 0.1);
         });
     }
@@ -1207,9 +1207,9 @@ public class CreateSegmentTests
             ctx.TestHudManager.EnterValue(2.0);
             ctx.MoveTo(450, 450); // Right point
             ctx.TestHudManager.EnterValue(2.0);
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(2, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(2));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateLine_ViaHudElement_Continued01"), 0.1);
         });
     }
@@ -1231,8 +1231,8 @@ public class CreateSegmentTests
             ctx.ClickAt(100, 300); // LeftTop point
             ctx.MoveTo(300, 300);
             ctx.TestHudManager.EnterValue(2.0, 2.0);
-            Assert.AreEqual(4, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(4, sketchEditTool.Sketch.Segments.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(4));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(4));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateRectangle_ViaHud01"), 0.1);
         });
     }
@@ -1255,9 +1255,9 @@ public class CreateSegmentTests
             ctx.MoveTo(300, 300);
             ctx.TestHudManager.EnterValue(10.0); // Right point
             ctx.ClickAt(150, 300); // Control point
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateBezier2_ViaHudElement01"), 0.1);
         });
     }
@@ -1281,9 +1281,9 @@ public class CreateSegmentTests
             ctx.TestHudManager.EnterValue(10.0); // Right point
             ctx.ClickAt(150, 300); // Control point 1
             ctx.ClickAt(250, 50); // Control point 2
-            Assert.AreEqual(4, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(4));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateBezier3_ViaHudElement01"), 0.1);
         });
     }
@@ -1305,9 +1305,9 @@ public class CreateSegmentTests
             ctx.ClickAt(250, 250); // Center point
             ctx.MoveTo(80, 250);
             ctx.TestHudManager.EnterValue(2.0); // Rim point
-            Assert.AreEqual(2, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(2));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateCircle_ViaHudElement01"), 0.1);
         });
     }
@@ -1331,9 +1331,9 @@ public class CreateSegmentTests
             ctx.TestHudManager.EnterValue(2.0); // Edge point 1
             ctx.MoveTo(200, 100);
             ctx.TestHudManager.EnterValue(100.0);  // Edge point 2
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateArcCenter_ViaHudElement01"), 0.1);
         });
     }
@@ -1361,9 +1361,9 @@ public class CreateSegmentTests
             ctx.MoveTo(150, 300); // End point 3 -> Merge
             ctx.TestHudManager.EnterValue(100.0);  // Edge point 2
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateArcCenter_ViaHudElement_Continued01"), 0.1);
-            Assert.AreEqual(5, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(2, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(5));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(2));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
 
             //Cleanup
             sketchEditTool.Stop();
@@ -1388,9 +1388,9 @@ public class CreateSegmentTests
             ctx.ClickAt(250, 100); // Edge point 2
             ctx.MoveTo(130, 180);
             ctx.TestHudManager.EnterValue(2.0);  // Rim point
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateArcRim_ViaHudElement01"), 0.1);
         });
     }
@@ -1416,9 +1416,9 @@ public class CreateSegmentTests
             ctx.ClickAt(400, 50); // End point 2
             ctx.TestHudManager.EnterValue(3.0);  // Rim point 2
             ctx.MoveTo(250, 250);
-            Assert.AreEqual(5, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(2, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(5));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(2));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateArcRim_ViaHudElement_Continued01"), 0.1);
 
             //Cleanup
@@ -1445,9 +1445,9 @@ public class CreateSegmentTests
             ctx.TestHudManager.EnterValue(2.0); // Rim point1
             ctx.MoveTo(150, 200);
             ctx.TestHudManager.EnterValue(4.0); // Rim point2
-            Assert.AreEqual(3, sketchEditTool.Sketch.Points.Count);
-            Assert.AreEqual(1, sketchEditTool.Sketch.Segments.Count);
-            Assert.AreEqual(0, sketchEditTool.Sketch.Constraints.Count);
+            Assert.That(sketchEditTool.Sketch.Points.Count, Is.EqualTo(3));
+            Assert.That(sketchEditTool.Sketch.Segments.Count, Is.EqualTo(1));
+            Assert.That(sketchEditTool.Sketch.Constraints.Count, Is.EqualTo(0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateEllipseCenter_ViaHudElement01"), 0.1);
         });
     }

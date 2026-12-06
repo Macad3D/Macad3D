@@ -25,7 +25,7 @@ public class OffsetTests
         var offset = Offset.Create(sketch.Body, 1.0);
         offset.KeepOriginal = true;
 
-        Assert.IsTrue(offset.Make(Shape.MakeFlags.None));
+        Assert.That(offset.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(offset, Path.Combine(_BasePath, $"SketchInflate_{sketchType}"));
     }
     
@@ -42,7 +42,7 @@ public class OffsetTests
         var offset = Offset.Create(sketch.Body, -1.0);
         offset.KeepOriginal = true;
 
-        Assert.IsTrue(offset.Make(Shape.MakeFlags.None));
+        Assert.That(offset.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(offset, Path.Combine(_BasePath, $"SketchDeflate_{sketchType}"));
     }
 
@@ -58,7 +58,7 @@ public class OffsetTests
         offset.KeepOriginal = true;
         offset.Corner = corner;
 
-        Assert.IsTrue(offset.Make(Shape.MakeFlags.None));
+        Assert.That(offset.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(offset, Path.Combine(_BasePath, $"SketchCorner_{corner}"));
     }
 
@@ -71,7 +71,7 @@ public class OffsetTests
         var offset = Offset.Create(sketch.Body, -4.0);
         offset.KeepOriginal = false;
 
-        Assert.IsTrue(offset.Make(Shape.MakeFlags.None));
+        Assert.That(offset.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(offset, Path.Combine(_BasePath, $"SketchDiscardOriginal"));
     }
 
@@ -89,7 +89,7 @@ public class OffsetTests
         Body body = Body.Create(sketch);
         var offset = Offset.Create(sketch.Body, 0.5);
 
-        Assert.IsFalse(offset.Make(Shape.MakeFlags.None));
+        Assert.That(offset.Make(Shape.MakeFlags.None), Is.False);
         Assert.That(Context.Current.MessageHandler.GetEntityMessages(offset).Any(msg => msg.Text.Contains("closed wires")));
     }
 
@@ -103,7 +103,7 @@ public class OffsetTests
         var body = TestGeomGenerator.CreateImprint().Body;
         var offset = Offset.Create(body, 0.5);
 
-        Assert.IsTrue(offset.Make(Shape.MakeFlags.None));
+        Assert.That(offset.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(body.Shape, Path.Combine(_BasePath, "SolidInflate"));
     }
 
@@ -115,7 +115,7 @@ public class OffsetTests
         var body = TestGeomGenerator.CreateImprint().Body;
         var offset = Offset.Create(body, -0.5);
 
-        Assert.IsTrue(offset.Make(Shape.MakeFlags.None));
+        Assert.That(offset.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(offset, Path.Combine(_BasePath, "SolidDeflate"));
     }
 
@@ -130,7 +130,7 @@ public class OffsetTests
         var offset = Offset.Create(body, 1.0);
         offset.Corner = corner;
 
-        Assert.IsTrue(offset.Make(Shape.MakeFlags.None));
+        Assert.That(offset.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(offset, Path.Combine(_BasePath, $"SolidCorner_{corner}"));
 
     }
@@ -150,7 +150,7 @@ public class OffsetTests
         linearArray.DistanceMode2 = LinearArray.DistanceMode.Spacing;
 
         var offset = Offset.Create(body, 0.5);
-        Assert.IsTrue(offset.Make(Shape.MakeFlags.None));
+        Assert.That(offset.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.IsSameModel(offset, Path.Combine(_BasePath, "SolidCompound"));
     }
@@ -162,7 +162,7 @@ public class OffsetTests
     {
         var section = TestGeomGenerator.CreateCrossSection();
         var offset = Offset.Create(section.Body, 1.0);
-        Assert.IsTrue(offset.Make(Shape.MakeFlags.None));
+        Assert.That(offset.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(offset, Path.Combine(_BasePath, "SketchTransformedPlane"));
     }
 

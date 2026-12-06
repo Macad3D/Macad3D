@@ -55,16 +55,16 @@ public class SerializerThreadingTests
         threads.ForEach(thread => thread.Start());
         threads.ForEach(thread => Assert.That(thread.Join(TimeSpan.FromSeconds(30)), "Thread did not finish."));
 
-        Assert.IsEmpty(exceptions, string.Join(Environment.NewLine, exceptions));
+        Assert.That(exceptions, Is.Empty, string.Join(Environment.NewLine, exceptions));
 
         // All threads must have got the same, registered serializer
         for (int typeIndex = 0; typeIndex < _ProbeTypes.Length; typeIndex++)
         {
             var expected = Serializer.GetSerializer(_ProbeTypes[typeIndex]);
-            Assert.IsNotNull(expected);
+            Assert.That(expected, Is.Not.Null);
             for (int threadIndex = 0; threadIndex < threadCount; threadIndex++)
             {
-                Assert.AreSame(expected, results[threadIndex][typeIndex], $"Different serializer for {_ProbeTypes[typeIndex]}");
+                Assert.That(results[threadIndex][typeIndex], Is.SameAs(expected), $"Different serializer for {_ProbeTypes[typeIndex]}");
             }
         }
 
@@ -72,7 +72,7 @@ public class SerializerThreadingTests
         var probe = new ThreadingProbeA { Value = 1, B = new ThreadingProbeB { Text = "b", C = new ThreadingProbeC { D = new ThreadingProbeD { Value = 4 } } } };
         var data = Serializer.Serialize(probe);
         var read = Serializer.Deserialize<ThreadingProbeA>(data);
-        Assert.AreEqual(4, read.B.C.D.Value);
+        Assert.That(read.B.C.D.Value, Is.EqualTo(4));
     }
 }
 

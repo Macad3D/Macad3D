@@ -22,7 +22,7 @@ public class IgesExchangeTests
         var exchanger = new IgesExchanger();
 
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "WriteSolid_TestResult.igs"));
-        Assert.IsTrue((exchanger as IBodyExporter).DoExport(path, bodies));
+        Assert.That((exchanger as IBodyExporter).DoExport(path, bodies), Is.True);
 
         // When comparing, skip headerlines, they contain date and user
         AssertHelper.IsSameFile(Path.Combine(_BasePath, "WriteSolid.igs"), path, 5*81);
@@ -36,9 +36,9 @@ public class IgesExchangeTests
     {
         var exchanger = new IgesExchanger();
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "ReadSolid_Source.igs"));
-        Assert.IsTrue((exchanger as IBodyImporter).DoImport(path, out var bodies));
-        Assert.IsNotNull(bodies);
-        Assert.AreEqual(1, bodies.Count());
+        Assert.That((exchanger as IBodyImporter).DoImport(path, out var bodies), Is.True);
+        Assert.That(bodies, Is.Not.Null);
+        Assert.That(bodies.Count(), Is.EqualTo(1));
 
         AssertHelper.IsSameModel(bodies.First().Shape, Path.Combine(_BasePath, "ReadSolid"));
     }
@@ -50,9 +50,9 @@ public class IgesExchangeTests
     {
         var exchanger = new IgesExchanger();
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "ReadMultipleSolids_Source.igs"));
-        Assert.IsTrue((exchanger as IBodyImporter).DoImport(path, out var bodies));
-        Assert.IsNotNull(bodies);
-        Assert.AreEqual(3, bodies.Count());
+        Assert.That((exchanger as IBodyImporter).DoImport(path, out var bodies), Is.True);
+        Assert.That(bodies, Is.Not.Null);
+        Assert.That(bodies.Count(), Is.EqualTo(3));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -63,10 +63,10 @@ public class IgesExchangeTests
         var exchanger = new IgesExchanger();
         exchanger.Settings.ImportSingleBody = true;
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "ReadMultipleSolids_Source.igs"));
-        Assert.IsTrue((exchanger as IBodyImporter).DoImport(path, out var bodies));
-        Assert.IsNotNull(bodies);
-        Assert.AreEqual(1, bodies.Count());
-        Assert.AreEqual(3, bodies.First().Shape.GetBRep().Solids().Count);
+        Assert.That((exchanger as IBodyImporter).DoImport(path, out var bodies), Is.True);
+        Assert.That(bodies, Is.Not.Null);
+        Assert.That(bodies.Count(), Is.EqualTo(1));
+        Assert.That(bodies.First().Shape.GetBRep().Solids().Count, Is.EqualTo(3));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -80,14 +80,14 @@ public class IgesExchangeTests
         var path = Path.Combine(TestData.TempDirectory, $"Iges_Unicode_{TestData.UnicodeTestString}.igs");
         File.Delete(path);
 
-        Assert.IsTrue(exchanger.DoExport(path, bodies));
+        Assert.That(exchanger.DoExport(path, bodies), Is.True);
         Assert.That(File.Exists(path));
 
         // Read
         exchanger.Settings.ImportSingleBody = true;
-        Assert.IsTrue(exchanger.DoImport(path, out var readbodies));
-        Assert.IsNotNull(readbodies);
-        Assert.AreEqual(1, readbodies.Count());
+        Assert.That(exchanger.DoImport(path, out var readbodies), Is.True);
+        Assert.That(readbodies, Is.Not.Null);
+        Assert.That(readbodies.Count(), Is.EqualTo(1));
         File.Delete(path);
     }
 }

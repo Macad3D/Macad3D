@@ -141,10 +141,10 @@ public class ChamferToolTests
 
         var propPanel = panelMgr.FindFirst<ChamferPropertyPanel>();
         propPanel.StartToolCommand.Execute(null);
-        Assert.IsAssignableFrom<ChamferEditorTool>(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.AssignableFrom<ChamferEditorTool>());
 
         ctx.WorkspaceController.StopEditor();
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -193,13 +193,13 @@ public class ChamferToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(230, 108);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceSym02"));
-            Assert.IsTrue(ctx.TestHudManager.HintMessage.Contains("distance"));
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("distance"), Is.True);
 
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceSym03"));
-                                            
-            Assert.IsFalse(ctx.TestHudManager.HintMessage.Contains("distance"));
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("distance"), Is.False);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             tool.Stop();
@@ -224,7 +224,7 @@ public class ChamferToolTests
             ctx.MoveTo(210, 90);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceSymMin01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(0.01, shape.Distance);
+            Assert.That(shape.Distance, Is.EqualTo(0.01));
 
             // Cleanup
             tool.Stop();
@@ -251,7 +251,7 @@ public class ChamferToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceSymClamp01"));
             ctx.ViewportController.MouseUp();
 
-            Assert.AreEqual(3.0, shape.Distance);
+            Assert.That(shape.Distance, Is.EqualTo(3.0));
 
             // Cleanup
             tool.Stop();
@@ -270,7 +270,7 @@ public class ChamferToolTests
         ctx.WorkspaceController.StartTool(tool);
             
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         Assert.Multiple(() =>
         {
@@ -279,13 +279,13 @@ public class ChamferToolTests
             ctx.MoveTo(230, 108);
             ctx.ViewportController.MouseUp();
                 
-            Assert.Greater(shape.Distance, 3.0);
-            Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+            Assert.That(shape.Distance, Is.GreaterThan(3.0));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
             ctx.UndoHandler.DoUndo(1);
 
-            Assert.Less(shape.Distance, 3.0);
-            Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+            Assert.That(shape.Distance, Is.LessThan(3.0));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
             // Cleanup
             tool.Stop();
@@ -313,12 +313,12 @@ public class ChamferToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(220, 129);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceTwoDist02"));
-            Assert.IsTrue(ctx.TestHudManager.HintMessage.Contains("distance"));
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("distance"), Is.True);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceTwoDist03"));
 
-            Assert.IsFalse(ctx.TestHudManager.HintMessage.Contains("distance"));
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("distance"), Is.False);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Second
             ctx.MoveTo(143, 277);
@@ -326,12 +326,12 @@ public class ChamferToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(129, 287);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceTwoDist12"));
-            Assert.IsTrue(ctx.TestHudManager.HintMessage.Contains("distance"));
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("distance"), Is.True);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceTwoDist13"));
 
-            Assert.IsFalse(ctx.TestHudManager.HintMessage.Contains("distance"));
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("distance"), Is.False);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Test another set with reversed direction
             ctx.MoveTo(442, 141);
@@ -370,14 +370,14 @@ public class ChamferToolTests
             ctx.MoveTo(222, 251);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceTwoDistMin01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(0.01, shape.Distance);
+            Assert.That(shape.Distance, Is.EqualTo(0.01));
 
             ctx.MoveTo(143, 277);
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(202, 229);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceTwoDistMin11"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(0.01, shape.SecondDistance);
+            Assert.That(shape.SecondDistance, Is.EqualTo(0.01));
 
             // Cleanup
             tool.Stop();
@@ -406,7 +406,7 @@ public class ChamferToolTests
             ctx.MoveTo(220, 129, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceTwoDistClamp01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(2.5, shape.Distance);
+            Assert.That(shape.Distance, Is.EqualTo(2.5));
 
             // Second
             ctx.MoveTo(143, 277);
@@ -414,7 +414,7 @@ public class ChamferToolTests
             ctx.MoveTo(109, 287, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceTwoDistClamp11"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(3.0, shape.SecondDistance);
+            Assert.That(shape.SecondDistance, Is.EqualTo(3.0));
 
             // Cleanup
             tool.Stop();
@@ -436,7 +436,7 @@ public class ChamferToolTests
         ctx.WorkspaceController.StartTool(tool);
             
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         Assert.Multiple(() =>
         {
@@ -445,12 +445,12 @@ public class ChamferToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(220, 129, modifierKeys: ModifierKeys.Control);
             ctx.ViewportController.MouseUp();
-                
-            Assert.AreEqual(2.5, shape.Distance);
-            Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+
+            Assert.That(shape.Distance, Is.EqualTo(2.5));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
             ctx.UndoHandler.DoUndo(1);
-            Assert.AreEqual(2.0, shape.Distance);
-            Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+            Assert.That(shape.Distance, Is.EqualTo(2.0));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
             // Restart tool to comply with app
             tool.Stop();
@@ -462,12 +462,12 @@ public class ChamferToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(109, 287, modifierKeys: ModifierKeys.Control);
             ctx.ViewportController.MouseUp();
-                
-            Assert.AreEqual(3.0, shape.SecondDistance);
-            Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+
+            Assert.That(shape.SecondDistance, Is.EqualTo(3.0));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
             ctx.UndoHandler.DoUndo(1);
-            Assert.AreEqual(2.0, shape.SecondDistance);
-            Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+            Assert.That(shape.SecondDistance, Is.EqualTo(2.0));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
             // Cleanup
             tool.Stop();
@@ -495,12 +495,12 @@ public class ChamferToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(220, 109);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceAngle02"));
-            Assert.IsTrue(ctx.TestHudManager.HintMessage.Contains("distance"));
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("distance"), Is.True);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceAngle03"));
 
-            Assert.IsFalse(ctx.TestHudManager.HintMessage.Contains("distance"));
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("distance"), Is.False);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Angle
             ctx.MoveTo(193, 150);
@@ -508,12 +508,12 @@ public class ChamferToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(190, 155);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceAngle12"));
-            Assert.IsTrue(ctx.TestHudManager.HintMessage.Contains("angle"));
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("angle"), Is.True);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceAngle13"));
 
-            Assert.IsFalse(ctx.TestHudManager.HintMessage.Contains("angle"));
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("angle"), Is.False);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Test another set with reversed direction
             ctx.MoveTo(426, 147);
@@ -552,7 +552,7 @@ public class ChamferToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(222, 231);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceAngleMin01"));
-            Assert.AreEqual(0.01, shape.Distance);
+            Assert.That(shape.Distance, Is.EqualTo(0.01));
             ctx.MoveTo(220, 124);
             ctx.ViewportController.MouseUp();
 
@@ -560,7 +560,7 @@ public class ChamferToolTests
             ctx.MoveTo(197, 176);
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(220, 211);
-            Assert.AreEqual(0.01, shape.Angle);
+            Assert.That(shape.Angle, Is.EqualTo(0.01));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceAngleMin11"));
             ctx.ViewportController.MouseUp();
 
@@ -591,7 +591,7 @@ public class ChamferToolTests
             ctx.MoveTo(220, 109, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceAngleClamp01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(2.5, shape.Distance);
+            Assert.That(shape.Distance, Is.EqualTo(2.5));
 
             // Angle
             ctx.MoveTo(189, 163);
@@ -599,7 +599,7 @@ public class ChamferToolTests
             ctx.MoveTo(190, 158, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolDistanceAngleClamp11"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(55.0, shape.Angle);
+            Assert.That(shape.Angle, Is.EqualTo(55.0));
 
             // Cleanup
             tool.Stop();
@@ -621,7 +621,7 @@ public class ChamferToolTests
         ctx.WorkspaceController.StartTool(tool);
             
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         Assert.Multiple(() =>
         {
@@ -630,12 +630,12 @@ public class ChamferToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(220, 109, modifierKeys: ModifierKeys.Control);
             ctx.ViewportController.MouseUp();
-                
-            Assert.AreEqual(2.5, shape.Distance);
-            Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+
+            Assert.That(shape.Distance, Is.EqualTo(2.5));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
             ctx.UndoHandler.DoUndo(1);
-            Assert.AreEqual(2.0, shape.Distance);
-            Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+            Assert.That(shape.Distance, Is.EqualTo(2.0));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
             // Restart tool to comply with app
             tool.Stop();
@@ -647,12 +647,12 @@ public class ChamferToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(198, 158, modifierKeys: ModifierKeys.Control);
             ctx.ViewportController.MouseUp();
-                
-            Assert.AreEqual(50.0, shape.Angle);
-            Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+
+            Assert.That(shape.Angle, Is.EqualTo(50.0));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
             ctx.UndoHandler.DoUndo(1);
-            Assert.AreEqual(45.0, shape.Angle);
-            Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+            Assert.That(shape.Angle, Is.EqualTo(45.0));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
             // Cleanup
             tool.Stop();

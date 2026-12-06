@@ -32,7 +32,7 @@ public class SubshapeReferenceTests
         var tsBox = box.GetTransformedBRep();
         var edgesBox = tsBox.Edges();
         var facesBox = tsBox.Faces();
-        Assert.AreEqual(12, edgesBox.Count);
+        Assert.That(edgesBox.Count, Is.EqualTo(12));
 
         // Make Cylinder
         var cyl = new Cylinder()
@@ -45,7 +45,7 @@ public class SubshapeReferenceTests
         var tsCyl = cyl.GetTransformedBRep();
         var edgesCyl = tsCyl.Edges();
         var facesCyl = tsCyl.Faces();
-        Assert.AreEqual(3, edgesCyl.Count);
+        Assert.That(edgesCyl.Count, Is.EqualTo(3));
 
         // Boolean Op
         var cut = new BRepAlgoAPI_Cut(tsBox, tsCyl);
@@ -53,30 +53,30 @@ public class SubshapeReferenceTests
         var edgesBool = tsBool.Edges();
         var facesBool = tsBool.Faces();
 
-        Assert.AreEqual(15, edgesBool.Count);
-        Assert.False(cut.HasGenerated());
-        Assert.True(cut.HasDeleted());
-        Assert.True(cut.HasModified());
+        Assert.That(edgesBool.Count, Is.EqualTo(15));
+        Assert.That(cut.HasGenerated(), Is.False);
+        Assert.That(cut.HasDeleted(), Is.True);
+        Assert.That(cut.HasModified(), Is.True);
 
         // All edges of box and cyl are in boolop
-        Assert.AreEqual(12, edgesBox.Count(e => edgesBool.Any(edgeBool => edgeBool.IsSame(e))));
-        Assert.AreEqual(3, edgesCyl.Count(e => edgesBool.Any(edgeBool => edgeBool.IsSame(e))));
+        Assert.That(edgesBox.Count(e => edgesBool.Any(edgeBool => edgeBool.IsSame(e))), Is.EqualTo(12));
+        Assert.That(edgesCyl.Count(e => edgesBool.Any(edgeBool => edgeBool.IsSame(e))), Is.EqualTo(3));
 
         // Deleted no edges
-        Assert.AreEqual(0, edgesBox.Count(e => cut.IsDeleted(e)));
-        Assert.AreEqual(0, edgesCyl.Count(e => cut.IsDeleted(e)));
+        Assert.That(edgesBox.Count(e => cut.IsDeleted(e)), Is.EqualTo(0));
+        Assert.That(edgesCyl.Count(e => cut.IsDeleted(e)), Is.EqualTo(0));
 
         // 4 faces from box and none from cylinder are in boolop
-        Assert.AreEqual(4, facesBox.Count(f => facesBool.Any(faceBool => faceBool.IsSame(f))));
-        Assert.AreEqual(1, facesCyl.Count(f => facesBool.Any(faceBool => faceBool.IsSame(f))));
+        Assert.That(facesBox.Count(f => facesBool.Any(faceBool => faceBool.IsSame(f))), Is.EqualTo(4));
+        Assert.That(facesCyl.Count(f => facesBool.Any(faceBool => faceBool.IsSame(f))), Is.EqualTo(1));
 
         // Deleted no faces from box, 2 faces from cylinder
-        Assert.AreEqual(0, facesBox.Count(f => cut.IsDeleted(f)));
-        Assert.AreEqual(2, facesCyl.Count(f => cut.IsDeleted(f)));
+        Assert.That(facesBox.Count(f => cut.IsDeleted(f)), Is.EqualTo(0));
+        Assert.That(facesCyl.Count(f => cut.IsDeleted(f)), Is.EqualTo(2));
 
         // Modified 2 faces from box, 0 face from cylinder
-        Assert.AreEqual(2, facesBox.Count(f => cut.Modified(f).Size() > 0));
-        Assert.AreEqual(0, facesCyl.Count(f => cut.Modified(f).Size() > 0));
+        Assert.That(facesBox.Count(f => cut.Modified(f).Size() > 0), Is.EqualTo(2));
+        Assert.That(facesCyl.Count(f => cut.Modified(f).Size() > 0), Is.EqualTo(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -90,17 +90,17 @@ public class SubshapeReferenceTests
         var cut = MakeBooleanCut(box, cyl);
 
         // Sanity check
-        Assert.AreEqual(12, box.OcShape.Edges().Count(edgeBox => cut.Edges.Any(edgeBool => edgeBool.IsPartner(edgeBox))));
+        Assert.That(box.OcShape.Edges().Count(edgeBox => cut.Edges.Any(edgeBool => edgeBool.IsPartner(edgeBox))), Is.EqualTo(12));
 
         // Find reference, original edge
         var ref1 = cut.Shape.GetSubshapeReference(cut.Edges[1]);
-        Assert.IsNotNull(ref1);
-        Assert.AreEqual(box.Shape.Guid, ref1.ShapeId);
+        Assert.That(ref1, Is.Not.Null);
+        Assert.That(ref1.ShapeId, Is.EqualTo(box.Shape.Guid));
 
         // Find reference, unmodified edge
         var ref2 = cut.Shape.GetSubshapeReference(cut.Edges[2]);
-        Assert.IsNotNull(ref2);
-        Assert.AreEqual(box.Shape.Guid, ref2.ShapeId);
+        Assert.That(ref2, Is.Not.Null);
+        Assert.That(ref2.ShapeId, Is.EqualTo(box.Shape.Guid));
 
         // Find reference, modified edge
         // -- open --
@@ -112,13 +112,13 @@ public class SubshapeReferenceTests
 
         // Find refs again
         var edge1 = cut.Shape.FindSubshape(ref1, null);
-        Assert.IsNotNull(edge1);
+        Assert.That(edge1, Is.Not.Null);
         Assert.That(edge1.Count, Is.EqualTo(1));
         Assert.That(edge1[0].IsSame(cut.Edges[1]));
         Assert.That(edge1[0].IsPartner(box.Edges[1]));
 
         var edge2 = cut.Shape.FindSubshape(ref2, null);
-        Assert.IsNotNull(edge2);
+        Assert.That(edge2, Is.Not.Null);
         Assert.That(edge2.Count, Is.EqualTo(1));
         Assert.That(edge2[0].IsSame(cut.Edges[2]));
         Assert.That(edge2[0].IsPartner(cut.Edges[2]));
@@ -135,22 +135,22 @@ public class SubshapeReferenceTests
         var cut = MakeBooleanFuse(box, cyl);
 
         // Sanity check
-        Assert.AreEqual(4, box.Faces.Count(e => cut.Faces.Any(faceBool => faceBool.IsPartner(e))));
+        Assert.That(box.Faces.Count(e => cut.Faces.Any(faceBool => faceBool.IsPartner(e))), Is.EqualTo(4));
 
         // Find reference, original face
         var ref1 = cut.Shape.GetSubshapeReference(box.Faces[0]);
-        Assert.IsNotNull(ref1);
-        Assert.AreEqual(box.Shape.Guid, ref1.ShapeId);
+        Assert.That(ref1, Is.Not.Null);
+        Assert.That(ref1.ShapeId, Is.EqualTo(box.Shape.Guid));
 
         // Find reference, unmodified face
         var ref2 = cut.Shape.GetSubshapeReference(cut.Faces[1]);
-        Assert.IsNotNull(ref2);
-        Assert.AreEqual(box.Shape.Guid, ref2.ShapeId);
+        Assert.That(ref2, Is.Not.Null);
+        Assert.That(ref2.ShapeId, Is.EqualTo(box.Shape.Guid));
 
         // Find reference, modified face
         var ref3 = cut.Shape.GetSubshapeReference(cut.Faces[2]);
-        Assert.IsNotNull(ref3);
-        Assert.AreEqual(cut.Shape.Guid, ref3.ShapeId);
+        Assert.That(ref3, Is.Not.Null);
+        Assert.That(ref3.ShapeId, Is.EqualTo(cut.Shape.Guid));
 
         //// Recalc
         InvalidateShape(ref box);
@@ -159,16 +159,16 @@ public class SubshapeReferenceTests
 
         // Find refs again
         var face1 = cut.Shape.FindSubshape(ref1, null);
-        Assert.IsNotNull(face1);
+        Assert.That(face1, Is.Not.Null);
         Assert.That(face1[0].IsPartner(box.Faces[0]));
         Assert.That(face1[0].IsSame(cut.Faces[0]));
 
         var face2 = cut.Shape.FindSubshape(ref2, null);
-        Assert.IsNotNull(face2);
+        Assert.That(face2, Is.Not.Null);
         Assert.That(face2[0].IsSame(cut.Faces[1]));
 
         var face3 = cut.Shape.FindSubshape(ref3, null);
-        Assert.IsNotNull(face3);
+        Assert.That(face3, Is.Not.Null);
         Assert.That(face3[0].IsSame(cut.Faces[2]));
     }
 
@@ -183,23 +183,23 @@ public class SubshapeReferenceTests
         var cut = MakeBooleanCut(box, cyl);
 
         // Sanity check
-        Assert.AreEqual(8, box.Vertices.Count(v => cut.Vertices.Any(vertexBool => vertexBool.IsPartner(v))));
+        Assert.That(box.Vertices.Count(v => cut.Vertices.Any(vertexBool => vertexBool.IsPartner(v))), Is.EqualTo(8));
 
         // Find reference, original vertex
         var ref1 = cut.Shape.GetSubshapeReference(box.Vertices[0]);
-        Assert.IsNotNull(ref1);
-        Assert.AreEqual(box.Shape.Guid, ref1.ShapeId);
+        Assert.That(ref1, Is.Not.Null);
+        Assert.That(ref1.ShapeId, Is.EqualTo(box.Shape.Guid));
 
         // Find reference, unmodified vertex
         var ref2 = cut.Shape.GetSubshapeReference(cut.Vertices[1]);
-        Assert.IsNotNull(ref2);
-        Assert.AreEqual(box.Shape.Guid, ref2.ShapeId);
+        Assert.That(ref2, Is.Not.Null);
+        Assert.That(ref2.ShapeId, Is.EqualTo(box.Shape.Guid));
 
         // Find reference, modified vertex
         var ref3 = cut.Shape.GetSubshapeReference(cut.Vertices[2]);
-        Assert.IsNotNull(ref3);
-        Assert.AreNotEqual(cut.Shape.Guid, ref3.ShapeId);
-        Assert.AreEqual(box.Shape.Guid, ref3.ShapeId);
+        Assert.That(ref3, Is.Not.Null);
+        Assert.That(ref3.ShapeId, Is.Not.EqualTo(cut.Shape.Guid));
+        Assert.That(ref3.ShapeId, Is.EqualTo(box.Shape.Guid));
 
         //// Recalc
         InvalidateShape(ref box);
@@ -208,16 +208,16 @@ public class SubshapeReferenceTests
 
         // Find refs again
         var vertex1 = cut.Shape.FindSubshape(ref1, null);
-        Assert.IsNotNull(vertex1);
+        Assert.That(vertex1, Is.Not.Null);
         Assert.That(vertex1[0].IsPartner(box.Vertices[0]));
         Assert.That(vertex1[0].IsSame(cut.Vertices[0]));
 
         var vertex2 = cut.Shape.FindSubshape(ref2, null);
-        Assert.IsNotNull(vertex2);
+        Assert.That(vertex2, Is.Not.Null);
         Assert.That(vertex2[0].IsSame(cut.Vertices[1]));
 
         var vertex3 = cut.Shape.FindSubshape(ref3, null);
-        Assert.IsNotNull(vertex3);
+        Assert.That(vertex3, Is.Not.Null);
         Assert.That(vertex3[0].IsSame(cut.Vertices[2]));
     }
 
@@ -252,12 +252,12 @@ public class SubshapeReferenceTests
         chamfer.Distance = 2;
         chamfer.SecondDistance = 2;
 
-        Assert.IsTrue(chamfer.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(chamfer, Path.Combine(_BasePath, "ChamferEdgeWithImprint")));
+        Assert.That(chamfer.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(chamfer, Path.Combine(_BasePath, "ChamferEdgeWithImprint")), Is.True);
 
         imprint.IsSkipped = true;
-        Assert.IsTrue(chamfer.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(chamfer, Path.Combine(_BasePath, "ChamferEdgeWithoutImprint")));
+        Assert.That(chamfer.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(chamfer, Path.Combine(_BasePath, "ChamferEdgeWithoutImprint")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -268,7 +268,7 @@ public class SubshapeReferenceTests
         var imprint = TestGeomGenerator.CreateImprint();
         imprint.Depth = 2.5;
         imprint.Mode = Imprint.ImprintMode.Raise;
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         var edges = imprint.GetBRep().Edges();
 
@@ -282,12 +282,12 @@ public class SubshapeReferenceTests
         chamfer.Distance = 1;
         chamfer.SecondDistance = 1;
 
-        Assert.IsNotNull(chamfer.Edges[0]);
-        Assert.IsNotNull(chamfer.Edges[1]);
-        Assert.AreNotEqual(chamfer.Edges[0], chamfer.Edges[1], "Double edge references!");
+        Assert.That(chamfer.Edges[0], Is.Not.Null);
+        Assert.That(chamfer.Edges[1], Is.Not.Null);
+        Assert.That(chamfer.Edges[1], Is.Not.EqualTo(chamfer.Edges[0]), "Double edge references!");
 
-        Assert.IsTrue(chamfer.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(chamfer, Path.Combine(_BasePath, "ImprintCopiedEdge")));
+        Assert.That(chamfer.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(chamfer, Path.Combine(_BasePath, "ImprintCopiedEdge")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -365,13 +365,13 @@ public class SubshapeReferenceTests
         var faceRef = new SubshapeReference(SubshapeType.Face, new Guid("a1dc7f9a52674294a3234beb5de7599c"), 5);
             
         var subshapeFaces = bodyPB3.Shape.FindSubshape(faceRef, null);
-        Assert.IsNotNull(subshapeFaces, "No faces found. Facelist is null.");
-        Assert.IsTrue(subshapeFaces.Any(), "No faces found. Facelist is empty.");
+        Assert.That(subshapeFaces, Is.Not.Null, "No faces found. Facelist is null.");
+        Assert.That(subshapeFaces.Any(), Is.True, "No faces found. Facelist is empty.");
 
         var shapeFaces = bodyPB3.Shape.GetBRep().Faces();
-        Assert.IsTrue(shapeFaces.ContainsSame(subshapeFaces.First()));
+        Assert.That(shapeFaces.ContainsSame(subshapeFaces.First()), Is.True);
 
-        Assert.IsTrue(bodyPB3.Shape.Make(Shape.MakeFlags.None));
+        Assert.That(bodyPB3.Shape.Make(Shape.MakeFlags.None), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -392,15 +392,15 @@ public class SubshapeReferenceTests
         var originalValue = new SubshapeReference(SubshapeType.Edge, new Guid("{fb82b37c-cc56-415e-baea-773f4bbe7203}"), 42);
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(SubshapeReference));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         serializer.Write(w, originalValue, null);
-        Assert.True(w.IsValid());
-        Assert.AreEqual("E-fb82b37ccc56415ebaea773f4bbe7203-42", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("E-fb82b37ccc56415ebaea773f4bbe7203-42"));
 
         var r = new Reader(w.ToString());
         var targetValue = serializer.Read(r, null, null) as SubshapeReference;
-        Assert.False(r.AnyLeft);
-        Assert.AreEqual(originalValue, targetValue);
+        Assert.That(r.AnyLeft, Is.False);
+        Assert.That(targetValue, Is.EqualTo(originalValue));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -411,15 +411,15 @@ public class SubshapeReferenceTests
         var originalValue = new SubshapeReference(SubshapeType.Edge, new Guid("{fb82b37c-cc56-415e-baea-773f4bbe7203}"), "MyPart", 42);
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(SubshapeReference));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         serializer.Write(w, originalValue, null);
-        Assert.True(w.IsValid());
-        Assert.AreEqual("E-fb82b37ccc56415ebaea773f4bbe7203-MyPart-42", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("E-fb82b37ccc56415ebaea773f4bbe7203-MyPart-42"));
 
         var r = new Reader(w.ToString());
         var targetValue = serializer.Read(r, null, null) as SubshapeReference;
-        Assert.False(r.AnyLeft);
-        Assert.AreEqual(originalValue, targetValue);
+        Assert.That(r.AnyLeft, Is.False);
+        Assert.That(targetValue, Is.EqualTo(originalValue));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -432,15 +432,15 @@ public class SubshapeReferenceTests
         var originalValue = new SubshapeReference(SubshapeType.Edge, TestData.CreateGuid(3), "Copy", 0, [source1, source2]);
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(SubshapeReference));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         serializer.Write(w, originalValue, null);
-        Assert.True(w.IsValid());
-        Assert.AreEqual("E-00000000000000000000000000000003-Copy-0(F-00000000000000000000000000000001-seg-3|F-00000000000000000000000000000002-7)", w.ToString());
+        Assert.That(w.IsValid(), Is.True);
+        Assert.That(w.ToString(), Is.EqualTo("E-00000000000000000000000000000003-Copy-0(F-00000000000000000000000000000001-seg-3|F-00000000000000000000000000000002-7)"));
 
         var r = new Reader(w.ToString());
         var targetValue = serializer.Read(r, null, null) as SubshapeReference;
-        Assert.False(r.AnyLeft);
-        Assert.AreEqual(originalValue, targetValue);
+        Assert.That(r.AnyLeft, Is.False);
+        Assert.That(targetValue, Is.EqualTo(originalValue));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -453,14 +453,14 @@ public class SubshapeReferenceTests
         var originalValue = new SubshapeReference(SubshapeType.Face, TestData.CreateGuid(3), "Copy", 1, [middle]);
         var w = new Writer();
         var serializer = Serializer.GetSerializer(typeof(SubshapeReference));
-        Assert.NotNull(serializer);
+        Assert.That(serializer, Is.Not.Null);
         serializer.Write(w, originalValue, null);
-        Assert.True(w.IsValid());
+        Assert.That(w.IsValid(), Is.True);
 
         var r = new Reader(w.ToString());
         var targetValue = serializer.Read(r, null, null) as SubshapeReference;
-        Assert.False(r.AnyLeft);
-        Assert.AreEqual(originalValue, targetValue);
+        Assert.That(r.AnyLeft, Is.False);
+        Assert.That(targetValue, Is.EqualTo(originalValue));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -472,7 +472,7 @@ public class SubshapeReferenceTests
         Assume.That(string.IsInterned(originalValue.Name), Is.Not.Null);
         var serialized = Serializer.Serialize(originalValue, null);
         var targetValue = Serializer.Deserialize<SubshapeReference>(serialized, null);
-        Assert.AreEqual(originalValue, targetValue);
+        Assert.That(targetValue, Is.EqualTo(originalValue));
         Assert.That(string.IsInterned(targetValue.Name), Is.Not.Null);
     }
 
@@ -488,7 +488,7 @@ public class SubshapeReferenceTests
         Assume.That(string.IsInterned(originalValue.Name), Is.Null);
         var serialized = Serializer.Serialize(originalValue, null);
         var targetValue = Serializer.Deserialize<SubshapeReference>(serialized, null);
-        Assert.AreEqual(originalValue, targetValue);
+        Assert.That(targetValue, Is.EqualTo(originalValue));
         Assert.That(string.IsInterned(targetValue.Name), Is.Not.Null);
     }
 
@@ -502,7 +502,7 @@ public class SubshapeReferenceTests
         var box = TestGeomGenerator.CreateBox();
         box.Guid = TestData.CreateGuid(1);
         CoreContext.Current.Document.Add(box.Body);
-        Assert.IsTrue(box.Make(Shape.MakeFlags.None));
+        Assert.That(box.Make(Shape.MakeFlags.None), Is.True);
 
         var edgeRef = box.GetSubshapeReference(box.GetBRep().Edges()[0]);
         AssertHelper.CheckReferenceSurvivesReload(box.Body, [edgeRef]);
@@ -539,11 +539,11 @@ public class SubshapeReferenceTests
         desc.Body = TestGeomGenerator.CreateBody(desc.Shape);
         desc.OcShape = desc.Shape.GetBRep();
         desc.Vertices = desc.OcShape.Vertices();
-        Assert.AreEqual(8, desc.Vertices.Count);
+        Assert.That(desc.Vertices.Count, Is.EqualTo(8));
         desc.Edges = desc.OcShape.Edges();
-        Assert.AreEqual(12, desc.Edges.Count);
+        Assert.That(desc.Edges.Count, Is.EqualTo(12));
         desc.Faces = desc.OcShape.Faces();
-        Assert.AreEqual(6, desc.Faces.Count);
+        Assert.That(desc.Faces.Count, Is.EqualTo(6));
 
         return desc;
     }
@@ -564,11 +564,11 @@ public class SubshapeReferenceTests
         desc.Body = TestGeomGenerator.CreateBody(desc.Shape, new Pnt(5, 5, 0)); 
         desc.OcShape = desc.Shape.GetBRep();
         desc.Vertices = desc.OcShape.Vertices();
-        Assert.AreEqual(2, desc.Vertices.Count);
+        Assert.That(desc.Vertices.Count, Is.EqualTo(2));
         desc.Edges = desc.OcShape.Edges();
-        Assert.AreEqual(3, desc.Edges.Count);
+        Assert.That(desc.Edges.Count, Is.EqualTo(3));
         desc.Faces = desc.OcShape.Faces();
-        Assert.AreEqual(3, desc.Faces.Count);
+        Assert.That(desc.Faces.Count, Is.EqualTo(3));
 
         return desc;
     }
@@ -584,11 +584,11 @@ public class SubshapeReferenceTests
         desc.Shape.Guid = TestData.CreateGuid(10);
         desc.OcShape = desc.Shape.GetBRep();
         desc.Vertices = desc.OcShape.Vertices();
-        Assert.AreEqual(10, desc.Vertices.Count);
+        Assert.That(desc.Vertices.Count, Is.EqualTo(10));
         desc.Edges = desc.OcShape.Edges();
-        Assert.AreEqual(15, desc.Edges.Count);
+        Assert.That(desc.Edges.Count, Is.EqualTo(15));
         desc.Faces = desc.OcShape.Faces();
-        Assert.AreEqual(7, desc.Faces.Count);
+        Assert.That(desc.Faces.Count, Is.EqualTo(7));
 
         return desc;
     }
@@ -604,11 +604,11 @@ public class SubshapeReferenceTests
         desc.Shape.Guid = TestData.CreateGuid(10);
         desc.OcShape = desc.Shape.GetBRep();
         desc.Vertices = desc.OcShape.Vertices();
-        Assert.AreEqual(8, desc.Vertices.Count);
+        Assert.That(desc.Vertices.Count, Is.EqualTo(8));
         desc.Edges = desc.OcShape.Edges();
-        Assert.AreEqual(12, desc.Edges.Count);
+        Assert.That(desc.Edges.Count, Is.EqualTo(12));
         desc.Faces = desc.OcShape.Faces();
-        Assert.AreEqual(6, desc.Faces.Count);
+        Assert.That(desc.Faces.Count, Is.EqualTo(6));
 
         return desc;
     }

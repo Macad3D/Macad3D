@@ -47,7 +47,7 @@ public class BoxJointToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateSingleSelected01"));
 
             ctx.ClickAt(150, 300);
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             Assert.That(body1.Shape is BoxJoint);
             Assert.That(body2.Shape is BoxJoint);
 
@@ -71,7 +71,7 @@ public class BoxJointToolTests
         ctx.WorkspaceController.Selection.SelectEntity(body1);
         ctx.WorkspaceController.StartTool(new CreateBoxJointTool(body1, body2));
 
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
         Assert.That(body1.Shape is BoxJoint);
         Assert.That(body2.Shape is BoxJoint);
 

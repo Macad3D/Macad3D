@@ -96,9 +96,9 @@ public class OffsetToolTests
         
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDistance03"));
-                            
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -201,7 +201,7 @@ public class OffsetToolTests
         ctx.WorkspaceController.StartEditor(offset);
 
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         ctx.ViewportController.ZoomFitAll();
         ctx.MoveTo(352, 309);
@@ -209,13 +209,13 @@ public class OffsetToolTests
         ctx.MoveTo(327, 297);
         ctx.ViewportController.MouseUp();
 
-        Assert.AreNotEqual(1.0, offset.Distance);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(offset.Distance, Is.Not.EqualTo(1.0));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(1.0, offset.Distance);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(offset.Distance, Is.EqualTo(1.0));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -239,7 +239,7 @@ public class OffsetToolTests
             ctx.MoveTo(314, 160);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDistanceSketchTransformedPlane02"));
-            Assert.Greater(offset.Distance, oldDistance);
+            Assert.That(offset.Distance, Is.GreaterThan(oldDistance));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();

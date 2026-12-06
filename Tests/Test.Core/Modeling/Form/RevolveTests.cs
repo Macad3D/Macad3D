@@ -18,14 +18,14 @@ public class RevolveTests
     public void CurveWorldX()
     {
         var shape = CreateRevolve(SketchType.Curve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.WorldX;
-        Assert.IsFalse(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.False);
 
         shape.Offset = new Vec(0, 0, 10);
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CurveWorldX")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CurveWorldX")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -34,14 +34,14 @@ public class RevolveTests
     public void CurveWorldY()
     {
         var shape = CreateRevolve(SketchType.Curve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.WorldY;
-        Assert.IsFalse(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.False);
 
         shape.Offset = new Vec(0, 0, 10);
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CurveWorldY")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CurveWorldY")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -50,14 +50,14 @@ public class RevolveTests
     public void CurveWorldZ()
     {
         var shape = CreateRevolve(SketchType.Curve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.WorldZ;
-        Assert.IsFalse(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.False);
 
         shape.Offset = new Vec(10, 0, 0);
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CurveWorldZ")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CurveWorldZ")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -66,14 +66,14 @@ public class RevolveTests
     public void CurveLocalX()
     {
         var shape = CreateRevolve(SketchType.Curve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.LocalX;
-        Assert.IsFalse(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.False);
 
         shape.Offset = new Vec(0, 0, 10);
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CurveLocalX")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CurveLocalX")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -82,12 +82,12 @@ public class RevolveTests
     public void CurveLocalY()
     {
         var shape = CreateRevolve(SketchType.Curve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.LocalY;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CurveLocalY")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CurveLocalY")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -96,14 +96,14 @@ public class RevolveTests
     public void CurveLocalZ()
     {
         var shape = CreateRevolve(SketchType.Curve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.LocalZ;
-        Assert.IsFalse(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.False);
 
         shape.Offset = new Vec(10, 0, 0);
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CurveLocalZ")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CurveLocalZ")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -112,13 +112,13 @@ public class RevolveTests
     public void Offset()
     {
         var shape = CreateRevolve(SketchType.Curve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.LocalY;
         shape.Offset = new Vec(-10, 0, 0);
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Offset")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Offset")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -127,13 +127,13 @@ public class RevolveTests
     public void Segment()
     {
         var shape = CreateRevolve(SketchType.Curve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.LocalY;
         shape.SegmentAngle = 120;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Segment")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Segment")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -142,13 +142,13 @@ public class RevolveTests
     public void NegativeSegment()
     {
         var shape = CreateRevolve(SketchType.Curve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.LocalY;
         shape.SegmentAngle = -120;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "NegativeSegment")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "NegativeSegment")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -157,13 +157,13 @@ public class RevolveTests
     public void NullSegment()
     {
         var shape = CreateRevolve(SketchType.Curve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.LocalY;
         shape.SegmentAngle = 0;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "NullSegment")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "NullSegment")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -172,14 +172,14 @@ public class RevolveTests
     public void SegmentOffset()
     {
         var shape = CreateRevolve(SketchType.Curve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.LocalY;
         shape.SegmentAngle = 120;
         shape.Offset = new Vec(-10, 0, 0);
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "SegmentOffset")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "SegmentOffset")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -188,13 +188,13 @@ public class RevolveTests
     public void MultiCurve()
     {
         var shape = CreateRevolve(SketchType.MultiCurve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.LocalY;
         shape.SegmentAngle = 120;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MultiCurve")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MultiCurve")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -214,16 +214,16 @@ public class RevolveTests
         sketch.Segments.Add(3, new SketchSegmentLine(3, 0));
 
         var shape = Revolve.Create(Body.Create(sketch));
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Axis = Revolve.RevolveAxis.WorldX;
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(shape, Path.Combine(_BasePath, "AxisChange"));
 
         shape.Axis = Revolve.RevolveAxis.WorldY;
-        Assert.IsFalse(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.False);
         shape.Axis = Revolve.RevolveAxis.WorldX;
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(shape, Path.Combine(_BasePath, "AxisChange"));
     }
 
@@ -244,7 +244,7 @@ public class RevolveTests
         var shape = Revolve.Create(Body.Create(sketch));
         shape.Axis = Revolve.RevolveAxis.WorldX;
 
-        Assert.IsFalse(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------

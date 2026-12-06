@@ -10,7 +10,7 @@ public class PntTests
     [Test]
     public void Origins()
     {
-        Assert.AreEqual(new Pnt(0, 0, 0), Pnt.Origin);
+        Assert.That(Pnt.Origin, Is.EqualTo(new Pnt(0, 0, 0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -21,8 +21,8 @@ public class PntTests
         var p1 = new Pnt(1, 2, 3);
         var p2 = new Pnt(4, 5, 6);
 
-        Assert.IsTrue(p1.IsEqual(p2, 5.2));
-        Assert.IsFalse(p1.IsEqual(p2, 5.18));
+        Assert.That(p1.IsEqual(p2, 5.2), Is.True);
+        Assert.That(p1.IsEqual(p2, 5.18), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -31,7 +31,7 @@ public class PntTests
     public void Conversion()
     {
         var p1 = new Pnt(1, 2, 3);
-        Assert.AreEqual(new XYZ(1, 2, 3), p1.ToXYZ());
+        Assert.That(p1.ToXYZ(), Is.EqualTo(new XYZ(1, 2, 3)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -42,8 +42,8 @@ public class PntTests
         var p1 = new Pnt(1, 2, 3);
         var p2 = new Pnt(4, 5, 6);
 
-        Assert.AreEqual(27, p1.SquareDistance(p2));
-        Assert.AreEqual(Math.Sqrt(27), p1.Distance(p2));
+        Assert.That(p1.SquareDistance(p2), Is.EqualTo(27));
+        Assert.That(p1.Distance(p2), Is.EqualTo(Math.Sqrt(27)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -52,9 +52,9 @@ public class PntTests
     public void MirrorPnt()
     {
         var p1 = new Pnt(1, 2, 3);
-        Assert.AreEqual(new Pnt(3, 2, 1), p1.Mirrored(new Pnt(2, 2, 2)));
+        Assert.That(p1.Mirrored(new Pnt(2, 2, 2)), Is.EqualTo(new Pnt(3, 2, 1)));
         p1.Mirror(new Pnt(2, 2, 2));
-        Assert.AreEqual(new Pnt(3, 2, 1), p1);
+        Assert.That(p1, Is.EqualTo(new Pnt(3, 2, 1)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -64,9 +64,9 @@ public class PntTests
     {
         var m2 = new Ax1(new Pnt(-1, 2, -3), new Dir(-1, 0, 0));
         var p2 = new Pnt(2, 1, 3);
-        Assert.AreEqual(new Pnt(2, 3, -9), p2.Mirrored(m2));
+        Assert.That(p2.Mirrored(m2), Is.EqualTo(new Pnt(2, 3, -9)));
         p2.Mirror(m2);
-        Assert.AreEqual(new Pnt(2, 3, -9), p2);
+        Assert.That(p2, Is.EqualTo(new Pnt(2, 3, -9)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -76,9 +76,9 @@ public class PntTests
     {
         var a2 = new Ax2(new Pnt(-1, 2, -3), new Dir(-1, 0, 0));
         var p2 = new Pnt(2, 1, 3);
-        Assert.AreEqual(new Pnt(-4, 1, 3), p2.Mirrored(a2));
+        Assert.That(p2.Mirrored(a2), Is.EqualTo(new Pnt(-4, 1, 3)));
         p2.Mirror(a2);
-        Assert.AreEqual(new Pnt(-4, 1, 3), p2);
+        Assert.That(p2, Is.EqualTo(new Pnt(-4, 1, 3)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -87,9 +87,9 @@ public class PntTests
     public void TranslatePntPnt()
     {
         var p1 = new Pnt(1, 2, 3);
-        Assert.AreEqual(new Pnt(0, 2, 4), p1.Translated(new Pnt(2, 2, 2), new Pnt(1, 2, 3)));
+        Assert.That(p1.Translated(new Pnt(2, 2, 2), new Pnt(1, 2, 3)), Is.EqualTo(new Pnt(0, 2, 4)));
         p1.Translate(new Pnt(2, 2, 2), new Pnt(1, 2, 3));
-        Assert.AreEqual(new Pnt(0, 2, 4), p1);
+        Assert.That(p1, Is.EqualTo(new Pnt(0, 2, 4)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -98,13 +98,13 @@ public class PntTests
     public void TranslateVec()
     {
         var p1 = new Pnt(1, 2, 3);
-        Assert.AreEqual(new Pnt(3, 4, 5), p1.Translated(new Vec(2, 2, 2)));
+        Assert.That(p1.Translated(new Vec(2, 2, 2)), Is.EqualTo(new Pnt(3, 4, 5)));
         p1.Translate(new Vec(2, 2, 2));
-        Assert.AreEqual(new Pnt(3, 4, 5), p1);
+        Assert.That(p1, Is.EqualTo(new Pnt(3, 4, 5)));
         p1 = new Pnt(2, 1, 3);
-        Assert.AreEqual(new Pnt(4, 4, 7), p1.Translated(new Vec(2, 3, 4)));
+        Assert.That(p1.Translated(new Vec(2, 3, 4)), Is.EqualTo(new Pnt(4, 4, 7)));
         p1.Translate(new Vec(2, 3, 4));
-        Assert.AreEqual(new Pnt(4, 4, 7), p1);
+        Assert.That(p1, Is.EqualTo(new Pnt(4, 4, 7)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -113,9 +113,9 @@ public class PntTests
     public void Scale()
     {
         var p1 = new Pnt(1, 2, 3);
-        Assert.AreEqual(new Pnt(0, 2, 4), p1.Scaled(new Pnt(2, 2, 2), 2));
+        Assert.That(p1.Scaled(new Pnt(2, 2, 2), 2), Is.EqualTo(new Pnt(0, 2, 4)));
         p1.Scale(new Pnt(2, 2, 2), 2);
-        Assert.AreEqual(new Pnt(0, 2, 4), p1);
+        Assert.That(p1, Is.EqualTo(new Pnt(0, 2, 4)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -125,7 +125,7 @@ public class PntTests
     {
         var p1 = new Pnt(0, 2, 4);
         p1.BaryCenter(2, new Pnt(1, 2, 3), 5);
-        Assert.IsTrue(p1.IsEqual(new Pnt(0.71428, 2, 3.28571), 0.00001));
+        Assert.That(p1.IsEqual(new Pnt(0.71428, 2, 3.28571), 0.00001), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -135,9 +135,9 @@ public class PntTests
     {
         var p2 = new Pnt(2, 1, 3);
         var m2 = new Ax1(new Pnt(-1, 2, -3), new Dir(-1, 0, 0));
-        Assert.IsTrue(new Pnt(2, 8, -2).IsEqual(p2.Rotated(m2, Math.PI / 2), 0.0001));
+        Assert.That(new Pnt(2, 8, -2).IsEqual(p2.Rotated(m2, Math.PI / 2), 0.0001), Is.True);
         p2.Rotate(m2, Math.PI / 2);
-        Assert.IsTrue(new Pnt(2, 8, -2).IsEqual(p2, 0.0001));
+        Assert.That(new Pnt(2, 8, -2).IsEqual(p2, 0.0001), Is.True);
     }
 
     [Test]

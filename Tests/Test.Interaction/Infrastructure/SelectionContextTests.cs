@@ -215,7 +215,7 @@ public class SelectionContextTests
 
         // Hilite second (is lit)
         ctx.MoveTo(150, 290);
-        Assert.AreEqual(0, sel.SelectedEntities.Count);
+        Assert.That(sel.SelectedEntities.Count, Is.EqualTo(0));
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "SecondHilighted"));
 
         // Hilite first (is not lit)
@@ -508,16 +508,16 @@ public class SelectionContextTests
         var sketch = TestSketchGenerator.CreateRectangle(10, 19);
         var body = sketch.Body;
         ctx.WorkspaceController.Selection.SelectEntity(body);
-        Assert.AreEqual(body, ctx.WorkspaceController.Selection.SelectedEntities.FirstOrDefault());
+        Assert.That(ctx.WorkspaceController.Selection.SelectedEntities.FirstOrDefault(), Is.EqualTo(body));
 
         var sketchEditTool = new SketchEditorTool(sketch);
         ctx.WorkspaceController.StartTool(sketchEditTool);
-        Assert.IsInstanceOf<SketchEditorTool>(ctx.WorkspaceController.CurrentTool);
-        Assert.AreEqual(0, ctx.WorkspaceController.Selection.SelectedEntities.Count);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.InstanceOf<SketchEditorTool>());
+        Assert.That(ctx.WorkspaceController.Selection.SelectedEntities.Count, Is.EqualTo(0));
 
         ctx.WorkspaceController.CancelTool(sketchEditTool, false);
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
-        Assert.AreEqual(body, ctx.WorkspaceController.Selection.SelectedEntities.FirstOrDefault());
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
+        Assert.That(ctx.WorkspaceController.Selection.SelectedEntities.FirstOrDefault(), Is.EqualTo(body));
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -22,8 +22,8 @@ public class SlicerAlgoTests
         Assert.That(source?.GetBRep() != null);
 
         var slicer = new SliceByPlanes(source.GetBRep(), source.GetBRep().Faces()[4], 1);
-        Assert.IsTrue(slicer.CreateSlices(true));
-        Assert.AreEqual(1, slicer.Slices.Length);
+        Assert.That(slicer.CreateSlices(true), Is.True);
+        Assert.That(slicer.Slices.Length, Is.EqualTo(1));
         AssertHelper.IsSameModel2D(slicer.Slices[0].BRep, Path.Combine(_BasePath, "SliceOneLayer"));
     }
 
@@ -36,8 +36,8 @@ public class SlicerAlgoTests
         Assert.That(source?.GetBRep() != null);
 
         var slicer = new SliceByPlanes(source.GetBRep(), source.GetBRep().Faces()[4], 1);
-        Assert.IsTrue(slicer.CreateSlices(true));
-        Assert.AreEqual(1, slicer.Slices.Length);
+        Assert.That(slicer.CreateSlices(true), Is.True);
+        Assert.That(slicer.Slices.Length, Is.EqualTo(1));
         AssertHelper.IsSameModel2D(slicer.Slices[0].BRep, Path.Combine(_BasePath, "SliceRotated"));
     }
 
@@ -50,8 +50,8 @@ public class SlicerAlgoTests
         Assert.That(source?.GetBRep() != null);
 
         var slicer = new SliceByPlanes(source.GetBRep(), source.GetBRep().Faces()[0], 2);
-        Assert.IsTrue(slicer.CreateSlices(true));
-        Assert.AreEqual(2, slicer.Slices.Length);
+        Assert.That(slicer.CreateSlices(true), Is.True);
+        Assert.That(slicer.Slices.Length, Is.EqualTo(2));
         AssertHelper.IsSameModel2D(slicer.Slices[0].BRep, Path.Combine(_BasePath, "TwoLayers1"));
         AssertHelper.IsSameModel2D(slicer.Slices[1].BRep, Path.Combine(_BasePath, "TwoLayers2"));
     }
@@ -65,9 +65,9 @@ public class SlicerAlgoTests
         Assert.That(source?.GetBRep() != null);
 
         var slicer = new SliceByPlanes(source.GetBRep(), source.GetBRep().Faces()[0], 1);
-        Assert.IsTrue(slicer.CreateSlices(true));
-        Assert.AreEqual(1, slicer.Slices.Length);
-        Assert.AreEqual(5.0, slicer.Slices[0].Interval, 1e-10);
+        Assert.That(slicer.CreateSlices(true), Is.True);
+        Assert.That(slicer.Slices.Length, Is.EqualTo(1));
+        Assert.That(slicer.Slices[0].Interval, Is.EqualTo(5.0).Within(1e-10));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -80,9 +80,9 @@ public class SlicerAlgoTests
         (source.Shape as Imprint).Depth = 10;
 
         var slicer = new SliceByPlanes(source.GetBRep(), source.GetBRep().Faces()[4], 1);
-        Assert.IsTrue(slicer.CreateSlices(true));
-        Assert.AreEqual(1, slicer.Slices.Length);
-        Assert.AreEqual(7.5, slicer.Slices[0].Interval, 1e-10);
+        Assert.That(slicer.CreateSlices(true), Is.True);
+        Assert.That(slicer.Slices.Length, Is.EqualTo(1));
+        Assert.That(slicer.Slices[0].Interval, Is.EqualTo(7.5).Within(1e-10));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -94,8 +94,8 @@ public class SlicerAlgoTests
         Assert.That(source?.GetBRep() != null);
 
         var slicer = new SliceByPlanes(source.GetBRep(), source.GetBRep().Faces()[0], 3, [0.2, 0.5, 0.15]);
-        Assert.IsTrue(slicer.CreateSlices(true));
-        Assert.AreEqual(3, slicer.Slices.Length);
+        Assert.That(slicer.CreateSlices(true), Is.True);
+        Assert.That(slicer.Slices.Length, Is.EqualTo(3));
         AssertHelper.IsSameModel(slicer.Reconstruct(), Path.Combine(_BasePath, "CustomInterval1"));
     }
 

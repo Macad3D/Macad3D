@@ -22,12 +22,12 @@ public class SketchUITests : UITestBase
     {
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateSketch");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateSketch"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSketch"), Is.True);
         MainWindow.Viewport.ClickRelative(0.5, 0.55);
 
         // Button not lit
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateSketch"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSketch"), Is.False);
 
         // Sketch editor already started, All panels shown?
         var sketchPanel = MainWindow.PropertyView.FindPanelByClass("SketchPointsPropertyPanel");
@@ -38,7 +38,7 @@ public class SketchUITests : UITestBase
         Assert.That(sketchPanel, Is.Not.Null);
 
         // SketchEditTool running
-        Assert.AreEqual("SketchEditorTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("SketchEditorTool"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -49,7 +49,7 @@ public class SketchUITests : UITestBase
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateSketch");
         MainWindow.Viewport.ClickRelative(0.5, 0.55);
-        Assert.AreEqual("SketchEditorTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("SketchEditorTool"));
 
         Assert.That(MainWindow.Ribbon.IsSelected(RibbonTabs.Sketch), Is.True);
     }
@@ -67,17 +67,17 @@ public class SketchUITests : UITestBase
         contextMenu.ClickMenuItem("CreateSketchInteractive");
 
         // Button lit
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateSketch"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSketch"), Is.True);
 
         // CreateSketchTool running
-        Assert.AreEqual("CreateSketchTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("CreateSketchTool"));
 
         // Select
         MainWindow.Viewport.ClickRelative(0.5, 0.3);
 
         // Button unlit
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateSketch"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSketch"), Is.False);
 
         // Sketch editor already started, All panels shown?
         var sketchPanel = MainWindow.PropertyView.FindPanelByClass("SketchPointsPropertyPanel");
@@ -88,7 +88,7 @@ public class SketchUITests : UITestBase
         Assert.That(sketchPanel, Is.Not.Null);
 
         // SketchEditTool running
-        Assert.AreEqual("SketchEditorTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("SketchEditorTool"));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -102,11 +102,11 @@ public class SketchUITests : UITestBase
 
         MainWindow.Ribbon.SelectTab(RibbonTabs.Sketch);
         MainWindow.Ribbon.ClickButton("CreateLineSegment");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateLineSegment"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateLineSegment"), Is.True);
 
         MainWindow.Viewport.ClickRelative(0.4, 0.5);
         MainWindow.Viewport.ClickRelative(0.6, 0.5);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateLineSegment"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateLineSegment"), Is.False);
     }
             
     //--------------------------------------------------------------------------------------------------
@@ -120,11 +120,11 @@ public class SketchUITests : UITestBase
 
         MainWindow.Ribbon.SelectTab(RibbonTabs.Sketch);
         MainWindow.Ribbon.ClickButton("CreateLineSegment");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateLineSegment"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateLineSegment"), Is.True);
 
         MainWindow.Viewport.ClickRelative(0.4, 0.5);
         MainWindow.Ribbon.ClickButton("CreateLineSegment");
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateLineSegment"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateLineSegment"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -143,39 +143,39 @@ public class SketchUITests : UITestBase
         MainWindow.Viewport.ClickRelative(0.1, 0.1); // Deselect
 
         // Constraints unavailable
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"));
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"), Is.False);
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"), Is.False);
 
         // Select point, constraints available
         MainWindow.Viewport.ClickRelative(0.6, 0.5);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"));
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"), Is.True);
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"), Is.True);
 
         // Create one constraint, it is disabled now
         MainWindow.Ribbon.ClickButton("CreateVerticalDistanceConstraint");
         MainWindow.Viewport.ClickRelative(0.6, 0.5); // Reselect segment
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"));
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"), Is.True);
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"), Is.False);
 
         // Turn, button enable should swap
         MainWindow.Ribbon.ClickButton("TurnSketchViewCW");
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"));
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"), Is.False);
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"), Is.True);
 
         // Turn, button enable should swap
         MainWindow.Ribbon.ClickButton("TurnSketchViewCW");
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"));
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"), Is.True);
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"), Is.False);
 
         // Turn, button enable should swap
         MainWindow.Ribbon.ClickButton("TurnSketchViewCW");
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"));
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"), Is.False);
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"), Is.True);
 
         // Turn, button enable should swap
         MainWindow.Ribbon.ClickButton("TurnSketchViewCW");
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"));
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateHorizontalDistanceConstraint"), Is.True);
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateVerticalDistanceConstraint"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -194,24 +194,24 @@ public class SketchUITests : UITestBase
         MainWindow.Viewport.ClickRelative(0.1, 0.1); // Deselect
 
         // Constraints navailable
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateHorizontalConstraint"));
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateVerticalConstraint"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateHorizontalConstraint"), Is.False);
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateVerticalConstraint"), Is.False);
 
         // Select segment, constraints available
         MainWindow.Viewport.ClickRelative(0.5, 0.5);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("CreateHorizontalConstraint"));
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateVerticalConstraint"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateHorizontalConstraint"), Is.True);
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateVerticalConstraint"), Is.False);
 
         // Create one constraint, it is disabled now
         MainWindow.Ribbon.ClickButton("CreateHorizontalConstraint");
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateHorizontalConstraint"));
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateVerticalConstraint"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateHorizontalConstraint"), Is.False);
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateVerticalConstraint"), Is.False);
 
         // Create the other constraint, it is disabled now
         Pipe.TypeKey(VirtualKeyShort.CONTROL, VirtualKeyShort.KEY_Z);
         MainWindow.Ribbon.ClickButton("CreateVerticalConstraint");
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateHorizontalConstraint"));
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("CreateVerticalConstraint"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateHorizontalConstraint"), Is.False);
+        Assert.That(MainWindow.Ribbon.IsEnabled("CreateVerticalConstraint"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -230,32 +230,32 @@ public class SketchUITests : UITestBase
         MainWindow.Viewport.ClickRelative(0.6, 0.5);
 
         // Check current grid center
-        Assert.AreEqual(0.0, Pipe.GetValue<double>("$Context.WorkspaceController.Workspace.WorkingPlane.Location.X"));
+        Assert.That(Pipe.GetValue<double>("$Context.WorkspaceController.Workspace.WorkingPlane.Location.X"), Is.EqualTo(0.0));
 
         // Push Recenter Btn, push again, click => no recenter
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("RecenterGrid"));
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("RecenterGrid"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("RecenterGrid"), Is.True);
+        Assert.That(MainWindow.Ribbon.IsChecked("RecenterGrid"), Is.False);
         MainWindow.Ribbon.ClickButton("RecenterGrid");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("RecenterGrid"));
+        Assert.That(MainWindow.Ribbon.IsChecked("RecenterGrid"), Is.True);
         MainWindow.Ribbon.ClickButton("RecenterGrid");
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("RecenterGrid"));
+        Assert.That(MainWindow.Ribbon.IsChecked("RecenterGrid"), Is.False);
         MainWindow.Viewport.ClickRelative(0.7, 0.7);
-        Assert.AreEqual(0.0, Pipe.GetValue<double>("$Context.WorkspaceController.Workspace.WorkingPlane.Location.X"));
+        Assert.That(Pipe.GetValue<double>("$Context.WorkspaceController.Workspace.WorkingPlane.Location.X"), Is.EqualTo(0.0));
 
         // Push Recenter Btn, press esc => no recenter, sketch editor still alive
         MainWindow.Ribbon.ClickButton("RecenterGrid");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("RecenterGrid"));
+        Assert.That(MainWindow.Ribbon.IsChecked("RecenterGrid"), Is.True);
         Pipe.TypeKey(VirtualKeyShort.ESC);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("RecenterGrid"));
+        Assert.That(MainWindow.Ribbon.IsChecked("RecenterGrid"), Is.False);
         MainWindow.Viewport.ClickRelative(0.7, 0.7);
-        Assert.AreEqual(0.0, Pipe.GetValue<double>("$Context.WorkspaceController.Workspace.WorkingPlane.Location.X"));
+        Assert.That(Pipe.GetValue<double>("$Context.WorkspaceController.Workspace.WorkingPlane.Location.X"), Is.EqualTo(0.0));
 
         // Push Recenter Btn, click => recenter, sketch editor still alive
         MainWindow.Ribbon.ClickButton("RecenterGrid");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("RecenterGrid"));
+        Assert.That(MainWindow.Ribbon.IsChecked("RecenterGrid"), Is.True);
         MainWindow.Viewport.ClickRelative(0.7, 0.7);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("RecenterGrid"));
-        Assert.AreNotEqual(0.0, Pipe.GetValue<double>("$Context.WorkspaceController.Workspace.WorkingPlane.Location.X"));
+        Assert.That(MainWindow.Ribbon.IsChecked("RecenterGrid"), Is.False);
+        Assert.That(Pipe.GetValue<double>("$Context.WorkspaceController.Workspace.WorkingPlane.Location.X"), Is.Not.EqualTo(0.0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -272,25 +272,25 @@ public class SketchUITests : UITestBase
         MainWindow.Ribbon.ClickButton("CreateLineSegment");
         MainWindow.Viewport.ClickRelative(0.4, 0.5);
         MainWindow.Viewport.ClickRelative(0.6, 0.5);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("SplitElement"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("SplitElement"), Is.True);
 
         // Press button to start tool, press again to cancel
         MainWindow.Ribbon.ClickButton("SplitElement");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("SplitElement"));
+        Assert.That(MainWindow.Ribbon.IsChecked("SplitElement"), Is.True);
         MainWindow.Ribbon.ClickButton("SplitElement");
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("SplitElement"));
+        Assert.That(MainWindow.Ribbon.IsChecked("SplitElement"), Is.False);
 
         // Split segment.
         MainWindow.Ribbon.ClickButton("SplitElement");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("SplitElement"));
+        Assert.That(MainWindow.Ribbon.IsChecked("SplitElement"), Is.True);
         MainWindow.Viewport.ClickRelative(0.5, 0.5);
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("SplitElement"));
+        Assert.That(MainWindow.Ribbon.IsChecked("SplitElement"), Is.True);
         MainWindow.Viewport.ClickRelative(0.55, 0.5);
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("SplitElement"));
+        Assert.That(MainWindow.Ribbon.IsChecked("SplitElement"), Is.True);
         MainWindow.Ribbon.ClickButton("SplitElement");
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("SplitElement"));
+        Assert.That(MainWindow.Ribbon.IsChecked("SplitElement"), Is.False);
 
-        Assert.AreEqual(3, Pipe.GetValue<int>("$Sketch.Segments.Count"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(3));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -305,7 +305,7 @@ public class SketchUITests : UITestBase
 
         MainWindow.Ribbon.ClickButton("ConvertSegment");
         var menu = new ContextMenuAdaptor(MainWindow);
-        Assert.IsFalse(menu.IsMenuItemEnabled("ConvertSegmentToBezier"));
+        Assert.That(menu.IsMenuItemEnabled("ConvertSegmentToBezier"), Is.False);
 
         MainWindow.Ribbon.ClickButton("CreateLineSegment");
         MainWindow.Viewport.ClickRelative(0.4, 0.5);
@@ -314,13 +314,13 @@ public class SketchUITests : UITestBase
         // Enabled? Then click!
         MainWindow.Ribbon.ClickButton("ConvertSegment");
         menu = new ContextMenuAdaptor(MainWindow);
-        Assert.IsTrue(menu.IsMenuItemEnabled("ConvertSegmentToBezier"));
+        Assert.That(menu.IsMenuItemEnabled("ConvertSegmentToBezier"), Is.True);
         menu.ClickMenuItem("ConvertSegmentToBezier");
 
-        Assert.AreEqual(4, Pipe.GetValue<int>("$Sketch.Points.Count"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Points.Count"), Is.EqualTo(4));
         MainWindow.Ribbon.ClickButton("ConvertSegment");
         menu = new ContextMenuAdaptor(MainWindow);
-        Assert.IsFalse(menu.IsMenuItemEnabled("ConvertSegmentToBezier"));
+        Assert.That(menu.IsMenuItemEnabled("ConvertSegmentToBezier"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -340,8 +340,8 @@ public class SketchUITests : UITestBase
         Pipe.TypeText("2");
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
-        Assert.AreEqual(1, Pipe.GetValue<int>("$Sketch.Segments.Count"));
-        Assert.AreEqual(2.0, Pipe.GetValue<double>("$Sketch.Segments.[0].Radius($Sketch.Points)"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(1));
+        Assert.That(Pipe.GetValue<double>("$Sketch.Segments.[0].Radius($Sketch.Points)"), Is.EqualTo(2.0));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -361,8 +361,8 @@ public class SketchUITests : UITestBase
         Pipe.TypeText("2");
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
-        Assert.AreEqual(1, Pipe.GetValue<int>("$Sketch.Segments.Count"));
-        Assert.AreEqual(2.0, Pipe.GetValue<double>("$Sketch.Segments.[0].Length($Sketch.Points)"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(1));
+        Assert.That(Pipe.GetValue<double>("$Sketch.Segments.[0].Length($Sketch.Points)"), Is.EqualTo(2.0));
     }
                 
     //--------------------------------------------------------------------------------------------------
@@ -384,9 +384,9 @@ public class SketchUITests : UITestBase
         Pipe.TypeText("90");
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
-        Assert.AreEqual(1, Pipe.GetValue<int>("$Sketch.Segments.Count"));
-        Assert.AreEqual(2.0, Pipe.GetValue<double>("$Sketch.Segments.[0].Radius($Sketch.Points)"), 1e-7);
-        Assert.AreEqual(90.0.ToRad(), Pipe.GetValue<double>("$Sketch.Segments.[0].Angle($Sketch.Points)"), 1e-7);
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(1));
+        Assert.That(Pipe.GetValue<double>("$Sketch.Segments.[0].Radius($Sketch.Points)"), Is.EqualTo(2.0).Within(1e-7));
+        Assert.That(Pipe.GetValue<double>("$Sketch.Segments.[0].Angle($Sketch.Points)"), Is.EqualTo(90.0.ToRad()).Within(1e-7));
     }
                         
     //--------------------------------------------------------------------------------------------------
@@ -407,8 +407,8 @@ public class SketchUITests : UITestBase
         Pipe.TypeText("2");
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
-        Assert.AreEqual(1, Pipe.GetValue<int>("$Sketch.Segments.Count"));
-        Assert.AreEqual(2.0, Pipe.GetValue<double>("$Sketch.Segments.[0].Radius($Sketch.Points)"), 1e-7);
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(1));
+        Assert.That(Pipe.GetValue<double>("$Sketch.Segments.[0].Radius($Sketch.Points)"), Is.EqualTo(2.0).Within(1e-7));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -430,7 +430,7 @@ public class SketchUITests : UITestBase
         Pipe.TypeText("3");
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
-        Assert.AreEqual(1, Pipe.GetValue<int>("$Sketch.Segments.Count"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(1));
     }
                 
     //--------------------------------------------------------------------------------------------------
@@ -452,7 +452,7 @@ public class SketchUITests : UITestBase
 
         MainWindow.Viewport.ClickRelative(0.5, 0.4);
 
-        Assert.AreEqual(1, Pipe.GetValue<int>("$Sketch.Segments.Count"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(1));
     }
                         
     //--------------------------------------------------------------------------------------------------
@@ -475,7 +475,7 @@ public class SketchUITests : UITestBase
         MainWindow.Viewport.ClickRelative(0.45, 0.4);
         MainWindow.Viewport.ClickRelative(0.55, 0.4);
 
-        Assert.AreEqual(1, Pipe.GetValue<int>("$Sketch.Segments.Count"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(1));
     }
                                 
     //--------------------------------------------------------------------------------------------------
@@ -497,7 +497,7 @@ public class SketchUITests : UITestBase
         Pipe.TypeText("4");
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
-        Assert.AreEqual(4, Pipe.GetValue<int>("$Sketch.Segments.Count"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(4));
     }
                                         
     //--------------------------------------------------------------------------------------------------
@@ -515,17 +515,17 @@ public class SketchUITests : UITestBase
         MainWindow.Viewport.ClickRelative(0.7, 0.7);
             
         MainWindow.Viewport.ClickRelative(0.3, 0.3);
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("WeldElements"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("WeldElements"), Is.False);
 
         Keyboard.Press(VirtualKeyShort.SHIFT);
         MainWindow.Viewport.ClickRelative(0.7, 0.3);
         Keyboard.Release(VirtualKeyShort.SHIFT);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("WeldElements"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("WeldElements"), Is.True);
 
         MainWindow.Ribbon.ClickButton("WeldElements");
 
-        Assert.AreEqual(3, Pipe.GetValue<int>("$Sketch.Segments.Count"));
-        Assert.AreEqual(3, Pipe.GetValue<int>("$Sketch.Points.Count"));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Segments.Count"), Is.EqualTo(3));
+        Assert.That(Pipe.GetValue<int>("$Sketch.Points.Count"), Is.EqualTo(3));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -553,8 +553,8 @@ public class SketchUITests : UITestBase
         sketchPanel.EnterValue("PointX", 0.0);
         sketchPanel.EnterValue("PointY", 0.0);
 
-        Assert.AreNotEqual(oldX, Pipe.GetValue<double>("$Sketch.Points.[0].X"));
-        Assert.AreNotEqual(oldY, Pipe.GetValue<double>("$Sketch.Points.[0].Y"));
+        Assert.That(Pipe.GetValue<double>("$Sketch.Points.[0].X"), Is.Not.EqualTo(oldX));
+        Assert.That(Pipe.GetValue<double>("$Sketch.Points.[0].Y"), Is.Not.EqualTo(oldY));
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -585,8 +585,8 @@ public class SketchUITests : UITestBase
         sketchPanel.EnterValue("PointX", -2.1);
         sketchPanel.EnterValue("PointY", 2.4);
 
-        Assert.AreEqual(-2.1, Pipe.GetValue<double>("$Sketch.Points.[0].X"));
-        Assert.AreEqual(2.4, Pipe.GetValue<double>("$Sketch.Points.[0].Y"));
+        Assert.That(Pipe.GetValue<double>("$Sketch.Points.[0].X"), Is.EqualTo(-2.1));
+        Assert.That(Pipe.GetValue<double>("$Sketch.Points.[0].Y"), Is.EqualTo(2.4));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -614,8 +614,8 @@ public class SketchUITests : UITestBase
         MainWindow.Viewport.MoveRelative(0.34, 0.26);
         MainWindow.Viewport.DragRelative(0.4, 0.4);
 
-        Assert.AreNotEqual(oldX, sketchPanel.GetValue<double>("PointX"));
-        Assert.AreNotEqual(oldY, sketchPanel.GetValue<double>("PointY"));
+        Assert.That(sketchPanel.GetValue<double>("PointX"), Is.Not.EqualTo(oldX));
+        Assert.That(sketchPanel.GetValue<double>("PointY"), Is.Not.EqualTo(oldY));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -642,8 +642,8 @@ public class SketchUITests : UITestBase
 
         MainWindow.Viewport.ClickRelative(0.7, 0.7);
 
-        Assert.AreNotEqual(oldX, sketchPanel.GetValue<double>("PointX"));
-        Assert.AreNotEqual(oldY, sketchPanel.GetValue<double>("PointY"));
+        Assert.That(sketchPanel.GetValue<double>("PointX"), Is.Not.EqualTo(oldX));
+        Assert.That(sketchPanel.GetValue<double>("PointY"), Is.Not.EqualTo(oldY));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -670,8 +670,8 @@ public class SketchUITests : UITestBase
 
         sketchPanel.EnterValue("ParamValue", 3.0);
 
-        Assert.AreNotEqual(oldX0, Pipe.GetValue<double>("$Sketch.Points.[0].X"));
-        Assert.AreNotEqual(oldX1, Pipe.GetValue<double>("$Sketch.Points.[1].X"));
+        Assert.That(Pipe.GetValue<double>("$Sketch.Points.[0].X"), Is.Not.EqualTo(oldX0));
+        Assert.That(Pipe.GetValue<double>("$Sketch.Points.[1].X"), Is.Not.EqualTo(oldX1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -685,22 +685,22 @@ public class SketchUITests : UITestBase
 
         MainWindow.Ribbon.SelectTab(RibbonTabs.Sketch);
         MainWindow.Ribbon.ClickButton("CreatePolyLineSegment");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreatePolyLineSegment"));
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateLineSegment"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreatePolyLineSegment"), Is.True);
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateLineSegment"), Is.True);
 
         MainWindow.Viewport.ClickRelative(0.4, 0.5);
         MainWindow.Viewport.ClickRelative(0.6, 0.5);
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreatePolyLineSegment"));
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateLineSegment"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreatePolyLineSegment"), Is.True);
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateLineSegment"), Is.True);
 
         MainWindow.Ribbon.ClickButton("CreateBezier2Segment");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreatePolyLineSegment"));
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateLineSegment"));
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateBezier2Segment"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreatePolyLineSegment"), Is.True);
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateLineSegment"), Is.False);
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBezier2Segment"), Is.True);
 
         MainWindow.Ribbon.ClickButton("CreatePolyLineSegment");
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreatePolyLineSegment"));
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateBezier2Segment"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreatePolyLineSegment"), Is.False);
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBezier2Segment"), Is.False);
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -713,18 +713,18 @@ public class SketchUITests : UITestBase
         MainWindow.Ribbon.ClickButton("CreateSketch");
         MainWindow.Viewport.ClickRelative(0.5, 0.55);
         MainWindow.Ribbon.SelectTab(RibbonTabs.Sketch);
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("ScaleElement"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("ScaleElement"), Is.False);
 
         MainWindow.Ribbon.ClickButton("CreateLineSegment");
         MainWindow.Viewport.ClickRelative(0.4, 0.5);
         MainWindow.Viewport.ClickRelative(0.6, 0.5);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("ScaleElement"));
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("ScaleElement"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("ScaleElement"), Is.True);
+        Assert.That(MainWindow.Ribbon.IsChecked("ScaleElement"), Is.False);
 
         MainWindow.Ribbon.ClickButton("ScaleElement");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("ScaleElement"));
+        Assert.That(MainWindow.Ribbon.IsChecked("ScaleElement"), Is.True);
         MainWindow.Ribbon.ClickButton("ScaleElement");
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("ScaleElement"));
+        Assert.That(MainWindow.Ribbon.IsChecked("ScaleElement"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -737,18 +737,18 @@ public class SketchUITests : UITestBase
         MainWindow.Ribbon.ClickButton("CreateSketch");
         MainWindow.Viewport.ClickRelative(0.5, 0.55);
         MainWindow.Ribbon.SelectTab(RibbonTabs.Sketch);
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("MirrorElement"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("MirrorElement"), Is.False);
 
         MainWindow.Ribbon.ClickButton("CreateLineSegment");
         MainWindow.Viewport.ClickRelative(0.4, 0.5);
         MainWindow.Viewport.ClickRelative(0.6, 0.5);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("MirrorElement"));
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("MirrorElement"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("MirrorElement"), Is.True);
+        Assert.That(MainWindow.Ribbon.IsChecked("MirrorElement"), Is.False);
 
         MainWindow.Ribbon.ClickButton("MirrorElement");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("MirrorElement"));
+        Assert.That(MainWindow.Ribbon.IsChecked("MirrorElement"), Is.True);
         MainWindow.Ribbon.ClickButton("MirrorElement");
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("MirrorElement"));
+        Assert.That(MainWindow.Ribbon.IsChecked("MirrorElement"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -761,18 +761,18 @@ public class SketchUITests : UITestBase
         MainWindow.Ribbon.ClickButton("CreateSketch");
         MainWindow.Viewport.ClickRelative(0.5, 0.55);
         MainWindow.Ribbon.SelectTab(RibbonTabs.Sketch);
-        Assert.IsFalse(MainWindow.Ribbon.IsEnabled("OffsetSegment"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("OffsetSegment"), Is.False);
 
         MainWindow.Ribbon.ClickButton("CreateLineSegment");
         MainWindow.Viewport.ClickRelative(0.4, 0.5);
         MainWindow.Viewport.ClickRelative(0.6, 0.5);
-        Assert.IsTrue(MainWindow.Ribbon.IsEnabled("OffsetSegment"));
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("OffsetSegment"));
+        Assert.That(MainWindow.Ribbon.IsEnabled("OffsetSegment"), Is.True);
+        Assert.That(MainWindow.Ribbon.IsChecked("OffsetSegment"), Is.False);
 
         MainWindow.Ribbon.ClickButton("OffsetSegment");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("OffsetSegment"));
+        Assert.That(MainWindow.Ribbon.IsChecked("OffsetSegment"), Is.True);
         MainWindow.Ribbon.ClickButton("OffsetSegment");
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("OffsetSegment"));
+        Assert.That(MainWindow.Ribbon.IsChecked("OffsetSegment"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------

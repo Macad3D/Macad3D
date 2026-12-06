@@ -95,9 +95,9 @@ public class CrossSectionToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveTranslate03"));
-                            
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -154,9 +154,9 @@ public class CrossSectionToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveRotateX03"));
-                            
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -212,9 +212,9 @@ public class CrossSectionToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveRotateY03"));
-                            
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -270,9 +270,9 @@ public class CrossSectionToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveRotateZ03"));
-                            
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -364,7 +364,7 @@ public class CrossSectionToolTests
         var section = _SetupTestGeom();
         ctx.WorkspaceController.StartEditor(section);
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
         var pln = section.Plane;
 
         ctx.MoveTo(250, 240);
@@ -372,13 +372,13 @@ public class CrossSectionToolTests
         ctx.MoveTo(150, 200);
         ctx.ViewportController.MouseUp();
 
-        Assert.AreNotEqual(pln, section.Plane);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(section.Plane, Is.Not.EqualTo(pln));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(pln, section.Plane);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(section.Plane, Is.EqualTo(pln));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         // Cleanup
         ctx.WorkspaceController.StopEditor();
@@ -394,7 +394,7 @@ public class CrossSectionToolTests
         var section = _SetupTestGeom();
         ctx.WorkspaceController.StartEditor(section);
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
         var pln = section.Plane;
 
         ctx.MoveTo(268, 155);
@@ -402,13 +402,13 @@ public class CrossSectionToolTests
         ctx.MoveTo(420, 170);
         ctx.ViewportController.MouseUp();
 
-        Assert.AreNotEqual(pln, section.Plane);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(section.Plane, Is.Not.EqualTo(pln));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(pln, section.Plane);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(section.Plane, Is.EqualTo(pln));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         // Cleanup
         ctx.WorkspaceController.StopEditor();
@@ -424,7 +424,7 @@ public class CrossSectionToolTests
         var section = _SetupTestGeom();
         ctx.WorkspaceController.StartEditor(section);
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
         var pln = section.Plane;
 
         ctx.MoveTo(278, 131);
@@ -432,13 +432,13 @@ public class CrossSectionToolTests
         ctx.MoveTo(212, 171);
         ctx.ViewportController.MouseUp();
 
-        Assert.AreNotEqual(pln, section.Plane);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(section.Plane, Is.Not.EqualTo(pln));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(pln, section.Plane);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(section.Plane, Is.EqualTo(pln));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         // Cleanup
         ctx.WorkspaceController.StopEditor();
@@ -514,7 +514,7 @@ public class CrossSectionToolTests
 
         var proposedPlane = CrossSection.ProposePlane(body, Context.Current.Workspace.WorkingPlane);
         var section = CrossSection.Create(body, proposedPlane);
-        Assert.IsNotNull(section);
+        Assert.That(section, Is.Not.Null);
 
         var ctx = Context.Current;
         ctx.WorkspaceController.Selection.SelectEntity(section.Body);

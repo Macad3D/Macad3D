@@ -40,7 +40,7 @@ public class DatumPlaneToolTests
         var ctx = Context.Current;
 
         var plane = DatumPlane.Create();
-        Assert.AreEqual("DatumPlane_1", plane.Name);
+        Assert.That(plane.Name, Is.EqualTo("DatumPlane_1"));
         ctx.Document.Add(plane);
 
         ctx.ViewportController.ZoomFitAll();
@@ -79,7 +79,7 @@ public class DatumPlaneToolTests
         ctx.Layers.ActiveLayer.Color = new Color(1, 0, 0);
 
         var plane = DatumPlane.Create();
-        Assert.AreEqual("DatumPlane_1", plane.Name);
+        Assert.That(plane.Name, Is.EqualTo("DatumPlane_1"));
         ctx.Document.Add(plane);
         ctx.ViewportController.ZoomFitAll();
 
@@ -209,12 +209,12 @@ public class DatumPlaneToolTests
             ctx.Document.Layers.ActiveLayer.IsVisible = false;
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "HideWithLayer01"));
             ctx.ClickAt(300, 300);
-            Assert.AreEqual(0, ctx.WorkspaceController.Selection.SelectedEntities.Count);
+            Assert.That(ctx.WorkspaceController.Selection.SelectedEntities.Count, Is.EqualTo(0));
 
             ctx.Document.Layers.ActiveLayer.IsVisible = true;
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "HideWithLayer02"));
             ctx.ClickAt(300, 300);
-            Assert.AreEqual(1, ctx.WorkspaceController.Selection.SelectedEntities.Count);
+            Assert.That(ctx.WorkspaceController.Selection.SelectedEntities.Count, Is.EqualTo(1));
         });
     }
         
@@ -279,9 +279,9 @@ public class DatumPlaneToolTests
         ctx.Document.Add(datumPlane);
         ctx.WorkspaceController.Selection.SelectEntity(datumPlane);
 
-        Assert.IsTrue(WorkspaceCommands.DuplicateEntity.CanExecute());
+        Assert.That(WorkspaceCommands.DuplicateEntity.CanExecute(), Is.True);
         WorkspaceCommands.DuplicateEntity.Execute();
-        Assert.AreEqual(2, ctx.Document.Cast<DatumPlane>().Count());
+        Assert.That(ctx.Document.Cast<DatumPlane>().Count(), Is.EqualTo(2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -290,25 +290,25 @@ public class DatumPlaneToolTests
     public void CreateUndoRedo()
     {
         var ctx = Context.Current;
-        Assert.IsFalse(ctx.UndoHandler.CanUndo);
+        Assert.That(ctx.UndoHandler.CanUndo, Is.False);
 
-        Assert.IsTrue(AuxiliaryCommands.CreateDatumPlane.CanExecute());
+        Assert.That(AuxiliaryCommands.CreateDatumPlane.CanExecute(), Is.True);
         AuxiliaryCommands.CreateDatumPlane.Execute();
-        Assert.AreEqual(1, ctx.Document.EntityCount);
+        Assert.That(ctx.Document.EntityCount, Is.EqualTo(1));
         var planeGuid = ctx.Document.Get(0).Guid;
-        Assert.IsTrue(ctx.UndoHandler.CanUndo);
+        Assert.That(ctx.UndoHandler.CanUndo, Is.True);
 
         ctx.UndoHandler.DoUndo(1);
-        Assert.AreEqual(0, ctx.Document.EntityCount);
-        Assert.IsNull(ctx.Document.FindInstance(planeGuid));
-        Assert.IsFalse(ctx.UndoHandler.CanUndo);
-        Assert.IsTrue(ctx.UndoHandler.CanRedo);
+        Assert.That(ctx.Document.EntityCount, Is.EqualTo(0));
+        Assert.That(ctx.Document.FindInstance(planeGuid), Is.Null);
+        Assert.That(ctx.UndoHandler.CanUndo, Is.False);
+        Assert.That(ctx.UndoHandler.CanRedo, Is.True);
 
         ctx.UndoHandler.DoRedo(1);
-        Assert.AreEqual(1, ctx.Document.EntityCount);
-        Assert.IsNotNull(ctx.Document.FindInstance(planeGuid));
-        Assert.IsTrue(ctx.UndoHandler.CanUndo);
-        Assert.IsFalse(ctx.UndoHandler.CanRedo);
+        Assert.That(ctx.Document.EntityCount, Is.EqualTo(1));
+        Assert.That(ctx.Document.FindInstance(planeGuid), Is.Not.Null);
+        Assert.That(ctx.UndoHandler.CanUndo, Is.True);
+        Assert.That(ctx.UndoHandler.CanRedo, Is.False);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -318,10 +318,10 @@ public class DatumPlaneToolTests
     {
         var ctx = Context.Current;
         AuxiliaryCommands.CreateDatumPlane.Execute();
-        Assert.AreEqual(1, ctx.Document.Cast<DatumPlane>().Count());
-        Assert.IsTrue(WorkspaceCommands.DeleteEntity.CanExecute());
+        Assert.That(ctx.Document.Cast<DatumPlane>().Count(), Is.EqualTo(1));
+        Assert.That(WorkspaceCommands.DeleteEntity.CanExecute(), Is.True);
         WorkspaceCommands.DeleteEntity.Execute();
-        Assert.AreEqual(0, ctx.Document.Cast<DatumPlane>().Count());
+        Assert.That(ctx.Document.Cast<DatumPlane>().Count(), Is.EqualTo(0));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -336,8 +336,8 @@ public class DatumPlaneToolTests
         datumPlane.KeepAspectRatio = true;
         var serialized = Serializer.Serialize(datumPlane);
         var datumPlane2 = Serializer.Deserialize<DatumPlane>(serialized);
-        Assert.AreEqual(9.0, datumPlane2.SizeX);
-        Assert.AreEqual(12.0, datumPlane2.SizeY);
+        Assert.That(datumPlane2.SizeX, Is.EqualTo(9.0));
+        Assert.That(datumPlane2.SizeY, Is.EqualTo(12.0));
     }
         
     //--------------------------------------------------------------------------------------------------

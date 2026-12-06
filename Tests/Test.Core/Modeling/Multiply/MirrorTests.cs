@@ -26,8 +26,8 @@ public class MirrorTests
         Assert.That(subshape != null);
 
         var mirror = Mirror.Create(sketch.Body, subshape);
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Sketch));
         Assert.That(mirror.GetBRep().Wires(), Has.Count.EqualTo(1));
         AssertHelper.IsSameModel2D(mirror, Path.Combine(_BasePath, "SketchOnEdge"));
 
@@ -46,8 +46,8 @@ public class MirrorTests
 
         var mirror = Mirror.Create(sketch.Body, subshape);
         mirror.Offset = 10;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(mirror, Path.Combine(_BasePath, "SketchOnEdgeOffset"));
     }
 
@@ -63,8 +63,8 @@ public class MirrorTests
 
         var mirror = Mirror.Create(sketch.Body, subshape);
         mirror.Offset = 10;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(mirror, Path.Combine(_BasePath, "SketchOnEdgeOffsetReversed"));
     }
 
@@ -78,8 +78,8 @@ public class MirrorTests
         Assert.That(subshape != null);
 
         var mirror = Mirror.Create(sketch.Body, subshape);
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(mirror, Path.Combine(_BasePath, "SketchOnCurvedEdge"));
     }
 
@@ -94,8 +94,8 @@ public class MirrorTests
 
         var mirror = Mirror.Create(sketch.Body, subshape);
         mirror.KeepOriginal = false;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Sketch));
         AssertHelper.IsSameModel2D(mirror, Path.Combine(_BasePath, "SketchDiscardOrginal"));
     }
         
@@ -109,8 +109,8 @@ public class MirrorTests
         Assert.That(subshape != null);
 
         var mirror = Mirror.Create(section.Body, subshape);
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Sketch, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Sketch));
 
         AssertHelper.IsSameModel2D(mirror, Path.Combine(_BasePath, "SketchTransformedPlane"));
     }
@@ -127,7 +127,7 @@ public class MirrorTests
 
         var mirror = Mirror.Create(sketch.Body, subshape);
         mirror.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(mirror);
         AssertHelper.IsSameSubshapeReferences(mirror, Path.Combine(_BasePath, "SketchSubshapeReferences"));
@@ -146,7 +146,7 @@ public class MirrorTests
         var mirror = Mirror.Create(sketch.Body, subshape);
         mirror.Guid = TestData.CreateGuid(10);
         mirror.KeepOriginal = false;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(mirror);
         AssertHelper.IsSameSubshapeReferences(mirror, Path.Combine(_BasePath, "SketchSubshapeReferencesNoOriginal"));
@@ -163,10 +163,10 @@ public class MirrorTests
         Assert.That(subshape != null);
 
         var mirror = Mirror.Create(sketch.Body, subshape);
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         var subshapes = mirror.FindSubshape(new SubshapeReference(SubshapeType.Edge, sketch.Guid, "seg", 1), null);
-        Assert.IsNotNull(subshapes);
+        Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(2));
     }
 
@@ -182,10 +182,10 @@ public class MirrorTests
 
         var mirror = Mirror.Create(sketch.Body, subshape);
         mirror.KeepOriginal = false;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         var subshapes = mirror.FindSubshape(new SubshapeReference(SubshapeType.Edge, sketch.Guid, "seg", 1), null);
-        Assert.IsNotNull(subshapes);
+        Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(1));
     }
 
@@ -203,8 +203,8 @@ public class MirrorTests
         Assert.That(subshape != null);
 
         var mirror = Mirror.Create(imprint.Body, subshape);
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(mirror, Path.Combine(_BasePath, "SolidOnFace"));
     }
         
@@ -219,8 +219,8 @@ public class MirrorTests
 
         var mirror = Mirror.Create(imprint.Body, subshape);
         mirror.Offset = 10;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(mirror, Path.Combine(_BasePath, "SolidOnFaceOffset"));
     }
         
@@ -235,8 +235,8 @@ public class MirrorTests
 
         var mirror = Mirror.Create(imprint.Body, subshape);
         mirror.Offset = 5;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(mirror, Path.Combine(_BasePath, "SolidOnFaceOffsetReversed"));
     }
         
@@ -250,8 +250,8 @@ public class MirrorTests
         Assert.That(subshape != null);
 
         var mirror = Mirror.Create(imprint.Body, subshape);
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(mirror, Path.Combine(_BasePath, "SolidOnCurvedFace"));
     }
 
@@ -266,8 +266,8 @@ public class MirrorTests
 
         var mirror = Mirror.Create(imprint.Body, subshape);
         mirror.KeepOriginal = false;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(mirror, Path.Combine(_BasePath, "SolidDiscardOriginal"));
     }
 
@@ -282,8 +282,8 @@ public class MirrorTests
 
         var mirror = Mirror.Create(imprint.Body, subshape);
         mirror.MergeFaces = false;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(mirror, Path.Combine(_BasePath, "SolidNoMerge"));
     }
         
@@ -294,8 +294,8 @@ public class MirrorTests
     {
         var imprint = TestGeomGenerator.CreateImprint();
         var mirror = Mirror.Create(imprint.Body, new Ax2(new Pnt(50, 50, 40), Dir.DX));
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(mirror, Path.Combine(_BasePath, "SolidOnAxis"));
     }
 
@@ -310,8 +310,8 @@ public class MirrorTests
 
         var mirror = Mirror.Create(imprint.Body, subshape);
         mirror.MergeFaces = false;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(ShapeType.Solid, mirror.ShapeType);
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(mirror.ShapeType, Is.EqualTo(ShapeType.Solid));
         AssertHelper.IsSameModel(mirror, Path.Combine(_BasePath, "SolidOnTransformedFace"));
     }
         
@@ -323,7 +323,7 @@ public class MirrorTests
     {
         var cylinder = TestGeomGenerator.CreateCylinder();
         var mirror = Mirror.Create(cylinder.Body, cylinder.GetSubshapeReference(SubshapeType.Face, 1));
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -336,7 +336,7 @@ public class MirrorTests
         box.Guid = TestData.CreateGuid(1);
         var mirror = Mirror.Create(box.Body, new Ax2(new Pnt(50, 50, 40), Dir.DX));
         mirror.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(mirror);
         AssertHelper.IsSameSubshapeReferences(mirror, Path.Combine(_BasePath, "SolidSubshapeReferences"));
@@ -353,7 +353,7 @@ public class MirrorTests
         var mirror = Mirror.Create(box.Body, subshape);
         mirror.Guid = TestData.CreateGuid(10);
         mirror.KeepOriginal = false;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(mirror);
         AssertHelper.IsSameSubshapeReferences(mirror, Path.Combine(_BasePath, "SolidSubshapeReferencesNoOriginal"));
@@ -373,7 +373,7 @@ public class MirrorTests
         var mirror = Mirror.Create(box.Body, subshape);
         mirror.Guid = TestData.CreateGuid(10);
         mirror.MergeFaces = false;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(mirror, allowSelfReferencing: true);
         AssertHelper.IsSameSubshapeReferences(mirror, Path.Combine(_BasePath, "SolidSubshapeReferencesTouching"));
@@ -392,7 +392,7 @@ public class MirrorTests
 
         var mirror = Mirror.Create(box.Body, subshape);
         mirror.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
         
         AssertHelper.HasValidSubshapeReferences(mirror, allowSelfReferencing: true);
         AssertHelper.IsSameSubshapeReferences(mirror, Path.Combine(_BasePath, "SolidSubshapeReferencesMerged"));
@@ -413,7 +413,7 @@ public class MirrorTests
         mirror.Guid = TestData.CreateGuid(10);
         mirror.MergeFaces = false;
         mirror.Offset = -1;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(mirror, allowSelfReferencing: true);
         AssertHelper.IsSameSubshapeReferences(mirror, Path.Combine(_BasePath, "SolidSubshapeReferencesIntersecting"));
@@ -429,10 +429,10 @@ public class MirrorTests
         var mirrorPlane = new SubshapeReference(SubshapeType.Face, solid.Guid, "ZMax", 0);
         var mirror = Mirror.Create(solid.Body, mirrorPlane);
         mirror.MergeFaces = false;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         var subshapes = mirror.FindSubshape(new SubshapeReference(SubshapeType.Face, solid.Guid, "XMax", 0), null);
-        Assert.IsNotNull(subshapes);
+        Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(2));
     }
 
@@ -446,10 +446,10 @@ public class MirrorTests
         var mirrorPlane = new SubshapeReference(SubshapeType.Face, solid.Guid, "ZMax", 0);
         var mirror = Mirror.Create(solid.Body, mirrorPlane);
         mirror.KeepOriginal = false;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         var subshapes = mirror.FindSubshape(new SubshapeReference(SubshapeType.Face, solid.Guid, "XMax", 0), null);
-        Assert.IsNotNull(subshapes);
+        Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(1));
     }
 
@@ -463,10 +463,10 @@ public class MirrorTests
         var mirrorPlane = new SubshapeReference(SubshapeType.Face, solid.Guid, "ZMax", 0);
         var mirror = Mirror.Create(solid.Body, mirrorPlane);
         mirror.MergeFaces = true;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         var subshapes = mirror.FindSubshape(new SubshapeReference(SubshapeType.Face, solid.Guid, "XMax", 0), null);
-        Assert.IsNotNull(subshapes);
+        Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(1));
     }
 
@@ -481,7 +481,7 @@ public class MirrorTests
 
         var mirror = Mirror.Create(box.Body, mirrorPlane);
         mirror.MergeFaces = false;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.AreSubshapeReferencesStableAfterChange(mirror, () => box.DimensionX = 13);
     }
@@ -497,7 +497,7 @@ public class MirrorTests
 
         var mirror = Mirror.Create(box.Body, mirrorPlane);
         mirror.MergeFaces = true;
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.AreSubshapeReferencesStableAfterChange(mirror, () => box.DimensionX = 13);
     }
@@ -523,7 +523,7 @@ public class MirrorTests
 
         // Simulate old version
         var serialized = Serializer.Serialize(mirror.Body);
-        Assert.That(serialized, Is.Not.Null.Or.Empty);
+        Assert.That(serialized, Is.Not.Null.And.Not.Empty);
         SerializationContext serializationContext = new()
         {
             Version = new(4, 4)
@@ -533,7 +533,7 @@ public class MirrorTests
         Assert.That(mirror.Version, Is.EqualTo(0));
 
         // Check old behaviour / error
-        Assert.IsTrue(mirror.Make(Shape.MakeFlags.None));
+        Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
         Assert.That(mirror.FindSubshape(faceRef, null).Count, Is.EqualTo(1));
     }
 

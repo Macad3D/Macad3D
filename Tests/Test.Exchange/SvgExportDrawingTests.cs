@@ -41,7 +41,7 @@ public class SvgExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var svg = RunExporter(false, _Projection, null, imprint.Body);
@@ -58,7 +58,7 @@ public class SvgExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var svg = RunExporter(true, _Projection, null, imprint.Body);
@@ -120,7 +120,7 @@ public class SvgExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var svg = RunExporter(false, _TopProjection, null, imprint.Body );
@@ -136,10 +136,10 @@ public class SvgExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
         // Cut circle
         var box = TestGeomGenerator.CreateBox();
-        Assert.IsTrue(box.Make(Shape.MakeFlags.None));
+        Assert.That(box.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var svg = RunExporter(false, _TopProjection, null, imprint.Body, box.Body);
@@ -155,7 +155,7 @@ public class SvgExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Ellipse);
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var svg = RunExporter(false, _TopProjection, null, imprint.Body);
@@ -173,7 +173,7 @@ public class SvgExportDrawingTests
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Ellipse);
         imprint.Body.Position = new Pnt(20, 30, 40);
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var svg = RunExporter(false, _TopProjection, HlrEdgeTypes.VisibleSharp, imprint.Body);
@@ -189,11 +189,11 @@ public class SvgExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Ellipse);
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Cut circle
         var box = TestGeomGenerator.CreateBox();
-        Assert.IsTrue(box.Make(Shape.MakeFlags.None));
+        Assert.That(box.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var svg = RunExporter(false, _TopProjection, null, imprint.Body, box.Body);
@@ -215,9 +215,9 @@ public class SvgExportDrawingTests
             Owner = source,
             LayerCount = 1,
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "SimpleContour_TestResult.svg"));
-        Assert.IsTrue(template.Export(path, new SvgExchanger()));
+        Assert.That(template.Export(path, new SvgExchanger()), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "SimpleContour.svg"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -235,9 +235,9 @@ public class SvgExportDrawingTests
             Owner = source,
             LayerCount = 2,
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "TwoLayerContour_TestResult.svg"));
-        Assert.IsTrue(template.Export(path, new SvgExchanger()));
+        Assert.That(template.Export(path, new SvgExchanger()), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "TwoLayerContour.svg"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -255,10 +255,10 @@ public class SvgExportDrawingTests
             Owner = source,
             LayerCount = 1
         };
-        Assert.IsTrue(component.Make());
+        Assert.That(component.Make(), Is.True);
         //AssertHelper.IsSameModel2D(template.Layers[0], Path.Combine(_BasePath, "HolesInPaths"));
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "HolesInPaths_TestResult.svg"));
-        Assert.IsTrue(component.Export(path, new SvgExchanger()));
+        Assert.That(component.Export(path, new SvgExchanger()), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "HolesInPaths.svg"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -276,9 +276,9 @@ public class SvgExportDrawingTests
             Owner = source,
             LayerCount = 2
         };
-        Assert.IsTrue(component.Make());
+        Assert.That(component.Make(), Is.True);
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "TwoLayerEtchMask_TestResult.svg"));
-        Assert.IsTrue(component.Export(path, new SvgExchanger()));
+        Assert.That(component.Export(path, new SvgExchanger()), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "TwoLayerEtchMask.svg"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -296,9 +296,9 @@ public class SvgExportDrawingTests
             Owner = source,
             LayerCount = 2,
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "MultipleHoles_TestResult.svg"));
-        Assert.IsTrue(template.Export(path, new SvgExchanger()));
+        Assert.That(template.Export(path, new SvgExchanger()), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "MultipleHoles.svg"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -316,9 +316,9 @@ public class SvgExportDrawingTests
             Owner = source,
             LayerCount = 1,
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "BoundaryIsClosed_TestResult.svg"));
-        Assert.IsTrue(template.Export(path, new SvgExchanger()));
+        Assert.That(template.Export(path, new SvgExchanger()), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "BoundaryIsClosed.svg"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -338,17 +338,17 @@ public class SvgExportDrawingTests
             ReferenceFace = source.Shape.GetSubshapeReference(SubshapeType.Face, 2)
         };
 
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "LocatedWire_TestResult.svg"));
 
         try
         {
-            Assert.IsTrue(template.Export(path, new SvgExchanger()));
+            Assert.That(template.Export(path, new SvgExchanger()), Is.True);
         }
         catch (SEHException)
         {
             var info = ExceptionHelper.GetNativeExceptionInfo(Marshal.GetExceptionPointers());
-            TestContext.WriteLine(info.Message);
+            TestContext.Out.WriteLine(info.Message);
             throw;
         }
 
@@ -362,7 +362,7 @@ public class SvgExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         SvgExporterBase.TagGroupsAsLayers = true;
@@ -389,7 +389,7 @@ public class SvgExportDrawingTests
         drawing.Add(dim);
 
         var svg = SvgDrawingExporter.Export(drawing);
-        Assert.IsNotNull(svg);
+        Assert.That(svg, Is.Not.Null);
 
         // Write to file and compare
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "LengthDimension.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);

@@ -23,9 +23,9 @@ public class CylinderTests
             Height = 10
         };
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
 
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Simple")));
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Simple")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -40,9 +40,9 @@ public class CylinderTests
             SegmentAngle = 120
         };
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
 
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "SegmentAngle")));
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "SegmentAngle")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -56,9 +56,9 @@ public class CylinderTests
             Height = -10
         };
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
 
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "NegativeHeight")));
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "NegativeHeight")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -104,7 +104,7 @@ public class CylinderTests
     public void SubshapeReferencesSurvivesHeightChange()
     {
         var shape = Cylinder.Create(10, 10);
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.AreSubshapeReferencesStableAfterChange(shape, () => shape.Height = 11);
     }

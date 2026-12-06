@@ -22,7 +22,7 @@ public class AboutDialogTests : UITestBase
         var dlg = new WindowAdaptor(MainWindow, "AboutDialog");
         dlg.Click("CloseBtn");
 
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "AboutDialog"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "AboutDialog"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------

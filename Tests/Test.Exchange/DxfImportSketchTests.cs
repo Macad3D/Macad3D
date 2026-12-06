@@ -71,7 +71,7 @@ public class DxfImportSketchTests
         var sketch = Sketch.Create();
         _ReadFromBytes(bytes, sketch, true, DxfFlags.ImportDoNotMergePoints);
 
-        Assert.AreEqual(8, sketch.Points.Count);
+        Assert.That(sketch.Points.Count, Is.EqualTo(8));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -240,7 +240,7 @@ public class DxfImportSketchTests
         var sketch = Sketch.Create();
         _ReadFromBytes(svg, sketch, true);
 
-        Assert.AreEqual(1307, sketch.Segments.Count);
+        Assert.That(sketch.Segments.Count, Is.EqualTo(1307));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -260,7 +260,7 @@ public class DxfImportSketchTests
 
     void _ReadFromBytes(byte[] bytes, Sketch sketch, bool replace, DxfFlags flags=DxfFlags.None, double scale=1.0)
     {
-        Assert.IsTrue(DxfSketchImporter.Import(new MemoryStream(bytes), out var points, out var segments, flags, 0.01, scale));
+        Assert.That(DxfSketchImporter.Import(new MemoryStream(bytes), out var points, out var segments, flags, 0.01, scale), Is.True);
             
         if (replace && points?.Count > 0)
         {
@@ -281,12 +281,12 @@ public class DxfImportSketchTests
         var exchanger = new DxfExchanger();
         var path = Path.Combine(TestData.TempDirectory, $"Dxf_Unicode_{TestData.UnicodeTestString}.dxf");
         File.Delete(path);
-        Assert.IsTrue((exchanger as ISketchExporter).DoExport(path, sketch));
+        Assert.That((exchanger as ISketchExporter).DoExport(path, sketch), Is.True);
         Assert.That(File.Exists(path));
 
         // Read
-        Assert.IsTrue((exchanger as ISketchImporter).DoImport(path, out var points, out var segments, out var constraints));
-        Assert.IsNotNull(points);
+        Assert.That((exchanger as ISketchImporter).DoImport(path, out var points, out var segments, out var constraints), Is.True);
+        Assert.That(points, Is.Not.Null);
         File.Delete(path);
     }
 }

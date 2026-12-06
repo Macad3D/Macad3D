@@ -28,9 +28,9 @@ public class ViewportTests : UITestBase
         MainWindow.Viewport.ClickRelative(0.4, 0.4, MouseButton.Right);
         MainWindow.Viewport.ClickRelative(0.6, 0.6, MouseButton.Right, false);
 
-        Assert.AreEqual(lastX, Pipe.GetValue<double>("$Context.ViewportController.Viewport.EyePoint.X"));
-        Assert.AreEqual(lastY, Pipe.GetValue<double>("$Context.ViewportController.Viewport.EyePoint.Y"));
-        Assert.AreEqual(lastZ, Pipe.GetValue<double>("$Context.ViewportController.Viewport.EyePoint.Z"));
+        Assert.That(Pipe.GetValue<double>("$Context.ViewportController.Viewport.EyePoint.X"), Is.EqualTo(lastX));
+        Assert.That(Pipe.GetValue<double>("$Context.ViewportController.Viewport.EyePoint.Y"), Is.EqualTo(lastY));
+        Assert.That(Pipe.GetValue<double>("$Context.ViewportController.Viewport.EyePoint.Z"), Is.EqualTo(lastZ));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -44,13 +44,13 @@ public class ViewportTests : UITestBase
         MainWindow.Viewport.ClickRelative(0.5, 0.5);
 
         MainWindow.Viewport.ClickRelative(0.4, 0.4, MouseButton.Right);
-        Assert.IsTrue(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.True);
 
         Pipe.TypeKey(VirtualKeyShort.ESCAPE);
         Thread.Sleep(500); // Allow fadeout
-        Assert.IsFalse(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False);
 
-        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False.After(1000, 100));
+        Assert.That(() => ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False.After(1000, 100));
         Assert.That(MainWindow.Ribbon.IsChecked("CreateSphere"));
 
         // Select button prior to ESC
@@ -59,7 +59,7 @@ public class ViewportTests : UITestBase
         menu.Click("SnappingEnabled");
         Pipe.TypeKey(VirtualKeyShort.ESCAPE);
         Thread.Sleep(500); // Allow fadeout
-        Assert.IsFalse(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False);
         Assert.That(MainWindow.Ribbon.IsChecked("CreateSphere"));
     }
 
@@ -74,9 +74,9 @@ public class ViewportTests : UITestBase
         MainWindow.Viewport.ClickRelative(0.5, 0.5);
 
         MainWindow.Viewport.ClickRelative(0.4, 0.4, MouseButton.Right);
-        Assert.IsTrue(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.True);
         MainWindow.Viewport.ClickRelative(0.4, 0.4, MouseButton.Left);
-        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False.After(1000, 100));
+        Assert.That(() => ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False.After(1000, 100));
         Assert.That(MainWindow.Ribbon.IsChecked("CreateSphere"));
 
         // Select button prior to LMB
@@ -84,8 +84,8 @@ public class ViewportTests : UITestBase
         var menu = new ContextMenuAdaptor(MainWindow, "ViewportContextMenu");
         menu.Click("SnappingEnabled");
         MainWindow.Viewport.ClickRelative(0.4, 0.4, MouseButton.Left);
-        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False.After(1000, 100));
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateSphere"));
+        Assert.That(() => ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False.After(1000, 100));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSphere"), Is.True);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -99,12 +99,12 @@ public class ViewportTests : UITestBase
         MainWindow.Viewport.ClickRelative(0.5, 0.5);
 
         MainWindow.Viewport.ClickRelative(0.4, 0.4, MouseButton.Right);
-        Assert.IsTrue(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.True);
         MainWindow.Viewport.MoveRelative(0.3, 0.3);
-        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False.After(1000, 100));
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateSphere"));
+        Assert.That(() => ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False.After(1000, 100));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSphere"), Is.True);
         MainWindow.Viewport.ClickRelative(0.3, 0.3, MouseButton.Left);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateSphere"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSphere"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -118,16 +118,16 @@ public class ViewportTests : UITestBase
         MainWindow.Viewport.ClickRelative(0.5, 0.5);
 
         MainWindow.Viewport.ClickRelative(0.4, 0.4, MouseButton.Right);
-        Assert.IsTrue(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.True);
         var contextMenu = new ContextMenuAdaptor(MainWindow, "ViewportContextMenu");
         contextMenu.ClickMenuItem("Stepping");
         MainWindow.Viewport.MoveRelative(0.6, 0.55);
-        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.True.After(1000, 100));
+        Assert.That(() => ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.True.After(1000, 100));
         MainWindow.Viewport.MoveRelative(0.7, 0.55);
-        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False.After(1000, 100));
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateSphere"));
+        Assert.That(() => ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.False.After(1000, 100));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSphere"), Is.True);
         MainWindow.Viewport.ClickRelative(0.3, 0.3, MouseButton.Left);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateSphere"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateSphere"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -138,12 +138,12 @@ public class ViewportTests : UITestBase
         TestDataGenerator.GenerateBox(MainWindow);
 
         MainWindow.Viewport.ClickRelative(0.4, 0.4, MouseButton.Right);
-        Assert.IsTrue(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"));
+        Assert.That(ContextMenuAdaptor.IsContextMenuOpen(MainWindow, "ViewportContextMenu"), Is.True);
         var menu = new ContextMenuAdaptor(MainWindow, "ViewportContextMenu");
         menu.ClickMenuItem("Transform Entity");
 
         MainWindow.Ribbon.SelectTab(RibbonTabs.Edit);
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("Transform"));
+        Assert.That(MainWindow.Ribbon.IsChecked("Transform"), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -154,7 +154,7 @@ public class ViewportTests : UITestBase
         // Start tool
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateBox");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateBox"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBox"), Is.True);
 
         // Three point creation
         var viewport = MainWindow.Viewport;
@@ -163,11 +163,11 @@ public class ViewportTests : UITestBase
 
         // Click to ViewCube
         viewport.ClickRelative(0.9, 0.1);
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateBox"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBox"), Is.True);
 
         // Final click
         viewport.ClickRelative(0.6, 0.3);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateBox"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBox"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -176,13 +176,13 @@ public class ViewportTests : UITestBase
     public void DoubleClickStartsEditing()
     {
         TestDataGenerator.GenerateSketch(MainWindow);
-        Assert.AreEqual("SketchEditorTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("SketchEditorTool"));
         MainWindow.Ribbon.SelectTab(RibbonTabs.Sketch);
         MainWindow.Ribbon.ClickButton("CloseSketchEditor");
-        Assert.AreNotEqual("SketchEditorTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.Not.EqualTo("SketchEditorTool"));
 
         MainWindow.Viewport.ClickRelative(0.4, 0.46, doubleClick: true);
-        Assert.AreEqual("SketchEditorTool", Pipe.GetValue<string>("$Context.EditorState.ActiveTool"));
+        Assert.That(Pipe.GetValue<string>("$Context.EditorState.ActiveTool"), Is.EqualTo("SketchEditorTool"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -197,7 +197,7 @@ public class ViewportTests : UITestBase
         MainWindow.Ribbon.ClickButton("ViewRenderMode");
         var menu = new ContextMenuAdaptor(MainWindow);
         menu.ClickMenuItem($"ViewRenderMode{mode}");
-        Assert.AreEqual(mode, Pipe.GetValue("$Context.ViewportController.Viewport.RenderMode"));
+        Assert.That(Pipe.GetValue("$Context.ViewportController.Viewport.RenderMode"), Is.EqualTo(mode));
     }
 
     //--------------------------------------------------------------------------------------------------

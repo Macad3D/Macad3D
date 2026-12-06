@@ -43,9 +43,9 @@ public class ExtrudeToolTests
         ctx.MoveTo(90, 250);
 
         var tool = new CreateExtrudeTool(body);
-        Assert.IsFalse(ctx.WorkspaceController.StartTool(tool));
+        Assert.That(ctx.WorkspaceController.StartTool(tool), Is.False);
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateExtrude01"));
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -68,7 +68,7 @@ public class ExtrudeToolTests
         ctx.SelectAt(90, 260);
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateExtrudeSolid02"));
         var extrude = shape.Body.Shape as Extrude;
-        Assert.IsNotNull( extrude );
+        Assert.That( extrude, Is.Not.Null);
         Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 
@@ -88,7 +88,7 @@ public class ExtrudeToolTests
         Assert.That(ctx.WorkspaceController.StartTool(tool));
         ctx.SelectAt(90, 260);
         var extrude = shape.Body.Shape as Extrude;
-        Assert.IsNotNull( extrude );
+        Assert.That( extrude, Is.Not.Null);
         Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
 
         tool = new CreateExtrudeTool(extrude);
@@ -113,15 +113,15 @@ public class ExtrudeToolTests
 
         // Create Extrude from sketch
         var tool = new CreateExtrudeTool(body);
-        Assert.IsFalse(ctx.WorkspaceController.StartTool(tool));
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.StartTool(tool), Is.False);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
         ctx.WorkspaceController.Invalidate(false, true);
 
         // Make sure that the whole shape is selectable
         ctx.WorkspaceController.Selection.SelectEntity(null);
         ctx.WorkspaceController.Invalidate(false, true);
         ctx.SelectAt(250, 250);
-        Assert.AreEqual(1, ctx.WorkspaceController.Selection.SelectedEntities.Count);
+        Assert.That(ctx.WorkspaceController.Selection.SelectedEntities.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -194,10 +194,10 @@ public class ExtrudeToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepth03"));
-            Assert.Greater(extrude.Depth, oldDepth);
-                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(extrude.Depth, Is.GreaterThan(oldDepth));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -229,7 +229,7 @@ public class ExtrudeToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthChangeSign02"));
-            Assert.Less(extrude.Depth, oldDepth);
+            Assert.That(extrude.Depth, Is.LessThan(oldDepth));
                 
             // Neg to Pos
             ctx.MoveTo(197, 336);
@@ -239,7 +239,7 @@ public class ExtrudeToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthChangeSign04"));
-            Assert.Greater(extrude.Depth, oldDepth);
+            Assert.That(extrude.Depth, Is.GreaterThan(oldDepth));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -269,7 +269,7 @@ public class ExtrudeToolTests
             ctx.MoveTo(280, 180, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthClamp02"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(3.0, extrude.Depth);
+            Assert.That(extrude.Depth, Is.EqualTo(3.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -337,7 +337,7 @@ public class ExtrudeToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthSolid02"));
             
             ctx.ViewportController.MouseUp();
-            Assert.Greater(extrude.Depth, oldDepth);
+            Assert.That(extrude.Depth, Is.GreaterThan(oldDepth));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -370,7 +370,7 @@ public class ExtrudeToolTests
             ctx.ViewportController.MouseUp();
             ctx.MoveTo(250, 250);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthSolidChangeSign02"));
-            Assert.Less(extrude.Depth, oldDepth);
+            Assert.That(extrude.Depth, Is.LessThan(oldDepth));
 
             // Neg to Pos
             ctx.MoveTo(250, 230);
@@ -379,7 +379,7 @@ public class ExtrudeToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthSolidChangeSign03"));
 
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(oldDepth, extrude.Depth, 0.0001);
+            Assert.That(extrude.Depth, Is.EqualTo(oldDepth).Within(0.0001));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -396,7 +396,7 @@ public class ExtrudeToolTests
         var extrude = TestGeomGenerator.CreateExtrude();
         ctx.WorkspaceController.StartEditor(extrude);
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         var oldDepth = extrude.Depth;
         ctx.ViewportController.ZoomFitAll();
@@ -406,13 +406,13 @@ public class ExtrudeToolTests
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
 
-        Assert.Greater(extrude.Depth, oldDepth);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(extrude.Depth, Is.GreaterThan(oldDepth));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(extrude.Depth, oldDepth);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(oldDepth, Is.EqualTo(extrude.Depth));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -483,7 +483,7 @@ public class ExtrudeToolTests
             ctx.MoveTo(322, 194);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveDepthTransformedPlane02"));
-            Assert.Greater(extrude.Depth, oldDepth);
+            Assert.That(extrude.Depth, Is.GreaterThan(oldDepth));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -539,9 +539,9 @@ public class ExtrudeToolTests
 
         var propPanel = panelMgr.FindFirst<ExtrudePropertyPanel>();
         propPanel.ReselectFaceCommand.Execute(null);
-        Assert.IsAssignableFrom<CreateExtrudeTool>(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.AssignableFrom<CreateExtrudeTool>());
 
         ctx.WorkspaceController.StopEditor();
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 }

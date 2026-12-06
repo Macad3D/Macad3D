@@ -26,7 +26,7 @@ public class FileTests
         using (fileSystem = new(filePath))
         {
             var reReadData = fileSystem.Read("TestBlob");
-            Assert.AreEqual(testBytes.Length, reReadData.Length);
+            Assert.That(reReadData.Length, Is.EqualTo(testBytes.Length));
         }
 
         File.Delete(filePath);
@@ -55,7 +55,7 @@ public class FileTests
         using (fileSystem = new(filePath))
         {
             var reReadData = fileSystem.Read("TestBlob");
-            Assert.AreEqual(testBytes.Length, reReadData.Length);
+            Assert.That(reReadData.Length, Is.EqualTo(testBytes.Length));
         }
 
         File.Delete(filePath);

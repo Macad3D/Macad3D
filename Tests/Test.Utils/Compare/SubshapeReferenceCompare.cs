@@ -38,13 +38,13 @@ public static class SubshapeReferenceCompare
         {
             if(referenceList.Count(r => r.Equals(reference)) > 1)
             {
-                TestContext.WriteLine($"Duplicate reference found: {reference}");
+                TestContext.Out.WriteLine($"Duplicate reference found: {reference}");
                 result = false;
             }
 
             if (reference.Name.IsNullOrEmpty() && reference.Sources == null)
             {
-                TestContext.WriteLine($"Raw index reference found: {reference}");
+                TestContext.Out.WriteLine($"Raw index reference found: {reference}");
                 indexBasedReferences++;
             }
             else
@@ -53,7 +53,7 @@ public static class SubshapeReferenceCompare
                 {
                     if (!ReferenceEquals(reference.Name, string.IsInterned(reference.Name)))
                     {
-                        TestContext.WriteLine($"Name not interned: {reference}");
+                        TestContext.Out.WriteLine($"Name not interned: {reference}");
                         result = false;
                     }
                 }
@@ -63,7 +63,7 @@ public static class SubshapeReferenceCompare
             {
                 if (reference.Sources.Length == 0)
                 {
-                    TestContext.WriteLine($"Empty source reference found: {reference}");
+                    TestContext.Out.WriteLine($"Empty source reference found: {reference}");
                     result = false;
                 }
                 else
@@ -71,7 +71,7 @@ public static class SubshapeReferenceCompare
                     // Check for duplicates
                     if (reference.Sources.Distinct().Count() != reference.Sources.Length)
                     {
-                        TestContext.WriteLine($"Duplicate sources found: {reference})");
+                        TestContext.Out.WriteLine($"Duplicate sources found: {reference})");
                         result = false;
                     }
 
@@ -92,7 +92,7 @@ public static class SubshapeReferenceCompare
                         {
                             if (shape.Guid.Equals(source.ShapeId))
                             {
-                                TestContext.WriteLine($"Self reference found: {reference}");
+                                TestContext.Out.WriteLine($"Self reference found: {reference}");
                                 result = false;
                             }
                         }
@@ -103,12 +103,12 @@ public static class SubshapeReferenceCompare
                 var found = shape.FindSubshape(reference, null);
                 if (found == null || found.Count == 0)
                 {
-                    TestContext.WriteLine($"Reference could not be resolved: {reference}");
+                    TestContext.Out.WriteLine($"Reference could not be resolved: {reference}");
                     result = false;
                 }
                 else if (found.Count > 1)
                 {
-                    TestContext.WriteLine($"Reference resolved to more than one subshape: {reference}");
+                    TestContext.Out.WriteLine($"Reference resolved to more than one subshape: {reference}");
                     result = false;
                 }
             }
@@ -155,14 +155,14 @@ public static class SubshapeReferenceCompare
             if (!expectedList.TryGetValue(reference, out var expectedBox))
             {
                 result = false;
-                TestContext.WriteLine($"Unexpected subshape reference found: {reference} / {bndBox.ToRoundedString()}");
+                TestContext.Out.WriteLine($"Unexpected subshape reference found: {reference} / {bndBox.ToRoundedString()}");
                 continue;
             }
 
             if (!expectedBox.IsSameBounds(bndBox))
             {
                 result = false;
-                TestContext.WriteLine($"Bounds do not match for reference: {reference}. Bounds: {bndBox.ToRoundedString()}. Expected: {expectedBox?.ToRoundedString()}");
+                TestContext.Out.WriteLine($"Bounds do not match for reference: {reference}. Bounds: {bndBox.ToRoundedString()}. Expected: {expectedBox?.ToRoundedString()}");
                 continue;
             }
 
@@ -174,7 +174,7 @@ public static class SubshapeReferenceCompare
             result = false;
             foreach (var (reference, bndBox) in expectedList)
             {
-                TestContext.WriteLine($"Missing subshape reference: {reference}. Bounds: {bndBox.ToRoundedString()}");
+                TestContext.Out.WriteLine($"Missing subshape reference: {reference}. Bounds: {bndBox.ToRoundedString()}");
             }
         }
 

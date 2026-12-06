@@ -58,7 +58,7 @@ public class TaperToolTests
             ctx.SelectAt(150, 190);
 
             // Finished
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateWithEdge3"));
         });
     }
@@ -89,7 +89,7 @@ public class TaperToolTests
             ctx.SelectAt(250, 250);
 
             // Finished
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateWithVertex3"));
         });
     }
@@ -112,7 +112,7 @@ public class TaperToolTests
         // Select face and edge
         ctx.SelectAt(90, 250);
         ctx.SelectAt(150, 190);
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
 
         Assert.Multiple(() =>
         {
@@ -126,7 +126,7 @@ public class TaperToolTests
 
             // Select edge
             ctx.SelectAt(446, 242);
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ReselectEdge3"));
         });
     }
@@ -205,14 +205,14 @@ public class TaperToolTests
         {
             ctx.SelectAt(250, 180); // Select face
             ctx.SelectAt(250, 277); // Select edge
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "TakeEdgeParameter1"));
 
             tool = new CreateTaperTool(body.Shape as Taper);
             Assert.That(ctx.WorkspaceController.StartTool(tool));
             ctx.SelectAt(250, 180); // Select face
             ctx.SelectAt(350, 112); // Select edge
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "TakeEdgeParameter2"));
         });
     }
@@ -359,10 +359,10 @@ public class TaperToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOffsetEdge03"));
-            Assert.Greater(taper.Offset, oldOffset);
-                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(taper.Offset, Is.GreaterThan(oldOffset));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -395,10 +395,10 @@ public class TaperToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOffsetVertex03"));
-            Assert.Greater(taper.Offset, oldOffset);
-                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(taper.Offset, Is.GreaterThan(oldOffset));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -431,7 +431,7 @@ public class TaperToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOffsetNegativeAngle03"));
-            Assert.Greater(taper.Offset, oldOffset);
+            Assert.That(taper.Offset, Is.GreaterThan(oldOffset));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -460,7 +460,7 @@ public class TaperToolTests
             ctx.ViewportController.MouseUp();
 
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOffsetRotate01"));
-            Assert.Greater(taper.Offset, oldOffset);
+            Assert.That(taper.Offset, Is.GreaterThan(oldOffset));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -491,7 +491,7 @@ public class TaperToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOffsetOutOfRange03"));
             
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(0.0, taper.Offset);
+            Assert.That(taper.Offset, Is.EqualTo(0.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -520,7 +520,7 @@ public class TaperToolTests
             ctx.MoveTo(157, 292, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOffsetClamp02"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(4.0, taper.Offset);
+            Assert.That(taper.Offset, Is.EqualTo(4.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -537,7 +537,7 @@ public class TaperToolTests
         var taper = _CreateTaperedBoxByEdge();
         ctx.WorkspaceController.StartEditor(taper);
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         var oldOffset = taper.Offset;
 
@@ -548,13 +548,13 @@ public class TaperToolTests
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
 
-        Assert.Greater(taper.Offset, oldOffset);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(taper.Offset, Is.GreaterThan(oldOffset));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(taper.Offset, oldOffset);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(oldOffset, Is.EqualTo(taper.Offset));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
                 
     //--------------------------------------------------------------------------------------------------
@@ -581,10 +581,10 @@ public class TaperToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveAngleEdge03"));
-            Assert.Greater(taper.Angle, oldAngle);
-                                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(taper.Angle, Is.GreaterThan(oldAngle));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -617,10 +617,10 @@ public class TaperToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveAngleVertex03"));
-            Assert.Greater(taper.Angle, oldAngle);
-                
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(taper.Angle, Is.GreaterThan(oldAngle));
+
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -651,7 +651,7 @@ public class TaperToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveAngleNegative03"));
-            Assert.Less(taper.Angle, 0.0);
+            Assert.That(taper.Angle, Is.LessThan(0.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -680,7 +680,7 @@ public class TaperToolTests
             ctx.ViewportController.MouseUp();
 
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveAngleRotate01"));
-            Assert.Greater(taper.Angle, oldAngle);
+            Assert.That(taper.Angle, Is.GreaterThan(oldAngle));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -744,7 +744,7 @@ public class TaperToolTests
             ctx.MoveTo(74, 278, modifierKeys: ModifierKeys.Control);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveAngleClamp02"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(40.0, taper.Angle);
+            Assert.That(taper.Angle, Is.EqualTo(40.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -761,7 +761,7 @@ public class TaperToolTests
         var taper = _CreateTaperedBoxByEdge();
         ctx.WorkspaceController.StartEditor(taper);
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         var oldAngle = taper.Angle;
 
@@ -772,13 +772,13 @@ public class TaperToolTests
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
 
-        Assert.Greater(taper.Angle, oldAngle);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(taper.Angle, Is.GreaterThan(oldAngle));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(taper.Angle, oldAngle);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(oldAngle, Is.EqualTo(taper.Angle));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -862,10 +862,10 @@ public class TaperToolTests
 
         var propPanel = panelMgr.FindFirst<TaperPropertyPanel>();
         propPanel.ReselectFaceCommand.Execute(null);
-        Assert.IsAssignableFrom<CreateTaperTool>(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.AssignableFrom<CreateTaperTool>());
 
         ctx.WorkspaceController.StopEditor();
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -18,14 +18,14 @@ public class PipeDrawingTests
     [Test]
     public void FindPipe()
     {
-        Assert.IsNull(PipeDrawing.FindPipeModifier(null));
+        Assert.That(PipeDrawing.FindPipeModifier(null), Is.Null);
 
         var body1 = TestGeomGenerator.CreateImprint().Body;
-        Assert.IsNull(PipeDrawing.FindPipeModifier(body1));
+        Assert.That(PipeDrawing.FindPipeModifier(body1), Is.Null);
 
         var pipe = TestGeomGenerator.CreatePipe();
         var body2 = pipe.Body;
-        Assert.AreSame(pipe, PipeDrawing.FindPipeModifier(body2));
+        Assert.That(PipeDrawing.FindPipeModifier(body2), Is.SameAs(pipe));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -35,7 +35,7 @@ public class PipeDrawingTests
     {
         var pipe = TestGeomGenerator.CreatePipe();
         var drawing = PipeDrawing.Create(pipe.Body);
-        Assert.IsNotNull(drawing.Extents);
+        Assert.That(drawing.Extents, Is.Not.Null);
         var svg = _Export(drawing);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "SimplePipe.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -56,7 +56,7 @@ public class PipeDrawingTests
         Assert.That(pipe.Make(Shape.MakeFlags.None));
 
         var drawing = PipeDrawing.Create(pipe.Body);
-        Assert.IsNotNull(drawing.Extents);
+        Assert.That(drawing.Extents, Is.Not.Null);
         var svg = _Export(drawing);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "SelectBestPosition.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -88,7 +88,7 @@ public class PipeDrawingTests
         Assert.That(pipe.Make(Shape.MakeFlags.None));
 
         var drawing = PipeDrawing.Create(pipe.Body);
-        Assert.IsNotNull(drawing.Extents);
+        Assert.That(drawing.Extents, Is.Not.Null);
         var svg = _Export(drawing);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, $"SkipWarpedLinearSegment{(startLine?1:0)}{(endLine?1:0)}.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }

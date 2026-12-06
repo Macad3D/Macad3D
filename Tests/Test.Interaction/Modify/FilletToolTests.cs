@@ -132,10 +132,10 @@ public class FilletToolTests
 
         var propPanel = panelMgr.FindFirst<FilletPropertyPanel>();
         propPanel.StartToolCommand.Execute(null);
-        Assert.IsAssignableFrom<FilletEditorTool>(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.AssignableFrom<FilletEditorTool>());
 
         ctx.WorkspaceController.StopEditor();
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -174,13 +174,13 @@ public class FilletToolTests
             ctx.ViewportController.MouseDown();
             ctx.MoveTo(230, 108);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolRadius02"));
-            Assert.IsTrue(ctx.TestHudManager.HintMessage.Contains("radius"));
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("radius"), Is.True);
 
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolRadius03"));
-                                            
-            Assert.IsFalse(ctx.TestHudManager.HintMessage.Contains("radius"));
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+
+            Assert.That(ctx.TestHudManager.HintMessage.Contains("radius"), Is.False);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             tool.Stop();
@@ -205,7 +205,7 @@ public class FilletToolTests
             ctx.MoveTo(210, 90);
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolRadiusMin01"));
             ctx.ViewportController.MouseUp();
-            Assert.AreEqual(0.01, shape.Radius);
+            Assert.That(shape.Radius, Is.EqualTo(0.01));
 
             // Cleanup
             tool.Stop();
@@ -232,7 +232,7 @@ public class FilletToolTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolRadiusClamp01"));
             ctx.ViewportController.MouseUp();
 
-            Assert.AreEqual(3.0, shape.Radius);
+            Assert.That(shape.Radius, Is.EqualTo(3.0));
 
             // Cleanup
             tool.Stop();
@@ -251,7 +251,7 @@ public class FilletToolTests
         ctx.WorkspaceController.StartTool(tool);
             
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         Assert.Multiple(() =>
         {
@@ -260,13 +260,13 @@ public class FilletToolTests
             ctx.MoveTo(230, 108);
             ctx.ViewportController.MouseUp();
                 
-            Assert.Greater(shape.Radius, 4.0);
-            Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+            Assert.That(shape.Radius, Is.GreaterThan(4.0));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
             ctx.UndoHandler.DoUndo(1);
 
-            Assert.Less(shape.Radius, 4.0);
-            Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+            Assert.That(shape.Radius, Is.LessThan(4.0));
+            Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
             // Cleanup
             tool.Stop();

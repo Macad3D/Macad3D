@@ -30,7 +30,7 @@ public class ContextMenuAdaptor : WindowAdaptor
         var menuItemCtrl = (Window.FindFirstDescendant(cf => cf.ByControlType(ControlType.MenuItem).And(cf.ByAutomationId(name)))
                             ?? Window.FindFirstDescendant(cf => cf.ByControlType(ControlType.MenuItem).And(cf.ByName(name))))
             ?.AsMenuItem();
-        Assert.IsNotNull(menuItemCtrl, $"MenuItem {name} not found in current context menu.");
+        Assert.That(menuItemCtrl, Is.Not.Null, $"MenuItem {name} not found in current context menu.");
         // Use the mouse, even if the invoke pattern is supported: invoking a WPF menu item
         // executes its command synchronously, so a command opening a modal dialog would block.
         menuItemCtrl.Click(!jump);
@@ -45,7 +45,7 @@ public class ContextMenuAdaptor : WindowAdaptor
         var menuItemCtrl = (Window.FindFirstDescendant(cf => cf.ByControlType(ControlType.MenuItem).And(cf.ByAutomationId(name)))
                             ?? Window.FindFirstDescendant(cf => cf.ByControlType(ControlType.MenuItem).And(cf.ByName(name))))
             ?.AsMenuItem();
-        Assert.IsNotNull(menuItemCtrl, $"MenuItem {name} not found in current context menu.");
+        Assert.That(menuItemCtrl, Is.Not.Null, $"MenuItem {name} not found in current context menu.");
         return menuItemCtrl.IsEnabled;
     }
                         
@@ -56,7 +56,7 @@ public class ContextMenuAdaptor : WindowAdaptor
         var menuItemCtrl = (Window.FindFirstDescendant(cf => cf.ByControlType(ControlType.MenuItem).And(cf.ByAutomationId(name)))
                             ?? Window.FindFirstDescendant(cf => cf.ByControlType(ControlType.MenuItem).And(cf.ByName(name))))
             ?.AsMenuItem();
-        Assert.IsNotNull(menuItemCtrl, $"MenuItem {name} not found in current context menu.");
+        Assert.That(menuItemCtrl, Is.Not.Null, $"MenuItem {name} not found in current context menu.");
         return menuItemCtrl.IsChecked ?? false;
     }
 

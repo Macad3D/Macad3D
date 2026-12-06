@@ -2,6 +2,21 @@
 
   <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
+  <PropertyGroup>
+    <!-- NUnit3TestAdapter 6 brings Microsoft.Testing.Platform.MSBuild, which would replace the Test target below with its own. -->
+    <TestingPlatformDisableCustomTestTarget>true</TestingPlatformDisableCustomTestTarget>
+  </PropertyGroup>
+
+  <!-- Tests use the NUnit constraint model only (docs/adr/0001-nunit-constraint-model-only.md).
+       Compiling without nunit.framework.legacy rejects the classic asserts (Assert.AreEqual, ClassicAssert, CollectionAssert, ...). -->
+  <Target Name="_MMExcludeNUnitLegacy" AfterTargets="FindReferenceAssembliesForReferences">
+    <ItemGroup>
+      <ReferencePathWithRefAssemblies Remove="@(ReferencePathWithRefAssemblies)" Condition="'%(Filename)' == 'nunit.framework.legacy'" />
+    </ItemGroup>
+  </Target>
+
+  <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
   <Target Name="Test">
     <PropertyGroup>
         <_RunnerCommand>"%ProgramW6432%\dotnet\dotnet.exe"</_RunnerCommand>

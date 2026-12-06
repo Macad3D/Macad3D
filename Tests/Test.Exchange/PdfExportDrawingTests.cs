@@ -48,7 +48,7 @@ public class PdfExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var pdf = RunExporter(false, _Projection, imprint.Body);
@@ -64,7 +64,7 @@ public class PdfExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         PdfDomDocument.UseCompression = true;
@@ -81,7 +81,7 @@ public class PdfExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var pdf = RunExporter(false, _TopProjection, imprint.Body );
@@ -97,10 +97,10 @@ public class PdfExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint();
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
         // Cut circle
         var box = TestGeomGenerator.CreateBox();
-        Assert.IsTrue(box.Make(Shape.MakeFlags.None));
+        Assert.That(box.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var pdf = RunExporter(false, _TopProjection, imprint.Body, box.Body);
@@ -116,7 +116,7 @@ public class PdfExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Ellipse);
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var pdf = RunExporter(false, _TopProjection, imprint.Body);
@@ -132,11 +132,11 @@ public class PdfExportDrawingTests
     {
         // Create simple geometry
         var imprint = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Ellipse);
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         // Cut circle
         var box = TestGeomGenerator.CreateBox();
-        Assert.IsTrue(box.Make(Shape.MakeFlags.None));
+        Assert.That(box.Make(Shape.MakeFlags.None), Is.True);
 
         // Create Hlr Exporter
         var pdf = RunExporter(false, _TopProjection, imprint.Body, box.Body);
@@ -188,9 +188,9 @@ public class PdfExportDrawingTests
             Owner = source,
             LayerCount = 1,
         };
-        Assert.IsTrue(template.Make());
+        Assert.That(template.Make(), Is.True);
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "BoundaryIsClosed_TestResult.pdf"));
-        Assert.IsTrue(template.Export(path, new PdfExchanger()));
+        Assert.That(template.Export(path, new PdfExchanger()), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "BoundaryIsClosed.pdf"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -208,10 +208,10 @@ public class PdfExportDrawingTests
             Owner = source,
             LayerCount = 1
         };
-        Assert.IsTrue(component.Make());
+        Assert.That(component.Make(), Is.True);
 
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "HolesInPaths_TestResult.pdf"));
-        Assert.IsTrue(component.Export(path, new PdfExchanger()));
+        Assert.That(component.Export(path, new PdfExchanger()), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "HolesInPaths.pdf"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -232,7 +232,7 @@ public class PdfExportDrawingTests
         drawing.Add(dim);
 
         var pdf = PdfDrawingExporter.Export(drawing);
-        Assert.IsNotNull(pdf);
+        Assert.That(pdf, Is.Not.Null);
 
         // Write to file and compare
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "Dimension.pdf"), pdf, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -270,7 +270,7 @@ public class PdfExportDrawingTests
         drawing.Add(new TextElement("ö 23°", DrawingRenderHelper.GetDefaultFontStyle()));
 
         var pdf = PdfDrawingExporter.Export(drawing);
-        Assert.IsNotNull(pdf);
+        Assert.That(pdf, Is.Not.Null);
 
         // Write to file and compare
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "TextWithUmlauts.pdf"), pdf, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -285,7 +285,7 @@ public class PdfExportDrawingTests
         drawing.Add(new TextElement("κόσμε", DrawingRenderHelper.GetDefaultFontStyle()));
 
         var pdf = PdfDrawingExporter.Export(drawing);
-        Assert.IsNotNull(pdf);
+        Assert.That(pdf, Is.Not.Null);
 
         // Write to file and compare
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "TextWithUnicode.pdf"), pdf, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -300,7 +300,7 @@ public class PdfExportDrawingTests
         drawing.Add(new TextElement("Hello World!", new FontStyle("Comic Sans MS", 3.0f)));
 
         var pdf = PdfDrawingExporter.Export(drawing);
-        Assert.IsNotNull(pdf);
+        Assert.That(pdf, Is.Not.Null);
 
         // Write to file and compare
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "FontIsNonStandard.pdf"), pdf, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
@@ -317,7 +317,7 @@ public class PdfExportDrawingTests
         var exchanger = new PdfExchanger();
         var path = Path.Combine(TestData.TempDirectory, $"Pdf_Unicode_{TestData.UnicodeTestString}.pdf");
         File.Delete(path);
-        Assert.IsTrue((exchanger as IDrawingExporter).DoExport(path, drawing));
+        Assert.That((exchanger as IDrawingExporter).DoExport(path, drawing), Is.True);
         Assert.That(File.Exists(path));
         File.Delete(path);
     }

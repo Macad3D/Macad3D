@@ -31,7 +31,7 @@ public class PdfExportBodyTests
         Context.Current.ViewportController.ZoomFitAll();
 
         var pdf = PdfBodyExporter.Export(bodies);
-        Assert.IsNotNull(pdf);
+        Assert.That(pdf, Is.Not.Null);
         Assert.That(pdf.Length > 0);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "SimpleMesh.pdf"), pdf, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -64,7 +64,7 @@ public class PdfExportBodyTests
         Context.Current.ViewportController.ZoomFitAll();
 
         var pdf = PdfBodyExporter.Export(bodies);
-        Assert.IsNotNull(pdf);
+        Assert.That(pdf, Is.Not.Null);
         Assert.That(pdf.Length > 0);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "MultiLayer.pdf"), pdf, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }

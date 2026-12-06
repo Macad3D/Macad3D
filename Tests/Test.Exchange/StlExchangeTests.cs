@@ -22,7 +22,7 @@ public class StlExchangeTests
         var exchanger = new StlExchanger();
 
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "AsciiWrite_TestResult.stl"));
-        Assert.IsTrue((exchanger as IBodyExporter).DoExport(path, bodies));
+        Assert.That((exchanger as IBodyExporter).DoExport(path, bodies), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "AsciiWrite.stl"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -38,7 +38,7 @@ public class StlExchangeTests
         exchanger.Settings.ExportBinaryFormat = true;
 
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "BinaryWrite_TestResult.stl"));
-        Assert.IsTrue((exchanger as IBodyExporter).DoExport(path, bodies));
+        Assert.That((exchanger as IBodyExporter).DoExport(path, bodies), Is.True);
 
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "BinaryWrite.stl"), path, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
     }
@@ -50,9 +50,9 @@ public class StlExchangeTests
     {
         var exchanger = new StlExchanger();
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "AsciiRead_Source.stl"));
-        Assert.IsTrue((exchanger as IBodyImporter).DoImport(path, out var bodies));
-        Assert.IsNotNull(bodies);
-        Assert.AreEqual(1, bodies.Count());
+        Assert.That((exchanger as IBodyImporter).DoImport(path, out var bodies), Is.True);
+        Assert.That(bodies, Is.Not.Null);
+        Assert.That(bodies.Count(), Is.EqualTo(1));
         AssertHelper.IsSameModel(bodies.First().Shape, Path.Combine(_BasePath, "AsciiRead"),
                                  ModelCompare.CompareFlags.SaveTriangulation | ModelCompare.CompareFlags.CompareText);
     }
@@ -64,9 +64,9 @@ public class StlExchangeTests
     {
         var exchanger = new StlExchanger();
         var path = Path.Combine(TestData.TestDataDirectory, Path.Combine(_BasePath, "BinaryRead_Source.stl"));
-        Assert.IsTrue((exchanger as IBodyImporter).DoImport(path, out var bodies));
-        Assert.IsNotNull(bodies);
-        Assert.AreEqual(1, bodies.Count());
+        Assert.That((exchanger as IBodyImporter).DoImport(path, out var bodies), Is.True);
+        Assert.That(bodies, Is.Not.Null);
+        Assert.That(bodies.Count(), Is.EqualTo(1));
         AssertHelper.IsSameModel(bodies.First().Shape, Path.Combine(_BasePath, "BinaryRead"), 
                                  ModelCompare.CompareFlags.SaveTriangulation | ModelCompare.CompareFlags.CompareText);
     }
@@ -82,13 +82,13 @@ public class StlExchangeTests
         var path = Path.Combine(TestData.TempDirectory, $"Stl_Unicode_{TestData.UnicodeTestString}.stl");
         File.Delete(path);
 
-        Assert.IsTrue((exchanger as IBodyExporter).DoExport(path, bodies));
+        Assert.That((exchanger as IBodyExporter).DoExport(path, bodies), Is.True);
         Assert.That(File.Exists(path));
 
         // Read
-        Assert.IsTrue((exchanger as IBodyImporter).DoImport(path, out var readbodies));
-        Assert.IsNotNull(readbodies);
-        Assert.AreEqual(1, readbodies.Count());
+        Assert.That((exchanger as IBodyImporter).DoImport(path, out var readbodies), Is.True);
+        Assert.That(readbodies, Is.Not.Null);
+        Assert.That(readbodies.Count(), Is.EqualTo(1));
         File.Delete(path);
     }
 
@@ -106,7 +106,7 @@ public class StlExchangeTests
         var path = Path.Combine(TestData.TempDirectory, Path.Combine(_BasePath, "StlDeflectionSettingsLinear_TestResult.stl"));
         Directory.CreateDirectory(Path.Combine(TestData.TempDirectory, _BasePath));
         File.Delete(path);
-        Assert.IsTrue((exchanger as IBodyExporter).DoExport(path, bodies));
+        Assert.That((exchanger as IBodyExporter).DoExport(path, bodies), Is.True);
 
         FileInfo fileInfoRef = new FileInfo(Path.Combine(TestData.TestDataDirectory, _BasePath, "BinaryWrite.stl"));
         FileInfo fileInfoTest = new FileInfo(path);
@@ -127,7 +127,7 @@ public class StlExchangeTests
         var path = Path.Combine(TestData.TempDirectory, Path.Combine(_BasePath, "StlDeflectionSettingsAngular_TestResult.stl"));
         Directory.CreateDirectory(Path.Combine(TestData.TempDirectory, _BasePath));
         File.Delete(path);
-        Assert.IsTrue((exchanger as IBodyExporter).DoExport(path, bodies));
+        Assert.That((exchanger as IBodyExporter).DoExport(path, bodies), Is.True);
 
         FileInfo fileInfoRef = new FileInfo(Path.Combine(TestData.TestDataDirectory, _BasePath, "BinaryWrite.stl"));
         FileInfo fileInfoTest = new FileInfo(path);

@@ -10,8 +10,8 @@ public class Dir2dTests
     [Test]
     public void Origins()
     {
-        Assert.AreEqual(new Dir2d(1, 0), Dir2d.DX);
-        Assert.AreEqual(new Dir2d(0, 1), Dir2d.DY);
+        Assert.That(Dir2d.DX, Is.EqualTo(new Dir2d(1, 0)));
+        Assert.That(Dir2d.DY, Is.EqualTo(new Dir2d(0, 1)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -21,8 +21,8 @@ public class Dir2dTests
     {
         var p1 = new Dir2d(1, 0);
         var p2 = new Dir2d(0, 1);
-        Assert.IsFalse(p1.IsEqual(p2, 0.1));
-        Assert.IsTrue(p1.IsEqual(p2, Math.PI / 2));
+        Assert.That(p1.IsEqual(p2, 0.1), Is.False);
+        Assert.That(p1.IsEqual(p2, Math.PI / 2), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -32,7 +32,7 @@ public class Dir2dTests
     {
         var p1 = new Dir2d(1, 0);
         var p2 = new Dir2d(0, 1);
-        Assert.IsTrue(p1.IsNormal(p2, 0.1));
+        Assert.That(p1.IsNormal(p2, 0.1), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -42,8 +42,8 @@ public class Dir2dTests
     {
         var p1 = new Dir2d(1, 0);
         var p2 = new Dir2d(0, 1);
-        Assert.IsFalse(p1.IsOpposite(p2, 0.1));
-        Assert.IsTrue(p1.IsOpposite(p2, Math.PI / 2));
+        Assert.That(p1.IsOpposite(p2, 0.1), Is.False);
+        Assert.That(p1.IsOpposite(p2, Math.PI / 2), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -53,8 +53,8 @@ public class Dir2dTests
     {
         var p1 = new Dir2d(1, 0);
         var p2 = new Dir2d(0, 1);
-        Assert.IsFalse(p1.IsParallel(p2, 0.1));
-        Assert.IsTrue(p1.IsParallel(p2, Math.PI / 2));
+        Assert.That(p1.IsParallel(p2, 0.1), Is.False);
+        Assert.That(p1.IsParallel(p2, Math.PI / 2), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -64,7 +64,7 @@ public class Dir2dTests
     {
         var p1 = new Dir2d(1, 0);
         var p2 = new Dir2d(0, 1);
-        Assert.AreEqual(Math.PI / 2, p1.Angle(p2));
+        Assert.That(p1.Angle(p2), Is.EqualTo(Math.PI / 2));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -73,7 +73,7 @@ public class Dir2dTests
     public void Cross()
     {
         var p1 = new Dir2d(1, 0);
-        Assert.AreEqual(1, p1.Crossed(new Dir2d(0, 1)));
+        Assert.That(p1.Crossed(new Dir2d(0, 1)), Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -82,7 +82,7 @@ public class Dir2dTests
     public void Dot()
     {
         var p1 = new Dir2d(1, 0);
-        Assert.AreEqual(Math.Sqrt(2) / 2, p1.Dot(new Dir2d(1, 1)), 0.0000001);
+        Assert.That(p1.Dot(new Dir2d(1, 1)), Is.EqualTo(Math.Sqrt(2) / 2).Within(0.0000001));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -91,9 +91,9 @@ public class Dir2dTests
     public void Reverse()
     {
         var p2 = new Dir2d(1, 0);
-        Assert.AreEqual(new Dir2d(-1, 0), p2.Reversed());
+        Assert.That(p2.Reversed(), Is.EqualTo(new Dir2d(-1, 0)));
         p2.Reverse();
-        Assert.AreEqual(new Dir2d(-1, 0), p2);
+        Assert.That(p2, Is.EqualTo(new Dir2d(-1, 0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -102,9 +102,9 @@ public class Dir2dTests
     public void MirrorDir2d()
     {
         var p2 = new Dir2d(1, 0);
-        Assert.AreEqual(new Dir2d(-1, 0), p2.Mirrored(new Dir2d(0, 1)));
+        Assert.That(p2.Mirrored(new Dir2d(0, 1)), Is.EqualTo(new Dir2d(-1, 0)));
         p2.Mirror(new Dir2d(0, 1));
-        Assert.AreEqual(new Dir2d(-1, 0), p2);
+        Assert.That(p2, Is.EqualTo(new Dir2d(-1, 0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -114,9 +114,9 @@ public class Dir2dTests
     {
         var m2 = new Ax2d(new Pnt2d(-1, 2), new Dir2d(-1, 0));
         var p2 = new Dir2d(1, 0);
-        Assert.AreEqual(new Dir2d(1, 0), p2.Mirrored(m2));
+        Assert.That(p2.Mirrored(m2), Is.EqualTo(new Dir2d(1, 0)));
         p2.Mirror(m2);
-        Assert.AreEqual(new Dir2d(1, 0), p2);
+        Assert.That(p2, Is.EqualTo(new Dir2d(1, 0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -125,9 +125,9 @@ public class Dir2dTests
     public void Rotate()
     {
         var p2 = new Dir2d(1, 0);
-        Assert.IsTrue(new Dir2d(0, 1).IsEqual(p2.Rotated(Math.PI / 2), 0.00001));
+        Assert.That(new Dir2d(0, 1).IsEqual(p2.Rotated(Math.PI / 2), 0.00001), Is.True);
         p2.Rotate(Math.PI / 2);
-        Assert.IsTrue(new Dir2d(0, 1).IsEqual(p2, 0.0001));
+        Assert.That(new Dir2d(0, 1).IsEqual(p2, 0.0001), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -138,8 +138,8 @@ public class Dir2dTests
         Trsf2d t1 = new Trsf2d();
         t1.SetRotation(new Pnt2d(1, 2), Math.PI / 2);
         var p2 = new Dir2d(0, 1);
-        Assert.IsTrue(new Dir2d(-1, 0).IsEqual(p2.Transformed(t1), 0.0001));
+        Assert.That(new Dir2d(-1, 0).IsEqual(p2.Transformed(t1), 0.0001), Is.True);
         p2.Transform(t1);
-        Assert.IsTrue(new Dir2d(-1, 0).IsEqual(p2, 0.0001));
+        Assert.That(new Dir2d(-1, 0).IsEqual(p2, 0.0001), Is.True);
     }
 }

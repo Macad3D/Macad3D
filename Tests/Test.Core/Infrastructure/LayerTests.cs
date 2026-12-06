@@ -25,22 +25,22 @@ public class LayerTests
     public void GetDefaultLayer()
     {
         var lc = Context.Current.Layers;
-        Assert.IsNotNull(lc);
+        Assert.That(lc, Is.Not.Null);
 
         // Guid is empty
         var layer = lc.Find(Guid.Empty);
-        Assert.IsNotNull(layer);
-        Assert.AreEqual(lc.Default, layer);
+        Assert.That(layer, Is.Not.Null);
+        Assert.That(layer, Is.EqualTo(lc.Default));
 
         // Guid is null
         layer = lc.Find(null);
-        Assert.IsNotNull(layer);
-        Assert.AreEqual(lc.Default, layer);
+        Assert.That(layer, Is.Not.Null);
+        Assert.That(layer, Is.EqualTo(lc.Default));
 
         // Guid is unknown
         layer = lc.Find(new Guid());
-        Assert.IsNotNull(layer);
-        Assert.AreEqual(lc.Default, layer);
+        Assert.That(layer, Is.Not.Null);
+        Assert.That(layer, Is.EqualTo(lc.Default));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -49,18 +49,18 @@ public class LayerTests
     public void AddAndRemove()
     {
         var lc = Context.Current.Layers;
-        Assert.IsNotNull(lc);
+        Assert.That(lc, Is.Not.Null);
 
         var second = new Layer() {Name = "Second"};
         lc.Add(second);
         var third = new Layer() { Name = "Third" };
         lc.Add(third);
 
-        Assert.AreEqual(second, lc.Find(second.Guid));
-        Assert.AreEqual(third, lc.Find(third.Guid));
+        Assert.That(lc.Find(second.Guid), Is.EqualTo(second));
+        Assert.That(lc.Find(third.Guid), Is.EqualTo(third));
 
         lc.Remove(second);
-        Assert.AreEqual(lc.Default, lc.Find(second.Guid));
+        Assert.That(lc.Find(second.Guid), Is.EqualTo(lc.Default));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -94,13 +94,13 @@ public class LayerTests
     public void RemoveDefaultLayer()
     {
         var lc = Context.Current.Layers;
-        Assert.IsNotNull(lc);
+        Assert.That(lc, Is.Not.Null);
 
         Assert.Catch<ArgumentException>(() => lc.Remove(lc.Default));
 
         var layer = lc.Find(null);
-        Assert.IsNotNull(layer);
-        Assert.AreEqual(lc.Default, layer);
+        Assert.That(layer, Is.Not.Null);
+        Assert.That(layer, Is.EqualTo(lc.Default));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -109,7 +109,7 @@ public class LayerTests
     public void Serialization()
     {
         var lc = Context.Current.Layers;
-        Assert.IsNotNull(lc);
+        Assert.That(lc, Is.Not.Null);
 
         lc.Default.Name = "MyDefault";
         var second = new Layer()
@@ -129,17 +129,17 @@ public class LayerTests
         //Console.WriteLine(s);
 
         var newLc = Serializer.Deserialize<LayerCollection>(s, new SerializationContext());
-        Assert.AreEqual("MyDefault", newLc.Default.Name);
-        Assert.AreEqual("Second", newLc.Find(second.Guid).Name);
+        Assert.That(newLc.Default.Name, Is.EqualTo("MyDefault"));
+        Assert.That(newLc.Find(second.Guid).Name, Is.EqualTo("Second"));
 
         var newSecond = newLc.Find(second.Guid);
-        Assert.AreEqual(second.IsVisible, newSecond.IsVisible);
-        Assert.AreEqual(second.IsLocked, newSecond.IsLocked);
-        Assert.AreEqual(second.Color, newSecond.Color);
-        Assert.AreEqual(second.Transparency, newSecond.Transparency);
-        Assert.AreEqual(second.LineThickness, newSecond.LineThickness);
-        Assert.AreEqual(second.LineStyle, newSecond.LineStyle);
-        Assert.AreEqual(second.PresentationMode, newSecond.PresentationMode);
+        Assert.That(newSecond.IsVisible, Is.EqualTo(second.IsVisible));
+        Assert.That(newSecond.IsLocked, Is.EqualTo(second.IsLocked));
+        Assert.That(newSecond.Color, Is.EqualTo(second.Color));
+        Assert.That(newSecond.Transparency, Is.EqualTo(second.Transparency));
+        Assert.That(newSecond.LineThickness, Is.EqualTo(second.LineThickness));
+        Assert.That(newSecond.LineStyle, Is.EqualTo(second.LineStyle));
+        Assert.That(newSecond.PresentationMode, Is.EqualTo(second.PresentationMode));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -148,7 +148,7 @@ public class LayerTests
     public void LayerPropertyUndo()
     {
         var lc = Context.Current.Layers;
-        Assert.IsNotNull(lc);
+        Assert.That(lc, Is.Not.Null);
 
         var oldName = lc.Default.Name;
         var oldColor = lc.Default.Color;
@@ -170,7 +170,7 @@ public class LayerTests
     public void LayerTopologyUndo()
     {
         var lc = Context.Current.Layers;
-        Assert.IsNotNull(lc);
+        Assert.That(lc, Is.Not.Null);
 
         lc.Default.Name = "MyDefault";
         var second = new Layer()

@@ -18,8 +18,8 @@ public class OcctBugsTests
 
         var imageDiff = new Image_Diff();
         imageDiff.Init(imageRef, imageNew);
-        Assert.AreEqual(1, imageDiff.Compare());
+        Assert.That(imageDiff.Compare(), Is.EqualTo(1));
         imageDiff.SetColorTolerance(0.2);
-        Assert.AreEqual(0, imageDiff.Compare());
+        Assert.That(imageDiff.Compare(), Is.EqualTo(0));
     }
 }

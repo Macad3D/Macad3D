@@ -392,17 +392,17 @@ public class VisualShapeTests
         body3.Position = new Pnt(20, 20, 0);
 
         ctx.ViewportController.ZoomFitAll();
-        Assert.IsFalse(WorkspaceCommands.ToggleIsolateSelection.CanExecute());
+        Assert.That(WorkspaceCommands.ToggleIsolateSelection.CanExecute(), Is.False);
 
         // Single-Select
         ctx.SelectAt(230, 180);
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "IsolateSelection01"));
 
-        Assert.IsTrue(WorkspaceCommands.ToggleIsolateSelection.CanExecute());
+        Assert.That(WorkspaceCommands.ToggleIsolateSelection.CanExecute(), Is.True);
         WorkspaceCommands.ToggleIsolateSelection.Execute();
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "IsolateSelection02"));
 
-        Assert.IsTrue(WorkspaceCommands.ToggleIsolateSelection.CanExecute());
+        Assert.That(WorkspaceCommands.ToggleIsolateSelection.CanExecute(), Is.True);
         WorkspaceCommands.ToggleIsolateSelection.Execute();
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "IsolateSelection01"));
 
@@ -410,11 +410,11 @@ public class VisualShapeTests
         ctx.SelectAt(230, 330, ModifierKeys.Shift);
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "IsolateSelection11"));
 
-        Assert.IsTrue(WorkspaceCommands.ToggleIsolateSelection.CanExecute());
+        Assert.That(WorkspaceCommands.ToggleIsolateSelection.CanExecute(), Is.True);
         WorkspaceCommands.ToggleIsolateSelection.Execute();
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "IsolateSelection12"));
 
-        Assert.IsTrue(WorkspaceCommands.ToggleIsolateSelection.CanExecute());
+        Assert.That(WorkspaceCommands.ToggleIsolateSelection.CanExecute(), Is.True);
         WorkspaceCommands.ToggleIsolateSelection.Execute();
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "IsolateSelection11"));
     }
@@ -435,7 +435,7 @@ public class VisualShapeTests
         {
             // Isolate 1
             ctx.WorkspaceController.Selection.SelectEntity(body1);
-            Assert.IsTrue(WorkspaceCommands.ToggleIsolateSelection.CanExecute());
+            Assert.That(WorkspaceCommands.ToggleIsolateSelection.CanExecute(), Is.True);
             WorkspaceCommands.ToggleIsolateSelection.Execute();
             // 1: Isolated, 2: Hidden
 //                AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ReleaseIsolationOnSelection01"));
@@ -446,7 +446,7 @@ public class VisualShapeTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ReleaseIsolationOnSelection02"));
 
             // Isolate 2
-            Assert.IsTrue(WorkspaceCommands.ToggleIsolateSelection.CanExecute());
+            Assert.That(WorkspaceCommands.ToggleIsolateSelection.CanExecute(), Is.True);
             WorkspaceCommands.ToggleIsolateSelection.Execute();
             // 1: Hidden, 2: Isolated
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ReleaseIsolationOnSelection03"));
@@ -580,13 +580,13 @@ public class VisualShapeTests
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "SelectionHighlightAfterTransform07"));
 
             // Select and isolate 1
-                
-            Assert.IsTrue(WorkspaceCommands.ToggleIsolateSelection.CanExecute());
+
+            Assert.That(WorkspaceCommands.ToggleIsolateSelection.CanExecute(), Is.True);
             WorkspaceCommands.ToggleIsolateSelection.Execute();
             //AssertHelper.IsSameViewport(Path.Combine(BasePath, "SelectionHighlightAfterTransform04"));
 
             // De-isolate, check highlighting of 2
-            Assert.IsTrue(WorkspaceCommands.ToggleIsolateSelection.CanExecute());
+            Assert.That(WorkspaceCommands.ToggleIsolateSelection.CanExecute(), Is.True);
             WorkspaceCommands.ToggleIsolateSelection.Execute();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "SelectionHighlightAfterTransform05"));
         });
@@ -605,18 +605,18 @@ public class VisualShapeTests
         {
             // Enhanced sensitivity for sketches
             ctx.ClickAt(352, 160);
-            Assert.IsFalse(ctx.WorkspaceController.Selection.SelectedEntities.Contains(body), "1");
+            Assert.That(ctx.WorkspaceController.Selection.SelectedEntities.Contains(body), Is.False, "1");
             ctx.ClickAt(352, 170);
-            Assert.IsTrue(ctx.WorkspaceController.Selection.SelectedEntities.Contains(body), "2");
+            Assert.That(ctx.WorkspaceController.Selection.SelectedEntities.Contains(body), Is.True, "2");
 
             // Restore original sensitivity when converted to solid
             Extrude.Create(body);
             ctx.WorkspaceController.Invalidate(forceRedraw:true);
 
             ctx.ClickAt(352, 160);
-            Assert.IsFalse(ctx.WorkspaceController.Selection.SelectedEntities.Contains(body), "3");
+            Assert.That(ctx.WorkspaceController.Selection.SelectedEntities.Contains(body), Is.False, "3");
             ctx.ClickAt(352, 170);
-            Assert.IsTrue(ctx.WorkspaceController.Selection.SelectedEntities.Contains(body), "4");
+            Assert.That(ctx.WorkspaceController.Selection.SelectedEntities.Contains(body), Is.True, "4");
             //AssertHelper.IsSameViewport(Path.Combine(_BasePath, "SketchSelectionSensitivity01"));
         });
     }

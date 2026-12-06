@@ -22,35 +22,35 @@ public static class AssertHelper
 {
     public static void IsSameModel(Shape shape, string brepFile, ModelCompare.CompareFlags flags = ModelCompare.CompareFlags.CompareProperties)
     {
-        Assert.IsTrue(ModelCompare.CompareShape(shape, brepFile, flags));
+        Assert.That(ModelCompare.CompareShape(shape, brepFile, flags), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
 
     public static void IsSameModel(TopoDS_Shape shape, string brepFile, ModelCompare.CompareFlags flags = ModelCompare.CompareFlags.CompareProperties)
     {
-        Assert.IsTrue(ModelCompare.CompareShape(shape, brepFile, flags));
+        Assert.That(ModelCompare.CompareShape(shape, brepFile, flags), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
 
     public static void IsSameModel2D(Shape shape, string brepFile)
     {
-        Assert.IsTrue(ModelCompare.CompareShape2D(shape, brepFile));
+        Assert.That(ModelCompare.CompareShape2D(shape, brepFile), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
 
     public static void IsSameModel2D(TopoDS_Shape shape, string brepFile)
     {
-        Assert.IsTrue(ModelCompare.CompareShape2D(shape, brepFile));
+        Assert.That(ModelCompare.CompareShape2D(shape, brepFile), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
 
     public static void IsMade(Shape shape, Shape.MakeFlags flags = Shape.MakeFlags.None)
     {
-        Assert.IsTrue(shape.Make(flags));
+        Assert.That(shape.Make(flags), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -76,24 +76,24 @@ public static class AssertHelper
         if (!refshot.Load(new TCollection_AsciiString(fullPath + ".png")))
         {
             // Save test result
-            Assert.True(screenshot.Save(new TCollection_AsciiString(fullPath + "_TestResult.png")), "Test result could not be saved.");
+            Assert.That(screenshot.Save(new TCollection_AsciiString(fullPath + "_TestResult.png")), Is.True, "Test result could not be saved.");
             Assert.Fail("Inconclusive: Reference image file could not be loaded: " + fullPath);
             return;
         }
 
         // Diff
         var differ = new Image_Diff();
-        Assert.True(differ.Init(refshot, screenshot, false), "Images comparison init failed");
+        Assert.That(differ.Init(refshot, screenshot, false), Is.True, "Images comparison init failed");
         differ.SetColorTolerance(tolerance);
         differ.SetBorderFilterOn(false);
         var result = differ.Compare();
         if (result != 0)
         {
             // Save test result
-            Assert.True(screenshot.Save(new TCollection_AsciiString(fullPath + "_TestResult.png")), "Test result could not be saved.");
-            Assert.True(differ.SaveDiffImage(new TCollection_AsciiString(fullPath + "_Difference.png")), "Difference image could not be saved.");
+            Assert.That(screenshot.Save(new TCollection_AsciiString(fullPath + "_TestResult.png")), Is.True, "Test result could not be saved.");
+            Assert.That(differ.SaveDiffImage(new TCollection_AsciiString(fullPath + "_Difference.png")), Is.True, "Difference image could not be saved.");
 
-            Assert.AreEqual(0, result, "The resulted image differs: " + fullPath);
+            Assert.That(result, Is.EqualTo(0), "The resulted image differs: " + fullPath);
             return;
         }
 
@@ -111,10 +111,10 @@ public static class AssertHelper
 
         // Read file to compare
         var testPathBytes = TestData.GetTestData(testResultPath);
-        Assert.IsNotNull(testPathBytes, "Test file not found: " + testResultPath);
+        Assert.That(testPathBytes, Is.Not.Null, "Test file not found: " + testResultPath);
         var testPathSpan = testPathBytes.AsSpan(skipBytes);
         var referenceBytes = TestData.GetTestData(originalPath);
-        Assert.IsNotNull(referenceBytes, "Reference file not found: " + originalPath);
+        Assert.That(referenceBytes, Is.Not.Null, "Reference file not found: " + originalPath);
         var referenceSpan = testPathBytes.AsSpan(skipBytes);
 
         // Compare
@@ -144,11 +144,11 @@ public static class AssertHelper
             {
                 if (referenceBytes.Skip(skipBytes).SequenceEqual(testResultStream.ToArray().Skip(skipBytes)))
                 {
-                    TestContext.WriteLine($"File is same: {refFilePath}");
+                    TestContext.Out.WriteLine($"File is same: {refFilePath}");
                     return;
                 }
 
-                TestContext.WriteLine($"File not same: {refFilePath}");
+                TestContext.Out.WriteLine($"File not same: {refFilePath}");
 
                 // Check for variants
                 refFilePath = Path.Combine(Path.GetDirectoryName(originalPath), Path.GetFileNameWithoutExtension(originalPath) + $"_Var{variation++}" + Path.GetExtension(originalPath));
@@ -181,7 +181,7 @@ public static class AssertHelper
 
         // Read file to compare
         var testLines = TestData.GetTestDataLines(testResultPath);
-        Assert.IsNotNull(testLines, "Test file not found: " + testResultPath);
+        Assert.That(testLines, Is.Not.Null, "Test file not found: " + testResultPath);
         var refLines = TestData.GetTestDataLines(originalPath);
         Assert.That(refLines != null, "Reference file not found: " + originalPath);
 
@@ -222,11 +222,11 @@ public static class AssertHelper
             {
                 if (_IsSameText(refLines, testLines.ToArray(), flags, out message))
                 {
-                    TestContext.WriteLine($"File is same: {refFilePath}");
+                    TestContext.Out.WriteLine($"File is same: {refFilePath}");
                     return;
                 }
 
-                TestContext.WriteLine($"File not same: {refFilePath} because {message}");
+                TestContext.Out.WriteLine($"File not same: {refFilePath} because {message}");
 
                 // Check for variants
                 refFilePath = Path.Combine(Path.GetDirectoryName(originalPath), Path.GetFileNameWithoutExtension(originalPath) + $"_Var{variation++}" + Path.GetExtension(originalPath));
@@ -396,14 +396,14 @@ public static class AssertHelper
         // Diff
         var diffFilePath = Path.Combine(Path.GetDirectoryName(refFilePath), Path.GetFileNameWithoutExtension(refFilePath) + "_Difference.png");
         var differ = new Image_Diff();
-        Assert.True(differ.Init(refImage, resultImage, false), "Images comparison init failed");
+        Assert.That(differ.Init(refImage, resultImage, false), Is.True, "Images comparison init failed");
         differ.SetColorTolerance(tolerance);
         differ.SetBorderFilterOn(false);
         var result = differ.Compare();
         if (result != 0)
         {
-            Assert.True(differ.SaveDiffImage(new TCollection_AsciiString(diffFilePath)), "Difference image could not be saved.");
-            Assert.AreEqual(0, result, "The resulted image differs: " + resultFilePath);
+            Assert.That(differ.SaveDiffImage(new TCollection_AsciiString(diffFilePath)), Is.True, "Difference image could not be saved.");
+            Assert.That(result, Is.EqualTo(0), "The resulted image differs: " + resultFilePath);
             return;
         }
 
@@ -489,7 +489,7 @@ public static class AssertHelper
     public static void AreSubshapeReferencesStableAfterChange(Shape shape, Action applyChange)
     {
         bool stable = SubshapeReferenceStabilityCheck.CheckReferencesAfterChange(shape, applyChange, out string summary);
-        TestContext.WriteLine(summary);
+        TestContext.Out.WriteLine(summary);
         Assert.That(stable, Is.True, "Subshape references did not survive the distance change.");
     }
 

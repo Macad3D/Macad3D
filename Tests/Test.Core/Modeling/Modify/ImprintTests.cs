@@ -22,13 +22,13 @@ public class ImprintTests
     public void Raise()
     {
         var shape = TestGeomGenerator.CreateImprint();
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Mode = Imprint.ImprintMode.Raise;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Raise")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Raise")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -37,13 +37,13 @@ public class ImprintTests
     public void Lower()
     {
         var shape = TestGeomGenerator.CreateImprint();
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Mode = Imprint.ImprintMode.Lower;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Lower")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Lower")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -52,13 +52,13 @@ public class ImprintTests
     public void Cutout()
     {
         var shape = TestGeomGenerator.CreateImprint();
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Mode = Imprint.ImprintMode.Cutout;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Cutout")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Cutout")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -67,13 +67,13 @@ public class ImprintTests
     public void RingFace()
     {
         var shape = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Ring);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Mode = Imprint.ImprintMode.Raise;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "RingFace")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "RingFace")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -82,13 +82,13 @@ public class ImprintTests
     public void MultiFace()
     {
         var shape = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.MultiCircle);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Mode = Imprint.ImprintMode.Raise;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MultiFace")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MultiFace")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -97,14 +97,14 @@ public class ImprintTests
     public void RaiseDraft()
     {
         var shape = TestGeomGenerator.CreateImprint();
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Mode = Imprint.ImprintMode.Raise;
         shape.DraftAngle = 40;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "RaiseDraft")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "RaiseDraft")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -113,14 +113,14 @@ public class ImprintTests
     public void LowerDraft()
     {
         var shape = TestGeomGenerator.CreateImprint();
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Mode = Imprint.ImprintMode.Lower;
         shape.DraftAngle = 40;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "LowerDraft")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "LowerDraft")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -129,14 +129,14 @@ public class ImprintTests
     public void CutoutDraft()
     {
         var shape = TestGeomGenerator.CreateImprint();
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Mode = Imprint.ImprintMode.Cutout;
         shape.DraftAngle = 40;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CutoutDraft")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "CutoutDraft")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -145,18 +145,18 @@ public class ImprintTests
     public void RingFaceDraft()
     {
         var shape = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Ring);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Mode = Imprint.ImprintMode.Raise;
         shape.DraftAngle = 10;
 
         //Imprinting a ring face with draft angle isn't supported by the algo.
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
         var messages = Context.Current.MessageHandler.GetEntityMessages(shape);
-        Assert.AreEqual(1, messages.Count);
-        Assert.AreEqual(MessageSeverity.Warning, messages[0].Severity);
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "RingFaceDraft")));
+        Assert.That(messages.Count, Is.EqualTo(1));
+        Assert.That(messages[0].Severity, Is.EqualTo(MessageSeverity.Warning));
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "RingFaceDraft")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -165,14 +165,14 @@ public class ImprintTests
     public void MultiFaceDraft()
     {
         var shape = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.MultiCircle);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Mode = Imprint.ImprintMode.Raise;
         shape.DraftAngle = 40;
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MultiFaceDraft")));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MultiFaceDraft")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -191,19 +191,19 @@ public class ImprintTests
         var imprint = Imprint.Create(body, baseShape.GetSubshapeReference(SubshapeType.Face, 0));
 
         var sketch = imprint.Operands[1] as Macad.Core.Shapes.Sketch;
-        Assert.IsNotNull(sketch);
+        Assert.That(sketch, Is.Not.Null);
 
         sketch.Points.Add(0, new Pnt2d(0, 0));
         sketch.Points.Add(1, new Pnt2d(0, 11));
         sketch.Segments.Add(0, new SketchSegmentCircle(0, 1));
 
-        Assert.IsNotNull(imprint);
+        Assert.That(imprint, Is.Not.Null);
 
         imprint.Depth = 2.5;
         imprint.Mode = Imprint.ImprintMode.Raise;
 
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(imprint, Path.Combine(_BasePath, "ReversedFace")));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(imprint, Path.Combine(_BasePath, "ReversedFace")), Is.True);
     }
         
     //--------------------------------------------------------------------------------------------------
@@ -212,15 +212,15 @@ public class ImprintTests
     public void SketchGetsEmpty()
     {
         var shape = TestGeomGenerator.CreateImprint();
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         shape.Depth = 2.5;
         shape.Mode = Imprint.ImprintMode.Raise;
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
             
         shape.Sketch.DeleteSegment(shape.Sketch.Segments.Values.First());
-            
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "EmptySketch")));
+
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "EmptySketch")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -241,8 +241,8 @@ public class ImprintTests
         imprint.Sketch.AddSegment(new SketchSegmentCircle(center, rim));
         imprint.Mode = mode;
 
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(body.Shape, Path.Combine(_BasePath, $"ChamferFaces_{edgeToChamfer}_{mode}")));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(body.Shape, Path.Combine(_BasePath, $"ChamferFaces_{edgeToChamfer}_{mode}")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -289,7 +289,7 @@ public class ImprintTests
 
         // The sketch belongs to another body, so AddOperand wraps it into a BodyShapeOperand
         var imprint = Imprint.Create(target, box.GetSubshapeReference(SubshapeType.Face, 5), sketch);
-        Assert.IsInstanceOf<BodyShapeOperand>(imprint.Operands[1]);
+        Assert.That(imprint.Operands[1], Is.InstanceOf<BodyShapeOperand>());
         imprint.Depth = 2.5;
         imprint.Mode = Imprint.ImprintMode.Raise;
         return imprint;
@@ -306,7 +306,7 @@ public class ImprintTests
         imprint.Sketch.AddSegment(new SketchSegmentCircle(center, rim));
         imprint.Depth = 2.5;
         imprint.Mode = Imprint.ImprintMode.Raise;
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
         return imprint;
     }
 
@@ -316,7 +316,7 @@ public class ImprintTests
     public void SketchBodyOperand_Precondition_Face5IsTopFace()
     {
         _CreateTargetBody(out var box);
-        Assert.IsTrue(FaceAlgo.GetCenteredPlaneFromFace(box, 5, false, out var facePlane));
+        Assert.That(FaceAlgo.GetCenteredPlaneFromFace(box, 5, false, out var facePlane), Is.True);
         Assert.That(facePlane.Location.Distance(new Pnt(0, 0, 5)), Is.LessThan(1e-6));
         Assert.That(facePlane.Axis.Direction.IsEqual(Dir.DZ, 1e-6), Is.True);
     }
@@ -330,13 +330,13 @@ public class ImprintTests
     public void SketchBodyOperand_OnFace_MatchesEmbeddedSketch()
     {
         var imprint = _CreateImprintWithSketchBody(new Pnt(0, 0, 5), out _, out _);
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         var expectedBRep = _CreateEmbeddedReference().GetTransformedBRep();
         var actualBRep = imprint.GetTransformedBRep();
         Assert.That(actualBRep.Volume(), Is.EqualTo(_ExpectedVolume).Within(1e-3));
         Assert.That(actualBRep.Volume(), Is.EqualTo(expectedBRep.Volume()).Within(1e-3));
-        Assert.IsTrue(actualBRep.BoundingBox().IsSameBounds(expectedBRep.BoundingBox(), 1e-3),
+        Assert.That(actualBRep.BoundingBox().IsSameBounds(expectedBRep.BoundingBox(), 1e-3), Is.True,
                       $"Expected {expectedBRep.BoundingBox().ToRoundedString()}, got {actualBRep.BoundingBox().ToRoundedString()}");
     }
 
@@ -350,14 +350,14 @@ public class ImprintTests
         var coordSystemBefore = sketch.GetCoordinateSystem();
         var boundsBefore = sketch.GetTransformedBRep().BoundingBox();
 
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
-        Assert.IsNull(sketch.BoundToPlane, "The sketch of another body must not be bound to the face plane.");
-        Assert.IsNull(sketch.BoundTo);
+        Assert.That(sketch.BoundToPlane, Is.Null, "The sketch of another body must not be bound to the face plane.");
+        Assert.That(sketch.BoundTo, Is.Null);
         Assert.That(sketch.GetCoordinateSystem().Location.Distance(coordSystemBefore.Location), Is.LessThan(1e-6));
         Assert.That(sketch.GetCoordinateSystem().Direction.IsEqual(coordSystemBefore.Direction, 1e-6), Is.True);
         var boundsAfter = sketch.GetTransformedBRep().BoundingBox();
-        Assert.IsTrue(boundsAfter.IsSameBounds(boundsBefore, 1e-6),
+        Assert.That(boundsAfter.IsSameBounds(boundsBefore, 1e-6), Is.True,
                       $"Sketch body moved from {boundsBefore.ToRoundedString()} to {boundsAfter.ToRoundedString()}");
     }
 
@@ -388,7 +388,7 @@ public class ImprintTests
                                                    new Quaternion(Dir.DZ.ToVec(), System.Math.PI / 2), circleCenterX: 4);
         var sketchBoundsBefore = sketch.GetTransformedBRep().BoundingBox();
 
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         Assert.That(imprint.GetTransformedBRep().Volume(), Is.EqualTo(_ExpectedVolume).Within(1e-3));
         var boss = _BossTopFaceBounds(imprint, 7.5);
@@ -397,8 +397,8 @@ public class ImprintTests
         Assert.That(boss.minY, Is.EqualTo(0).Within(1e-3));
         Assert.That(boss.maxY, Is.EqualTo(4).Within(1e-3));
 
-        Assert.IsNull(sketch.BoundToPlane);
-        Assert.IsTrue(sketch.GetTransformedBRep().BoundingBox().IsSameBounds(sketchBoundsBefore, 1e-6));
+        Assert.That(sketch.BoundToPlane, Is.Null);
+        Assert.That(sketch.GetTransformedBRep().BoundingBox().IsSameBounds(sketchBoundsBefore, 1e-6), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -410,7 +410,7 @@ public class ImprintTests
         var imprint = _CreateImprintWithSketchBody(new Pnt(0, 0, 8), out _, out _,
                                                    new Quaternion(Dir.DX.ToVec(), 30.0.ToRad()));
 
-        Assert.IsFalse(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.False);
         var messages = Context.Current.MessageHandler.GetEntityMessages(imprint);
         Assert.That(messages.Any(m => m.Severity == MessageSeverity.Error && m.Text.Contains("parallel")), Is.True,
                     string.Join("; ", messages.Select(m => m.Text)));
@@ -424,11 +424,11 @@ public class ImprintTests
     public void SketchBodyOperand_MoveTargetBody()
     {
         var imprint = _CreateImprintWithSketchBody(new Pnt(0, 0, 5), out var sketch, out var target);
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
         var sketchBoundsBefore = sketch.GetTransformedBRep().BoundingBox();
 
         target.Position = target.Position.Translated(new Vec(5, 0, 10));
-        Assert.IsTrue(imprint.Make(Shape.MakeFlags.None));
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
 
         Assert.That(imprint.GetTransformedBRep().Volume(), Is.EqualTo(_ExpectedVolume).Within(1e-3));
         var boss = _BossTopFaceBounds(imprint, 17.5);
@@ -436,7 +436,7 @@ public class ImprintTests
         Assert.That(boss.maxX, Is.EqualTo(2).Within(1e-3));
         Assert.That(boss.minY, Is.EqualTo(-2).Within(1e-3));
         Assert.That(boss.maxY, Is.EqualTo(2).Within(1e-3));
-        Assert.IsTrue(sketch.GetTransformedBRep().BoundingBox().IsSameBounds(sketchBoundsBefore, 1e-6));
+        Assert.That(sketch.GetTransformedBRep().BoundingBox().IsSameBounds(sketchBoundsBefore, 1e-6), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -43,15 +43,15 @@ public class EditorTests
         Assert.Multiple(() =>
         {
             var shapePanel = panelMgr.FindFirst<BodyShapePropertyPanel>();
-            Assert.IsInstanceOf<ImprintEditor>(shapePanel.SelectedEditor);
+            Assert.That(shapePanel.SelectedEditor, Is.InstanceOf<ImprintEditor>());
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolsChangingWithShapeSelection01"));
 
             shapePanel.Select(imprint.Predecessor  as Shape);
-            Assert.IsInstanceOf<BoxEditor>(shapePanel.SelectedEditor);
+            Assert.That(shapePanel.SelectedEditor, Is.InstanceOf<BoxEditor>());
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolsChangingWithShapeSelection02"));
 
             shapePanel.Select(imprint);
-            Assert.IsInstanceOf<ImprintEditor>(shapePanel.SelectedEditor);
+            Assert.That(shapePanel.SelectedEditor, Is.InstanceOf<ImprintEditor>());
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolsChangingWithShapeSelection01"));
         });
     }
@@ -74,7 +74,7 @@ public class EditorTests
             var shapePanel = panelMgr.FindFirst<BodyShapePropertyPanel>();
             imprint.IsSkipped = true;
             shapePanel.Select(imprint);
-            Assert.IsInstanceOf<ImprintEditor>(shapePanel.SelectedEditor);
+            Assert.That(shapePanel.SelectedEditor, Is.InstanceOf<ImprintEditor>());
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolsNoSkipped01"));
 
             imprint.IsSkipped = false;
@@ -101,16 +101,16 @@ public class EditorTests
         Assert.Multiple(() =>
         {
             var shapePanel = panelMgr.FindFirst<BodyShapePropertyPanel>();
-            Assert.IsInstanceOf<ImprintEditor>(shapePanel.SelectedEditor);
+            Assert.That(shapePanel.SelectedEditor, Is.InstanceOf<ImprintEditor>());
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolsIfNotCurrent01"));
 
             BodyShapePropertyPanel.SetCurrentShapeCommand.Execute(imprint.Predecessor);
             shapePanel.Select(imprint);
-            Assert.IsInstanceOf<ImprintEditor>(shapePanel.SelectedEditor);
+            Assert.That(shapePanel.SelectedEditor, Is.InstanceOf<ImprintEditor>());
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolsIfNotCurrent02"));
 
             BodyShapePropertyPanel.SetCurrentShapeCommand.Execute(imprint);
-            Assert.IsInstanceOf<ImprintEditor>(shapePanel.SelectedEditor);
+            Assert.That(shapePanel.SelectedEditor, Is.InstanceOf<ImprintEditor>());
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolsIfNotCurrent01"));
         });
     }
@@ -133,7 +133,7 @@ public class EditorTests
         Assert.Multiple(() =>
         {
             var shapePanel = panelMgr.FindFirst<BodyShapePropertyPanel>();
-            Assert.IsInstanceOf<ImprintEditor>(shapePanel.SelectedEditor);
+            Assert.That(shapePanel.SelectedEditor, Is.InstanceOf<ImprintEditor>());
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolsIfBodyInvisible01"));
 
             body.IsVisible = isEntityVisible;
@@ -171,7 +171,7 @@ public class EditorTests
         Assert.Multiple(() =>
         {
             var shapePanel = panelMgr.FindFirst<BodyShapePropertyPanel>();
-            Assert.IsInstanceOf<ImprintEditor>(shapePanel.SelectedEditor);
+            Assert.That(shapePanel.SelectedEditor, Is.InstanceOf<ImprintEditor>());
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ToolsAfterUndo01"));
 
             body.RemoveShape(imprint);

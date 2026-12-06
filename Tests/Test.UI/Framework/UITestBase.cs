@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace Macad.Test.UI.Framework;
 
-public class UITestBase
+public abstract class UITestBase
 {
     public ApplicationAdaptor App { get; private set; }
 

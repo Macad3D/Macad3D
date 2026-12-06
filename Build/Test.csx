@@ -100,19 +100,21 @@ static string _OptionWhere = "";
 
 /***************************************************************/
 
+// The run settings are passed as one quoted MSBuild property, so inner quotes are
+// escaped as %22. MSBuild unescapes them before the test command is executed.
 static string _GetAdditionalRunSettings()
 {
 	string options = "";
 	if (!string.IsNullOrEmpty(_OptionWhere))
 	{
-		options += $" NUnit.Where=\"{_OptionWhere}\"";
+		options += $" NUnit.Where=%22{_OptionWhere}%22";
 	}
 
 	if (_OptionStopOnError)
-		options += " StopOnError=\"true\"";
+		options += " StopOnError=%22true%22";
 
 	if (_OptionSaveLog)
-		options += " NUnit.InternalTraceLevel=\"verbose\"";
+		options += " NUnit.InternalTraceLevel=%22verbose%22";
 
 	return options;
 }

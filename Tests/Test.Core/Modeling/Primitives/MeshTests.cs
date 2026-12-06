@@ -18,19 +18,19 @@ public class MeshTests
 
         var ctx = Context.InitWithDefault();
         ctx.DocumentController.NewModel();
-        Assert.IsFalse(ctx.Document.HasUnsavedChanges);
+        Assert.That(ctx.Document.HasUnsavedChanges, Is.False);
 
         var body = TestData.GetBodyFromBRep("SourceData\\Mesh\\CompoundMesh.brep", ShapeType.Mesh);
         ctx.Document.Add(body);
-        Assert.IsTrue(ctx.Document.HasUnsavedChanges);
+        Assert.That(ctx.Document.HasUnsavedChanges, Is.True);
         ctx.Document.SaveToFile(fileName);
 
         ctx.DocumentController.NewModel();
-        Assert.IsFalse(ctx.Document.HasUnsavedChanges);
+        Assert.That(ctx.Document.HasUnsavedChanges, Is.False);
         ctx.Document = Model.CreateFromFile(fileName, new SerializationContext());
         var newBody = ctx.Document.FindInstance(body.Guid) as Body;
-        Assert.IsNotNull(newBody?.Shape.GetBRep());
-        Assert.IsFalse(ctx.Document.HasUnsavedChanges);
+        Assert.That(newBody?.Shape.GetBRep(), Is.Not.Null);
+        Assert.That(ctx.Document.HasUnsavedChanges, Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------

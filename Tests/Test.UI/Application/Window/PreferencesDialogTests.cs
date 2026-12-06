@@ -18,12 +18,12 @@ public class PreferencesDialogTests : UITestBase
     public void OpenClose()
     {
         MainWindow.Ribbon.ClickFileMenuItem("Settings", "PreferencesDialog");
-        Assert.IsTrue(WindowAdaptor.IsWindowOpen(MainWindow, "PreferencesDialog"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "PreferencesDialog"), Is.True);
 
         var dlg = new WindowAdaptor(MainWindow, "PreferencesDialog");
         dlg.Click("CloseBtn");
 
-        Assert.IsFalse(WindowAdaptor.IsWindowOpen(MainWindow, "PreferencesDialog"));
+        Assert.That(WindowAdaptor.IsWindowOpen(MainWindow, "PreferencesDialog"), Is.False);
     }
 
     //--------------------------------------------------------------------------------------------------

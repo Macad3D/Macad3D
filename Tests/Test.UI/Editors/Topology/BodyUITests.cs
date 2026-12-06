@@ -28,7 +28,7 @@ public class BodyUITests : UITestBase
 
         // Hide
         bodyPanel.Click("VisibilityToggle");
-        Assert.IsFalse(Pipe.GetValue<bool>($"!{bodyGuid}.IsVisible"));
+        Assert.That(Pipe.GetValue<bool>($"!{bodyGuid}.IsVisible"), Is.False);
 
         // If hidden, then also not selectable
         _Viewport.ClickRelative(0.5, 0.5);
@@ -43,7 +43,7 @@ public class BodyUITests : UITestBase
         _Viewport.ClickRelative(0.5, 0.5);
         bodyPanel = MainWindow.PropertyView.FindPanelByClass("BodyPropertyPanel");
         Assert.That(bodyPanel, Is.Not.Null);
-        Assert.IsTrue(Pipe.GetValue<bool>($"!{bodyGuid}.IsVisible"));
+        Assert.That(Pipe.GetValue<bool>($"!{bodyGuid}.IsVisible"), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -54,14 +54,14 @@ public class BodyUITests : UITestBase
         TestDataGenerator.GenerateBox(MainWindow);
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateOffset");
-        Assert.AreEqual("Offset", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Offset"));
 
         var shapePanel = MainWindow.PropertyView.FindPanelByClass("BodyShapePropertyPanel");
         Assert.That(shapePanel, Is.Not.Null);
 
         shapePanel.SelectTreeItem("ShapeTree", "Offset");
         Pipe.TypeKey(VirtualKeyShort.DELETE);
-        Assert.AreEqual("Box", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Box"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -72,8 +72,8 @@ public class BodyUITests : UITestBase
         TestDataGenerator.GenerateBox(MainWindow);
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateLinearArray");
-        Assert.AreEqual("Linear Array", Pipe.GetValue<string>("$Selected.Shape.Name"));
-        Assert.AreEqual("CreateLinearArrayTool", Pipe.GetValue<string>("$Context.WorkspaceController.CurrentTool.Id"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Linear Array"));
+        Assert.That(Pipe.GetValue<string>("$Context.WorkspaceController.CurrentTool.Id"), Is.EqualTo("CreateLinearArrayTool"));
 
         var shapePanel = MainWindow.PropertyView.FindPanelByClass("BodyShapePropertyPanel");
         Assert.That(shapePanel, Is.Not.Null);
@@ -83,9 +83,9 @@ public class BodyUITests : UITestBase
         shapePanel.SelectTreeItem("ShapeTree", "Linear Array");
 
         Pipe.TypeKey(VirtualKeyShort.ESCAPE);
-        Assert.AreEqual("?null", Pipe.GetValue("$Context.WorkspaceController.CurrentTool"));
+        Assert.That(Pipe.GetValue("$Context.WorkspaceController.CurrentTool"), Is.EqualTo("?null"));
         Pipe.TypeKey(VirtualKeyShort.DELETE);
-        Assert.AreEqual("Box", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Box"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -99,17 +99,17 @@ public class BodyUITests : UITestBase
 
         var layer = MainWindow.Layers.AddLayer();
         layer.Click("ToggleIsLocked");
-            
-        Assert.AreEqual("0 (Default)", Pipe.GetValue<string>("$Selected.Layer.Name"));
+
+        Assert.That(Pipe.GetValue<string>("$Selected.Layer.Name"), Is.EqualTo("0 (Default)"));
         bodyPanel.SelectComboBoxItem("LayerBox", "Unnamed");
-        Assert.AreEqual("Unnamed", Pipe.GetValue<string>("$Selected.Layer.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Layer.Name"), Is.EqualTo("Unnamed"));
 
         // Deselect
         MainWindow.Viewport.ClickRelative(0.1, 0.9);
-        Assert.AreEqual(0, MainWindow.Document.GetSelectedItems().Count());
+        Assert.That(MainWindow.Document.GetSelectedItems().Count(), Is.EqualTo(0));
 
         // Try to reselect, since layer is locked, it should not work
         MainWindow.Viewport.ClickRelative(0.5, 0.5);
-        Assert.AreEqual(0, MainWindow.Document.GetSelectedItems().Count());
+        Assert.That(MainWindow.Document.GetSelectedItems().Count(), Is.EqualTo(0));
     }
 }

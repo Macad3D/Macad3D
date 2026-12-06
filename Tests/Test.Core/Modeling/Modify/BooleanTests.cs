@@ -25,8 +25,8 @@ public class BooleanTests
 
         var boolOp = BooleanFuse.Create(shapes.target, shapes.operands);
 
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(boolOp, Path.Combine(_BasePath, "Fuse")));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(boolOp, Path.Combine(_BasePath, "Fuse")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -39,8 +39,8 @@ public class BooleanTests
         var boolOp = BooleanFuse.Create(shapes.target, shapes.operands);
         boolOp.MergeFaces = false;
 
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(boolOp, Path.Combine(_BasePath, "FuseNoMergeFaces")));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(boolOp, Path.Combine(_BasePath, "FuseNoMergeFaces")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -54,8 +54,8 @@ public class BooleanTests
         var boolOp = BooleanCommon.Create(shapes.target, shapes.operands);
         boolOp.Version = 0;
 
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(boolOp, Path.Combine(_BasePath, "Common")));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(boolOp, Path.Combine(_BasePath, "Common")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -67,22 +67,22 @@ public class BooleanTests
         var shapes = TestGeomGenerator.CreateBooleanBodies(true);
         var boolOp = BooleanCommon.Create(shapes.target, shapes.operands);
         Assert.That(boolOp.Version, Is.EqualTo(1));
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
         var result = boolOp.GetBRep();
         AssertHelper.IsWatertight(result);
 
         // Reference: (0 ∩ 1) ∩ 2
         var targetCS = boolOp.GetCoordinateSystem();
         var common01 = new BRepAlgoAPI_Common(boolOp.Operands[0].GetBRep(targetCS), boolOp.Operands[1].GetBRep(targetCS));
-        Assert.IsTrue(common01.IsDone());
+        Assert.That(common01.IsDone(), Is.True);
         var common012 = new BRepAlgoAPI_Common(common01.Shape(), boolOp.Operands[2].GetBRep(targetCS));
-        Assert.IsTrue(common012.IsDone());
+        Assert.That(common012.IsDone(), Is.True);
         double expectedVolume = common012.Shape().Volume();
         Assert.That(result.Volume(), Is.EqualTo(expectedVolume).Within(1e-6 * expectedVolume));
 
         // Must differ from old behaviour
         boolOp.Version = 0;
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
         Assert.That(expectedVolume, Is.GreaterThan(1.0));
         Assert.That(expectedVolume, Is.LessThan(boolOp.GetBRep().Volume() - 1.0));
     }
@@ -95,11 +95,11 @@ public class BooleanTests
     {
         var shapes = TestGeomGenerator.CreateBooleanBodies(false, 1);
         var boolOp = BooleanCommon.Create(shapes.target, shapes.operands[0]);
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
         double volume = boolOp.GetBRep().Volume();
 
         boolOp.Version = 0;
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
         Assert.That(boolOp.GetBRep().Volume(), Is.EqualTo(volume).Within(1e-9));
     }
 
@@ -114,7 +114,7 @@ public class BooleanTests
         var op2 = TestGeomGenerator.CreateBody(new Box { DimensionX = 10, DimensionY = 10, DimensionZ = 10 }, new Pnt(-5, 0, 0));
         var boolOp = BooleanCommon.Create(target, new BodyShapeOperand(op1), new BodyShapeOperand(op2));
 
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
         Assert.That(boolOp.GetBRep().Solids().Count, Is.EqualTo(0));
     }
 
@@ -128,7 +128,7 @@ public class BooleanTests
         var shapes = TestGeomGenerator.CreateBooleanBodies(true, 1);
         var boolOp = BooleanCommon.Create(shapes.target, shapes.operands);
         boolOp.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(boolOp, allowedIndexBased: 1);
     }
@@ -175,8 +175,8 @@ public class BooleanTests
 
         var boolOp = BooleanCut.Create(shapes.target, shapes.operands);
 
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(boolOp, Path.Combine(_BasePath, "Cut")));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(boolOp, Path.Combine(_BasePath, "Cut")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -188,7 +188,7 @@ public class BooleanTests
         var shapes = TestGeomGenerator.CreateBooleanBodies(false, 1);
         var boolOp = BooleanFuse.Create(shapes.target, shapes.operands);
         boolOp.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(boolOp);
         AssertHelper.IsSameSubshapeReferences(boolOp, Path.Combine(_BasePath, "SubshapeReferencesFuse"));
@@ -204,7 +204,7 @@ public class BooleanTests
         var boolOp = BooleanFuse.Create(shapes.target, shapes.operands);
         boolOp.MergeFaces = false;
         boolOp.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(boolOp);
         AssertHelper.IsSameSubshapeReferences(boolOp, Path.Combine(_BasePath, "SubshapeReferencesFuseNoMergeFaces"));
@@ -219,7 +219,7 @@ public class BooleanTests
         var shapes = TestGeomGenerator.CreateBooleanBodies(false, 1);
         var boolOp = BooleanCut.Create(shapes.target, shapes.operands);
         boolOp.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(boolOp);
         AssertHelper.IsSameSubshapeReferences(boolOp, Path.Combine(_BasePath, "SubshapeReferencesCut"));
@@ -235,7 +235,7 @@ public class BooleanTests
         // The operands do not overlap, the result is only non-empty with the old behaviour.
         boolOp.Version = 0;
         boolOp.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(boolOp);
         AssertHelper.IsSameSubshapeReferences(boolOp, Path.Combine(_BasePath, "SubshapeReferencesCommonOfTwo"));
@@ -252,7 +252,7 @@ public class BooleanTests
         var boolOp = BooleanCommon.Create(shapes.target, shapes.operands);
         boolOp.Version = 0;
         boolOp.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(boolOp, allowedIndexBased: 14);
     }
@@ -268,7 +268,7 @@ public class BooleanTests
         var box = new Box { DimensionX = 20, DimensionY = 4, DimensionZ = 20 };
         var tool = TestGeomGenerator.CreateBody(box, new Pnt(0, -2, 0));
         var op = BooleanCut.Create(target, new BodyShapeOperand(tool));
-        Assert.IsTrue(op.Make(Shape.MakeFlags.None));
+        Assert.That(op.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(op);
     }
@@ -283,7 +283,7 @@ public class BooleanTests
         var box = new Box { DimensionX = 40, DimensionY = 20, DimensionZ = 40 };
         var tool = TestGeomGenerator.CreateBody(box, new Pnt(-20, -20, -20));
         var op = BooleanCut.Create(target, new BodyShapeOperand(tool));
-        Assert.IsTrue(op.Make(Shape.MakeFlags.None));
+        Assert.That(op.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(op);
     }
@@ -299,7 +299,7 @@ public class BooleanTests
         var tool = TestGeomGenerator.CreateBody(sph2, new Pnt(0, 0, 12));
         var op = BooleanFuse.Create(target, new BodyShapeOperand(tool));
         op.MergeFaces = false;
-        Assert.IsTrue(op.Make(Shape.MakeFlags.None));
+        Assert.That(op.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(op);
     }
@@ -314,7 +314,7 @@ public class BooleanTests
         var box = new Box { DimensionX = 20, DimensionY = 4, DimensionZ = 20 };
         var tool = TestGeomGenerator.CreateBody(box, new Pnt(0, -2, -5));
         var op = BooleanCut.Create(target, new BodyShapeOperand(tool));
-        Assert.IsTrue(op.Make(Shape.MakeFlags.None));
+        Assert.That(op.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(op);
     }
@@ -329,10 +329,10 @@ public class BooleanTests
         var boolOp = BooleanCommon.Create(shapes.target, shapes.operands);
         // The operands do not overlap, so only the old behaviour results in two instances.
         boolOp.Version = 0;
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
 
         var subshapes = boolOp.FindSubshape(new SubshapeReference(SubshapeType.Face, ((Shape)boolOp.Predecessor).Guid, "ZMin", 0), null);
-        Assert.IsNotNull(subshapes);
+        Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(2));
     }
 
@@ -344,7 +344,7 @@ public class BooleanTests
     {
         var shapes = TestGeomGenerator.CreateBooleanBodies(false, 1);
         var boolOp = BooleanFuse.Create(shapes.target, shapes.operands);
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
 
         var cylinder = (shapes.operands[0] as BodyShapeOperand)?.Shape as Cylinder;
         Assert.That(cylinder, Is.Not.Null, "Expected a cylinder as first operand");
@@ -361,7 +361,7 @@ public class BooleanTests
         Context.InitWithDefault();
         var shapes = TestGeomGenerator.CreateBooleanBodies(false, 1);
         var boolOp = BooleanFuse.Create(shapes.target, shapes.operands);
-        Assert.IsTrue(boolOp.Make(Shape.MakeFlags.None));
+        Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
         CoreContext.Current.Document.Add(boolOp.Body);
         boolOp.Body.GetReferencedBodies().ForEach(body => CoreContext.Current.Document.Add(body));
 

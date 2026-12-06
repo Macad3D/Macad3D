@@ -12,9 +12,9 @@ public class Vec2dTests
     {
         var p1 = new Vec2d(1, 0);
         var p2 = new Vec2d(0, 1);
-        Assert.IsFalse(p1.IsEqual(p2, 0.99, 0.1));
-        Assert.IsTrue(p1.IsEqual(p2, 1.01, 0.1));
-        Assert.IsTrue(p1.IsEqual(p2, 0.99, Math.PI / 2));
+        Assert.That(p1.IsEqual(p2, 0.99, 0.1), Is.False);
+        Assert.That(p1.IsEqual(p2, 1.01, 0.1), Is.True);
+        Assert.That(p1.IsEqual(p2, 0.99, Math.PI / 2), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -24,7 +24,7 @@ public class Vec2dTests
     {
         var p1 = new Vec2d(1, 0);
         var p2 = new Vec2d(0, 1);
-        Assert.IsTrue(p1.IsNormal(p2, 0.1));
+        Assert.That(p1.IsNormal(p2, 0.1), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -34,8 +34,8 @@ public class Vec2dTests
     {
         var p1 = new Vec2d(1, 0);
         var p2 = new Vec2d(0, 1);
-        Assert.IsFalse(p1.IsOpposite(p2, 0.1));
-        Assert.IsTrue(p1.IsOpposite(p2, Math.PI / 2));
+        Assert.That(p1.IsOpposite(p2, 0.1), Is.False);
+        Assert.That(p1.IsOpposite(p2, Math.PI / 2), Is.True);
  
     }
 
@@ -46,8 +46,8 @@ public class Vec2dTests
     {
         var p1 = new Vec2d(1, 0);
         var p2 = new Vec2d(0, 1);
-        Assert.IsFalse(p1.IsParallel(p2, 0.1));
-        Assert.IsTrue(p1.IsParallel(p2, Math.PI / 2));
+        Assert.That(p1.IsParallel(p2, 0.1), Is.False);
+        Assert.That(p1.IsParallel(p2, Math.PI / 2), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -56,8 +56,8 @@ public class Vec2dTests
     public void Magnitude()
     {
         var p1 = new Vec2d(1, 2);
-        Assert.AreEqual(5, p1.SquareMagnitude());
-        Assert.AreEqual(Math.Sqrt(5), p1.Magnitude());
+        Assert.That(p1.SquareMagnitude(), Is.EqualTo(5));
+        Assert.That(p1.Magnitude(), Is.EqualTo(Math.Sqrt(5)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -66,9 +66,9 @@ public class Vec2dTests
     public void Add()
     {
         var p2 = new Vec2d(1, 2);
-        Assert.AreEqual(new Vec2d(2, 4), p2.Added(new Vec2d(1, 2)));
+        Assert.That(p2.Added(new Vec2d(1, 2)), Is.EqualTo(new Vec2d(2, 4)));
         p2.Add(new Vec2d(1, 2));
-        Assert.AreEqual(new Vec2d(2, 4), p2);
+        Assert.That(p2, Is.EqualTo(new Vec2d(2, 4)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -77,9 +77,9 @@ public class Vec2dTests
     public void Subtract()
     {
         var p2 = new Vec2d(1, 2);
-        Assert.AreEqual(new Vec2d(-2, 0), p2.Subtracted(new Vec2d(3, 2)));
+        Assert.That(p2.Subtracted(new Vec2d(3, 2)), Is.EqualTo(new Vec2d(-2, 0)));
         p2.Subtract(new Vec2d(3, 2));
-        Assert.AreEqual(new Vec2d(-2, 0), p2);
+        Assert.That(p2, Is.EqualTo(new Vec2d(-2, 0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -88,7 +88,7 @@ public class Vec2dTests
     public void Cross()
     {
         var p2 = new Vec2d(1, 2);
-        Assert.AreEqual(-4, p2.Crossed(new Vec2d(3, 2)));
+        Assert.That(p2.Crossed(new Vec2d(3, 2)), Is.EqualTo(-4));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -97,8 +97,8 @@ public class Vec2dTests
     public void CrossMagnitude()
     {
         var p1 = new Vec2d(1, 2);
-        Assert.AreEqual(Math.Sqrt(16), p1.CrossMagnitude(new Vec2d(3, 2)));
-        Assert.AreEqual(16, p1.CrossSquareMagnitude(new Vec2d(3, 2)));
+        Assert.That(p1.CrossMagnitude(new Vec2d(3, 2)), Is.EqualTo(Math.Sqrt(16)));
+        Assert.That(p1.CrossSquareMagnitude(new Vec2d(3, 2)), Is.EqualTo(16));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -107,9 +107,9 @@ public class Vec2dTests
     public void Divide()
     {
         var p2 = new Vec2d(1, 2);
-        Assert.AreEqual(new Vec2d(0.5, 1), p2.Divided(2));
+        Assert.That(p2.Divided(2), Is.EqualTo(new Vec2d(0.5, 1)));
         p2.Divide(2);
-        Assert.AreEqual(new Vec2d(0.5, 1), p2);
+        Assert.That(p2, Is.EqualTo(new Vec2d(0.5, 1)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -118,7 +118,7 @@ public class Vec2dTests
     public void Dot()
     {
         var p1 = new Vec2d(1, 2);
-        Assert.AreEqual(5, p1.Dot(new Vec2d(1, 2)));
+        Assert.That(p1.Dot(new Vec2d(1, 2)), Is.EqualTo(5));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -127,9 +127,9 @@ public class Vec2dTests
     public void Multiply()
     {
         var p2 = new Vec2d(1, 2);
-        Assert.AreEqual(new Vec2d(2, 4), p2.Multiplied(2));
+        Assert.That(p2.Multiplied(2), Is.EqualTo(new Vec2d(2, 4)));
         p2.Multiply(2);
-        Assert.AreEqual(new Vec2d(2, 4), p2);
+        Assert.That(p2, Is.EqualTo(new Vec2d(2, 4)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -138,9 +138,9 @@ public class Vec2dTests
     public void Scale()
     {
         var p2 = new Vec2d(1, 2);
-        Assert.AreEqual(new Vec2d(2, 4), p2.Scaled(2));
+        Assert.That(p2.Scaled(2), Is.EqualTo(new Vec2d(2, 4)));
         p2.Scale(2);
-        Assert.AreEqual(new Vec2d(2, 4), p2);
+        Assert.That(p2, Is.EqualTo(new Vec2d(2, 4)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -160,9 +160,9 @@ public class Vec2dTests
     public void Reverse()
     {
         var p2 = new Vec2d(1, 2);
-        Assert.AreEqual(new Vec2d(-1, -2), p2.Reversed());
+        Assert.That(p2.Reversed(), Is.EqualTo(new Vec2d(-1, -2)));
         p2.Reverse();
-        Assert.AreEqual(new Vec2d(-1, -2), p2);
+        Assert.That(p2, Is.EqualTo(new Vec2d(-1, -2)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -172,13 +172,13 @@ public class Vec2dTests
     {
         var p2 = new Vec2d();
         p2.SetLinearForm(new Vec2d(1, 2), new Vec2d(4, 5));
-        Assert.AreEqual(new Vec2d(5, 7), p2);
+        Assert.That(p2, Is.EqualTo(new Vec2d(5, 7)));
         p2.SetLinearForm(2, new Vec2d(1, 2), new Vec2d(4, 5));
-        Assert.AreEqual(new Vec2d(6, 9), p2);
+        Assert.That(p2, Is.EqualTo(new Vec2d(6, 9)));
         p2.SetLinearForm(2, new Vec2d(1, 2), 3, new Vec2d(4, 5));
-        Assert.AreEqual(new Vec2d(14, 19), p2);
+        Assert.That(p2, Is.EqualTo(new Vec2d(14, 19)));
         p2.SetLinearForm(2, new Vec2d(1, 2), 3, new Vec2d(4, 5), new Vec2d(7, 8));
-        Assert.AreEqual(new Vec2d(21, 27), p2);
+        Assert.That(p2, Is.EqualTo(new Vec2d(21, 27)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -187,9 +187,9 @@ public class Vec2dTests
     public void MirrorVec2d()
     {
         var p2 = new Vec2d(2, 1);
-        Assert.AreEqual(new Vec2d(1,0), p2.Mirrored(new Vec2d(1, 0)));
+        Assert.That(p2.Mirrored(new Vec2d(1, 0)), Is.EqualTo(new Vec2d(1,0)));
         p2.Mirror(new Vec2d(1, 0));
-        Assert.AreEqual(new Vec2d(1, 0), p2);
+        Assert.That(p2, Is.EqualTo(new Vec2d(1, 0)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -199,9 +199,9 @@ public class Vec2dTests
     {
         var m2 = new Ax2d(new Pnt2d(-1, 2), new Dir2d(-1, 0));
         var p2 = new Vec2d(2, 1);
-        Assert.AreEqual(new Vec2d(2, -1), p2.Mirrored(m2));
+        Assert.That(p2.Mirrored(m2), Is.EqualTo(new Vec2d(2, -1)));
         p2.Mirror(m2);
-        Assert.AreEqual(new Vec2d(2, -1), p2);
+        Assert.That(p2, Is.EqualTo(new Vec2d(2, -1)));
     }
 
     //--------------------------------------------------------------------------------------------------

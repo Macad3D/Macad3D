@@ -20,8 +20,8 @@ public class ScaleTests
     {
         var body = TestGeomGenerator.CreateImprint().Body;
         var scale = Scale.Create(body, 5.0);
-        Assert.IsTrue(scale.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(scale, Path.Combine(_BasePath, "SolidUniform01")));
+        Assert.That(scale.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(scale, Path.Combine(_BasePath, "SolidUniform01")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -31,8 +31,8 @@ public class ScaleTests
     {
         var body = TestGeomGenerator.CreateImprint().Body;
         var scale = Scale.Create(body, 2.0, 4.0, 6.0);
-        Assert.IsTrue(scale.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(scale, Path.Combine(_BasePath, "SolidNonUniform01")));
+        Assert.That(scale.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(scale, Path.Combine(_BasePath, "SolidNonUniform01")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -42,8 +42,8 @@ public class ScaleTests
     {
         var body = TestGeomGenerator.CreateImprint().Body;
         var scale = Scale.Create(body, 0.0);
-        Assert.IsTrue(scale.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(scale, Path.Combine(_BasePath, "SolidInvalid01")));
+        Assert.That(scale.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(scale, Path.Combine(_BasePath, "SolidInvalid01")), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -55,7 +55,7 @@ public class ScaleTests
         box.Guid = TestData.CreateGuid(1);
         var scale = Scale.Create(box.Body, 5.0);
         scale.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(scale.Make(Shape.MakeFlags.None));
+        Assert.That(scale.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.HasValidSubshapeReferences(scale);
         AssertHelper.IsSameSubshapeReferences(scale, Path.Combine(_BasePath, "SolidSubshapeReferences"));
@@ -69,10 +69,10 @@ public class ScaleTests
     {
         var box = TestGeomGenerator.CreateBox();
         var scale = Scale.Create(box.Body, 5.0);
-        Assert.IsTrue(scale.Make(Shape.MakeFlags.None));
+        Assert.That(scale.Make(Shape.MakeFlags.None), Is.True);
 
         var subshapes = scale.FindSubshape(new SubshapeReference(SubshapeType.Face, box.Guid, "ZMax", 0), null);
-        Assert.IsNotNull(subshapes);
+        Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(1));
     }
 
@@ -90,9 +90,9 @@ public class ScaleTests
         Context.InitWithDefault();
         var body = TestSketchGenerator.CreateSketch(type, true).Body;
         var scale = Scale.Create(body, 5.0);
-        Assert.IsTrue(scale.Make(Shape.MakeFlags.None));
-        Assert.IsNull(Context.Current.MessageHandler.GetEntityMessages(scale));
-        Assert.IsTrue(ModelCompare.CompareShape2D(scale, Path.Combine(_BasePath, "SketchUniform" + type)));
+        Assert.That(scale.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(Context.Current.MessageHandler.GetEntityMessages(scale), Is.Null);
+        Assert.That(ModelCompare.CompareShape2D(scale, Path.Combine(_BasePath, "SketchUniform" + type)), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -104,8 +104,8 @@ public class ScaleTests
     {
         var body = TestSketchGenerator.CreateSketch(type, true).Body;
         var scale = Scale.Create(body, 2.0, 4.0, 6.0);
-        Assert.IsTrue(scale.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape2D(scale, Path.Combine(_BasePath, "SketchNonUniform" + type)));
+        Assert.That(scale.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape2D(scale, Path.Combine(_BasePath, "SketchNonUniform" + type)), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -115,7 +115,7 @@ public class ScaleTests
     {
         var section = TestGeomGenerator.CreateCrossSection();
         var scale = Scale.Create(section.Body, 2.0);
-        Assert.IsTrue(scale.Make(Shape.MakeFlags.None));
+        Assert.That(scale.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel2D(scale, Path.Combine(_BasePath, "SketchTransformedPlaneUniform01"));
     }
 
@@ -129,7 +129,7 @@ public class ScaleTests
         body.Shape.Guid = TestData.CreateGuid(1);
         var scale = Scale.Create(body, 5.0);
         scale.Guid = TestData.CreateGuid(10);
-        Assert.IsTrue(scale.Make(Shape.MakeFlags.None));
+        Assert.That(scale.Make(Shape.MakeFlags.None), Is.True);
         
         AssertHelper.IsSameSubshapeReferences(scale, Path.Combine(_BasePath, "SketchSubshapeReferences"));
         AssertHelper.HasValidSubshapeReferences(scale);
@@ -142,10 +142,10 @@ public class ScaleTests
     {
         var sketch = TestSketchGenerator.CreateSketch(TestSketchGenerator.SketchType.Rectangle, true);
         var scale = Scale.Create(sketch.Body, 2.0, 4.0, 6.0);
-        Assert.IsTrue(scale.Make(Shape.MakeFlags.None));
+        Assert.That(scale.Make(Shape.MakeFlags.None), Is.True);
 
         var subshapes = scale.FindSubshape(new SubshapeReference(SubshapeType.Edge, sketch.Guid, "seg", 1), null);
-        Assert.IsNotNull(subshapes);
+        Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(1));
     }
 
@@ -160,9 +160,9 @@ public class ScaleTests
     {
         var body = TestData.GetBodyFromBRep("SourceData\\Mesh\\CompoundMesh.brep", ShapeType.Mesh);
         var scale = Scale.Create(body, 5.0);
-        Assert.IsTrue(scale.Make(Shape.MakeFlags.None));
+        Assert.That(scale.Make(Shape.MakeFlags.None), Is.True);
         var path = Path.Combine(_BasePath, "MeshUniform01");
-        Assert.IsTrue(ModelCompare.CompareShape(scale, path, ModelCompare.CompareFlags.CompareText));
+        Assert.That(ModelCompare.CompareShape(scale, path, ModelCompare.CompareFlags.CompareText), Is.True);
         TestData.DeleteTestResult(path);
     }
 
@@ -173,9 +173,9 @@ public class ScaleTests
     {
         var body = TestData.GetBodyFromBRep("SourceData\\Mesh\\CompoundMesh.brep", ShapeType.Mesh);
         var scale = Scale.Create(body, 2.0, 4.0, 6.0);
-        Assert.IsTrue(scale.Make(Shape.MakeFlags.None));
+        Assert.That(scale.Make(Shape.MakeFlags.None), Is.True);
         var path = Path.Combine(_BasePath, "MeshNonUniform01");
-        Assert.IsTrue(ModelCompare.CompareShape(scale, path, ModelCompare.CompareFlags.CompareText));
+        Assert.That(ModelCompare.CompareShape(scale, path, ModelCompare.CompareFlags.CompareText), Is.True);
         TestData.DeleteTestResult(path);
     }
 

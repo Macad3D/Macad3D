@@ -58,16 +58,16 @@ public class CreateConstraintTests
         ctx.ClickAt(250, 131);
         ctx.ClickAt(250, 332, ModifierKeys.Shift);
         ctx.MoveTo(0, 0);
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintAngle>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintAngle>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintAngle>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
-            Assert.AreEqual(53.0, ((SketchConstraintAngle) sketchEditTool.Sketch.Constraints[0]).Angle, 1.0);
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
+            Assert.That(((SketchConstraintAngle) sketchEditTool.Sketch.Constraints[0]).Angle, Is.EqualTo(53.0).Within(1.0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "AngleAcute2"), 0.1);
         });
     }
@@ -97,16 +97,16 @@ public class CreateConstraintTests
         ctx.ClickAt(250, 131);
         ctx.ClickAt(250, 332, ModifierKeys.Shift);
         ctx.MoveTo(0, 0);
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintAngle>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintAngle>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintAngle>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
-            Assert.AreEqual(53.0, ((SketchConstraintAngle) sketchEditTool.Sketch.Constraints[0]).Angle, 2.0);
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
+            Assert.That(((SketchConstraintAngle) sketchEditTool.Sketch.Constraints[0]).Angle, Is.EqualTo(53.0).Within(2.0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "AngleAcuteReverse2"), 0.1);
         });
     }
@@ -136,16 +136,16 @@ public class CreateConstraintTests
         ctx.ClickAt(250, 332);
         ctx.ClickAt(250, 131, ModifierKeys.Shift);
         ctx.MoveTo(0, 0);
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintAngle>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintAngle>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintAngle>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
-            Assert.AreEqual(53.0, ((SketchConstraintAngle) sketchEditTool.Sketch.Constraints[0]).Angle, 2.0);
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
+            Assert.That(((SketchConstraintAngle) sketchEditTool.Sketch.Constraints[0]).Angle, Is.EqualTo(53.0).Within(2.0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "AngleAcuteSwapSelection2"), 0.1);
         });
     }
@@ -175,16 +175,16 @@ public class CreateConstraintTests
         ctx.ClickAt(140, 184);
         ctx.ClickAt(140, 287, ModifierKeys.Shift);
         ctx.MoveTo(0, 0);
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintAngle>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintAngle>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintAngle>();
 
         // Check 
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
-            Assert.AreEqual(102.0, ((SketchConstraintAngle) sketchEditTool.Sketch.Constraints[0]).Angle, 1.0);
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
+            Assert.That(((SketchConstraintAngle) sketchEditTool.Sketch.Constraints[0]).Angle, Is.EqualTo(102.0).Within(1.0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "AngleObtuse2"), 0.1);
         });
     }
@@ -214,16 +214,16 @@ public class CreateConstraintTests
         ctx.ClickAt(250, 131);
         ctx.ClickAt(250, 338, ModifierKeys.Shift);
         ctx.MoveTo(0, 0);
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintAngle>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintAngle>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintAngle>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
-            Assert.AreEqual(53.0, ((SketchConstraintAngle) sketchEditTool.Sketch.Constraints[0]).Angle, 1.0);
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
+            Assert.That(((SketchConstraintAngle) sketchEditTool.Sketch.Constraints[0]).Angle, Is.EqualTo(53.0).Within(1.0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "AngleUnconnected2"), 0.1);
         });
     }
@@ -253,16 +253,16 @@ public class CreateConstraintTests
         ctx.ClickAt(250, 131);
         ctx.ClickAt(250, 338, ModifierKeys.Shift);
         ctx.MoveTo(0, 0);
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintAngle>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintAngle>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintAngle>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
-            Assert.AreEqual(53.0, ((SketchConstraintAngle) sketchEditTool.Sketch.Constraints[0]).Angle, 1.0);
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
+            Assert.That(((SketchConstraintAngle) sketchEditTool.Sketch.Constraints[0]).Angle, Is.EqualTo(53.0).Within(1.0));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "AngleUnconnectedReverse2"), 0.1);
         });
     }
@@ -290,15 +290,15 @@ public class CreateConstraintTests
         // Create Constraint
         ctx.ClickAt(115, 250, ModifierKeys.Shift);
         ctx.MoveTo(0, 0);
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintPerpendicular>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintPerpendicular>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintPerpendicular>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Perpendicular"), 0.1);
         });
     }
@@ -321,16 +321,16 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintRadius>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintRadius>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintRadius>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
-            Assert.AreEqual(4.24, ((SketchConstraintRadius) sketchEditTool.Sketch.Constraints[0]).Radius, 0.01);
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
+            Assert.That(((SketchConstraintRadius) sketchEditTool.Sketch.Constraints[0]).Radius, Is.EqualTo(4.24).Within(0.01));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Radius"), 0.1);
         });
     }
@@ -358,15 +358,15 @@ public class CreateConstraintTests
         // Create Constraint
         ctx.ClickAt(250, 100, ModifierKeys.Shift);
         ctx.MoveTo(0, 0);
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintConcentric>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintConcentric>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintConcentric>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Concentric"), 0.1);
         });
     }
@@ -389,15 +389,15 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintHorizontal>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintHorizontal>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintHorizontal>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Horizontal"), 0.1);
 
             sketchEditTool.RotateView(90);
@@ -423,15 +423,15 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintVertical>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintVertical>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintVertical>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Vertical"), 0.1);
 
             sketchEditTool.RotateView(90);
@@ -457,16 +457,16 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintLength>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintLength>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintLength>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
-            Assert.AreEqual(8, ((SketchConstraintLength) sketchEditTool.Sketch.Constraints[0]).Length, 0.01);
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
+            Assert.That(((SketchConstraintLength) sketchEditTool.Sketch.Constraints[0]).Length, Is.EqualTo(8).Within(0.01));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LineLength"), 0.1);
         });
     }
@@ -493,15 +493,15 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintEqual>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintEqual>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintEqual>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "EqualLine"), 0.1);
         });
     }
@@ -528,15 +528,15 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintEqual>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintEqual>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintEqual>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "EqualCircle"), 0.1);
         });
     }
@@ -563,15 +563,15 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintParallel>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintParallel>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintParallel>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "ParallelLine"), 0.1);
         });
     }
@@ -595,16 +595,16 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedPoints.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintHorizontalDistance>());
+        Assert.That(sketchEditTool.SelectedPoints.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintHorizontalDistance>(), Is.True);
         var constraints = sketchEditTool.CreateConstraint<SketchConstraintHorizontalDistance>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
-            Assert.AreEqual(-4.0, ((SketchConstraintHorizontalDistance) constraints[0]).Distance, 0.01);
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
+            Assert.That(((SketchConstraintHorizontalDistance) constraints[0]).Distance, Is.EqualTo(-4.0).Within(0.01));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "HorizontalDistance"), 0.1);
 
             sketchEditTool.RotateView(90);
@@ -631,16 +631,16 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedPoints.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintVerticalDistance>());
+        Assert.That(sketchEditTool.SelectedPoints.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintVerticalDistance>(), Is.True);
         var constraints = sketchEditTool.CreateConstraint<SketchConstraintVerticalDistance>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
-            Assert.AreEqual(1.0, ((SketchConstraintVerticalDistance) constraints[0]).Distance, 0.03);
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
+            Assert.That(((SketchConstraintVerticalDistance) constraints[0]).Distance, Is.EqualTo(1.0).Within(0.03));
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "VerticalDistance"), 0.1);
 
             sketchEditTool.RotateView(90);
@@ -667,15 +667,15 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedPoints.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintFixed>());
+        Assert.That(sketchEditTool.SelectedPoints.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintFixed>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintFixed>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "FixedPoint"), 0.1);
         });
     }
@@ -698,15 +698,15 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintFixed>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintFixed>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintFixed>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "FixedSegment"), 0.1);
         });
     }
@@ -734,16 +734,16 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedPoints.Count);
-        Assert.AreEqual(1, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintPointOnSegment>());
+        Assert.That(sketchEditTool.SelectedPoints.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintPointOnSegment>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintPointOnSegment>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "PointOnSegment"), 0.1);
         });
     }
@@ -771,15 +771,15 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintTangent>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintTangent>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintTangent>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "TangentToCircle"), 0.1);
         });
     }
@@ -807,15 +807,15 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintTangent>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintTangent>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintTangent>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "TangentToArc"), 0.1);
         });
     }
@@ -843,16 +843,16 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedPoints.Count);
-        Assert.AreEqual(1, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintPointOnMidpoint>());
+        Assert.That(sketchEditTool.SelectedPoints.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintPointOnMidpoint>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintPointOnMidpoint>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "PointOnMidpoint"), 0.1);
         });
     }
@@ -883,16 +883,16 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedPoints.Count);
-        Assert.AreEqual(0, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintSmoothCorner>());
+        Assert.That(sketchEditTool.SelectedPoints.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(0));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintSmoothCorner>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintSmoothCorner>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "SmoothCorner_BezierBezier"), 0.1);
         });
     }
@@ -921,16 +921,16 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedPoints.Count);
-        Assert.AreEqual(0, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintSmoothCorner>());
+        Assert.That(sketchEditTool.SelectedPoints.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(0));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintSmoothCorner>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintSmoothCorner>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "SmoothCorner_BezierLine"), 0.1);
         });
     }
@@ -960,16 +960,16 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedPoints.Count);
-        Assert.AreEqual(0, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintSmoothCorner>());
+        Assert.That(sketchEditTool.SelectedPoints.Count, Is.EqualTo(1));
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(0));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintSmoothCorner>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintSmoothCorner>();
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "SmoothCorner_BezierArc"), 0.1);
         });
     }
@@ -1055,11 +1055,11 @@ public class CreateConstraintTests
         // Create Constraint
         ctx.ClickAt(115, 250, ModifierKeys.Shift);
         ctx.MoveTo(0, 0);
-        Assert.AreEqual(2, sketchEditTool.SelectedSegments.Count);
-        Assert.IsTrue(sketchEditTool.CanCreateConstraint<SketchConstraintPerpendicular>());
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(2));
+        Assert.That(sketchEditTool.CanCreateConstraint<SketchConstraintPerpendicular>(), Is.True);
         sketchEditTool.CreateConstraint<SketchConstraintPerpendicular>();
 
-        Assert.IsTrue(ctx.UndoHandler.CanUndo);
+        Assert.That(ctx.UndoHandler.CanUndo, Is.True);
         ctx.UndoHandler.DoUndo(1);
         AssertHelper.IsSameViewport(Path.Combine(_BasePath, "Undo01"), 0.1);
     }
@@ -1083,14 +1083,14 @@ public class CreateConstraintTests
         ctx.MoveTo(0, 0);
 
         // Create Constraint
-        Assert.AreEqual(1, sketchEditTool.SelectedSegments.Count);
+        Assert.That(sketchEditTool.SelectedSegments.Count, Is.EqualTo(1));
         SketchCommands.CreateConstraint.Execute(SketchCommands.Constraints.Horizontal);
 
         // Check
         Assert.Multiple(() =>
         {
-            Assert.IsNotEmpty(sketchEditTool.Sketch.Constraints);
-            Assert.IsTrue(sketchEditTool.Sketch.SolveConstraints(true), "Constraint not solved.");
+            Assert.That(sketchEditTool.Sketch.Constraints, Is.Not.Empty);
+            Assert.That(sketchEditTool.Sketch.SolveConstraints(true), Is.True, "Constraint not solved.");
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "OrientationSwap01"), 0.1);
 
             sketchEditTool.RotateView(90);

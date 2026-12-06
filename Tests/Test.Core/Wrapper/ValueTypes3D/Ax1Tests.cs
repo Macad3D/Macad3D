@@ -10,9 +10,9 @@ public class Ax1Tests
     [Test]
     public void Origins()
     {
-        Assert.AreEqual(new Ax1(Pnt.Origin, Dir.DX), Ax1.OX);
-        Assert.AreEqual(new Ax1(Pnt.Origin, Dir.DY), Ax1.OY);
-        Assert.AreEqual(new Ax1(Pnt.Origin, Dir.DZ), Ax1.OZ);
+        Assert.That(Ax1.OX, Is.EqualTo(new Ax1(Pnt.Origin, Dir.DX)));
+        Assert.That(Ax1.OY, Is.EqualTo(new Ax1(Pnt.Origin, Dir.DY)));
+        Assert.That(Ax1.OZ, Is.EqualTo(new Ax1(Pnt.Origin, Dir.DZ)));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -22,9 +22,9 @@ public class Ax1Tests
     {
         var p1 = new Ax1(new Pnt(1, 2, 3), new Dir(1, 0, 0));
         var p2 = new Ax1(new Pnt(2, 3, 4), new Dir(0, 1, 0));
-        Assert.IsFalse(p1.IsCoaxial(p2, 0.1, 0.1));
-        Assert.IsFalse(p1.IsCoaxial(p2, Math.PI / 2, 0.1));
-        Assert.IsTrue(p1.IsCoaxial(p2, Math.PI / 2, 2.0));
+        Assert.That(p1.IsCoaxial(p2, 0.1, 0.1), Is.False);
+        Assert.That(p1.IsCoaxial(p2, Math.PI / 2, 0.1), Is.False);
+        Assert.That(p1.IsCoaxial(p2, Math.PI / 2, 2.0), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -34,7 +34,7 @@ public class Ax1Tests
     {
         var p1 = new Ax1(new Pnt(1, 2, 3), new Dir(1, 0, 0));
         var p2 = new Ax1(new Pnt(2, 3, 4), new Dir(0, 1, 0));
-        Assert.IsTrue(p1.IsNormal(p2, 0.1));
+        Assert.That(p1.IsNormal(p2, 0.1), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -44,8 +44,8 @@ public class Ax1Tests
     {
         var p1 = new Ax1(new Pnt(1, 2, 3), new Dir(1, 0, 0));
         var p2 = new Ax1(new Pnt(2, 3, 4), new Dir(0, 1, 0));
-        Assert.IsFalse(p1.IsOpposite(p2, 0.1));
-        Assert.IsTrue(p1.IsOpposite(p2, Math.PI / 2));
+        Assert.That(p1.IsOpposite(p2, 0.1), Is.False);
+        Assert.That(p1.IsOpposite(p2, Math.PI / 2), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -55,8 +55,8 @@ public class Ax1Tests
     {
         var p1 = new Ax1(new Pnt(1, 2, 3), new Dir(1, 0, 0));
         var p2 = new Ax1(new Pnt(2, 3, 4), new Dir(0, 1, 0));
-        Assert.IsFalse(p1.IsParallel(p2, 0.1));
-        Assert.IsTrue(p1.IsParallel(p2, Math.PI / 2));
+        Assert.That(p1.IsParallel(p2, 0.1), Is.False);
+        Assert.That(p1.IsParallel(p2, Math.PI / 2), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -65,8 +65,8 @@ public class Ax1Tests
     public void Angle()
     {
         var p1 = new Ax1(new Pnt(1, 2, 3), new Dir(1, 0, 0));
-        var p2 = new Ax1(new Pnt(2, 3, 4), new Dir(0, 1, 0)); 
-        Assert.AreEqual(Math.PI / 2, p1.Angle(p2)); 
+        var p2 = new Ax1(new Pnt(2, 3, 4), new Dir(0, 1, 0));
+        Assert.That(p1.Angle(p2), Is.EqualTo(Math.PI / 2)); 
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -76,9 +76,9 @@ public class Ax1Tests
     {
         var m1 = new Ax1(new Pnt(1, 2, 3), new Dir(-1, 0, 0));
         var p1 = new Ax1(new Pnt(1, 2, 3), new Dir(1, 0, 0));
-        Assert.AreEqual(m1, p1.Reversed());
+        Assert.That(p1.Reversed(), Is.EqualTo(m1));
         p1.Reverse();
-        Assert.AreEqual(m1, p1);
+        Assert.That(p1, Is.EqualTo(m1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -88,9 +88,9 @@ public class Ax1Tests
     {
         var m1 = new Ax1(new Pnt(-1, 0, -3), new Dir(-1, 0, 0));
         var p1 = new Ax1(new Pnt(1, 2, 3), new Dir(1, 0, 0));
-        Assert.AreEqual(m1, p1.Mirrored(new Pnt(0, 1, 0)));
+        Assert.That(p1.Mirrored(new Pnt(0, 1, 0)), Is.EqualTo(m1));
         p1.Mirror(new Pnt(0, 1, 0));
-        Assert.AreEqual(m1, p1);
+        Assert.That(p1, Is.EqualTo(m1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -101,8 +101,8 @@ public class Ax1Tests
         var m1 = new Ax1(new Pnt(-1, 2, -3), new Dir(-1, 0, 0));
         var m2 = new Ax1(new Pnt(0, 1, 0), new Dir(0, 1, 0));
         var p1 = new Ax1(new Pnt(1, 2, 3), new Dir(1, 0, 0));
-        Assert.AreEqual(m1, p1.Mirrored(m2));
-        Assert.AreEqual(m1, p1.Mirrored(m2));
+        Assert.That(p1.Mirrored(m2), Is.EqualTo(m1));
+        Assert.That(p1.Mirrored(m2), Is.EqualTo(m1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -127,9 +127,9 @@ public class Ax1Tests
         var m1 = new Ax1(new Pnt(3, 2, -1), new Dir(0, 0, -1));
         var m2 = new Ax1(new Pnt(0, 1, 0), new Dir(0, 1, 0));
         var p1 = new Ax1(new Pnt(1, 2, 3), new Dir(1, 0, 0));
-        Assert.IsTrue(m1.IsCoaxial(p1.Rotated(m2, Math.PI / 2), 0.0001, 0.001));
+        Assert.That(m1.IsCoaxial(p1.Rotated(m2, Math.PI / 2), 0.0001, 0.001), Is.True);
         p1.Rotate(m2, Math.PI / 2);
-        Assert.IsTrue(m1.IsCoaxial(p1, 0.0001, 0.001));
+        Assert.That(m1.IsCoaxial(p1, 0.0001, 0.001), Is.True);
 
     }
 
@@ -140,9 +140,9 @@ public class Ax1Tests
     {
         var m1 = new Ax1(new Pnt(-1, 0, 5), new Dir(1, 0, 0));
         var p1 = new Ax1(new Pnt(1, 2, 3), new Dir(1, 0, 0));
-        Assert.AreEqual(m1, p1.Scaled(new Pnt(2, 3, 2), 3));
+        Assert.That(p1.Scaled(new Pnt(2, 3, 2), 3), Is.EqualTo(m1));
         p1.Scale(new Pnt(2, 3, 2), 3);
-        Assert.AreEqual(m1, p1);
+        Assert.That(p1, Is.EqualTo(m1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -152,9 +152,9 @@ public class Ax1Tests
     {
         var m1 = new Ax1(new Pnt(-1, -1, 2), new Dir(1, 0, 0));
         var p1 = new Ax1(new Pnt(1, 2, 3), new Dir(1, 0, 0));
-        Assert.AreEqual(m1, p1.Translated(new Pnt(3, 5, 4), new Pnt(1, 2, 3)));
+        Assert.That(p1.Translated(new Pnt(3, 5, 4), new Pnt(1, 2, 3)), Is.EqualTo(m1));
         p1.Translate(new Pnt(3, 5, 4), new Pnt(1, 2, 3));
-        Assert.AreEqual(m1, p1);
+        Assert.That(p1, Is.EqualTo(m1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -164,9 +164,9 @@ public class Ax1Tests
     {
         var m1 = new Ax1(new Pnt(3, 5, 4), new Dir(1, 0, 0));
         var p1 = new Ax1(new Pnt(1, 2, 3), new Dir(1, 0, 0));
-        Assert.AreEqual(m1, p1.Translated(new Vec(2, 3, 1)));
+        Assert.That(p1.Translated(new Vec(2, 3, 1)), Is.EqualTo(m1));
         p1.Translate(new Vec(2, 3, 1));
-        Assert.AreEqual(m1, p1);
+        Assert.That(p1, Is.EqualTo(m1));
 
     }
 

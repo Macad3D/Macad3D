@@ -45,11 +45,11 @@ public class FaceAlgoTests
         var shape = Box.Create(10, 10, 2);
         Assert.That(shape, Is.Not.Null);
 
-        Assert.IsTrue(FaceAlgo.GetCenteredPlaneFromFace(shape, 5, true, out var topFacePlane));
-        Assert.IsTrue(topFacePlane.Axis.Direction.IsEqual(Dir.DZ, 0.1));
+        Assert.That(FaceAlgo.GetCenteredPlaneFromFace(shape, 5, true, out var topFacePlane), Is.True);
+        Assert.That(topFacePlane.Axis.Direction.IsEqual(Dir.DZ, 0.1), Is.True);
 
-        Assert.IsTrue(FaceAlgo.GetCenteredPlaneFromFace(shape, 4, true, out var bottomFacePlane));
-        Assert.IsTrue(bottomFacePlane.Axis.Direction.IsEqual(Dir.DZ.Reversed(), 0.1));
+        Assert.That(FaceAlgo.GetCenteredPlaneFromFace(shape, 4, true, out var bottomFacePlane), Is.True);
+        Assert.That(bottomFacePlane.Axis.Direction.IsEqual(Dir.DZ.Reversed(), 0.1), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -66,19 +66,18 @@ public class FaceAlgoTests
         var body = TestGeomGenerator.CreateBody(shape, new Pnt(-10, -20, 0));
 
         // Local space
-        Assert.IsTrue(FaceAlgo.GetCenteredPlaneFromFace(shape, 5, true, out var plane));
-        TestContext.WriteLine(plane.Location.X + " " + plane.Location.Y + " " + plane.Location.Z);
-        Assert.IsTrue(plane.Location.IsEqual(new Pnt(10, 10, 1), Double.Epsilon));
-        Assert.IsTrue(plane.Rotation().IsEqual(Quaternion.Identity));
+        Assert.That(FaceAlgo.GetCenteredPlaneFromFace(shape, 5, true, out var plane), Is.True);
+        TestContext.Out.WriteLine(plane.Location.X + " " + plane.Location.Y + " " + plane.Location.Z);
+        Assert.That(plane.Location.IsEqual(new Pnt(10, 10, 1), Double.Epsilon), Is.True);
+        Assert.That(plane.Rotation().IsEqual(Quaternion.Identity), Is.True);
 
         // Transformed
-        Assert.IsTrue(FaceAlgo.GetCenteredPlaneFromFace(shape, 5, false, out plane));
-        Assert.IsNotNull(plane);
-        TestContext.WriteLine(plane.Location.X + " " + plane.Location.Y + " " + plane.Location.Z);
-        Assert.AreEqual(new Pnt(0, -10, 1), plane.Location);
-        Assert.AreEqual(Quaternion.Identity, plane.Rotation());
-        Assert.IsTrue(plane.Location.IsEqual(new Pnt(0, -10, 1), Double.Epsilon));
-        Assert.IsTrue(plane.Rotation().IsEqual(Quaternion.Identity));
+        Assert.That(FaceAlgo.GetCenteredPlaneFromFace(shape, 5, false, out plane), Is.True);
+        TestContext.Out.WriteLine(plane.Location.X + " " + plane.Location.Y + " " + plane.Location.Z);
+        Assert.That(plane.Location, Is.EqualTo(new Pnt(0, -10, 1)));
+        Assert.That(plane.Rotation(), Is.EqualTo(Quaternion.Identity));
+        Assert.That(plane.Location.IsEqual(new Pnt(0, -10, 1), Double.Epsilon), Is.True);
+        Assert.That(plane.Rotation().IsEqual(Quaternion.Identity), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -94,13 +93,13 @@ public class FaceAlgoTests
         Assert.Multiple(() =>
         {
             var result = FaceAlgo.FindFaceNearestToPlane(source, Pln.XOY);
-            Assert.AreEqual(13, faces.IndexOf(result), "Face not found for XY");
+            Assert.That(faces.IndexOf(result), Is.EqualTo(13), "Face not found for XY");
 
             result = FaceAlgo.FindFaceNearestToPlane(source, Pln.ZOX);
-            Assert.AreEqual(35, faces.IndexOf(result), "Face not found for ZX");
+            Assert.That(faces.IndexOf(result), Is.EqualTo(35), "Face not found for ZX");
 
             result = FaceAlgo.FindFaceNearestToPlane(source, Pln.YOZ);
-            Assert.AreEqual(1, faces.IndexOf(result), "Face not found for YZ");
+            Assert.That(faces.IndexOf(result), Is.EqualTo(1), "Face not found for YZ");
         });
     }
 
@@ -117,9 +116,9 @@ public class FaceAlgoTests
         Assert.Multiple(() =>
         {
             var result = FaceAlgo.FindOppositeFace(source, faces[1]);
-            Assert.AreEqual(2, faces.IndexOf(result));
+            Assert.That(faces.IndexOf(result), Is.EqualTo(2));
             result = FaceAlgo.FindOppositeFace(source, faces[88]);
-            Assert.AreEqual(96, faces.IndexOf(result));
+            Assert.That(faces.IndexOf(result), Is.EqualTo(96));
         });
     }
 

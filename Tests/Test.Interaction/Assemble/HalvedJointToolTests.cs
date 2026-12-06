@@ -133,10 +133,10 @@ public class HalvedJointToolTests
 
         var propPanel = panelMgr.FindFirst<HalvedJointPropertyPanel>();
         propPanel.SelectOrientationCommand.Execute(null);
-        Assert.IsAssignableFrom<SelectHalvedJointOrientationTool>(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.AssignableFrom<SelectHalvedJointOrientationTool>());
 
         ctx.WorkspaceController.StopEditor();
-        Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------

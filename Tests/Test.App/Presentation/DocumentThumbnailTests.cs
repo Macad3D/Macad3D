@@ -33,9 +33,9 @@ public class DocumentThumbnailTests
 
         var image = DocumentThumbnail.Load(path, 96);
 
-        Assert.IsNotNull(image);
-        Assert.IsTrue(image.IsFrozen);
-        Assert.AreEqual(96, image.PixelWidth);
+        Assert.That(image, Is.Not.Null);
+        Assert.That(image.IsFrozen, Is.True);
+        Assert.That(image.PixelWidth, Is.EqualTo(96));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -46,7 +46,7 @@ public class DocumentThumbnailTests
         var path = _CopySample("WoodpeckerCase.model");
 
         var image = DocumentThumbnail.Load(path, 96);
-        Assert.IsNotNull(image);
+        Assert.That(image, Is.Not.Null);
 
         Assert.DoesNotThrow(() =>
         {
@@ -66,7 +66,7 @@ public class DocumentThumbnailTests
             writer.Write("{}");
         }
 
-        Assert.IsNull(DocumentThumbnail.Load(path, 96));
+        Assert.That(DocumentThumbnail.Load(path, 96), Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -77,8 +77,8 @@ public class DocumentThumbnailTests
         var path = Path.Combine(_TempDirectory, "NotAnArchive.model");
         File.WriteAllText(path, "This is not a zip archive.");
 
-        Assert.IsNull(DocumentThumbnail.Load(path, 96));
-        Assert.IsNull(DocumentThumbnail.Load(Path.Combine(_TempDirectory, "DoesNotExist.model"), 96));
+        Assert.That(DocumentThumbnail.Load(path, 96), Is.Null);
+        Assert.That(DocumentThumbnail.Load(Path.Combine(_TempDirectory, "DoesNotExist.model"), 96), Is.Null);
     }
 
     //--------------------------------------------------------------------------------------------------

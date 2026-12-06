@@ -20,10 +20,10 @@ public class SketchTests
     public void Curve()
     {
         var shape = CreateSketch(SketchType.Curve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Curve"), ModelCompare.CompareFlags.CompareBytes));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "Curve"), ModelCompare.CompareFlags.CompareBytes), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -32,10 +32,10 @@ public class SketchTests
     public void MultiCurve()
     {
         var shape = CreateSketch(SketchType.MultiCurve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
-        Assert.IsTrue(shape.Make(Shape.MakeFlags.None));
-        Assert.IsTrue(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MultiCurve"), ModelCompare.CompareFlags.CompareBytes));
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(ModelCompare.CompareShape(shape, Path.Combine(_BasePath, "MultiCurve"), ModelCompare.CompareFlags.CompareBytes), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -44,15 +44,15 @@ public class SketchTests
     public void DeleteAllElements()
     {
         var shape = CreateSketch(SketchType.MultiCurve);
-        Assert.IsNotNull(shape);
+        Assert.That(shape, Is.Not.Null);
 
         foreach (var sketchPointKey in shape.Points.Keys.ToList())
         {
             shape.DeletePoint(sketchPointKey);
         }
-        Assert.AreEqual(0, shape.Points.Count);
-            
-        Assert.IsTrue(shape.SolveConstraints(false));
+        Assert.That(shape.Points.Count, Is.EqualTo(0));
+
+        Assert.That(shape.SolveConstraints(false), Is.True);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -76,19 +76,19 @@ public class SketchTests
         // a warning instead of an error.
 
         var sketch = new Macad.Core.Shapes.Sketch();
-        Assert.IsNotNull(sketch);
+        Assert.That(sketch, Is.Not.Null);
         sketch.Points.Add(0, new Pnt2d(0, 30));
         sketch.Points.Add(1, new Pnt2d(20, 30));
         sketch.Segments.Add(0, new SketchSegmentLine(0, 1));
         sketch.Segments.Add(1, new SketchSegmentLine(1, 1));
 
-        Assert.IsTrue(sketch.Make(Shape.MakeFlags.None));
-        Assert.IsNotNull(sketch.GetBRep());
-        Assert.AreEqual(1, sketch.GetBRep().Edges().Count);
+        Assert.That(sketch.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(sketch.GetBRep(), Is.Not.Null);
+        Assert.That(sketch.GetBRep().Edges().Count, Is.EqualTo(1));
 
         var messages = Context.Current.MessageHandler.GetEntityMessages(sketch);
-        Assert.AreEqual(1, messages.Count);
-        Assert.AreEqual(MessageSeverity.Warning, messages[0].Severity);
+        Assert.That(messages.Count, Is.EqualTo(1));
+        Assert.That(messages[0].Severity, Is.EqualTo(MessageSeverity.Warning));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -106,8 +106,8 @@ public class SketchTests
         sketch.MergePoints(0,3);
         sketch.MergePoints(4,1);
 
-        Assert.IsTrue(sketch.Make(Shape.MakeFlags.None));
-        Assert.AreEqual(1, sketch.GetBRep().Wires().Count);
+        Assert.That(sketch.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(sketch.GetBRep().Wires().Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -138,7 +138,7 @@ public class SketchTests
     Macad.Core.Shapes.Sketch CreateSketch(SketchType sketchType)
     {
         var sketch = new Macad.Core.Shapes.Sketch();
-        Assert.IsNotNull(sketch);
+        Assert.That(sketch, Is.Not.Null);
 
         var body = TestGeomGenerator.CreateBody(sketch);
         body.Rotation = new Quaternion(Dir.DZ.ToVec(), new Vec(0.4, 0.5, 0.1));

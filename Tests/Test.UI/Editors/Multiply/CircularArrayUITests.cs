@@ -18,7 +18,7 @@ public class CircularArrayUITests : UITestBase
     public void CreateFromSketch()
     {
         _CreateSketchBased();
-        Assert.AreEqual("Circular Array", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Circular Array"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -27,7 +27,7 @@ public class CircularArrayUITests : UITestBase
     public void CreateFromSolid()
     {
         _CreateSolidBased();
-        Assert.AreEqual("Circular Array", Pipe.GetValue<string>("$Selected.Shape.Name"));
+        Assert.That(Pipe.GetValue<string>("$Selected.Shape.Name"), Is.EqualTo("Circular Array"));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -52,9 +52,9 @@ public class CircularArrayUITests : UITestBase
         // Create on existing sketch
         MainWindow.Ribbon.SelectTab(RibbonTabs.Model);
         MainWindow.Ribbon.ClickButton("CreateCircularArray");
-        Assert.IsTrue(MainWindow.Ribbon.IsChecked("CreateCircularArray"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateCircularArray"), Is.True);
 
         MainWindow.Viewport.ClickRelative(0.3, 0.4);
-        Assert.IsFalse(MainWindow.Ribbon.IsChecked("CreateCircularArray"));
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateCircularArray"), Is.False);
     }
 }

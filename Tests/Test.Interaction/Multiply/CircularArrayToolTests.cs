@@ -45,8 +45,8 @@ public class CircularArrayToolTests
 
         Assert.Multiple(() =>
         {
-            Assert.IsInstanceOf<CircularArray>(sketch.Body.Shape);
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(sketch.Body.Shape, Is.InstanceOf<CircularArray>());
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             ctx.ViewportController.ZoomFitAll();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateFromSketch01"));
         });
@@ -68,24 +68,24 @@ public class CircularArrayToolTests
         Assert.Multiple(() =>
         {
             var circularArray = imprint.Body.Shape as CircularArray;
-            Assert.IsNotNull(circularArray);
-            Assert.AreEqual(tool, ctx.WorkspaceController.CurrentTool);
+            Assert.That(circularArray, Is.Not.Null);
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.EqualTo(tool));
             ctx.ViewportController.ZoomFitAll();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateFromSolid01"));
 
             ctx.MoveTo(178, 262);
-            Assert.AreEqual(CircularArray.PlaneType.ZX, circularArray.Plane);
+            Assert.That(circularArray.Plane, Is.EqualTo(CircularArray.PlaneType.ZX));
             ctx.ViewportController.ZoomFitAll();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateFromSolid02"));
 
             ctx.MoveTo(239, 124);
-            Assert.AreEqual(CircularArray.PlaneType.YZ, circularArray.Plane);
+            Assert.That(circularArray.Plane, Is.EqualTo(CircularArray.PlaneType.YZ));
             ctx.ViewportController.ZoomFitAll();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateFromSolid03"));
 
             ctx.ClickAt(337, 291);
-            Assert.AreEqual(CircularArray.PlaneType.XY, circularArray.Plane);
-            Assert.IsNull(ctx.WorkspaceController.CurrentTool);
+            Assert.That(circularArray.Plane, Is.EqualTo(CircularArray.PlaneType.XY));
+            Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
             ctx.ViewportController.ZoomFitAll();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "CreateFromSolid04"));
         });
@@ -235,10 +235,10 @@ public class CircularArrayToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveRadius03"));
-            Assert.Greater(array.Radius, oldRadius);
+            Assert.That(array.Radius, Is.GreaterThan(oldRadius));
 
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -264,7 +264,7 @@ public class CircularArrayToolTests
             ctx.MoveTo(316, 186, modifierKeys: ModifierKeys.Control);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveRadiusClamp01"));
-            Assert.AreEqual(90.0, array.Radius);
+            Assert.That(array.Radius, Is.EqualTo(90.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -305,7 +305,7 @@ public class CircularArrayToolTests
         var array = _CreateSolidArray();
         ctx.WorkspaceController.StartEditor(array);
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         var oldRadius = array.Radius;
         ctx.ViewportController.ZoomFitAll();
@@ -315,13 +315,13 @@ public class CircularArrayToolTests
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
 
-        Assert.Greater(array.Radius, oldRadius);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(array.Radius, Is.GreaterThan(oldRadius));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(oldRadius, array.Radius);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(array.Radius, Is.EqualTo(oldRadius));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -347,10 +347,10 @@ public class CircularArrayToolTests
             
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOriginalAngle03"));
-            Assert.Greater(array.Radius, oldAngle);
+            Assert.That(array.Radius, Is.GreaterThan(oldAngle));
 
-            Assert.IsNull(ctx.TestHudManager.HintMessageOwner);
-            Assert.IsEmpty(ctx.TestHudManager.HudElements);
+            Assert.That(ctx.TestHudManager.HintMessageOwner, Is.Null);
+            Assert.That(ctx.TestHudManager.HudElements, Is.Empty);
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -375,7 +375,7 @@ public class CircularArrayToolTests
             ctx.MoveTo(324, 282, modifierKeys: ModifierKeys.Control);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveOriginalAngleClamp01"));
-            Assert.AreEqual(-10.0, array.OriginalAngle);
+            Assert.That(array.OriginalAngle, Is.EqualTo(-10.0));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
@@ -391,7 +391,7 @@ public class CircularArrayToolTests
         var array = _CreateSolidArray();
         ctx.WorkspaceController.StartEditor(array);
         ctx.UndoHandler.Commit();
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
 
         var oldAngle = array.OriginalAngle;
         ctx.ViewportController.ZoomFitAll();
@@ -401,13 +401,13 @@ public class CircularArrayToolTests
         ctx.ViewportController.MouseUp();
         ctx.WorkspaceController.StopEditor();
 
-        Assert.Less(array.OriginalAngle, oldAngle);
-        Assert.AreEqual(2, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(array.OriginalAngle, Is.LessThan(oldAngle));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(2));
 
         ctx.UndoHandler.DoUndo(1);
 
-        Assert.AreEqual(oldAngle, array.OriginalAngle);
-        Assert.AreEqual(1, ctx.UndoHandler.UndoStack.Count);
+        Assert.That(array.OriginalAngle, Is.EqualTo(oldAngle));
+        Assert.That(ctx.UndoHandler.UndoStack.Count, Is.EqualTo(1));
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -432,7 +432,7 @@ public class CircularArrayToolTests
             ctx.MoveTo(310, 277);
             ctx.ViewportController.MouseUp();
             AssertHelper.IsSameViewport(Path.Combine(_BasePath, "LiveRadiusSketchTransformedPlane02"));
-            Assert.Greater(circularArray.Radius, oldRadius);
+            Assert.That(circularArray.Radius, Is.GreaterThan(oldRadius));
 
             // Cleanup
             ctx.WorkspaceController.StopEditor();
