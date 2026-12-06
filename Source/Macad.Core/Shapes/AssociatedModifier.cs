@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Macad.Common.Serialization;
 using Macad.Core.Topology;
 using Macad.Occt;
@@ -40,6 +41,7 @@ public abstract class AssociatedModifier<TModifier> : ModifierBase where TModifi
 
     TModifier _AssociatedShape;
     bool _IsFirst;
+    bool _IsSyncing;
 
     //--------------------------------------------------------------------------------------------------
 
@@ -140,10 +142,43 @@ public abstract class AssociatedModifier<TModifier> : ModifierBase where TModifi
         }
         else
         {
-            SyncProperties(_AssociatedShape);
+            // While one side copies the properties of the other, it raises change notifications
+            // for each property. Syncing back from it would read the properties not yet copied,
+            // and overwrite the new values with the old ones.
+            if (_IsSyncing || _AssociatedShape._IsSyncing)
+                return;
+
+            _IsSyncing = true;
+            try
+            {
+                SyncProperties(_AssociatedShape);
+            }
+            finally
+            {
+                _IsSyncing = false;
+            }
         }
     }
     
+    //--------------------------------------------------------------------------------------------------
+
+    protected override void RaisePropertyChanged([CallerMemberName] string propertyName = "")
+    {
+        // After loading, the associated shape may not have found this one yet, since it was
+        // not deserialized at that time. Make sure it listens before announcing changes,
+        // otherwise this shape would sync back from the not updated associated shape.
+        if (!IsDeserializing)
+        {
+            var associatedShape = AssociatedShape;
+            if (associatedShape != null && associatedShape._AssociatedShape == null)
+            {
+                associatedShape._UpdateAssociatedShape();
+            }
+        }
+
+        base.RaisePropertyChanged(propertyName);
+    }
+
     //--------------------------------------------------------------------------------------------------
 
     public override void OnDeserialized(SerializationContext context)

@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using Macad.Test.Utils;
 using Macad.Common.Serialization;
 using Macad.Core;
@@ -372,7 +372,81 @@ public class BoxJointTests
     }
 
     //--------------------------------------------------------------------------------------------------
-        
+
+    [Test]
+    public void CustomBoxRatiosAreSynced()
+    {
+        var body1 = TestGeomGenerator.CreateBody(Box.Create(10, 2, 10), new Pnt(-5, -5, -5));
+        var body2 = TestGeomGenerator.CreateBody(Box.Create(2, 10, 10), new Pnt(-5, -5, -5));
+
+        var (first, second) = BoxJoint.Create(body1, body2);
+        Assert.That(first.Make(Shape.MakeFlags.None), Is.True);
+        Assert.That(second.Make(Shape.MakeFlags.None), Is.True);
+
+        first.CustomBoxRatios = new[] {0.1, 0.2, 0.3, 0.2, 0.2};
+        Assert.That(first.CustomBoxRatios, Is.EqualTo(new[] {0.1, 0.2, 0.3, 0.2, 0.2}));
+        Assert.That(second.CustomBoxRatios, Is.EqualTo(new[] {0.1, 0.2, 0.3, 0.2, 0.2}));
+        Assert.That(second.CustomBoxRatios, Is.Not.SameAs(first.CustomBoxRatios));
+
+        second.CustomBoxRatios = null;
+        Assert.That(first.CustomBoxRatios, Is.Null);
+        Assert.That(second.CustomBoxRatios, Is.Null);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SyncDoesNotReadBackFromPartiallySyncedPartner()
+    {
+        var body1 = TestGeomGenerator.CreateBody(Box.Create(10, 2, 10), new Pnt(-5, -5, -5));
+        var body2 = TestGeomGenerator.CreateBody(Box.Create(2, 10, 10), new Pnt(-5, -5, -5));
+
+        var (first, second) = BoxJoint.Create(body1, body2);
+
+        // Bring the partner out of sync, so that syncing changes a property before CustomBoxRatios
+        typeof(BoxJoint).GetField("_BoxCount", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                        .SetValue(second, 4);
+
+        first.CustomBoxRatios = new[] {0.1, 0.2, 0.3, 0.2, 0.2};
+        Assert.That(first.CustomBoxRatios, Is.EqualTo(new[] {0.1, 0.2, 0.3, 0.2, 0.2}));
+        Assert.That(first.BoxCount, Is.EqualTo(5));
+        Assert.That(second.CustomBoxRatios, Is.EqualTo(new[] {0.1, 0.2, 0.3, 0.2, 0.2}));
+        Assert.That(second.BoxCount, Is.EqualTo(5));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void CustomBoxRatiosAreSyncedAfterReload([Values(false, true)] bool changeSecond)
+    {
+        var model = CoreContext.Current.Document;
+        var body1 = TestGeomGenerator.CreateBody(Box.Create(10, 2, 10), new Pnt(-5, -5, -5));
+        model.Add(body1);
+        var body2 = TestGeomGenerator.CreateBody(Box.Create(2, 10, 10), new Pnt(-5, -5, -5));
+        model.Add(body2);
+        BoxJoint.Create(body1, body2);
+
+        // Reload without making the shapes, like when the BReps are loaded from the cache
+        var serialized = Serializer.Serialize(model, new SerializationContext());
+        model = Serializer.Deserialize<Model>(serialized, new SerializationContext());
+        CoreContext.Current.Document = model;
+        var first = (model.FindInstance(body1.Guid) as Body)?.Shape as BoxJoint;
+        var second = (model.FindInstance(body2.Guid) as Body)?.Shape as BoxJoint;
+        Assert.That(first, Is.Not.Null);
+        Assert.That(second, Is.Not.Null);
+
+        var changed = changeSecond ? second : first;
+        changed.CustomBoxRatios = new[] {0.1, 0.2, 0.3, 0.2, 0.2};
+        Assert.That(first.CustomBoxRatios, Is.EqualTo(new[] {0.1, 0.2, 0.3, 0.2, 0.2}));
+        Assert.That(second.CustomBoxRatios, Is.EqualTo(new[] {0.1, 0.2, 0.3, 0.2, 0.2}));
+
+        changed.CustomBoxRatios = null;
+        Assert.That(first.CustomBoxRatios, Is.Null);
+        Assert.That(second.CustomBoxRatios, Is.Null);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     [Test]
     public void CustomBoxRatiosLessEntries()
     {

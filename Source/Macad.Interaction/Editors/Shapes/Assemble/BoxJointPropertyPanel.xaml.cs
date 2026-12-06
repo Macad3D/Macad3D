@@ -67,8 +67,9 @@ public partial class BoxJointPropertyPanel : PropertyPanel
                 {
                     if (CustomRatioItems.Count == 0)
                     {
-                        BoxJoint.CustomBoxRatios = new double[BoxJoint.BoxCount];
-                        BoxJoint.CustomBoxRatios.Populate( 1.0 / BoxJoint.BoxCount );
+                        var ratios = new double[BoxJoint.BoxCount];
+                        ratios.Populate( 1.0 / BoxJoint.BoxCount );
+                        BoxJoint.CustomBoxRatios = ratios;
                         _InitializeCustomRatioItems();
                     }
                     _BuildCustomRatios();

@@ -430,7 +430,12 @@ public sealed class BoxJoint : AssociatedModifier<BoxJoint>
         BoxCount = source.BoxCount;
         ReverseOrder = source.ReverseOrder;
         Ratio = 1.0 - source.Ratio;
-        CustomBoxRatios = source.CustomBoxRatios;
+        // Copy the array, so the two modifiers do not share and mutate the same instance
+        var sourceRatios = source.CustomBoxRatios;
+        if (sourceRatios == null || CustomBoxRatios == null || !sourceRatios.SequenceEqual(CustomBoxRatios))
+        {
+            CustomBoxRatios = sourceRatios?.ToArray();
+        }
     }
 
     //--------------------------------------------------------------------------------------------------
