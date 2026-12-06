@@ -46,7 +46,8 @@ public class TopoDSShapeComparer : IEqualityComparer<TopoDS_Shape>
         return _Mode switch
         {
             CompareMode.Equal => obj.GetHashCode(),
-            CompareMode.Same => obj.TShape().GetHashCode() ^ obj.Location().GetHashCode(),
+            // The native hash uses TShape and Location only, but not the orientation
+            CompareMode.Same => obj.GetHashCode(),
             CompareMode.Partner => obj.TShape().GetHashCode(),
             _ => 0
         };

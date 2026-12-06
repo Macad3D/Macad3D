@@ -17,10 +17,17 @@ namespace Macad.Core.Geom;
 /// bends, starting with the section to which the start face is assigned.
 ///
 /// To recognise a bend section, it must have the following structure:
-/// - Four faces, two of them cylinder (top/bottom), two of them planar, bezier or bspline (side faces)
-/// - All edges connecting these four faces must be a circular or elliptical arc
-/// - The circles (projections in case of elliptical arc) of all edges must have coaxial axes with only two different positions
-/// - The curves of all edges must have one of two radii (minor radius for elliptical arc)
+/// - Four faces, two of them cylinder (top/bottom, bend faces), two of them planar, bezier or bspline (side faces).
+///   Bend faces can also be bspline or bezier surfaces, if they can be converted to a cylinder within tolerance.
+/// - The outer wire of each bend face consists of straight edges along the cylinder axis, which connect
+///   to the neighbouring sections, and of exactly two arcs. An arc is a chain of one or more edges of any
+///   curve type, e.g. circle, ellipse or bspline, which are shared with a side face.
+/// - The geometry of the arcs is taken from the cylinder of the bend face: The cylinders of both bend faces
+///   must be coaxial and have different radii, all arcs must span the same angle around the axis.
+/// - The arcs of a side face are taken from the bend faces it is connected to.
+///
+/// Limitation: The preparation step, which splits side faces unified with side faces of unbent sections,
+/// only supports arcs consisting of a single circular or elliptical edge.
 ///
 /// This class is particularly useful for applications involving sheet metal design or similar domains
 /// where bend sections are a key feature.
@@ -80,6 +87,9 @@ public class BendAnalyzer
         _StartFace = startFace;
         _Flags = flags;
         History = null;
+        _FaceTypeCache.Clear();
+        _FaceArcsCache.Clear();
+        _EdgeFaceMap = null;
 
         RootSection = null;
         if (_SourceShape == null || _StartFace == null)
@@ -110,6 +120,14 @@ public class BendAnalyzer
     TopoDS_Face _StartFace;
     Flags _Flags;
 
+    // Shapes are compared by IsSame, the default equality of the shapes also compares the orientation
+    static readonly TopoDSShapeComparer _SameShapeComparer = new(TopoDSShapeComparer.CompareMode.Same);
+
+    // Caches, valid for one analysis run
+    readonly Dictionary<TopoDS_Face, FaceClassification> _FaceTypeCache = new(_SameShapeComparer);
+    readonly Dictionary<TopoDS_Face, List<BendArc>> _FaceArcsCache = new(_SameShapeComparer);
+    TopTools_IndexedDataMapOfShapeListOfShape _EdgeFaceMap;
+
     //--------------------------------------------------------------------------------------------------
 
     #endregion
@@ -117,19 +135,19 @@ public class BendAnalyzer
     #region Split Side Faces
 
     // ReSharper disable once TypeWithSuspiciousEqualityIsUsedInRecord.Local
-    record SideEdgeDescription(List<TopoDS_Vertex> Vertices, EdgeDescription Description);
+    record SideEdgeDescription(List<TopoDS_Vertex> Vertices, ArcDescription Description);
 
     //--------------------------------------------------------------------------------------------------
-    
+
     SideEdgeDescription _CreateSideEdgeDescription(TopoDS_Edge edge)
     {
-        var edgeAdaptor = new BRepAdaptor_Curve(edge);
-        GeomAbs_CurveType curveType = edgeAdaptor.GetCurveType();
-        if (!_IsSupported(curveType))
+        // Only analytic arcs (circle, ellipse) are supported here, since this step works on edge geometry only
+        var description = ArcDescription.Create(edge);
+        if (description == null)
         {
             return null;
         }
-        return new(edge.Vertices(), EdgeDescription.Create(edgeAdaptor));
+        return new(edge.Vertices(), description);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -310,9 +328,9 @@ public class BendAnalyzer
         public readonly TopoDS_Face[] Faces = new TopoDS_Face[4];
 
         /// <summary>
-        /// These edges connect the bend section faces, they are all circular
+        /// These arcs connect the bend section faces, each is shared by a bend face and a side face.
         /// </summary>
-        public readonly TopoDS_Edge[] Edges = new TopoDS_Edge[4];
+        public readonly BendArc[] Arcs = new BendArc[4];
 
         /// <summary>
         /// In[0] is the face which has encountered the bend section as a
@@ -356,6 +374,48 @@ public class BendAnalyzer
         /// The angle of the bend section in radians.
         /// </summary>
         public double AngleRad;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// An arc is the boundary between a bend face and a side face of a bend section. It runs around
+    /// the bend axis and can consist of one or more connected edges.
+    /// </summary>
+    public sealed class BendArc
+    {
+        /// <summary>
+        /// The edges forming this arc.
+        /// </summary>
+        public IReadOnlyList<TopoDS_Edge> Edges { get; }
+
+        /// <summary>
+        /// The two vertices at the ends of the arc. The first one is the start vertex of the arc,
+        /// running in positive direction around its axis.
+        /// </summary>
+        public IReadOnlyList<TopoDS_Vertex> EndVertices { get; }
+
+        internal TopoDS_Vertex StartVertex => EndVertices[0];
+
+        internal ArcDescription Description { get; }
+
+        readonly HashSet<TopoDS_Edge> _EdgeSet;
+
+        internal BendArc(IReadOnlyList<TopoDS_Edge> edges, IReadOnlyList<TopoDS_Vertex> endVertices, ArcDescription description)
+        {
+            Edges = edges;
+            EndVertices = endVertices;
+            Description = description;
+            _EdgeSet = new HashSet<TopoDS_Edge>(edges, _SameShapeComparer);
+        }
+
+        /// <summary>
+        /// Returns true if the edge is part of this arc.
+        /// </summary>
+        public bool Contains(TopoDS_Edge edge)
+        {
+            return _EdgeSet.Contains(edge);
+        }
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -517,7 +577,7 @@ public class BendAnalyzer
         section = null;
 
         // The shared edge must be straight to be a bend edge
-        if (sharedEdge.Adaptor().GetCurveType() != GeomAbs_CurveType.Line)
+        if (!_IsStraightEdge(sharedEdge))
         {
             return false;
         }
@@ -531,49 +591,44 @@ public class BendAnalyzer
         }
 
         // Check surface type
-        var faceSurfaceType = new BRepAdaptor_Surface(baseFace).GetSurfaceType();
-        if (_IsSupported(faceSurfaceType, SurfaceType.Side))
+        var faceType = _GetFaceType(baseFace);
+        if (faceType == SurfaceType.Side)
         {
             // Ignore them for the moment, but sign them as bend section face
             return true;
         }
-        if (!_IsSupported(faceSurfaceType, SurfaceType.Bend))
+        if (faceType != SurfaceType.Bend)
         {
             return false;
         }
 
         // Find side faces
-        var facesForEdge0 = EdgeAlgo.FindAdjacentFaces(_SourceShape, bendParams.Edges[0]);
-        bendParams.Faces[1] = facesForEdge0.face1.IsSame(baseFace) ? facesForEdge0.face2 : facesForEdge0.face1;
+        bendParams.Faces[1] = _FindOtherFaceOfArc(bendParams.Arcs[0], baseFace);
         if (!_IsFaceOfBendSection(bendParams.Faces[1], bendParams))
         {
             return false;
         }
 
-        var facesForEdge1 = EdgeAlgo.FindAdjacentFaces(_SourceShape, bendParams.Edges[1]);
-        bendParams.Faces[2] = facesForEdge1.face1.IsSame(baseFace) ? facesForEdge1.face2 : facesForEdge1.face1;
+        bendParams.Faces[2] = _FindOtherFaceOfArc(bendParams.Arcs[1], baseFace);
         if (!_IsFaceOfBendSection(bendParams.Faces[2], bendParams))
         {
             return false;
         }
 
         // Find fourth face
-        var facesForEdge2 = EdgeAlgo.FindAdjacentFaces(_SourceShape, bendParams.Edges[2]);
-        var facesForEdge3 = EdgeAlgo.FindAdjacentFaces(_SourceShape, bendParams.Edges[3]);
-        if (facesForEdge2.face1.IsSame(facesForEdge3.face1)
-            || facesForEdge2.face1.IsSame(facesForEdge3.face2))
+        if (bendParams.Arcs[2] == null || bendParams.Arcs[3] == null)
         {
-            bendParams.Faces[3] = facesForEdge2.face1;
+            return false;
         }
-        else if (facesForEdge2.face2.IsSame(facesForEdge3.face1)
-                 || facesForEdge2.face2.IsSame(facesForEdge3.face2))
+        // The fourth face shares the arcs found on the side faces, which do not belong to the base face
+        var fourthFace2 = _FindFaceOfArcBesides(bendParams.Arcs[2], bendParams.Faces[1], bendParams.Faces[2]);
+        var fourthFace3 = _FindFaceOfArcBesides(bendParams.Arcs[3], bendParams.Faces[1], bendParams.Faces[2]);
+        if (fourthFace2 == null || !fourthFace2.IsSame(fourthFace3))
         {
-            bendParams.Faces[3] = facesForEdge2.face2;
+            _Trace(() => $"Bend section at face {_FaceIndex(baseFace)} rejected, fourth face not found.");
+            return false;
         }
-        else
-        {
-            return false; // fourth face not found
-        }
+        bendParams.Faces[3] = fourthFace2;
 
         if (!_IsFaceOfBendSection(bendParams.Faces[3], bendParams))
         {
@@ -587,11 +642,9 @@ public class BendAnalyzer
         }
 
         // Which side of the bend section is our in-side?
-        // A point translated along the XDirection of the axis using one of the radii must be on the edge.
-        var edgeAdaptor = new BRepAdaptor_Curve(bendParams.ConnectedInEdges[0]);
-        var pnt0 = bendParams.Axis.Location.Translated(bendParams.Axis.XDirection.ToVec() * bendParams.InnerRadius);
-        var pnt1 = bendParams.Axis.Location.Translated(bendParams.Axis.XDirection.ToVec() * bendParams.OuterRadius);
-        if (!(edgeAdaptor.Line().Contains(pnt0, 0.000001) || edgeAdaptor.Line().Contains(pnt1, 0.000001)))
+        // The axis was taken from the first arc, its XDirection points to the start vertex of the arc,
+        // which must be a vertex of the in-edge.
+        if (!bendParams.ConnectedInEdges[0].Vertices().ContainsSame(bendParams.Arcs[0].StartVertex))
         {
             bendParams.Axis.Rotate(bendParams.Axis.Axis, bendParams.AngleRad + Maths.PI);
             bendParams.AngleRad *= -1;
@@ -625,9 +678,8 @@ public class BendAnalyzer
     //--------------------------------------------------------------------------------------------------
 
     /*
-     * The four edges of a bend section are always circular or elliptical, we get four different
-     * ovals. Two of the ovals share the same axis, each of them share the same radii with
-     * one of the other two ovals.
+     * The four arcs of a bend section run around the same axis. Each bend face has two arcs
+     * of the same radius, each side face has two arcs of different radii.
      */
     bool _IsFaceOfBendSection(TopoDS_Face face, BendParameter bendParams)
     {
@@ -638,96 +690,386 @@ public class BendAnalyzer
 
         bendParams ??= new BendParameter(); // If not give, create temporary
 
-        // Each face of a bend section has two oval edges
-        var edges = BRepTools.OuterWire(face).Edges();
-        var foundArcEdges = 0;
-        var faceSurfaceType = face.Adaptor().GetSurfaceType();
-        bool isSideFace = _IsSupported(faceSurfaceType, SurfaceType.Side);
-        if (!isSideFace && !_IsSupported(faceSurfaceType, SurfaceType.Bend))
+        // Each face of a bend section has two arcs
+        var faceType = _GetFaceType(face);
+        bool isSideFace = faceType == SurfaceType.Side;
+        if (faceType == SurfaceType.None)
         {
             return false; // Not support yet
         }
 
-        EdgeDescription firstEdgeDesc = null;
-        foreach (var edge in edges)
+        var foundArcs = 0;
+        ArcDescription firstArcDesc = null;
+        foreach (var arc in _GetArcsOfFace(face))
         {
-            var edgeDesc = EdgeDescription.Create(edge);
-            if (edgeDesc == null)
+            var arcDesc = arc.Description;
+            foundArcs++;
+            if (foundArcs == 1)
             {
-                continue;
+                firstArcDesc = arcDesc;
             }
 
-            foundArcEdges++;
-            if (foundArcEdges == 1)
+            if (bendParams.Arcs[0] == null)
             {
-                firstEdgeDesc = edgeDesc;
-            }
-
-            if (bendParams.Edges[0] == null)
-            {
-                bendParams.Edges[0] = edge;
-                bendParams.InnerRadius = edgeDesc.Radius;
-                bendParams.AngleRad = edgeDesc.ArcAngleRad;
-                firstEdgeDesc = edgeDesc;
+                bendParams.Arcs[0] = arc;
+                bendParams.InnerRadius = arcDesc.Radius;
+                bendParams.AngleRad = arcDesc.ArcAngleRad;
+                firstArcDesc = arcDesc;
             }
             else
             {
-                SurfaceType surfaceType = firstEdgeDesc.CanShareBend(edgeDesc);
+                SurfaceType surfaceType = firstArcDesc.CanShareBend(arcDesc);
                 if(surfaceType == SurfaceType.None)
                 {
-                    return false; // Edge with unproper parameters detected
+                    return false; // Arc with unproper parameters detected
                 }
 
-                if (foundArcEdges == 2)
+                if (foundArcs == 2)
                 {
                     if (isSideFace != (surfaceType == SurfaceType.Side))
                         return false;
                 }
 
-                if (bendParams.Edges[1] == null)
+                if (bendParams.Arcs[1] == null)
                 {
-                    // Second edge of bend surface
-                    bendParams.Edges[1] = edge;
+                    // Second arc of bend surface
+                    bendParams.Arcs[1] = arc;
                     if (!isSideFace)
                     {
-                        Dir direction = new Vec(firstEdgeDesc.Location, edgeDesc.Location).ToDir();
-                        bendParams.Axis = firstEdgeDesc.GetAxisForDirection(direction);
+                        Dir direction = new Vec(firstArcDesc.Location, arcDesc.Location).ToDir();
+                        bendParams.Axis = firstArcDesc.GetAxisForDirection(direction);
                     }
                     break;
                 }
 
-                // Additional edges, find free place
-                for (int edgeIndex = 0; edgeIndex < bendParams.Edges.Length; edgeIndex++)
+                // Additional arcs, find free place
+                for (int arcIndex = 0; arcIndex < bendParams.Arcs.Length; arcIndex++)
                 {
-                    if (bendParams.Edges[edgeIndex] == null)
+                    if (bendParams.Arcs[arcIndex] == null)
                     {
-                        bendParams.Edges[edgeIndex] = edge;
+                        bendParams.Arcs[arcIndex] = arc;
                         break;
                     }
 
-                    if (bendParams.Edges[edgeIndex].IsSame(edge))
+                    if (bendParams.Arcs[arcIndex] == arc)
                     {
                         break;
                     }
                 }
 
                 // If radius is different, take it as the second radius
-                if (!edgeDesc.Radius.IsEqual(bendParams.InnerRadius, 0.000001))
+                if (!arcDesc.Radius.IsEqual(bendParams.InnerRadius, 0.000001))
                 {
-                    if (edgeDesc.Radius < bendParams.InnerRadius)
+                    if (arcDesc.Radius < bendParams.InnerRadius)
                     {
-                        bendParams.OuterRadius = edgeDesc.Radius;
-                        bendParams.InnerRadius = edgeDesc.Radius;
+                        bendParams.OuterRadius = arcDesc.Radius;
+                        bendParams.InnerRadius = arcDesc.Radius;
                     }
                     else
                     {
-                        bendParams.OuterRadius = edgeDesc.Radius;
+                        bendParams.OuterRadius = arcDesc.Radius;
                     }
                 }
             }
         }
 
-        return foundArcEdges == 2;
+        return foundArcs == 2;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /*
+     * Returns the arcs of a face in the order of the outer wire.
+     */
+    List<BendArc> _GetArcsOfFace(TopoDS_Face face)
+    {
+        if (_FaceArcsCache.TryGetValue(face, out var arcs))
+        {
+            return arcs;
+        }
+
+        arcs = _GetFaceType(face) switch
+        {
+            SurfaceType.Bend => _FindArcsOfBendFace(face) ?? new List<BendArc>(),
+            SurfaceType.Side => _FindArcsOfSideFace(face),
+            _ => new List<BendArc>()
+        };
+
+        _FaceArcsCache[face] = arcs;
+        return arcs;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /*
+     * The outer wire of a bend face consists of straight edges along the cylinder axis, which
+     * connect to the neighbouring sections, and of exactly two chains of curved edges, the arcs.
+     * The curve type of the arc edges does not matter, since they all lie on the cylinder.
+     */
+    List<BendArc> _FindArcsOfBendFace(TopoDS_Face face)
+    {
+        var cylinder = _GetBendCylinder(face);
+        var axisDir = cylinder.Axis().Direction;
+
+        var arcEdges = new List<TopoDS_Edge>();
+        var connectionEdgeCount = 0;
+        foreach (var edge in BRepTools.OuterWire(face).Edges())
+        {
+            if (_IsAxialLine(edge, axisDir))
+            {
+                connectionEdgeCount++;
+                continue;
+            }
+
+            if (_IsStraightEdge(edge))
+            {
+                // A straight edge which is not parallel to the axis cannot lie on the cylinder
+                _Trace(() => $"Cylindrical face {_FaceIndex(face)} is no bend face, it has a straight edge not parallel to the axis.");
+                return null;
+            }
+
+            arcEdges.Add(edge);
+        }
+
+        if (connectionEdgeCount != 2)
+        {
+            _Trace(() => $"Cylindrical face {_FaceIndex(face)} is no bend face, it has {connectionEdgeCount} straight edges along the axis instead of 2.");
+            return null;
+        }
+
+        var chains = _BuildEdgeChains(arcEdges);
+        if (chains == null || chains.Count != 2)
+        {
+            _Trace(() => $"Cylindrical face {_FaceIndex(face)} is no bend face, it has {chains?.Count ?? 0} arcs instead of 2.");
+            return null;
+        }
+
+        var arcs = new List<BendArc>(2);
+        foreach (var chain in chains)
+        {
+            var arc = _CreateArc(chain, cylinder);
+            if (arc == null)
+            {
+                _Trace(() => $"Cylindrical face {_FaceIndex(face)} is no bend face, the angle of an arc cannot be determined.");
+                return null;
+            }
+            arcs.Add(arc);
+        }
+        return arcs;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /*
+     * The arcs of a side face are shared with the neighbouring bend faces, they are taken from there.
+     */
+    List<BendArc> _FindArcsOfSideFace(TopoDS_Face face)
+    {
+        var edges = BRepTools.OuterWire(face).Edges();
+        var faceEdges = new HashSet<TopoDS_Edge>(edges, _SameShapeComparer);
+        var arcs = new List<BendArc>();
+        foreach (var edge in edges)
+        {
+            if (arcs.Any(arc => arc.Contains(edge)))
+                continue;
+
+            var neighbour = _FindOtherFace(edge, face);
+            if (neighbour == null || _GetFaceType(neighbour) != SurfaceType.Bend)
+                continue;
+
+            var arc = _GetArcsOfFace(neighbour).FirstOrDefault(arc => arc.Contains(edge));
+            if (arc == null || !arc.Edges.All(faceEdges.Contains))
+                continue;
+
+            arcs.Add(arc);
+        }
+        return arcs;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    record EdgeChain(List<TopoDS_Edge> Edges, TopoDS_Vertex FirstVertex, TopoDS_Vertex LastVertex);
+
+    /*
+     * Builds open chains of connected edges, in the order of the first appearance of their edges.
+     * Returns null if the edges form a closed loop or are branched.
+     */
+    static List<EdgeChain> _BuildEdgeChains(List<TopoDS_Edge> edges)
+    {
+        var edgesOfVertex = new Dictionary<TopoDS_Vertex, List<TopoDS_Edge>>(_SameShapeComparer);
+        foreach (var edge in edges)
+        {
+            var vertices = edge.Vertices();
+            if (vertices.Count != 2)
+                return null;
+
+            foreach (var vertex in vertices)
+            {
+                if (!edgesOfVertex.TryGetValue(vertex, out var list))
+                {
+                    list = new List<TopoDS_Edge>();
+                    edgesOfVertex[vertex] = list;
+                }
+                list.Add(edge);
+                if (list.Count > 2)
+                    return null;
+            }
+        }
+
+        TopoDS_Vertex _OtherVertex(TopoDS_Edge edge, TopoDS_Vertex vertex)
+        {
+            var vertices = edge.Vertices();
+            return vertices[0].IsSame(vertex) ? vertices[1] : vertices[0];
+        }
+
+        TopoDS_Edge _NextEdge(TopoDS_Edge edge, TopoDS_Vertex vertex)
+        {
+            return edgesOfVertex[vertex].FirstOrDefault(other => !other.IsSame(edge));
+        }
+
+        var chains = new List<EdgeChain>();
+        var usedEdges = new HashSet<TopoDS_Edge>(_SameShapeComparer);
+        foreach (var startEdge in edges)
+        {
+            if (usedEdges.Contains(startEdge))
+                continue;
+
+            // Walk backwards to the start of the chain
+            var edge = startEdge;
+            var vertex = startEdge.Vertices()[0];
+            while (_NextEdge(edge, vertex) is { } previousEdge)
+            {
+                if (previousEdge.IsSame(startEdge))
+                    return null; // Closed loop
+                edge = previousEdge;
+                vertex = _OtherVertex(edge, vertex);
+            }
+
+            // Collect edges up to the end of the chain
+            var firstVertex = vertex;
+            var chainEdges = new List<TopoDS_Edge>();
+            while (edge != null)
+            {
+                chainEdges.Add(edge);
+                usedEdges.Add(edge);
+                vertex = _OtherVertex(edge, vertex);
+                edge = _NextEdge(edge, vertex);
+            }
+            chains.Add(new EdgeChain(chainEdges, firstVertex, vertex));
+        }
+        return chains;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /*
+     * Describes a chain of edges lying on the cylinder as an arc around the cylinder axis. The arc
+     * starts at the XDirection of its axis and runs in positive direction around it. The angle is
+     * measured between the end vertices, a point in between decides which way the arc runs.
+     */
+    static BendArc _CreateArc(EdgeChain chain, gp_Cylinder cylinder)
+    {
+        var cylinderAxis = cylinder.Axis();
+        var axisVec = cylinderAxis.Direction.ToVec();
+        var axisLocation = cylinderAxis.Location;
+
+        Vec _Radial(Pnt pnt)
+        {
+            var vec = new Vec(axisLocation, pnt);
+            return vec - axisVec * vec.Dot(axisVec);
+        }
+
+        double _AngleAround(Vec from, Vec to, Vec reference)
+        {
+            var angle = from.AngleWithRef(to, reference);
+            return angle < 0 ? angle + Maths.DoublePI : angle;
+        }
+
+        Pnt startPnt = chain.FirstVertex.Pnt();
+        var startRadial = _Radial(startPnt);
+        var endRadial = _Radial(chain.LastVertex.Pnt());
+        var adaptor = chain.Edges[0].Adaptor();
+        var midRadial = _Radial(adaptor.Value((adaptor.FirstParameter() + adaptor.LastParameter()) * 0.5));
+        if (startRadial.Magnitude() < Precision.Confusion()
+            || endRadial.Magnitude() < Precision.Confusion()
+            || midRadial.Magnitude() < Precision.Confusion())
+        {
+            return null;
+        }
+
+        double angle = _AngleAround(startRadial, endRadial, axisVec);
+        if (angle.IsEqual(0.0, Precision.Angular()))
+        {
+            return null;
+        }
+        if (_AngleAround(startRadial, midRadial, axisVec) > angle)
+        {
+            // The arc runs in negative direction around the cylinder axis
+            axisVec.Reverse();
+            angle = Maths.DoublePI - angle;
+        }
+
+        Pnt location = axisLocation.Translated(axisVec * new Vec(axisLocation, startPnt).Dot(axisVec));
+        var axis = new Ax2(location, axisVec.ToDir(), startRadial.ToDir());
+        var description = new ArcDescription(location, cylinder.Radius(), angle, [axis]);
+        return new BendArc(chain.Edges, [chain.FirstVertex, chain.LastVertex], description);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    TopoDS_Face _FindOtherFaceOfArc(BendArc arc, TopoDS_Face face)
+    {
+        return arc == null ? null : _FindOtherFace(arc.Edges[0], face);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /*
+     * Returns the face sharing the arc, which is none of the given side faces.
+     */
+    TopoDS_Face _FindFaceOfArcBesides(BendArc arc, TopoDS_Face sideFace1, TopoDS_Face sideFace2)
+    {
+        return _GetFacesOfEdge(arc.Edges[0]).FirstOrDefault(face => !face.IsSame(sideFace1) && !face.IsSame(sideFace2));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    TopoDS_Face _FindOtherFace(TopoDS_Edge edge, TopoDS_Face face)
+    {
+        return _GetFacesOfEdge(edge).FirstOrDefault(other => !other.IsSame(face));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    List<TopoDS_Face> _GetFacesOfEdge(TopoDS_Edge edge)
+    {
+        if (_EdgeFaceMap == null)
+        {
+            _EdgeFaceMap = new TopTools_IndexedDataMapOfShapeListOfShape(1);
+            TopExp.MapShapesAndAncestors(_SourceShape, TopAbs_ShapeEnum.EDGE, TopAbs_ShapeEnum.FACE, _EdgeFaceMap);
+        }
+
+        if (!_EdgeFaceMap.Contains(edge))
+            return new List<TopoDS_Face>();
+
+        return _EdgeFaceMap.FindFromKey(edge).ToList().Select(shape => shape.ToFace()).ToList();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    int _FaceIndex(TopoDS_Face face)
+    {
+        return _SourceShape.Faces().FindIndex(f => f.IsSame(face));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _Trace(Func<string> message)
+    {
+        if (_Flags.HasFlag(Flags.DebugOutput))
+        {
+            Messages.Trace(message());
+        }
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -737,7 +1079,7 @@ public class BendAnalyzer
         // Find connected section faces
         bendParams.ConnectedInEdges[0] = sharedEdge;
         bendParams.ConnectedInFaces[0] = FaceAlgo.FindConnectedFace(_SourceShape, bendParams.Faces[0], sharedEdge);
-        var opEdge = bendParams.Faces[0].Edges().Find(e => !e.IsSame(sharedEdge) && !e.IsSame(bendParams.Edges[0]) && !e.IsSame(bendParams.Edges[1]));
+        var opEdge = bendParams.Faces[0].Edges().Find(e => !e.IsSame(sharedEdge) && !bendParams.Arcs[0].Contains(e) && !bendParams.Arcs[1].Contains(e));
         if (opEdge != null)
         {
             bendParams.ConnectedOutEdges[0] = opEdge;
@@ -748,7 +1090,7 @@ public class BendAnalyzer
         Pnt refPnt = sharedEdge.Vertices()[0].Pnt();
         double otherSharedEdgeDistance = double.MaxValue;
         TopoDS_Edge otherSharedEdge = null;
-        foreach (var edge in bendParams.Faces[3].Edges().Where(edge => !_IsSupported(edge.Adaptor().GetCurveType())))
+        foreach (var edge in bendParams.Faces[3].Edges().Where(edge => !bendParams.Arcs.Any(arc => arc.Contains(edge))))
         {
             foreach (var vertex in edge.Vertices())
             {
@@ -766,7 +1108,7 @@ public class BendAnalyzer
         // Find connected section faces for the other edge
         bendParams.ConnectedInEdges[1] = otherSharedEdge;
         bendParams.ConnectedInFaces[1] = FaceAlgo.FindConnectedFace(_SourceShape, bendParams.Faces[3], otherSharedEdge);
-        var otherOpEdge = bendParams.Faces[3].Edges().Find(e => !e.IsSame(otherSharedEdge) && !e.IsSame(bendParams.Edges[2]) && !e.IsSame(bendParams.Edges[3]));
+        var otherOpEdge = bendParams.Faces[3].Edges().Find(e => !e.IsSame(otherSharedEdge) && !bendParams.Arcs[2].Contains(e) && !bendParams.Arcs[3].Contains(e));
         if (otherOpEdge != null)
         {
             bendParams.ConnectedOutEdges[1] = otherOpEdge;
@@ -782,7 +1124,7 @@ public class BendAnalyzer
 
     #region Classification functions
 
-    enum SurfaceType
+    internal enum SurfaceType
     {
         Bend,
         Side,
@@ -791,42 +1133,166 @@ public class BendAnalyzer
 
     //--------------------------------------------------------------------------------------------------
 
-    bool _IsSupported(GeomAbs_SurfaceType geomSurfaceType, SurfaceType surfaceType)
+    record FaceClassification(SurfaceType Type, gp_Cylinder Cylinder);
+
+    /*
+     * Classifies a face as possible bend face, side face or neither. Faces which are cylindrical,
+     * even if they are not stored as cylinder, are bend face candidates.
+     */
+    FaceClassification _ClassifyFace(TopoDS_Face face)
+    {
+        if (_FaceTypeCache.TryGetValue(face, out var classification))
+        {
+            return classification;
+        }
+
+        var surfaceType = face.Adaptor().GetSurfaceType();
+        var cylinder = _FindCylinder(face, surfaceType);
+        if (cylinder != null)
+        {
+            classification = new(SurfaceType.Bend, cylinder);
+        }
+        else if (surfaceType is GeomAbs_SurfaceType.Plane
+                                or GeomAbs_SurfaceType.BSplineSurface
+                                or GeomAbs_SurfaceType.BezierSurface)
+        {
+            classification = new(SurfaceType.Side, null);
+        }
+        else
+        {
+            classification = new(SurfaceType.None, null);
+        }
+
+        _FaceTypeCache[face] = classification;
+        return classification;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    SurfaceType _GetFaceType(TopoDS_Face face)
+    {
+        return _ClassifyFace(face).Type;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /*
+     * Returns the cylinder of a face, if the face is cylindrical, otherwise null.
+     */
+    gp_Cylinder _GetBendCylinder(TopoDS_Face face)
+    {
+        return _ClassifyFace(face).Cylinder;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /*
+     * Analytic cylinders are taken directly, BSpline and Bezier surfaces are converted if they
+     * are a cylinder within tolerance.
+     */
+    gp_Cylinder _FindCylinder(TopoDS_Face face, GeomAbs_SurfaceType surfaceType)
     {
         switch (surfaceType)
         {
-            case SurfaceType.Bend:
-                return geomSurfaceType is GeomAbs_SurfaceType.Cylinder;
+            case GeomAbs_SurfaceType.Cylinder:
+                return face.Adaptor().Cylinder();
 
-            case SurfaceType.Side:
-                return geomSurfaceType is GeomAbs_SurfaceType.Plane
-                    or GeomAbs_SurfaceType.BSplineSurface
-                    or GeomAbs_SurfaceType.BezierSurface;
+            case GeomAbs_SurfaceType.BSplineSurface:
+            case GeomAbs_SurfaceType.BezierSurface:
+                // The conversion restricted to the face parameter bounds fails for cylinders, so
+                // the whole surface is converted.
+                double tolerance = Math.Max(BRep_Tool.Tolerance(face), _CylinderConversionTolerance);
+                var converter = new GeomConvert_SurfToAnaSurf(BRep_Tool.Surface(face));
+                var converted = converter.ConvertToAnalytical(tolerance);
+                if (converted is not Geom_CylindricalSurface cylindricalSurface)
+                {
+                    _Trace(() => $"Face {_FaceIndex(face)} is no cylinder within tolerance {tolerance}, converted to {converted?.GetType().Name ?? "nothing"}.");
+                    return null;
+                }
+
+                _Trace(() => $"Face {_FaceIndex(face)} is a cylinder with radius {cylindricalSurface.Radius()}, conversion deviation is {converter.Gap()}.");
+                return cylindricalSurface.Cylinder();
+
+            default:
+                return null;
         }
-        return false;
+    }
+
+    const double _CylinderConversionTolerance = 1e-4;
+
+    //--------------------------------------------------------------------------------------------------
+
+    /*
+     * Checks if an edge is straight, independent of its curve type.
+     */
+    bool _IsStraightEdge(TopoDS_Edge edge)
+    {
+        var adaptor = edge.Adaptor();
+        var curveType = adaptor.GetCurveType();
+        if (curveType == GeomAbs_CurveType.Line)
+        {
+            return true;
+        }
+        if (curveType is not (GeomAbs_CurveType.BSplineCurve or GeomAbs_CurveType.BezierCurve))
+        {
+            return false;
+        }
+
+        var vertices = edge.Vertices();
+        if (vertices.Count != 2)
+        {
+            return false;
+        }
+        Pnt p1 = vertices[0].Pnt();
+        Pnt p2 = vertices[1].Pnt();
+        double tolerance = Math.Max(BRep_Tool.Tolerance(edge), Precision.Confusion());
+        if (p1.Distance(p2) <= tolerance)
+        {
+            return false;
+        }
+
+        var chord = new gp_Lin(p1, new Vec(p1, p2).ToDir());
+        const int sampleCount = 8;
+        double first = adaptor.FirstParameter();
+        double last = adaptor.LastParameter();
+        for (int i = 1; i < sampleCount; i++)
+        {
+            var pnt = adaptor.Value(first + (last - first) * i / sampleCount);
+            if (chord.Distance(pnt) > tolerance)
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     //--------------------------------------------------------------------------------------------------
 
-    bool _IsSupported(GeomAbs_CurveType geomCurveType)
+    /*
+     * Checks if an edge is a straight line parallel to the given axis direction.
+     */
+    bool _IsAxialLine(TopoDS_Edge edge, Dir axisDirection)
     {
-        return geomCurveType is GeomAbs_CurveType.Circle
-            or GeomAbs_CurveType.Ellipse;
-    }
+        if (!_IsStraightEdge(edge))
+            return false;
 
+        var vertices = edge.Vertices();
+        var chordDirection = new Vec(vertices[0].Pnt(), vertices[1].Pnt()).ToDir();
+        return chordDirection.IsParallel(axisDirection, 0.001);
+    }
 
     //--------------------------------------------------------------------------------------------------
 
-    record EdgeDescription(Pnt Location, double Radius, double ArcAngleRad, Ax2[] Axes)
+    internal record ArcDescription(Pnt Location, double Radius, double ArcAngleRad, Ax2[] Axes)
     {
-        internal static EdgeDescription Create(TopoDS_Edge edge)
+        internal static ArcDescription Create(TopoDS_Edge edge)
         {
             return Create(new BRepAdaptor_Curve(edge));
         }
 
         //--------------------------------------------------------------------------------------------------
 
-        internal static EdgeDescription Create(BRepAdaptor_Curve edgeAdaptor)
+        internal static ArcDescription Create(BRepAdaptor_Curve edgeAdaptor)
         {
             switch (edgeAdaptor.GetCurveType())
             {
@@ -869,7 +1335,7 @@ public class BendAnalyzer
 
         //--------------------------------------------------------------------------------------------------
         
-        internal SurfaceType CanShareBend(EdgeDescription other)
+        internal SurfaceType CanShareBend(ArcDescription other)
         {
             if (!ArcAngleRad.IsEqual(other.ArcAngleRad, 0.01))
             {

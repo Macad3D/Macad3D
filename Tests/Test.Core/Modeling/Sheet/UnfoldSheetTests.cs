@@ -364,15 +364,69 @@ public class UnfoldSheetTests
     //--------------------------------------------------------------------------------------------------
 
     [Test]
-    [Ignore("BSpline edges in the bend section, which is not supported yet.")]
     public void BSplineSideEdge()
     {
+        // Imported model, one side face of the bend is a freeform BSpline surface, its arcs
+        // are non-planar BSpline curves split into two edges each.
         var body = TestData.GetBodyFromBRep(Path.Combine(_BasePath, "BSplineSideEdge_Source.brep"));
         Assert.That(body, Is.Not.Null);
 
-        var unfold = UnfoldSheet.Create(body);//, solidShape.GetSubshapeReference(SubshapeType.Face, 21));
+        var unfold = UnfoldSheet.Create(body);
         Assert.That(unfold.Make(Shape.MakeFlags.DebugOutput));
         AssertHelper.IsWatertight(unfold);
         Assert.That(ModelCompare.CompareShape(unfold, Path.Combine(_BasePath, "BSplineSideEdge")));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void FreeformSideSplitArc()
+    {
+        // Synthetic model: L-shaped sheet with a 90 deg bend (R1/R2). The near side face of the bend
+        // is planar with circular arcs. The far side face of the bend is a BSpline surface bulging out
+        // of the flange ends, the bend was built from two halves, so its BSpline arcs are split into
+        // two edges each.
+        var body = TestData.GetBodyFromBRep(Path.Combine(_BasePath, "FreeformSideSplitArc_Source.brep"));
+        Assert.That(body, Is.Not.Null);
+
+        var unfold = UnfoldSheet.Create(body);
+        Assert.That(unfold.Make(Shape.MakeFlags.DebugOutput));
+        AssertHelper.IsWatertight(unfold);
+        Assert.That(ModelCompare.CompareShape(unfold, Path.Combine(_BasePath, "FreeformSideSplitArc")));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void FreeformSideNotCoaxial()
+    {
+        // Synthetic model: like FreeformSideSplitArc, but the outer bend cylinder is not coaxial to
+        // the inner one. This is no valid bend section and must not be unfolded.
+        var body = TestData.GetBodyFromBRep(Path.Combine(_BasePath, "FreeformSideNotCoaxial_Source.brep"));
+        Assert.That(body, Is.Not.Null);
+
+        var unfold = UnfoldSheet.Create(body);
+        Assert.That(unfold.Make(Shape.MakeFlags.DebugOutput));
+        Assert.That(Context.Current.MessageHandler.GetEntityMessages(unfold)
+                           .Any(msg => msg.Severity == MessageSeverity.Warning && msg.Text.Contains("No bend sections found")),
+                    "Bend section was detected.");
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void NurbsBendFace()
+    {
+        // Synthetic model: L-shaped sheet with a 90 deg bend (R1/R2), fused from flanges and bend
+        // without unifying, then converted to NURBS. All faces are BSpline surfaces, the bend faces
+        // are BSpline cylinders, all edges are BSpline curves. Face 12 is the bottom of the horizontal flange.
+        var body = TestData.GetBodyFromBRep(Path.Combine(_BasePath, "NurbsBendFace_Source.brep"));
+        Assert.That(body, Is.Not.Null);
+
+        var unfold = UnfoldSheet.Create(body, body.Shape.GetSubshapeReference(SubshapeType.Face, 12));
+        Assert.That(unfold.Make(Shape.MakeFlags.DebugOutput));
+        Assert.That(Context.Current.MessageHandler.GetEntityMessages(unfold).All(msg => msg.Severity == MessageSeverity.Trace));
+        AssertHelper.IsWatertight(unfold);
+        Assert.That(ModelCompare.CompareShape(unfold, Path.Combine(_BasePath, "NurbsBendFace")));
     }
 }

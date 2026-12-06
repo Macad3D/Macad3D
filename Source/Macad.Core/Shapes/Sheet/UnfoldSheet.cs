@@ -284,12 +284,16 @@ public sealed class UnfoldSheet : ModifierBase
                 Pnt[] faceVtcs = new Pnt[4];
                 foreach (var bendFace in section.BendParameter.Faces)
                 {
-                    var bendEdges = bendFace.Edges().Where(edge => section.BendParameter.Edges.ContainsSame(edge)).GetEnumerator();
-                    if (!bendEdges.MoveNext())
+                    var bendArcs = bendFace.Edges()
+                                           .Select(edge => section.BendParameter.Arcs.FirstOrDefault(arc => arc.Contains(edge)))
+                                           .Where(arc => arc != null)
+                                           .Distinct()
+                                           .GetEnumerator();
+                    if (!bendArcs.MoveNext())
                     {
                         return false;
                     }
-                    var bendVtcs = bendEdges.Current.Vertices().Select(vtx => vtx.Pnt()).ToArray();
+                    var bendVtcs = bendArcs.Current.EndVertices.Select(vtx => vtx.Pnt()).ToArray();
                     if (inVtcs.Contains(bendVtcs[0]))
                     {
                         faceVtcs[0] = bendVtcs[0];
@@ -301,11 +305,11 @@ public sealed class UnfoldSheet : ModifierBase
                         faceVtcs[1] = bendVtcs[0];
                     }
 
-                    if (!bendEdges.MoveNext())
+                    if (!bendArcs.MoveNext())
                     {
                         return false;
                     }
-                    bendVtcs = bendEdges.Current.Vertices().Select(vtx => vtx.Pnt()).ToArray();
+                    bendVtcs = bendArcs.Current.EndVertices.Select(vtx => vtx.Pnt()).ToArray();
                     if (inVtcs.Contains(bendVtcs[0]))
                     {
                         faceVtcs[2] = bendVtcs[1];
