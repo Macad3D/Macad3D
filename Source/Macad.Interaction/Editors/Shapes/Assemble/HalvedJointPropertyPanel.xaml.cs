@@ -57,7 +57,7 @@ public sealed partial class HalvedJointPropertyPanel : PropertyPanel
             var tool = new SelectHalvedJointOrientationTool(HalvedJoint);
             if (!WorkspaceController.StartTool(tool))
             {
-                ErrorDialogs.CannotStartTool("The modifier did not detect any candidates for building joints. Check the overlap area of the two shapes.");
+                InteractiveContext.Current.Dialogs.CannotStartTool("The modifier did not detect any candidates for building joints. Check the overlap area of the two shapes.");
                 return;
             }
 

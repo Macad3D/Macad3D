@@ -104,7 +104,7 @@ public static class SketchCommands
             {
                 if (!exporter?.DoExport(filename, tool.Sketch) ?? false)
                 {
-                    ErrorDialogs.CannotExport(filename);
+                    InteractiveContext.Current.Dialogs.CannotExport(filename);
                 }
             }
         },
@@ -126,7 +126,7 @@ public static class SketchCommands
             var exporter = new SvgExchanger() as ISketchExporter;
             if (!exporter.DoExport(InteractiveContext.Current?.Clipboard, tool.Sketch))
             {
-                ErrorDialogs.CannotExportToClipboard();
+                InteractiveContext.Current.Dialogs.CannotExportToClipboard();
             }
         },
         () => InteractiveContext.Current?.WorkspaceController?.CurrentTool is SketchEditorTool)
@@ -151,7 +151,7 @@ public static class SketchCommands
 
                 if (!importer.DoImport(filename, out var points, out var segments, out var constraints))
                 {
-                    ErrorDialogs.CannotImportFromClipboard();
+                    InteractiveContext.Current.Dialogs.CannotImportFromClipboard();
                     return;
                 }
 
@@ -186,7 +186,7 @@ public static class SketchCommands
             var importer = new SvgExchanger() as ISketchImporter;
             if (!importer.DoImport(InteractiveContext.Current?.Clipboard, out var points, out var segments, out var constraints))
             {
-                ErrorDialogs.CannotImportFromClipboard();
+                InteractiveContext.Current.Dialogs.CannotImportFromClipboard();
                 return;
             }
 

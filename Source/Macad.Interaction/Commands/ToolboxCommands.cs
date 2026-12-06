@@ -3,7 +3,6 @@ using System.Windows;
 using System.Windows.Data;
 using Macad.Interaction.Dialogs;
 using Macad.Interaction.Editors.Toolkits;
-using Microsoft.Win32;
 using Macad.Core;
 using Macad.Presentation;
 using Macad.Common;
@@ -22,17 +21,15 @@ public static class ToolboxCommands
         {
             PrewarmScriptCompiler.Execute();
 
-            var dlg = new OpenFileDialog()
+            var result = InteractiveContext.Current.Dialogs.AskOpenFile(new FileDialogOptions
             {
                 Title = "Open Script...",
-                CheckFileExists = true,
                 Filter = "C# script file|*.csx",
                 DefaultExt = "csx",
-            };
-            var result = dlg.ShowDialog(Application.Current.MainWindow);
-            if (result ?? false)
+            });
+            if (result != null)
             {
-                RunScriptCommand.Execute(dlg.FileName);
+                RunScriptCommand.Execute(result.FileName);
             }
         },
         () => true
@@ -61,7 +58,7 @@ public static class ToolboxCommands
             }
             if (!success)
             {
-                ErrorDialogs.CannotRunScript(param);
+                InteractiveContext.Current.Dialogs.CannotRunScript(param);
                 return;
             }
 
@@ -201,7 +198,7 @@ public static class ToolboxCommands
             }
             if (!success)
             {
-                ErrorDialogs.CommandExecutionFailed("The selected shape cannot be converted to a editable sketch.");
+                InteractiveContext.Current.Dialogs.CommandExecutionFailed("The selected shape cannot be converted to a editable sketch.");
                 return;
             }
 
@@ -235,7 +232,7 @@ public static class ToolboxCommands
             }
             if (!success)
             {
-                ErrorDialogs.CommandExecutionFailed("The selected shape cannot be converted to a solid.");
+                InteractiveContext.Current.Dialogs.CommandExecutionFailed("The selected shape cannot be converted to a solid.");
                 return;
             }
 

@@ -1,6 +1,4 @@
 ﻿using System.Linq;
-using System.Windows;
-using Microsoft.Win32;
 using Macad.Common;
 using Macad.Core;
 
@@ -30,28 +28,34 @@ public static class ExportDialog
                                  }));
 
         // Execute dialog
-        var dlg = new SaveFileDialog()
+        var result = InteractiveContext.Current.Dialogs.AskSaveFile(new FileDialogOptions
         {
             Title = "Export...",
-            CheckPathExists = true,
-            OverwritePrompt = true,
             Filter = filter,
             FilterIndex = _LastFilterIndex
-        };
-        if (!dlg.ShowDialog(Application.Current.MainWindow) ?? false)
+        });
+        if (result == null)
             return false;
 
-        // Do export
-        fileName = dlg.FileName;
+        // Find exporter by extension first, then by the selected filter
+        fileName = result.FileName;
 
         var fileExt = PathUtils.GetExtensionWithoutPoint(fileName);
         if (!fileExt.IsNullOrEmpty())
         {
             exporter = ExchangeRegistry.FindExchanger<T>(fileExt);
         }
-        exporter ??= exchangers[dlg.FilterIndex-1];
+        if (exporter == null && result.FilterIndex is int filterIndex && filterIndex >= 1 && filterIndex <= exchangers.Length)
+        {
+            exporter = exchangers[filterIndex - 1];
+        }
+        if (exporter == null)
+        {
+            InteractiveContext.Current.Dialogs.CannotExport(fileName);
+            return false;
+        }
 
-        _LastFilterIndex = dlg.FilterIndex;
+        _LastFilterIndex = result.FilterIndex ?? _LastFilterIndex;
 
         return ExchangerSettings.Execute<T>(exporter);
     }

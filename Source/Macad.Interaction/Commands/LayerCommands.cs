@@ -46,7 +46,7 @@ public static class LayerCommands
             if (cl == null)
                 return;
 
-            if (!Dialogs.Dialogs.AssureLayerDeletion(false, layer.Name))
+            if (!InteractiveContext.Current.Dialogs.AssureLayerDeletion([layer.Name]))
                 return;
 
             cl.Remove(layer);

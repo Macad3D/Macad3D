@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Macad.Common;
 using Macad.Core;
+using Macad.Interaction.Dialogs;
 using Macad.Interaction.Panels;
 
 namespace Macad.Interaction;
@@ -109,14 +111,22 @@ public abstract class InteractiveContext : CoreContext
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// All message boxes, questions and file pickers shown to the user.
+    /// </summary>
+    public IDialogs Dialogs { get; }
+
+    //--------------------------------------------------------------------------------------------------
+
     List<Color> _RecentUsedColors;
     EditorState _EditorState;
 
     //--------------------------------------------------------------------------------------------------
 
 
-    protected InteractiveContext()
+    protected InteractiveContext(IDialogs dialogs)
     {
+        Dialogs = dialogs ?? throw new ArgumentNullException(nameof(dialogs));
         InteractionModule.Initialize();
         Current = this;
         DocumentController = new ModelController();

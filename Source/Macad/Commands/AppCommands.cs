@@ -78,19 +78,19 @@ public static class AppCommands
         {
             if (DocumentCommands.SaveAll.CanExecute())
             {
-                var result = Dialogs.AskForSavingChanges();
+                var result = AppContext.Current.Dialogs.AskForSavingChanges();
                 switch (result)
                 {
-                    case TaskDialogResults.Cancel:
+                    case SaveChangesAnswer.Cancel:
                         e.Cancel = true;
                         return;
 
-                    case TaskDialogResults.Yes:
+                    case SaveChangesAnswer.Save:
                         DocumentCommands.SaveAll.Execute();
                         e.Cancel = DocumentCommands.SaveAll.CanExecute();
                         break;
 
-                    case TaskDialogResults.No:
+                    case SaveChangesAnswer.Discard:
                         break;
                 }
             }
@@ -173,7 +173,7 @@ public static class AppCommands
                 bool started = false;
                 while(!started)
                 {
-                    if (!Dialogs.AskMcpAlreadyStarted())
+                    if (!AppContext.Current.Dialogs.AskMcpAlreadyStarted())
                     {
                         break;
                     }

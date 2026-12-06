@@ -25,11 +25,17 @@ public sealed class Context : InteractiveContext
     public IViewportMouseControl MouseControl { get; set; } = new ViewportMouseControlDefault();
     public IViewportTouchControl TouchControl { get; set; } = new ViewportTouchControlDefault();
     
+    /// <summary>
+    /// The dialogs of this context, to preset answers and check which dialogs were shown.
+    /// </summary>
+    public new TestDialogs Dialogs => (TestDialogs)base.Dialogs;
+
     int _ViewportSize = 0;
 
     //--------------------------------------------------------------------------------------------------
 
     Context()
+        : base(new TestDialogs())
     {
         MessageHandler.MessageThrown += MessageHub_MessageThrown;
         Clipboard = new TestClipboard();

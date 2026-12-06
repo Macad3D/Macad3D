@@ -34,13 +34,13 @@ internal class InteractiveCloneOptions : CloneOptions
         _AskedForCloneReferencedBodies = true;
 
         // Do asking
-        var dlgResult = Dialogs.Dialogs.AskBodyCloneBehaviour();
-        if (!dlgResult.HasValue)
+        var dlgResult = InteractiveContext.Current.Dialogs.AskBodyCloneBehaviour();
+        if (dlgResult == Dialogs.ReferencedBodiesAnswer.Cancel)
         {
             IsCanceled = true;
             return false;
         }
-        return dlgResult.Value;
+        return dlgResult == Dialogs.ReferencedBodiesAnswer.Duplicate;
     }
 
     //--------------------------------------------------------------------------------------------------

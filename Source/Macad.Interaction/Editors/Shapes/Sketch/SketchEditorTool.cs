@@ -637,7 +637,7 @@ public sealed class SketchEditorTool : Tool
             if (mergeCandidates?.Count > 0)
             {
                 var pointString = mergeCandidates.Select(mc => $"({mc.Value},{mc.Key})").ToList().Join(", ");
-                if (Dialogs.Dialogs.AskSketchPointMerge(pointString))
+                if (InteractiveContext.Current.Dialogs.AskSketchPointMerge(pointString))
                 {
                     // Do merge
                     foreach (var mc in mergeCandidates)

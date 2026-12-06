@@ -8,7 +8,6 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Shell;
 using Macad.Interaction.Dialogs;
-using Microsoft.Win32;
 using Macad.Common;
 using Macad.Core;
 using Macad.Common.Serialization;
@@ -77,31 +76,24 @@ public sealed class ModelController : BaseObject, IDisposable
 
     public Model CreateModelAs(string baseDirectory = null)
     {
-        var dlg = new SaveFileDialog()
+        var result = InteractiveContext.Current.Dialogs.AskSaveFile(new FileDialogOptions
         {
             Title = "Create Model...",
-            CheckPathExists = true,
             Filter = "Macad3D Models|*." + Model.FileExtension,
             DefaultExt = Model.FileExtension,
-        };
-        if (!(baseDirectory is null))
-        {
-            dlg.InitialDirectory = baseDirectory;
-        }
-
-        var result = dlg.ShowDialog(Application.Current.MainWindow);
-        if (!(result ?? false))
+            InitialDirectory = baseDirectory
+        });
+        if (result == null)
             return null;
 
-        var relativeFilePath = dlg.FileName;
         var model = NewModel();
-        if (model.SaveToFile(relativeFilePath))
+        if (model.SaveToFile(result.FileName))
         {
             return model;
         }
         else
         {
-            ErrorDialogs.CannotSaveFile(dlg.FileName);
+            InteractiveContext.Current.Dialogs.CannotSaveFile(result.FileName);
         }
         return null;
     }
@@ -122,10 +114,10 @@ public sealed class ModelController : BaseObject, IDisposable
                 switch (context.Result)
                 {
                     case SerializationResult.VersionMismatch:
-                        ErrorDialogs.FileVersionIsNewer(filePath);
+                        InteractiveContext.Current.Dialogs.FileVersionIsNewer(filePath);
                         break;
                     default:
-                        ErrorDialogs.CannotLoadFile(filePath);
+                        InteractiveContext.Current.Dialogs.CannotLoadFile(filePath);
                         break;
                 }
 
@@ -134,7 +126,7 @@ public sealed class ModelController : BaseObject, IDisposable
 
             if (context.HasErrors)
             {
-                ErrorDialogs.FileLoadedWithErrors(filePath);
+                InteractiveContext.Current.Dialogs.FileLoadedWithErrors(filePath);
             }
 
             InteractiveContext.Current.Document = model;
@@ -149,7 +141,7 @@ public sealed class ModelController : BaseObject, IDisposable
         catch (Exception e)
         {
             Messages.Exception($"Exception while loading model {filePath}.", e);
-            ErrorDialogs.CannotLoadFile(filePath);
+            InteractiveContext.Current.Dialogs.CannotLoadFile(filePath);
             return false;
         }
     }
@@ -170,7 +162,7 @@ public sealed class ModelController : BaseObject, IDisposable
                 AddToMruList(model.FilePath);
                 return true;
             }
-            ErrorDialogs.CannotSaveFile(model.FilePath);
+            InteractiveContext.Current.Dialogs.CannotSaveFile(model.FilePath);
         }
         return false;
     }
@@ -179,19 +171,17 @@ public sealed class ModelController : BaseObject, IDisposable
 
     public bool SaveModelAs()
     {
-        var dlg = new SaveFileDialog()
+        var result = InteractiveContext.Current.Dialogs.AskSaveFile(new FileDialogOptions
         {
             Title = "Saving Model...",
             InitialDirectory = Path.GetDirectoryName(InteractiveContext.Current.Document.FilePath),
             FileName = Path.GetFileName(InteractiveContext.Current.Document.FilePath),
-            CheckPathExists = true,
             Filter = "Macad3D Models|*." + Model.FileExtension,
             DefaultExt = Model.FileExtension
-        };
-        var result = dlg.ShowDialog(Application.Current.MainWindow);
-        if (result ?? false)
+        });
+        if (result != null)
         {
-            var filePath = dlg.FileName;
+            var filePath = result.FileName;
             if (PathUtils.GetExtensionWithoutPoint(filePath).ToLower() != Model.FileExtension)
             {
                 filePath += "." + Model.FileExtension;
@@ -204,7 +194,7 @@ public sealed class ModelController : BaseObject, IDisposable
             }
             else
             {
-                ErrorDialogs.CannotSaveFile(dlg.FileName);
+                InteractiveContext.Current.Dialogs.CannotSaveFile(result.FileName);
             }
         }
         return false;
@@ -214,21 +204,19 @@ public sealed class ModelController : BaseObject, IDisposable
 
     public bool OpenModelFrom(string initialDirectory)
     {
-        var dlg = new OpenFileDialog()
+        var result = InteractiveContext.Current.Dialogs.AskOpenFile(new FileDialogOptions
         {
             Title = "Open Model...",
-            CheckFileExists = true,
             Filter = "Macad3D Models|*." + Model.FileExtension,
             DefaultExt = Model.FileExtension,
             InitialDirectory = initialDirectory ?? String.Empty
-        };
-        var result = dlg.ShowDialog(Application.Current.MainWindow);
-        if (!((bool) result))
+        });
+        if (result == null)
         {
             return false;
         }
 
-        return OpenModel(dlg.FileName);
+        return OpenModel(result.FileName);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -240,19 +228,19 @@ public sealed class ModelController : BaseObject, IDisposable
 
         if (InteractiveContext.Current.Document.HasUnsavedChanges)
         {
-            switch (Dialogs.Dialogs.AskForSavingModelChanges())
+            switch (InteractiveContext.Current.Dialogs.AskForSavingModelChanges())
             {
-                case TaskDialogResults.Cancel:
+                case SaveChangesAnswer.Cancel:
                     return false;
 
-                case TaskDialogResults.Yes:
+                case SaveChangesAnswer.Save:
                     if (!SaveModel())
                     {
                         return false;
                     }
                     break;
 
-                case TaskDialogResults.No:
+                case SaveChangesAnswer.Discard:
                     break;
             }
         }

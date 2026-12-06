@@ -5,10 +5,10 @@ using System.Windows;
 using System.Windows.Media.Imaging;
 using Macad.Common;
 using Macad.Core.Auxiliary;
+using Macad.Interaction.Dialogs;
 using Macad.Interaction.Panels;
 using Macad.Interaction.Visual;
 using Macad.Presentation;
-using Microsoft.Win32;
 
 namespace Macad.Interaction.Editors.Auxiliary;
 
@@ -57,29 +57,28 @@ public partial class DatumPlanePropertyPanel : PropertyPanel
     public static RelayCommand<DatumPlane> LoadImageFileCommand { get; } = new ((plane) =>
     {
         // Execute Dialog
-        var dlg = new OpenFileDialog()
+        var result = InteractiveContext.Current.Dialogs.AskOpenFile(new FileDialogOptions
         {
-            CheckPathExists = true,
             Filter = ImageCache.FileDialogFilter,
             FilterIndex = 1
-        };
-        var result = dlg.ShowDialog(Application.Current.MainWindow) ?? false;
-        if (!result)
+        });
+        if (result == null)
             return;
 
-        var pixmap = ImageCache.LoadCachedImage(dlg.FileName, true);
+        var fileName = result.FileName;
+        var pixmap = ImageCache.LoadCachedImage(fileName, true);
         if (pixmap == null)
         {
-            Dialogs.ErrorDialogs.CannotLoadImage(dlg.FileName);
+            InteractiveContext.Current.Dialogs.CannotLoadImage(fileName);
             return;
         }
 
-        if (plane.ImageFilePath == dlg.FileName)
+        if (plane.ImageFilePath == fileName)
         {
             plane.ImageFilePath = null; // this is needed to trigger visual update even if the filename is the same
         }
 
-        plane.ImageFilePath = dlg.FileName;
+        plane.ImageFilePath = fileName;
 
         bool applySizeChanges = false;
         double imageSizeX;
@@ -87,7 +86,7 @@ public partial class DatumPlanePropertyPanel : PropertyPanel
         if (_TryGetDimensionsFromImage(plane.ImageFilePath, out imageSizeX, out imageSizeY))
         {
             applySizeChanges = !(plane.SizeX.IsEqual(imageSizeX, 0.0001) && plane.SizeY.IsEqual(imageSizeY, 0.0001))
-                               && Dialogs.Dialogs.AskUseDimensionsFromImageFile(imageSizeX, imageSizeY);
+                               && InteractiveContext.Current.Dialogs.AskUseDimensionsFromImageFile(imageSizeX, imageSizeY);
         }
         else
         {
@@ -97,7 +96,7 @@ public partial class DatumPlanePropertyPanel : PropertyPanel
             imageSizeY = plane.SizeX / imageAspect;
 
             applySizeChanges = !plane.SizeY.IsEqual(imageSizeY, 0.0001)
-                               && Dialogs.Dialogs.AskUseAspectRatioFromImageFile();
+                               && InteractiveContext.Current.Dialogs.AskUseAspectRatioFromImageFile();
             {
 
             }

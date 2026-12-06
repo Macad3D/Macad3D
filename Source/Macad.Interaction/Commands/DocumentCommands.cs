@@ -108,7 +108,7 @@ public static class DocumentCommands
         {
             if (!File.Exists(fileName))
             {
-                if (ErrorDialogs.RecentFileNotFound(fileName))
+                if (InteractiveContext.Current.Dialogs.AskRemoveMissingRecentFile(fileName))
                     InteractiveContext.Current.DocumentController.RemoveFromMruList(fileName);
                 return;
             }

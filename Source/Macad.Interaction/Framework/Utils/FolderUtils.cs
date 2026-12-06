@@ -69,9 +69,9 @@ public static class FolderUtils
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Removes the folders, after asking for confirmation if askUser is set. The contents are moved to the parent folder.
+    /// Removes the folders, after asking for confirmation. The contents are moved to the parent folder.
     /// </summary>
-    public static bool RemoveFolders(IReadOnlyCollection<Folder> folders, bool askUser = true)
+    public static bool RemoveFolders(IReadOnlyCollection<Folder> folders)
     {
         var fc = _Folders;
         if (fc == null)
@@ -81,7 +81,7 @@ public static class FolderUtils
         if (folders.Count == 0)
             return false;
 
-        if (askUser && !Dialogs.Dialogs.AssureFolderRemoval(folders.Count > 1, string.Join(", ", folders.Select(f => f.Name))))
+        if (!InteractiveContext.Current.Dialogs.AssureFolderRemoval(folders.Select(f => f.Name).ToArray()))
             return false;
 
         foreach (var folder in folders)

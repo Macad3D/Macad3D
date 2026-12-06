@@ -4,6 +4,7 @@ using System.Text;
 using Macad.Core;
 using Macad.Common.Serialization;
 using Macad.Interaction;
+using Macad.Interaction.Dialogs;
 using Macad.Common;
 using Macad.Exchange;
 
@@ -31,6 +32,7 @@ public class AppContext : InteractiveContext
     #region Initialization
 
     AppContext()
+        : base(new InteractiveDialogs())
     {
         Clipboard = new WindowsClipboard();
     }

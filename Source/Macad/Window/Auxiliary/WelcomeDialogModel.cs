@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Windows;
 using System.Windows.Threading;
-using Microsoft.Win32;
 using Macad.Common;
 using Macad.Core.Topology;
 using Macad.Interaction;
@@ -194,7 +193,7 @@ public class WelcomeDialogModel : PanelBase
             bool remove = false;
             _BeginInvoke(() =>
             {
-                remove = ErrorDialogs.RecentFileNotFound(fileName);
+                remove = InteractiveContext.Current.Dialogs.AskRemoveMissingRecentFile(fileName);
                 if(remove)
                 {
                     InteractiveContext.Current?.DocumentController?.RemoveFromMruList(fileName);
@@ -221,16 +220,15 @@ public class WelcomeDialogModel : PanelBase
 
     string _ShowOpenFileDialog(string path)
     {
-        var dlg = new OpenFileDialog()
+        var result = InteractiveContext.Current.Dialogs.AskOpenFile(new FileDialogOptions
         {
             Title = "Open Model...",
-            CheckFileExists = true,
             Filter = "Macad3D Models|*." + Model.FileExtension,
             DefaultExt = Model.FileExtension,
-            InitialDirectory = path ?? ""
-        };
-        var result = dlg.ShowDialog(WelcomeDialog.Current);
-        return (bool) result ? dlg.FileName : null;
+            InitialDirectory = path ?? "",
+            Owner = WelcomeDialog.Current
+        });
+        return result?.FileName;
     }
 
     //--------------------------------------------------------------------------------------------------

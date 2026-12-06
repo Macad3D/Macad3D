@@ -1,6 +1,4 @@
 ﻿using System.Linq;
-using System.Windows;
-using Microsoft.Win32;
 using Macad.Common;
 using Macad.Core;
 
@@ -32,23 +30,27 @@ public static class ImportDialog
                           }));
 
         // Execute dialog
-        var dlg = new OpenFileDialog()
+        var result = InteractiveContext.Current.Dialogs.AskOpenFile(new FileDialogOptions
         {
             Title = "Import...",
-            CheckFileExists = true,
             Filter = filter,
             FilterIndex = _LastFilterIndex
-        };
-
-        if (!dlg.ShowDialog(Application.Current.MainWindow) ?? false)
+        });
+        if (result == null)
             return false;
 
-        importer = dlg.FilterIndex == 1
-                       ? ExchangeRegistry.FindExchanger<T>(PathUtils.GetExtensionWithoutPoint(dlg.FileName))
-                       : exchangers[dlg.FilterIndex - 2];
+        // Filter index 1 is "All supported files", find importer by extension in this case or if the filter is unknown
+        importer = result.FilterIndex is int filterIndex && filterIndex >= 2 && filterIndex - 2 < exchangers.Length
+                       ? exchangers[filterIndex - 2]
+                       : ExchangeRegistry.FindExchanger<T>(PathUtils.GetExtensionWithoutPoint(result.FileName));
+        if (importer == null)
+        {
+            InteractiveContext.Current.Dialogs.CannotImport(result.FileName);
+            return false;
+        }
 
-        fileName = dlg.FileName;
-        _LastFilterIndex = dlg.FilterIndex;
+        fileName = result.FileName;
+        _LastFilterIndex = result.FilterIndex ?? _LastFilterIndex;
 
         return true;
     }

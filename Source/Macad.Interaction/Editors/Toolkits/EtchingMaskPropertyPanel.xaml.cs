@@ -61,7 +61,7 @@ public partial class EtchingMaskPropertyPanel : PropertyPanel
 
             if (!_Tool.Component.Export(fileName, exporter))
             {
-                ErrorDialogs.CannotExport(fileName);
+                InteractiveContext.Current.Dialogs.CannotExport(fileName);
             }
         }
     }

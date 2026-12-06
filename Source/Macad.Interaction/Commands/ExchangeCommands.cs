@@ -22,7 +22,7 @@ public static class ExchangeCommands
 
                 if (!importer.DoImport(filename, out var newBodies))
                 {
-                    ErrorDialogs.CannotImport(filename);
+                    InteractiveContext.Current.Dialogs.CannotImport(filename);
                     return;
                 }
 
@@ -62,7 +62,7 @@ public static class ExchangeCommands
 
                 if (!success)
                 {
-                    ErrorDialogs.CannotExport(filename);
+                    InteractiveContext.Current.Dialogs.CannotExport(filename);
                 }
             }
         },
@@ -89,7 +89,7 @@ public static class ExchangeCommands
 
                 if (!success)
                 {
-                    ErrorDialogs.CannotExport(filename);
+                    InteractiveContext.Current.Dialogs.CannotExport(filename);
                 }
             }
         },
@@ -120,11 +120,11 @@ public static class ExchangeCommands
             var bodyImporter = ExchangeRegistry.FindExchanger<IBodyImporter>(extension);
             if (bodyImporter != null)
             {
-                var mergeIntoCurrent = Dialogs.Dialogs.AskDropImportBehaviour();
-                if (!mergeIntoCurrent.HasValue)
+                var importTarget = InteractiveContext.Current.Dialogs.AskDropImportBehaviour();
+                if (importTarget == ImportTarget.Cancel)
                     return;
 
-                if (mergeIntoCurrent.Value == false)
+                if (importTarget == ImportTarget.NewModel)
                 {
                     // Replace model
                     InteractiveContext.Current.DocumentController?.OpenFile(filePath, false);
@@ -140,7 +140,7 @@ public static class ExchangeCommands
                     if (!bodyImporter.DoImport(filePath, out var newBodies))
                     {
                         CoreContext.Current.MessageHandler.OnProcessingStopped();
-                        ErrorDialogs.CannotImport(filePath);
+                        InteractiveContext.Current.Dialogs.CannotImport(filePath);
                         return;
                     }
 
@@ -173,7 +173,7 @@ public static class ExchangeCommands
                     if (!sketchImporter.DoImport(filePath, out var points, out var segments, out var constraints)
                         || segments.Count == 0)
                     {
-                        ErrorDialogs.CannotImport(filePath);
+                        InteractiveContext.Current.Dialogs.CannotImport(filePath);
                         return;
                     }
 
@@ -223,7 +223,7 @@ public static class ExchangeCommands
                 if (!importer.DoImport(filePath, out var points, out var segments, out var constraints)
                     || segments.Count == 0)
                 {
-                    ErrorDialogs.CannotImport(filePath);
+                    InteractiveContext.Current.Dialogs.CannotImport(filePath);
                     return;
                 }
 

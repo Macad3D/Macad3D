@@ -36,7 +36,7 @@ public class FolderCommandsTests
         Assert.That(folders.Count, Is.EqualTo(2));
         Assert.That(folders[1].Parent, Is.EqualTo(parent));
 
-        Assert.That(FolderUtils.RemoveFolders([parent], askUser: false), Is.True);
+        Assert.That(FolderUtils.RemoveFolders([parent]), Is.True);
         Assert.That(folders.Count, Is.EqualTo(1));
         Assert.That(folders[0].Parent, Is.Null);
     }

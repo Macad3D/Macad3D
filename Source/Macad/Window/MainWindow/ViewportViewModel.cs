@@ -76,12 +76,12 @@ public class ViewportViewModel : INotifyPropertyChanged
 
         if (_UpdateInfo != null && _UpdateInfo.UpdateAvailable)
         {
-            bool disableCheck = false;
-            if (Dialogs.InformUpdateAvailable(_UpdateInfo.UpdateVersion, _UpdateInfo.UpdateUrl, ref disableCheck))
+            var answer = AppContext.Current.Dialogs.InformUpdateAvailable(_UpdateInfo.UpdateVersion, _UpdateInfo.UpdateUrl, !VersionCheck.IsAutoCheckEnabled);
+            if (answer.UpdateNow)
             {
                 Process.Start(new ProcessStartInfo(_UpdateInfo.UpdateUrl) { UseShellExecute = true });
             }
-            VersionCheck.IsAutoCheckEnabled = !disableCheck;
+            VersionCheck.IsAutoCheckEnabled = !answer.DisableAutoCheck;
         }
     }
 
