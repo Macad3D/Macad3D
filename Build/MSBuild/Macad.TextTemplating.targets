@@ -1,0 +1,53 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <!-- Transforms the T4 templates (*.tt) of a project before it is built, using the T4 build targets of Visual Studio.
+       The generated files are written to the intermediate directory and are not part of the source tree. A template
+       must generate a file named <Template>.generated.cs (output extension ".generated.cs"). In the Solution Explorer
+       the generated file is shown under its template. -->
+
+  <PropertyGroup>
+    <MMTextTemplatingTargets>$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TextTemplating\Microsoft.TextTemplating.targets</MMTextTemplatingTargets>
+    <MMTextTemplateOutputDir>$(BaseIntermediateOutputPath)Generated\</MMTextTemplateOutputDir>
+    <TransformOnBuild Condition="'$(TransformOnBuild)' == ''">true</TransformOnBuild>
+    <TransformOutOfDateOnly Condition="'$(TransformOutOfDateOnly)' == ''">true</TransformOutOfDateOnly>
+  </PropertyGroup>
+
+  <Import Project="$(MMTextTemplatingTargets)" Condition="Exists('$(MMTextTemplatingTargets)')" />
+
+  <ItemGroup>
+    <MMTextTemplate Include="**\*.tt" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)">
+      <OutputFilePath>$(MMTextTemplateOutputDir)%(RelativeDir)</OutputFilePath>
+      <MMGeneratedFile>$(MMTextTemplateOutputDir)%(RelativeDir)%(Filename).generated.cs</MMGeneratedFile>
+      <MMGeneratedLink>%(RelativeDir)%(Filename).generated.cs</MMGeneratedLink>
+      <MMTemplateFile>%(Filename)%(Extension)</MMTemplateFile>
+    </MMTextTemplate>
+
+    <!-- Passed to the T4 targets, which only pick up templates with the custom tool metadata otherwise. -->
+    <T4Transform Include="@(MMTextTemplate)" />
+
+    <!-- Ignore files generated next to the template, e.g. by running the custom tool in Visual Studio. -->
+    <Compile Remove="@(MMTextTemplate->'%(RelativeDir)%(Filename).generated.cs')" />
+
+    <!-- The generated files are compiled from the intermediate directory. They are listed even before they exist,
+         the transformation runs before the compilation. -->
+    <Compile Include="@(MMTextTemplate->'%(MMGeneratedFile)')">
+      <Link>%(MMGeneratedLink)</Link>
+      <DependentUpon>%(MMTemplateFile)</DependentUpon>
+      <AutoGen>true</AutoGen>
+    </Compile>
+  </ItemGroup>
+
+  <!-- The T4 task does not create the output directories. -->
+  <Target Name="_MMCreateTextTemplateOutputDirs"
+          Condition="'@(MMTextTemplate)' != ''"
+          BeforeTargets="ExecuteTransformations">
+    <MakeDir Directories="@(MMTextTemplate->'%(OutputFilePath)'->Distinct())" />
+  </Target>
+
+  <Target Name="_MMCheckTextTemplating"
+          Condition="'@(MMTextTemplate)' != '' And !Exists('$(MMTextTemplatingTargets)')"
+          BeforeTargets="BeforeBuild">
+    <Error Text="The project contains T4 templates, but the T4 build targets of Visual Studio were not found at '$(MMTextTemplatingTargets)'. Build with the MSBuild of Visual Studio." />
+  </Target>
+
+</Project>

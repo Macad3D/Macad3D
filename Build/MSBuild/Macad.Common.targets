@@ -15,5 +15,6 @@
   <Import Project="$(MMBuildPropsDir)Macad.Managed.targets" Condition="$(MMIsVcxManagedProj) == 'true'" />
   <Import Project="$(MMBuildPropsDir)Macad.Publish.targets" />
   <Import Project="$(MMBuildPropsDir)Macad.GenerateFile.targets" />
+  <Import Project="$(MMBuildPropsDir)Macad.TextTemplating.targets" Condition="$(MMIsCsProj) == 'true'" />
   
 </Project>

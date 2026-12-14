@@ -8,7 +8,7 @@
 string BaseName;
 string SourceType = null;
 string Evaluation;
-string EvaluationBack;
+string EvaluationBack = null;
 List<string> References = new List<string>();
 
 string GetValueConversionAttribute(string target)
