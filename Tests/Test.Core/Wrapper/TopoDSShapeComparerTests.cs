@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using Macad.Common;
 using Macad.Core;
 using Macad.Occt;
 using NUnit.Framework;
@@ -19,9 +18,11 @@ public class TopoDSShapeComparerTests
     {
         var edge = new BRepPrimAPI_MakeBox(10, 10, 10).Shape().Edges()[0];
 
+#pragma warning disable NUnit2009 // The same value has been provided as both the actual and the expected argument
         Assert.That(_SameComparer.GetHashCode(edge), Is.EqualTo(_SameComparer.GetHashCode(edge)));
+#pragma warning restore NUnit2009 // The same value has been provided as both the actual and the expected argument
     }
-
+    
     //--------------------------------------------------------------------------------------------------
 
     [Test]
