@@ -206,4 +206,42 @@ public class LayerTests
 
     //--------------------------------------------------------------------------------------------------
 
+    [Test]
+    public void NewLayerGetsDefaultColorOfContext()
+    {
+        // The test context sets the default color to #C0C0C0, to keep reference images valid
+        var layer = new Layer();
+        Assert.That(layer.Color, Is.EqualTo(new Color("#C0C0C0")));
+
+        Context.Current.Parameters.Get<ColorParameterSet>().DefaultColor = new Color("#336699");
+        layer = new Layer();
+        Assert.That(layer.Color, Is.EqualTo(new Color("#336699")));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void DefaultColorParameterIsPaletteGray()
+    {
+        // Gray 300 of the palette
+        var parameter = (Parameter<Color>)new ColorParameterSet()["DefaultColor"];
+        Assert.That(parameter.DefaultValue, Is.EqualTo(new Color("#BEBEBE")));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void LayerColorIsAlwaysStored()
+    {
+        // Changing the default color must not change the look of existing documents
+        var layer = new Layer();
+        Assert.That(layer.Color, Is.EqualTo(Context.Current.Parameters.Get<ColorParameterSet>().DefaultColor));
+
+        var s = Serializer.Serialize(layer, new SerializationContext());
+
+        Assert.That(s, Does.Contain("Color:"));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
 }

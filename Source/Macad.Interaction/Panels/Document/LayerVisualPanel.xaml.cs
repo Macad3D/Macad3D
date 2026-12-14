@@ -47,4 +47,31 @@ public partial class LayerVisualPanel : UserControl
         InteractiveContext.Current.WorkspaceController.Invalidate();
         InteractiveContext.Current.Document.MarkAsUnsaved();
     }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void OnColorSourceUpdated(object sender, DataTransferEventArgs e)
+    {
+        // The color picker changes the color live, the undo step is committed when the picker session ends.
+        InteractiveContext.Current.WorkspaceController.Invalidate();
+        InteractiveContext.Current.Document.MarkAsUnsaved();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void OnColorPickerSessionEnded(object sender, PickerSessionEndedEventArgs e)
+    {
+        var undoHandler = InteractiveContext.Current.UndoHandler;
+        if (e.IsChanged)
+        {
+            undoHandler.Commit();
+        }
+        else
+        {
+            // Reverted, or the color is the same as before: no undo step
+            undoHandler.Revert();
+        }
+
+        InteractiveContext.Current.WorkspaceController.Invalidate();
+    }
 }

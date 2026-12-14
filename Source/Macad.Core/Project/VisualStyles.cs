@@ -43,7 +43,7 @@ public enum LineThickness
     
 public static class Colors
 {
-    public static readonly Color Default = new("#c0c0c0");
+    public static readonly Color SnapAuxiliary = new("#c0c0c0");
     public static readonly Color Selection = new(0.98f, 0.922f, 0.843f);
     public static readonly Color Highlight = new(0.933f, 0.706f, 0.133f);
     public static readonly Color FilteredSubshapes = new(0.0f, 0.698f, 0.933f);

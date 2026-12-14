@@ -146,7 +146,7 @@ public static class SnapAuxiliaryFunctions
         Axis visual = new Axis(context.SnapHandler.WorkspaceController, style);
         visual.Set(axis);
         visual.IsSelectable = true;
-        visual.Color = Colors.Default;
+        visual.Color = Colors.SnapAuxiliary;
         visual.Length = length;
         context.AuxVisuals.Add(visual, new(name, new(axis.Location, axis.Direction)));
     }

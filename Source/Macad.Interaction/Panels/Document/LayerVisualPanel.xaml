@@ -29,7 +29,8 @@
                 Margin="0,2"
                 RecentUsedColors="{Binding RecentUsedColors, Source={x:Static mmc:CoreContext.Current}}"
                 SelectedColor="{Binding Color, NotifyOnSourceUpdated=True, Converter={mmp:ColorConverter}}"
-                SourceUpdated="OnLayerPropSourceUpdated"
+                SourceUpdated="OnColorSourceUpdated"
+                PickerSessionEnded="OnColorPickerSessionEnded"
                 AutomationProperties.AutomationId="ColorPicker"/>
         </DockPanel>
 

@@ -87,7 +87,7 @@ public class VisualStyle : Component
 
     public VisualStyle() 
     {
-        _Color = Colors.Default;
+        _Color = ColorParameterSet.CurrentDefaultColor;
         _Transparency = 0;
     }
 

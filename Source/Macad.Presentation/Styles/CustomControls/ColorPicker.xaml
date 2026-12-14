@@ -11,6 +11,7 @@
         <Setter Property="Background" Value="{mmp:AppResource Macad.Brushes.Button.Background}" />
         <Setter Property="Foreground" Value="{mmp:AppResource Macad.Brushes.Button.Text}" />
         <Setter Property="BorderBrush" Value="{mmp:AppResource Macad.Brushes.Button.Border}" />
+        <Setter Property="AutomationProperties.HelpText" Value="{Binding SelectedColor, RelativeSource={RelativeSource Self}, Converter={mmp:ColorToStringConverter}}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type mmp:ColorPicker}">
@@ -25,7 +26,7 @@
                              Margin="1" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
                              AutomationProperties.AutomationId="ColorPickerPopup">
                             <Border x:Name="DropDownBorder" 
-                                    BorderThickness="1"
+                                    BorderThickness="0"
                                     Margin="0,0,5,5"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     Background="{x:Null}">
@@ -93,7 +94,7 @@
                         <Popup Name="PART_Popup" AllowsTransparency="true" Grid.ColumnSpan="2" Placement="Bottom"
                                Margin="1" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}">
                             <Border x:Name="DropDownBorder" 
-                                    BorderThickness="1"
+                                    BorderThickness="0"
                                     Margin="0,0,5,5"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     Background="{x:Null}">

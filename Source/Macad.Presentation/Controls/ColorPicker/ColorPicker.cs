@@ -1,38 +1,62 @@
-﻿// --------------------------------------------------------------------------------------------------------------------
-// <copyright file="ColorPicker.cs" company="PropertyTools">
-//   Copyright (c) 2014 PropertyTools contributors
-// </copyright>
-// <summary>
-//   Represents a control that lets the user pick a color.
-// </summary>
-// --------------------------------------------------------------------------------------------------------------------
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Input;
 using Color = System.Windows.Media.Color;
 
 namespace Macad.Presentation;
 
+/// <summary>
+/// Event arguments for the end of a picker session.
+/// </summary>
+public sealed class PickerSessionEndedEventArgs : RoutedEventArgs
+{
+    /// <summary>
+    /// True if the session was cancelled with Escape and the color was set back to the start color.
+    /// </summary>
+    public bool IsReverted { get; }
+
+    /// <summary>
+    /// True if the session was applied with a color different from the start color.
+    /// </summary>
+    public bool IsChanged { get; }
+
+    public PickerSessionEndedEventArgs(RoutedEvent routedEvent, bool isReverted, bool isChanged)
+        : base(routedEvent)
+    {
+        IsReverted = isReverted;
+        IsChanged = isChanged;
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+/// <summary>
+/// Lets the user pick a color in a popup. A picker session runs from opening to closing the popup.
+/// The selected color is written live to <see cref="SelectedColor"/>, Escape reverts it to the color
+/// the session started with.
+/// </summary>
 [TemplatePart(Name = _PartColorPickerGrid, Type = typeof(Grid))]
 public class ColorPicker : ComboBox
 {
-    public static readonly DependencyProperty SelectedColorProperty = 
-        DependencyProperty.Register( "SelectedColor", typeof(Color), typeof(ColorPicker), 
+    /// <summary>
+    /// The maximum number of recent colors, shown as two rows of 13.
+    /// </summary>
+    public const int MaxRecentColors = 26;
+
+    //--------------------------------------------------------------------------------------------------
+
+    public static readonly DependencyProperty SelectedColorProperty =
+        DependencyProperty.Register( "SelectedColor", typeof(Color), typeof(ColorPicker),
                                      new FrameworkPropertyMetadata( Color.FromArgb(0, 0, 0, 0), FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
 
     public Color SelectedColor
     {
-        get
-        {
-            return (Color)GetValue(SelectedColorProperty);
-        }
-
-        set
-        {
-            SetValue(SelectedColorProperty, value);
-        }
+        get { return (Color)GetValue(SelectedColorProperty); }
+        set { SetValue(SelectedColorProperty, value); }
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -48,8 +72,27 @@ public class ColorPicker : ComboBox
 
     //--------------------------------------------------------------------------------------------------
 
+    public static readonly RoutedEvent PickerSessionEndedEvent = EventManager.RegisterRoutedEvent(
+        "PickerSessionEnded", RoutingStrategy.Bubble, typeof(EventHandler<PickerSessionEndedEventArgs>), typeof(ColorPicker));
+
+    /// <summary>
+    /// Raised when the popup closes, after the color was applied or reverted.
+    /// </summary>
+    public event EventHandler<PickerSessionEndedEventArgs> PickerSessionEnded
+    {
+        add { AddHandler(PickerSessionEndedEvent, value); }
+        remove { RemoveHandler(PickerSessionEndedEvent, value); }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     const string _PartColorPickerGrid = "PART_ColorPickerGrid";
     Grid _ColorPickerGrid;
+    ColorPickerPanel _Panel;
+    Color _StartColor;
+    bool _IsReverting;
+
+    //--------------------------------------------------------------------------------------------------
 
     static ColorPicker()
     {
@@ -57,45 +100,107 @@ public class ColorPicker : ComboBox
             typeof(ColorPicker), new FrameworkPropertyMetadata(typeof(ColorPicker)));
     }
 
+    //--------------------------------------------------------------------------------------------------
+
     public override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
         _ColorPickerGrid = GetTemplateChild(_PartColorPickerGrid) as Grid;
     }
 
+    //--------------------------------------------------------------------------------------------------
+
     protected override void OnDropDownOpened(EventArgs e)
     {
-        var panel = new ColorPickerPanel
+        _StartColor = SelectedColor;
+        _IsReverting = false;
+
+        _Panel = new ColorPickerPanel
         {
-            RecentColors = ColorHelper.CreateHexagonColorItems(RecentUsedColors, 11)
+            StartColor = _StartColor,
+            RecentColors = RecentUsedColors?.Select(c => new ColorPickerItem(c.ToWpfColor())).ToList()
         };
 
         var binding = new Binding("SelectedColor")
         {
             Source = this
         };
-        BindingOperations.SetBinding(panel, ColorPickerPanel.SelectedColorProperty, binding);
+        BindingOperations.SetBinding(_Panel, ColorPickerPanel.SelectedColorProperty, binding);
+        _Panel.SelectTabForColor();
+        _Panel.PreviewKeyDown += _Panel_PreviewKeyDown;
 
-        _ColorPickerGrid.Children.Add(panel);
+        _ColorPickerGrid.Children.Add(_Panel);
 
         base.OnDropDownOpened(e);
 
-        panel.Focus();
+        _Panel.Focus();
     }
+
+    //--------------------------------------------------------------------------------------------------
+
+    protected override void OnPreviewKeyDown(KeyEventArgs e)
+    {
+        // The combo box closes the popup on Escape itself, mark it as reverting before
+        if (e.Key == Key.Escape && IsDropDownOpen)
+        {
+            _IsReverting = true;
+        }
+        base.OnPreviewKeyDown(e);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _Panel_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape)
+        {
+            _IsReverting = true;
+            IsDropDownOpen = false;
+            e.Handled = true;
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
 
     protected override void OnDropDownClosed(EventArgs e)
     {
         base.OnDropDownClosed(e);
-        _ColorPickerGrid.Children.RemoveAt(0);
 
-        // Save recent color
-        var color = SelectedColor.ToMacadColor();
+        if (_Panel != null)
+        {
+            BindingOperations.ClearBinding(_Panel, ColorPickerPanel.SelectedColorProperty);
+            _Panel.PreviewKeyDown -= _Panel_PreviewKeyDown;
+            _ColorPickerGrid.Children.Remove(_Panel);
+            _Panel = null;
+        }
+
+        bool isReverted = _IsReverting;
+        _IsReverting = false;
+        if (isReverted)
+        {
+            SelectedColor = _StartColor;
+        }
+
+        bool isChanged = !isReverted && SelectedColor != _StartColor;
+        if (isChanged)
+        {
+            _AddRecentColor(SelectedColor.ToMacadColor());
+        }
+
+        RaiseEvent(new PickerSessionEndedEventArgs(PickerSessionEndedEvent, isReverted, isChanged));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _AddRecentColor(Common.Color color)
+    {
         var list = RecentUsedColors;
+        if (list == null)
+            return;
 
         list.Remove(color);
         list.Insert(0, color);
-        while(list.Count > 33)
-            list.RemoveAt(list.Count-1);
+        while (list.Count > MaxRecentColors)
+            list.RemoveAt(list.Count - 1);
     }
-
 }

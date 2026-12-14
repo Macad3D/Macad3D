@@ -48,6 +48,9 @@ public sealed class Context : InteractiveContext
         viewportParameterSet.SelectionPixelTolerance = 2;
         viewportParameterSet.VisualGridStepMinPixel = 0;
         viewportParameterSet.VisualGridMinStepsOnScreen = 0;
+
+        // Keep the former default color, the reference images depend on it
+        Parameters.Get<ColorParameterSet>().DefaultColor = new Color("#C0C0C0");
     }
 
     //--------------------------------------------------------------------------------------------------

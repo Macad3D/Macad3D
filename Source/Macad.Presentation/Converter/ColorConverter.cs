@@ -1,8 +1,6 @@
 ﻿
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Reflection;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Markup;
@@ -94,144 +92,16 @@ public sealed class ColorToBrushConverter : ConverterMarkupExtension<ColorToBrus
 public sealed class ColorToStringConverter : ConverterMarkupExtension<ColorToStringConverter>
 {
     /// <summary>
-    /// The string to color map.
+    /// Converts a color to its color name, see <see cref="ColorName"/>.
     /// </summary>
-    private static Dictionary<string, Color> colors;
-
-    /// <summary>
-    /// Gets the string to color map.
-    /// </summary>
-    /// <value>The color map.</value>
-    public static Dictionary<string, Color> ColorMap
-    {
-        get
-        {
-            if (colors == null)
-            {
-                colors = new Dictionary<string, Color>();
-                var t = typeof(Colors);
-                var fields = t.GetProperties(BindingFlags.Public | BindingFlags.Static);
-                foreach (var fi in fields)
-                {
-                    var c = (Color)fi.GetValue(null, null);
-                    colors.Add(fi.Name, c);
-                }
-
-                colors.Add("Undefined", ColorHelper.UndefinedColor);
-            }
-
-            return colors;
-        }
-    }
-
-    /// <summary>
-    /// Converts a value.
-    /// </summary>
-    /// <param name="value">The value produced by the binding source.</param>
-    /// <param name="targetType">The type of the binding target property.</param>
-    /// <param name="parameter">The converter parameter to use.</param>
-    /// <param name="culture">The culture to use in the converter.</param>
-    /// <returns>
-    /// A converted value. If the method returns <c>null</c>, the valid <c>null</c> value is used.
-    /// </returns>
     public override object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        if (value == null)
+        return value switch
         {
-            return null;
-        }
-
-        Color color;
-        switch (value)
-        {
-            case Color wpfColor:
-                color = wpfColor;
-                break;
-
-            case Common.Color mmColor:
-                color = mmColor.ToWpfColor();
-                break;
-
-            default:
-                return "";
-        }
-            
-        // if (ShowAsHex)
-        // return ColorHelper.ColorToHex(color);
-        string nearestColor = null;
-        double nearestDist = 30;
-
-        // find the color that is closest
-        foreach (var kvp in ColorMap)
-        {
-            if (color == kvp.Value)
-            {
-                return kvp.Key;
-            }
-
-            double d = ColorHelper.ColorDifference(color, kvp.Value);
-            if (d < nearestDist)
-            {
-                //nearestColor = "~ " + kvp.Key; // 'kind of'
-                nearestColor = kvp.Key; // 'kind of'
-                nearestDist = d;
-            }
-        }
-
-        if (nearestColor == null)
-        {
-            return ColorHelper.ColorToHex(color);
-        }
-
-        if (color.A < 255)
-        {
-            return string.Format("{0}, {1:0} %", nearestColor, color.A / 2.55);
-        }
-
-        return nearestColor;
-    }
-
-    /// <summary>
-    /// Converts a value.
-    /// </summary>
-    /// <param name="value">The value that is produced by the binding target.</param>
-    /// <param name="targetType">The type to convert to.</param>
-    /// <param name="parameter">The converter parameter to use.</param>
-    /// <param name="culture">The culture to use in the converter.</param>
-    /// <returns>
-    /// A converted value. If the method returns <c>null</c>, the valid <c>null</c> value is used.
-    /// </returns>
-    public override object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-    {
-        var s = value as string;
-        if (s == null)
-        {
-            return DependencyProperty.UnsetValue;
-        }
-
-        Color color;
-
-        if (!ColorMap.TryGetValue(s, out color))
-        {
-            color = ColorHelper.HexToColor(s);
-            if (color != ColorHelper.UndefinedColor)
-            {
-                return DependencyProperty.UnsetValue;
-            }
-        }
-
-        var underlyingType = Nullable.GetUnderlyingType(targetType);
-
-        if (targetType == typeof(Color) || underlyingType == typeof(Color))
-        {
-            return color;
-        }
-
-        if (targetType == typeof(Common.Color) || underlyingType == typeof(Common.Color))
-        {
-            return color.ToMacadColor();
-        }
-
-        return DependencyProperty.UnsetValue;
+            Color wpfColor => ColorName.Of(wpfColor),
+            Common.Color mmColor => ColorName.Of(mmColor.ToWpfColor()),
+            null => null,
+            _ => ""
+        };
     }
 }
