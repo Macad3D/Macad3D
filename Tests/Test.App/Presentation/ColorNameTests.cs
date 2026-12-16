@@ -37,9 +37,20 @@ public class ColorNameTests
     public void WhiteAndBlackAreNotInPalette()
     {
         Assert.That(Palette.Find(Colors.White), Is.Null);
-        Assert.That(ColorName.Of(Colors.White), Is.EqualTo("#FFFFFF"));
         Assert.That(Palette.Find(Colors.Black), Is.Null);
-        Assert.That(ColorName.Of(Colors.Black), Is.EqualTo("#000000"));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [TestCase(0x00, 0x00, 0x00, "Black")]
+    [TestCase(0xFF, 0xFF, 0xFF, "White")]
+    [TestCase(0xFF, 0x00, 0x00, "Red")]
+    [TestCase(0x00, 0xFF, 0x00, "Green")]
+    [TestCase(0x00, 0x00, 0xFF, "Blue")]
+    [TestCase(0xFF, 0xFF, 0x00, "Yellow")]
+    public void PureColorsHaveNames(byte r, byte g, byte b, string name)
+    {
+        Assert.That(ColorName.Of(Color.FromRgb(r, g, b)), Is.EqualTo(name));
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
+             xmlns:mmc="clr-namespace:Macad.Core;assembly=Macad.Core"
              xmlns:local="clr-namespace:Macad.Interaction.Dialogs"
              mc:Ignorable="d" 
              d:DesignWidth="800" d:DesignHeight="600" 
@@ -181,6 +182,13 @@
                       DisplayMemberPath="Item2"
                       AutomationProperties.AutomationId="{Binding Name}">
             </ComboBox>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ColorTemplate">
+            <mmp:ColorPicker HorizontalAlignment="Stretch"
+                             RecentUsedColors="{Binding RecentUsedColors, Source={x:Static mmc:CoreContext.Current}}"
+                             SelectedColor="{Binding Value, Converter={mmp:ColorConverter}}"
+                             AutomationProperties.AutomationId="{Binding Name}" />
         </DataTemplate>
 
         <DataTemplate x:Key="FontFamilyTemplate">

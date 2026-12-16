@@ -43,24 +43,25 @@ public enum LineThickness
     
 public static class Colors
 {
-    public static readonly Color SnapAuxiliary = new("#c0c0c0");
-    public static readonly Color Selection = new(0.98f, 0.922f, 0.843f);
-    public static readonly Color Highlight = new(0.933f, 0.706f, 0.133f);
-    public static readonly Color FilteredSubshapes = new(0.0f, 0.698f, 0.933f);
-    public static readonly Color FilteredSubshapesHot = new(1.0f, 0.0f, 0.0f);
-    public static readonly Color Ghost = new(0.827f, 0.827f, 0.827f);
-    public static readonly Color Auxillary = new(0.251f, 0.251f, 0.251f);
-    public static readonly Color Marker = new(1.0f, 1.0f, 0.0f);
-    public static readonly Color AttributeMarkerBackground = new(0.2f, 0.3f, 0.6f);
-    public static readonly Color AttributeMarkerSelection = new(0.7f, 0.3f, 0.3f);
-    public static readonly Color SketchEditorSegments = Color.White;
-    public static readonly Color SketchEditorSelection = new(1.0f, 0.0f, 0.0f);
-    public static readonly Color SketchEditorCreating = new(0.933f, 0.706f, 0.133f);
-    public static readonly Color SketchEditorAuxillary = new(0.0f, 0.604f, 0.804f);
-    public static readonly Color ActionBlue = new(0.2f, 0.2f, 0.8f);
-    public static readonly Color ActionRed = new(0.8f, 0.2f, 0.2f);
-    public static readonly Color ActionGreen = new(0.2f, 0.8f, 0.2f);
-    public static readonly Color ActionWhite = new(0.8f, 0.8f, 0.8f);
+    public static Color Default = new("#bebebe");
+    public static Color Ghost = new(0.827f, 0.827f, 0.827f);
+    public static Color Auxillary = new(0.251f, 0.251f, 0.251f);
+    public static Color Marker = new(1.0f, 1.0f, 0.0f);
+    public static Color Selection = new(0.98f, 0.922f, 0.843f);
+    public static Color Highlight = new(0.933f, 0.706f, 0.133f);
+    public static Color SnapAuxiliary = new("#c0c0c0");
+    public static Color FilteredSubshapes = new(0.0f, 0.698f, 0.933f);
+    public static Color FilteredSubshapesHot = new(1.0f, 0.0f, 0.0f);
+    public static Color AttributeMarkerBackground = new(0.2f, 0.3f, 0.6f);
+    public static Color AttributeMarkerSelection = new(0.7f, 0.3f, 0.3f);
+    public static Color SketchEditorSegments = Color.White;
+    public static Color SketchEditorSelection = new(1.0f, 0.0f, 0.0f);
+    public static Color SketchEditorCreating = new(0.933f, 0.706f, 0.133f);
+    public static Color SketchEditorAuxiliary = new(0.0f, 0.604f, 0.804f);
+    public static Color ActionBlue = new(0.2f, 0.2f, 0.8f);
+    public static Color ActionRed = new(0.8f, 0.2f, 0.2f);
+    public static Color ActionGreen = new(0.2f, 0.8f, 0.2f);
+    public static Color ActionWhite = new(0.8f, 0.8f, 0.8f);
 }
 
 //--------------------------------------------------------------------------------------------------

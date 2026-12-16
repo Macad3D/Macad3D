@@ -34,7 +34,7 @@ public class SketchEditorSegmentElement : SketchEditorElement
     {
         AisObject?.SetColor(
             (IsSelected ? Colors.SketchEditorSelection : 
-            Segment.IsAuxilliary ? Colors.SketchEditorAuxillary :
+            Segment.IsAuxilliary ? Colors.SketchEditorAuxiliary :
             IsCreating ? Colors.SketchEditorCreating : 
             Colors.SketchEditorSegments)
             .ToQuantityColor());

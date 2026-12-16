@@ -119,4 +119,42 @@ public class PreferencesDialogTests : UITestBase
 
         dlg.Close();
     }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Ignore("Until first color field in preferences.")]
+    public void EditColor()
+    {
+        MainWindow.Ribbon.ClickFileMenuItem("Settings", "PreferencesDialog");
+        Assume.That(WindowAdaptor.IsWindowOpen(MainWindow, "PreferencesDialog"));
+        var dlg = new WindowAdaptor(MainWindow, "PreferencesDialog");
+
+        // Assumes that "Color" is the second parameter set
+        dlg.SelectListBoxItem("ParameterSetList", 1);
+        Assert.That(dlg.Exists("Highlight"));
+
+        var colorPicker = new ColorPickerAdaptor(MainWindow, dlg, "Highlight");
+        colorPicker.Open();
+        // The default highlight color is no palette color, so the picker opens the custom tab
+        colorPicker.SelectTab("PaletteTab");
+        var item = colorPicker.PaletteItems[21];
+        var colorName = item[..item.LastIndexOf(',')];
+        colorPicker.ClickPaletteItem(21);
+        colorPicker.Close();
+
+        Assert.That(colorPicker.Text, Is.EqualTo(colorName));
+        Assert.That(!dlg.Exists("RestartBtn"));
+        dlg.Close();
+
+        // The value is stored in the parameter set
+        MainWindow.Ribbon.ClickFileMenuItem("Settings", "PreferencesDialog");
+        dlg = new WindowAdaptor(MainWindow, "PreferencesDialog");
+        dlg.SelectListBoxItem("ParameterSetList", 1);
+        Assert.That(new ColorPickerAdaptor(MainWindow, dlg, "Highlight").Text, Is.EqualTo(colorName));
+        dlg.Close();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
 }

@@ -419,6 +419,16 @@ public static class AssertHelper
 
     //--------------------------------------------------------------------------------------------------
 
+    public static void IsSameColor(Quantity_Color actual, Color expected)
+    {
+        var expectedQuantity = expected.ToQuantityColor();
+        Assert.That(actual.Red(), Is.EqualTo(expectedQuantity.Red()).Within(1e-6), "Red");
+        Assert.That(actual.Green(), Is.EqualTo(expectedQuantity.Green()).Within(1e-6), "Green");
+        Assert.That(actual.Blue(), Is.EqualTo(expectedQuantity.Blue()).Within(1e-6), "Blue");
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public static void IsWatertight(TopoDS_Shape shape)
     {
         if (shape.ShapeType() == TopAbs_ShapeEnum.COMPOUND)

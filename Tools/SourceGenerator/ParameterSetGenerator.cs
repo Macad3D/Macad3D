@@ -20,10 +20,18 @@ public class ParameterSetGenerator : IIncrementalGenerator
                 transform: _TryGetParameterSetClass)
             .Where(static cds => cds != null);
 
-        var values = classSymbols.Collect();
+        // The current context is only known if the compilation references Macad.Core
+        var hasCoreContext = context.CompilationProvider
+            .Select(static (compilation, _) => compilation.GetTypeByMetadataName(_CoreContextTypeName) != null);
 
-        context.RegisterSourceOutput(values, _Execute);
+        var values = classSymbols.Collect().Combine(hasCoreContext);
+
+        context.RegisterSourceOutput(values, (spc, input) => _Execute(spc, input.Left, input.Right));
     }
+
+    //--------------------------------------------------------------------------------------------------
+
+    const string _CoreContextTypeName = "Macad.Core.CoreContext";
 
     //--------------------------------------------------------------------------------------------------
 
@@ -56,7 +64,7 @@ public class ParameterSetGenerator : IIncrementalGenerator
 
     //--------------------------------------------------------------------------------------------------
 
-    void _Execute(SourceProductionContext spc, ImmutableArray<ITypeSymbol?> classSymbols)
+    void _Execute(SourceProductionContext spc, ImmutableArray<ITypeSymbol?> classSymbols, bool hasCoreContext)
     {
         foreach (var classSymbol in classSymbols)
         {
@@ -80,7 +88,7 @@ public class ParameterSetGenerator : IIncrementalGenerator
 
                 var paramType = namedType.TypeArguments.First();
                 parameters.Add(new(paramName, paramType, field));
-                if (!paramType.ContainingNamespace.IsGlobalNamespace && 
+                if (!paramType.ContainingNamespace.IsGlobalNamespace &&
                     !SymbolEqualityComparer.Default.Equals(paramType.ContainingNamespace, classSymbol.ContainingNamespace))
                 {
                     usedNamespaces.Add(paramType.ContainingNamespace.ToDisplayString());
@@ -106,8 +114,8 @@ public class ParameterSetGenerator : IIncrementalGenerator
             // Implement properties
             foreach (var parameter in parameters)
             {
-                    source.Append(
-                   $$"""
+                source.Append(
+               $$"""
                        public {{parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)}} {{parameter.Name}} 
                        { 
                            get { return {{parameter.FieldSymbol.Name}}.Value; }
@@ -117,6 +125,23 @@ public class ParameterSetGenerator : IIncrementalGenerator
                    """);
             }
 
+
+            // Implement access to the parameter set of the current context
+            if (hasCoreContext)
+            {
+                source.Append(
+                   $$"""
+                    
+                       /// <summary>
+                       /// The parameter set of the current context, or a set with the default values if there is no context.
+                       /// </summary>
+                       public static {{classSymbol.Name}} Current
+                       {
+                           get { return global::{{_CoreContextTypeName}}.Current?.Parameters.Get<{{classSymbol.Name}}>() ?? new {{classSymbol.Name}}(); }
+                       }
+
+                   """);
+            }
 
             // Implement c'tor
             source.Append(

@@ -191,6 +191,7 @@ public partial class PreferencesDialog : Dialog
                     { } t when t == typeof(uint) => "NumberTemplate",
                     { } t when t == typeof(bool) => "CheckboxTemplate",
                     { } t when t == typeof(string) => "TextboxTemplate",
+                    { } t when t == typeof(Color) => "ColorTemplate",
                     { IsEnum: true } => "EnumTemplate",
                     _ => "UnknownTemplate"
                 };

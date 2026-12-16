@@ -5,8 +5,8 @@ using System.Windows.Media;
 namespace Macad.Presentation;
 
 /// <summary>
-/// The color name shown for a color: the name of the palette color, "≈" plus the name of the
-/// nearest palette color if it is close, or otherwise the hex value.
+/// The color name shown for a color: the name of the palette color or pure color (e.g. "Red"),
+/// "≈" plus the name of the nearest palette color if it is close, or otherwise the hex value.
 /// </summary>
 public static class ColorName
 {
@@ -20,6 +20,17 @@ public static class ColorName
 
     static (double L, double A, double B)[] _PaletteOklab;
 
+    // Pure colors, which are not part of the palette
+    static readonly (Color Color, string Name)[] _PureColors =
+    [
+        (Color.FromRgb(0x00, 0x00, 0x00), "Black"),
+        (Color.FromRgb(0xFF, 0xFF, 0xFF), "White"),
+        (Color.FromRgb(0xFF, 0x00, 0x00), "Red"),
+        (Color.FromRgb(0x00, 0xFF, 0x00), "Green"),
+        (Color.FromRgb(0x00, 0x00, 0xFF), "Blue"),
+        (Color.FromRgb(0xFF, 0xFF, 0x00), "Yellow"),
+    ];
+
     //--------------------------------------------------------------------------------------------------
 
     public static string Of(Color color)
@@ -27,6 +38,12 @@ public static class ColorName
         var paletteColor = Palette.Find(color);
         if (paletteColor != null)
             return paletteColor.Name;
+
+        foreach (var pureColor in _PureColors)
+        {
+            if (pureColor.Color.R == color.R && pureColor.Color.G == color.G && pureColor.Color.B == color.B)
+                return pureColor.Name;
+        }
 
         _PaletteOklab ??= Palette.Colors.Select(c => _ToOklab(c.Color)).ToArray();
 
