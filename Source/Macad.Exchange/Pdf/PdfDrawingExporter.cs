@@ -1,5 +1,4 @@
 ﻿using System.IO;
-using System.Linq;
 using Macad.Core;
 using Macad.Core.Drawing;
 using Macad.Occt;
@@ -21,6 +20,7 @@ internal sealed class PdfDrawingExporter: IDrawingRenderer, IRendererCapabilitie
     PdfDomStream _Content;
     PdfContentBuilder _ContentBuilder;
     PdfDomFont _CurrentFont;
+    float _CurrentFontSize;
 
     //--------------------------------------------------------------------------------------------------
 
@@ -118,8 +118,9 @@ internal sealed class PdfDrawingExporter: IDrawingRenderer, IRendererCapabilitie
         _CurrentFont = null;
         if (font != null)
         {
-            _CurrentFont = _Page.Fonts.FirstOrDefault(pdffont => pdffont.Style.IsEqual(font))
-                           ?? _Page.AddFont(font);
+            // Fonts are shared by family, the size is set per text in the content stream
+            _CurrentFont = _Page.GetOrAddFont(font.Family);
+            _CurrentFontSize = font.Size;
         }
     }
 
@@ -180,7 +181,7 @@ internal sealed class PdfDrawingExporter: IDrawingRenderer, IRendererCapabilitie
 
     void IDrawingRenderer.Text(string text, Pnt2d position, double rotation)
     {
-        _ContentBuilder.AddText(text, position, rotation, _CurrentFont);
+        _ContentBuilder.AddText(text, position, rotation, _CurrentFont, _CurrentFontSize);
     }
 
     //--------------------------------------------------------------------------------------------------

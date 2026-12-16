@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Macad.Common;
-using Macad.Core.Drawing;
 
 namespace Macad.Exchange.Pdf;
 
@@ -32,16 +31,6 @@ internal sealed class PdfDomPage : PdfDomObject
             }
 
             return _Annots;
-        }
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    public IEnumerable<PdfDomFont> Fonts
-    {
-        get
-        {
-            return _Fonts.Values;
         }
     }
 
@@ -88,15 +77,19 @@ internal sealed class PdfDomPage : PdfDomObject
 
     //--------------------------------------------------------------------------------------------------
 
-    public PdfDomFont AddFont(FontStyle style)
+    public PdfDomFont GetOrAddFont(string family)
     {
+        var existing = _Fonts.Values.FirstOrDefault(font => font.Family == family);
+        if (existing != null)
+            return existing;
+
         if (_Fonts.Count == 0)
         {
             _Resources["Font"] = _Fonts; // Added with first font
         }
 
         string name = $"F{_Fonts.Count + 1}";
-        var font = new PdfDomFont(Document, name, style);
+        var font = new PdfDomFont(Document, name, family);
         _Fonts[name] = font;
 
         return font;

@@ -4,7 +4,6 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Media;
 using Macad.Common;
-using FontStyle = Macad.Core.Drawing.FontStyle;
 
 namespace Macad.Exchange.Pdf;
 
@@ -17,15 +16,15 @@ internal sealed class PdfDomFont : PdfDomObject
 
     //--------------------------------------------------------------------------------------------------
 
-    public FontStyle Style
+    public string Family
     {
-        get { return _Style; }
+        get { return _Family; }
     }
 
     //--------------------------------------------------------------------------------------------------
 
     readonly string _Name;
-    readonly FontStyle _Style;
+    readonly string _Family;
     readonly PdfDomFontDescriptor _Descriptor;
     bool _Completed;
     int _FirstChar = char.MaxValue;
@@ -34,11 +33,11 @@ internal sealed class PdfDomFont : PdfDomObject
 
     //--------------------------------------------------------------------------------------------------
 
-    public PdfDomFont(PdfDomDocument document, string name, FontStyle style) 
+    public PdfDomFont(PdfDomDocument document, string name, string family) 
         : base(document, "Font")
     {
         _Name = name;
-        _Style = style;
+        _Family = family;
         _Descriptor = new PdfDomFontDescriptor(document);
     }
 
@@ -60,9 +59,9 @@ internal sealed class PdfDomFont : PdfDomObject
             Attributes["Subtype"] = "/TrueType";
             Attributes["Encoding"] = "/WinAnsiEncoding";
             Attributes["Name"] = $"/{_Name}";
-            string finalFontName = $"{_Style.Family.Replace(" ", "")}";
+            string finalFontName = _Family.Replace(" ", "");
                 
-            var typeface = new Typeface(new FontFamily(_Style.Family), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
+            var typeface = new Typeface(new FontFamily(_Family), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
             if (typeface.TryGetGlyphTypeface(out var glyphTypeface))
             {
                 var ciEnUs = CultureInfo.GetCultureInfo("en-us");

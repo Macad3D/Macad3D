@@ -177,12 +177,12 @@ internal sealed class PdfContentBuilder
 
     #region Text
 
-    public void AddText(string text, Pnt2d position, double rotation, PdfDomFont font)
+    public void AddText(string text, Pnt2d position, double rotation, PdfDomFont font, float size)
     {
         EndPath();
 
         _Write("BT\n");
-        _Write($"/{font.Name} {font.Style.Size} Tf\n");
+        _Write($"/{font.Name} {size.ToInvariantString()} Tf\n");
 
         Mat2d rotmat = new();
         rotmat.SetRotation(rotation);

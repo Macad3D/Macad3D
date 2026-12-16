@@ -1,5 +1,7 @@
 ﻿using System.IO;
 using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
 using Macad.Common;
 using Macad.Core.Drawing;
 using Macad.Core;
@@ -308,6 +310,34 @@ public class PdfExportDrawingTests
                 
     //--------------------------------------------------------------------------------------------------
         
+    [Test]
+    public void FontSharedAcrossSizes()
+    {
+        Drawing drawing = new();
+        drawing.Add(new TextElement("Small", new FontStyle("Arial", 3.0f)));
+        drawing.Add(new TextElement("Large", new FontStyle("Arial", 3.5f)));
+        drawing.Add(new TextElement("Other", new FontStyle("Comic Sans MS", 3.0f)));
+
+        var pdf = PdfDrawingExporter.Export(drawing);
+        Assert.That(pdf, Is.Not.Null);
+        string text = Encoding.Latin1.GetString(pdf.ToArray());
+
+        // One font resource and one embedded font program per family
+        Assert.That(Regex.Matches(text, @"/Type /Font\b").Count, Is.EqualTo(2));
+        Assert.That(Regex.Matches(text, @"/FontFile2\b").Count, Is.EqualTo(2));
+
+        // Size is set per text in the content stream
+        Assert.That(text, Does.Contain("/F1 3 Tf"));
+        Assert.That(text, Does.Contain("/F1 3.5 Tf"));
+        Assert.That(text, Does.Contain("/F2 3 Tf"));
+
+        // Characters of all sizes are collected into the shared font: "Small" + "Large" spans 'L' to 'r'
+        Assert.That(text, Does.Contain($"/FirstChar {(int)'L'}\n"));
+        Assert.That(text, Does.Contain($"/LastChar {(int)'r'}\n"));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     [Test]
     public void UnicodePath()
     {
