@@ -1,0 +1,152 @@
+﻿<UserControl x:Class="Macad.Interaction.Panels.ViewportBackgroundPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mmc="clr-namespace:Macad.Core;assembly=Macad.Core"
+             xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
+             xmlns:panels="clr-namespace:Macad.Interaction.Panels"
+             mc:Ignorable="d"
+             Name="BackgroundPanel"
+             AutomationProperties.AutomationId="ViewportBackgroundPanel">
+
+    <UserControl.Resources>
+
+        <!-- Color picker as used in all editors -->
+        <Style x:Key="BackgroundColorPicker" TargetType="mmp:ColorPicker" BasedOn="{StaticResource {x:Type mmp:ColorPicker}}">
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="RecentUsedColors" Value="{Binding RecentUsedColors, Source={x:Static mmc:CoreContext.Current}}" />
+        </Style>
+
+        <DataTemplate DataType="{x:Type mmc:ColorViewportBackground}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="91" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Color"
+                           Style="{DynamicResource Macad.Styles.TextBlock.Property}" />
+                <mmp:ColorPicker Grid.Column="1" Style="{StaticResource BackgroundColorPicker}"
+                                 SelectedColor="{Binding Color, Converter={mmp:ColorConverter}}"
+                                 AutomationProperties.AutomationId="Color" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type mmc:GradientViewportBackground}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="91" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="First Color"
+                           Style="{DynamicResource Macad.Styles.TextBlock.Property}" />
+                <mmp:ColorPicker Grid.Row="0" Grid.Column="1" Style="{StaticResource BackgroundColorPicker}"
+                                 SelectedColor="{Binding Color1, Converter={mmp:ColorConverter}}"
+                                 AutomationProperties.AutomationId="Color1" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Second Color"
+                           Style="{DynamicResource Macad.Styles.TextBlock.Property}" />
+                <mmp:ColorPicker Grid.Row="1" Grid.Column="1" Style="{StaticResource BackgroundColorPicker}"
+                                 SelectedColor="{Binding Color2, Converter={mmp:ColorConverter}}"
+                                 AutomationProperties.AutomationId="Color2" />
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Direction"
+                           Style="{DynamicResource Macad.Styles.TextBlock.Property}" />
+                <ComboBox Grid.Row="2" Grid.Column="1" Height="23" Margin="0,2"
+                          Padding="10,0,0,0"
+                          ItemsSource="{x:Static panels:ViewportBackgroundPanel.GradientMethods}"
+                          DisplayMemberPath="Value" SelectedValuePath="Key"
+                          SelectedValue="{Binding Method}"
+                          AutomationProperties.AutomationId="GradientMethod" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type mmc:ImageViewportBackground}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="91" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Image"
+                           Style="{DynamicResource Macad.Styles.TextBlock.Property}" />
+                <DockPanel Grid.Row="0" Grid.Column="1" Margin="0,2">
+                    <Button DockPanel.Dock="Right" Content="Load..." Margin="5,0,0,0" Padding="8,0"
+                            Command="{Binding LoadImageCommand, RelativeSource={RelativeSource AncestorType=panels:ViewportBackgroundPanel}}"
+                            AutomationProperties.AutomationId="LoadImage" />
+                    <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                               Text="{Binding ImageFilePath, Converter={mmp:ExtractFileNameConverter}, TargetNullValue=(none)}"
+                               ToolTip="{Binding ImageFilePath}" />
+                </DockPanel>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Fill"
+                           Style="{DynamicResource Macad.Styles.TextBlock.Property}" />
+                <Grid Grid.Row="1" Grid.Column="1" Margin="0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <mmp:ToggleButton Content="Center" mmp:GroupControls.Position="Left" Grid.Column="0"
+                                      IsChecked="{Binding FillMethod, Mode=OneWay, Converter={mmp:EqualityToBoolConverter}, ConverterParameter=Centered}"
+                                      Command="{Binding SetFillMethodCommand, RelativeSource={RelativeSource AncestorType=panels:ViewportBackgroundPanel}}" CommandParameter="Centered"
+                                      AutomationProperties.AutomationId="FillCentered" />
+                    <mmp:ToggleButton Content="Tile" mmp:GroupControls.Position="HCenter" Grid.Column="1"
+                                      IsChecked="{Binding FillMethod, Mode=OneWay, Converter={mmp:EqualityToBoolConverter}, ConverterParameter=Tiled}"
+                                      Command="{Binding SetFillMethodCommand, RelativeSource={RelativeSource AncestorType=panels:ViewportBackgroundPanel}}" CommandParameter="Tiled"
+                                      AutomationProperties.AutomationId="FillTiled" />
+                    <mmp:ToggleButton Content="Stretch" mmp:GroupControls.Position="Right" Grid.Column="2"
+                                      IsChecked="{Binding FillMethod, Mode=OneWay, Converter={mmp:EqualityToBoolConverter}, ConverterParameter=Stretch}"
+                                      Command="{Binding SetFillMethodCommand, RelativeSource={RelativeSource AncestorType=panels:ViewportBackgroundPanel}}" CommandParameter="Stretch"
+                                      AutomationProperties.AutomationId="FillStretch" />
+                </Grid>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Background Color"
+                           Style="{DynamicResource Macad.Styles.TextBlock.Property}" />
+                <mmp:ColorPicker Grid.Row="2" Grid.Column="1" Style="{StaticResource BackgroundColorPicker}"
+                                 SelectedColor="{Binding Color, Converter={mmp:ColorConverter}}"
+                                 AutomationProperties.AutomationId="Color" />
+            </Grid>
+        </DataTemplate>
+
+    </UserControl.Resources>
+
+    <StackPanel Width="280" Margin="5">
+
+        <Grid Margin="0,0,0,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <mmp:ToggleButton Content="Color" mmp:GroupControls.Position="Left" Grid.Column="0"
+                              IsChecked="{Binding BackgroundStyle, ElementName=BackgroundPanel, Mode=OneWay, Converter={mmp:EqualityToBoolConverter}, ConverterParameter=Color}"
+                              Command="{Binding SwitchStyleCommand, ElementName=BackgroundPanel}" CommandParameter="Color"
+                              AutomationProperties.AutomationId="StyleColor" />
+            <mmp:ToggleButton Content="Gradient" mmp:GroupControls.Position="HCenter" Grid.Column="1"
+                              IsChecked="{Binding BackgroundStyle, ElementName=BackgroundPanel, Mode=OneWay, Converter={mmp:EqualityToBoolConverter}, ConverterParameter=Gradient}"
+                              Command="{Binding SwitchStyleCommand, ElementName=BackgroundPanel}" CommandParameter="Gradient"
+                              AutomationProperties.AutomationId="StyleGradient" />
+            <mmp:ToggleButton Content="Image" mmp:GroupControls.Position="Right" Grid.Column="2"
+                              IsChecked="{Binding BackgroundStyle, ElementName=BackgroundPanel, Mode=OneWay, Converter={mmp:EqualityToBoolConverter}, ConverterParameter=Image}"
+                              Command="{Binding SwitchStyleCommand, ElementName=BackgroundPanel}" CommandParameter="Image"
+                              AutomationProperties.AutomationId="StyleImage" />
+        </Grid>
+
+        <ContentControl Content="{Binding EditedBackground, ElementName=BackgroundPanel}" Focusable="False" />
+
+    </StackPanel>
+
+</UserControl>

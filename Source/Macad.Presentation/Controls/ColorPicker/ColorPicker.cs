@@ -115,6 +115,13 @@ public class ColorPicker : ComboBox
         _StartColor = SelectedColor;
         _IsReverting = false;
 
+        if (_ColorPickerGrid == null)
+        {
+            // Without the template part there is no place for the panel
+            base.OnDropDownOpened(e);
+            return;
+        }
+
         _Panel = new ColorPickerPanel
         {
             StartColor = _StartColor,
@@ -170,7 +177,8 @@ public class ColorPicker : ComboBox
         {
             BindingOperations.ClearBinding(_Panel, ColorPickerPanel.SelectedColorProperty);
             _Panel.PreviewKeyDown -= _Panel_PreviewKeyDown;
-            _ColorPickerGrid.Children.Remove(_Panel);
+            // The template may have been replaced while the popup was open
+            (_Panel.Parent as Panel)?.Children.Remove(_Panel);
             _Panel = null;
         }
 

@@ -1,5 +1,7 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using FlaUI.Core.AutomationElements;
+using FlaUI.Core.Tools;
 using FlaUI.Core.Definitions;
 using FlaUI.Core.Input;
 using Macad.Common;
@@ -30,7 +32,18 @@ public class FileDialogAdaptor : WindowAdaptor
     {
         return mainWindow.Window.FindFirstChild(cf => cf.ByClassName("#32770"))?.AsWindow() != null;
     }
-        
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Waits until a file dialog is open, which can take a moment after the command was clicked.
+    /// </summary>
+    /// <returns>True if the dialog is open.</returns>
+    public static bool WaitForDialog(WindowAdaptor mainWindow)
+    {
+        return Retry.WhileFalse(() => IsDialogOpen(mainWindow), TimeSpan.FromSeconds(5), TimeSpan.FromMilliseconds(50)).Result;
+    }
+
     //--------------------------------------------------------------------------------------------------
 
     public override void Click(string id, bool jump = true, bool doubleClick = false)

@@ -24,6 +24,11 @@ public static class Win32Api
     //--------------------------------------------------------------------------------------------------
 
     public const int
+        WS_EX_TOPMOST = 0x00000008;
+
+    //--------------------------------------------------------------------------------------------------
+
+    public const int
         SW_SHOWNORMAL = 1,
         SW_SHOWMINIMIZED = 2;
 
@@ -45,6 +50,12 @@ public static class Win32Api
         SWP_NOSENDCHANGING = 0x0400,
         SWP_DEFERERASE = 0x2000,
         SWP_ASYNCWINDOWPOS = 0x4000;
+
+    //--------------------------------------------------------------------------------------------------
+
+    public static readonly IntPtr
+        HWND_TOPMOST = new(-1),
+        HWND_NOTOPMOST = new(-2);
 
     //--------------------------------------------------------------------------------------------------
 
@@ -371,6 +382,9 @@ public static class Win32Api
 
     [DllImport("user32.dll")]
     public static extern IntPtr SetParent(HandleRef hWnd, HandleRef hWndParent);
+
+    [DllImport("user32.dll", CharSet = CharSet.Auto)]
+    public static extern int GetWindowLong(HandleRef hWnd, int nIndex);
 
     [DllImport("user32.dll")]
     public static extern bool SetWindowPos(HandleRef hWnd, HandleRef hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);

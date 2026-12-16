@@ -101,7 +101,7 @@
                           ClickMode="Press" />
             <ContentPresenter x:Name="ContentSite"
                               HorizontalAlignment="Left" 
-                              Margin="3,3,23,3" 
+                              Margin="10,3,23,3" 
                               VerticalAlignment="Center" 
                               Content="{TemplateBinding SelectionBoxItem}" 
                               ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" 
@@ -112,7 +112,6 @@
                      Template="{mmp:AppResource Macad.Templates.TextBox.ComboBox}" 
                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch" 
                      Margin="1,1,23,1" 
-                     Padding="2"
                      Focusable="True" 
                      Background="{mmp:AppResource Macad.Brushes.TextBox.Background}" 
                      IsReadOnly="{TemplateBinding IsReadOnly}" 
@@ -161,6 +160,7 @@
         <Setter Property="Foreground" Value="{mmp:AppResource Macad.Brushes.Button.Text}" />
         <Setter Property="SnapsToDevicePixels" Value="true" />
         <Setter Property="Template" Value="{mmp:AppResource Macad.Templates.ComboBox}" />
+        <Setter Property="Padding" Value="10,0,0,0" />
     </Style>
     <!--#endregion-->
     

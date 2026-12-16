@@ -769,7 +769,61 @@ public static class WorkspaceCommands
     };
 
     //--------------------------------------------------------------------------------------------------
-    
+
+    public static ActionCommand ViewportBackgroundPanel { get; } = new(
+        () =>
+        {
+            // Left empty intentionally, the background panel is shown as drop down content
+        },
+        CanExecuteOnViewport)
+    {
+        Header = () => "Background",
+        Title = () => "Viewport Background",
+        Description = () => "Sets the background of the active viewport: a color, a gradient or an image.",
+        Icon = () => "View-Background"
+    };
+
+    //--------------------------------------------------------------------------------------------------
+
+    public static ActionCommand ResetViewportBackground { get; } = new(
+        () =>
+        {
+            InteractiveContext.Current.ViewportController.Viewport.Background = null;
+        },
+        () => CanExecuteOnViewport() && InteractiveContext.Current.ViewportController.Viewport.Background != null)
+    {
+        Header = () => "Reset to Default",
+        Description = () => "Uses the default background again in the active viewport: your own default, if saved, or the built-in one.",
+    };
+
+    //--------------------------------------------------------------------------------------------------
+
+    public static ActionCommand SaveViewportBackgroundAsDefault { get; } = new(
+        () =>
+        {
+            ViewportBackgroundDefaults.SaveUserDefault(InteractiveContext.Current.ViewportController.Viewport.EffectiveBackground);
+        },
+        CanExecuteOnViewport)
+    {
+        Header = () => "Save as My Default",
+        Description = () => "Saves the background of the active viewport as default for all viewports without an own background.",
+    };
+
+    //--------------------------------------------------------------------------------------------------
+
+    public static ActionCommand ClearViewportBackgroundDefault { get; } = new(
+        () =>
+        {
+            ViewportBackgroundDefaults.ClearUserDefault();
+        },
+        () => ViewportBackgroundDefaults.HasUserDefault)
+    {
+        Header = () => "Clear My Default",
+        Description = () => "Removes your own default background, the built-in default is used again.",
+    };
+
+    //--------------------------------------------------------------------------------------------------
+
     #endregion
 
     #region Topology Edit

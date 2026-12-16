@@ -11,13 +11,14 @@ public static class ImageCache
     #region File formats
 
     public static readonly string FileDialogFilter =
-        "All image files (*.*)|*.*|" +
+        "All image files|*.bmp;*.gif;*.jpg;*.jpeg;*.png;*.tif;*.tiff;*.dds|" +
         "Windows Bitmap Format (*.bmp)|*.bmp|" +
         "Graphics Interchange Format (*.gif)|*.gif|" +
-        "JPEG/JFIF Photo Format (*.jpg)|*.jpg|" +
+        "JPEG/JFIF Photo Format (*.jpg, *.jpeg)|*.jpg;*.jpeg|" +
         "Portable Network Graphics (*.png)|*.png|" +
-        "Tagged Image File Format (*.tiff)|*.tiff|" +
-        "DirectDraw Surface (*.dds)|*.dds";
+        "Tagged Image File Format (*.tif, *.tiff)|*.tif;*.tiff|" +
+        "DirectDraw Surface (*.dds)|*.dds|" +
+        "All files (*.*)|*.*";
 
     //--------------------------------------------------------------------------------------------------
 

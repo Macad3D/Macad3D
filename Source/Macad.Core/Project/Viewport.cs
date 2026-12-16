@@ -2,6 +2,8 @@
 using Macad.Common.Serialization;
 using Macad.Occt;
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace Macad.Core;
 
@@ -105,6 +107,44 @@ public sealed class Viewport : BaseObject, IDisposable
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// The background of this viewport, or null if the viewport uses the default.
+    /// </summary>
+    [SerializeMember]
+    public IViewportBackground Background
+    {
+        get => _Background;
+        set
+        {
+            if (_Background == value)
+                return;
+
+            if (_Background != null)
+                _Background.PropertyChanged -= _Background_PropertyChanged;
+
+            _Background = value;
+
+            if (_Background != null)
+            {
+                _Background.PropertyChanged += _Background_PropertyChanged;
+                _BackgroundCache[_Background.GetType()] = _Background;
+            }
+
+            if (!IsDeserializing)
+                Workspace?.Model?.MarkAsUnsaved();
+            RaisePropertyChanged();
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The background to render: the own one of the viewport, otherwise the default.
+    /// </summary>
+    public IViewportBackground EffectiveBackground => _Background ?? ViewportBackgroundDefaults.Current;
+
+    //--------------------------------------------------------------------------------------------------
+
     public Workspace Workspace { get; private set; }
 
     //--------------------------------------------------------------------------------------------------
@@ -166,6 +206,8 @@ public sealed class Viewport : BaseObject, IDisposable
     Dir _LastCameraXAxis = Dir.DX;
     Dir _LastCameraZAxis = Dir.DZ;
     RenderModes _RenderMode = RenderModes.SolidShaded;
+    IViewportBackground _Background;
+    readonly Dictionary<Type, IViewportBackground> _BackgroundCache = new();
 
     //--------------------------------------------------------------------------------------------------
 
@@ -198,6 +240,38 @@ public sealed class Viewport : BaseObject, IDisposable
     public void Dispose()
     {
         Workspace = null;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    #endregion
+
+    #region Background
+
+    /// <summary>
+    /// Makes a background of the given style the current one. The last used background of this style in this session
+    /// is reused; otherwise a new one is created, taking over what fits from the current background.
+    /// </summary>
+    public IViewportBackground SwitchBackground(Type type)
+    {
+        if (!_BackgroundCache.TryGetValue(type, out var background))
+        {
+            var current = EffectiveBackground;
+            background = current.GetType() == type
+                             ? current.Clone()
+                             : ViewportBackgroundDefaults.Create(type, current);
+        }
+
+        Background = background;
+        return background;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _Background_PropertyChanged(object sender, PropertyChangedEventArgs e)
+    {
+        Workspace?.Model?.MarkAsUnsaved();
+        RaisePropertyChanged(nameof(Background));
     }
 
     //--------------------------------------------------------------------------------------------------

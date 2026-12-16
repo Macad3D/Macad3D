@@ -754,6 +754,19 @@
 
                 </Fluent:DropDownButton>
 
+                <Fluent:DropDownButton mmp:Command.Action="{x:Static mmi:WorkspaceCommands.ViewportBackgroundPanel}"
+                                       AutomationProperties.AutomationId="ViewportBackground">
+                    <Fluent:GroupSeparatorMenuItem Header="Viewport Background" />
+                    <panels:ViewportBackgroundPanel />
+                    <Fluent:GroupSeparatorMenuItem Header="Default" />
+                    <Fluent:MenuItem mmp:Command.Action="{x:Static mmi:WorkspaceCommands.ResetViewportBackground}"
+                                     AutomationProperties.AutomationId="ResetViewportBackground" />
+                    <Fluent:MenuItem mmp:Command.Action="{x:Static mmi:WorkspaceCommands.SaveViewportBackgroundAsDefault}"
+                                     AutomationProperties.AutomationId="SaveViewportBackgroundAsDefault" />
+                    <Fluent:MenuItem mmp:Command.Action="{x:Static mmi:WorkspaceCommands.ClearViewportBackgroundDefault}"
+                                     AutomationProperties.AutomationId="ClearViewportBackgroundDefault" />
+                </Fluent:DropDownButton>
+
             </Fluent:RibbonGroupBox>
 
             <Fluent:RibbonGroupBox Header="Layout">

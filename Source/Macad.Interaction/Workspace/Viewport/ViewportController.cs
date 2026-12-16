@@ -45,7 +45,11 @@ public sealed class ViewportController : BaseObject, IDisposable
     //--------------------------------------------------------------------------------------------------
 
     public V3d_View V3dView { get; private set; }
-    
+
+    //--------------------------------------------------------------------------------------------------
+
+    internal ViewportBackgroundRenderer BackgroundRenderer { get; } = new();
+
     //--------------------------------------------------------------------------------------------------
 
     public bool LockedToPlane
@@ -207,6 +211,7 @@ public sealed class ViewportController : BaseObject, IDisposable
         Viewport = viewport;
         Viewport.PropertyChanged += _Viewport_PropertyChanged;
         WorkspaceController = workspaceController;
+        ViewportBackgroundDefaults.Changed += _ViewportBackgroundDefaults_Changed;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -221,6 +226,7 @@ public sealed class ViewportController : BaseObject, IDisposable
         InteractiveContext.Current.Parameters.Get<ViewportParameterSet>().ParameterChanged -= _ParameterChanged;
         InteractiveContext.Current.ActiveViewportChanged -= _Context_ActiveViewportChanged;
         Viewport.PropertyChanged -= _Viewport_PropertyChanged;
+        ViewportBackgroundDefaults.Changed -= _ViewportBackgroundDefaults_Changed;
 
         _DeInit();
 
@@ -240,8 +246,6 @@ public sealed class ViewportController : BaseObject, IDisposable
         InteractiveContext.Current.Parameters.Get<ViewportParameterSet>().ParameterChanged += _ParameterChanged;
         InteractiveContext.Current.ActiveViewportChanged += _Context_ActiveViewportChanged;
 
-        V3dView.SetBgGradientColors(new Color(0.624f, 0.714f, 0.804f).ToQuantityColor(), new Color(0.424f, 0.482f, 0.545f).ToQuantityColor(), Aspect_GradientFillMethod.VER, false);
-
         var renderParams = V3dView.ChangeRenderingParams();
         renderParams.NbMsaaSamples = parameterSet.EnableAntialiasing ? 4 : 0;
         renderParams.IsAntialiasingEnabled = parameterSet.EnableAntialiasing;
@@ -256,6 +260,7 @@ public sealed class ViewportController : BaseObject, IDisposable
 
         _SyncV3dFromViewport();
         _UpdateRenderMode();
+        UpdateBackground();
         RaisePropertyChanged(nameof(IsVisible));
     }
 
@@ -1178,6 +1183,12 @@ public sealed class ViewportController : BaseObject, IDisposable
             return;
         }
 
+        if (e.PropertyName == nameof(Viewport.Background))
+        {
+            UpdateBackground();
+            return;
+        }
+
         if (!_IsSyncingViewport && IsVisible)
         {
             switch (e.PropertyName)
@@ -1229,6 +1240,32 @@ public sealed class ViewportController : BaseObject, IDisposable
         else
         {
             renderParams.Method = Graphic3d_RenderingMode.RASTERIZATION;
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Applies the background of the viewport again.
+    /// </summary>
+    /// <param name="reloadImage">Reads the image of an image background again, e.g. after the file has changed.</param>
+    internal void UpdateBackground(bool reloadImage = false)
+    {
+        BackgroundRenderer.SetBackground(Viewport.EffectiveBackground, reloadImage);
+        if (!IsVisible)
+            return;
+
+        BackgroundRenderer.Apply(V3dView);
+        WorkspaceController.Invalidate();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _ViewportBackgroundDefaults_Changed()
+    {
+        if (Viewport.Background == null)
+        {
+            UpdateBackground();
         }
     }
 
