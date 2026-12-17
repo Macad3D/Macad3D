@@ -5,10 +5,22 @@ namespace Macad.Core;
 
 /// <summary>
 /// The background used by viewports which do not define their own: the user default if one is saved,
-/// otherwise the built-in default, a <see cref="GradientViewportBackground"/> with its default values.
+/// otherwise the built-in default, a <see cref="GradientViewportBackground"/> in the colors of the
+/// selected <see cref="Variant"/>.
 /// </summary>
 public static class ViewportBackgroundDefaults
 {
+    /// <summary>
+    /// The look of the built-in default, matching the application theme.
+    /// </summary>
+    public enum Variants
+    {
+        Light,
+        Dark
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public const string LocalSettingsName = "ViewportBackground";
 
     //--------------------------------------------------------------------------------------------------
@@ -16,7 +28,26 @@ public static class ViewportBackgroundDefaults
     /// <summary>
     /// A new instance of the built-in default.
     /// </summary>
-    public static GradientViewportBackground BuiltIn => new();
+    public static GradientViewportBackground BuiltIn => (GradientViewportBackground)_BuiltIn.Clone();
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The variant of the built-in default, <see cref="Variants.Light"/> unless set otherwise.
+    /// </summary>
+    public static Variants Variant
+    {
+        get { return _Variant; }
+        set
+        {
+            if (_Variant == value)
+                return;
+
+            _Variant = value;
+            _BuiltIn = _CreateBuiltIn(value);
+            Changed?.Invoke();
+        }
+    }
 
     //--------------------------------------------------------------------------------------------------
 
@@ -35,13 +66,14 @@ public static class ViewportBackgroundDefaults
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Raised when the user default is saved or cleared.
+    /// Raised when the user default is saved or cleared, or the variant of the built-in default changes.
     /// </summary>
     public static event Action Changed;
 
     //--------------------------------------------------------------------------------------------------
 
-    static readonly GradientViewportBackground _BuiltIn = new();
+    static Variants _Variant = Variants.Light;
+    static GradientViewportBackground _BuiltIn = _CreateBuiltIn(Variants.Light);
     static IViewportBackground _UserDefault;
     // Weak, the context must not be kept alive by this cache
     static readonly WeakReference<CoreContext> _UserDefaultContext = new(null);
@@ -68,6 +100,19 @@ public static class ViewportBackgroundDefaults
     public static void ClearUserDefault()
     {
         SaveUserDefault(null);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static GradientViewportBackground _CreateBuiltIn(Variants variant)
+    {
+        return variant == Variants.Dark
+            ? new GradientViewportBackground
+            {
+                Color1 = GradientViewportBackground.DefaultDarkColor1,
+                Color2 = GradientViewportBackground.DefaultDarkColor2
+            }
+            : new GradientViewportBackground();
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -108,7 +153,8 @@ public static class ViewportBackgroundDefaults
 
         if (type == typeof(GradientViewportBackground))
         {
-            var background = new GradientViewportBackground();
+            // Start from the built-in default, so the second color matches the theme
+            var background = BuiltIn;
             if (seedColor.HasValue)
                 background.Color1 = seedColor.Value;
             return background;

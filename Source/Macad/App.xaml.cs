@@ -6,6 +6,7 @@ using System.Threading;
 using System.Windows;
 using Macad.Common;
 using Macad.Common.Interop;
+using Macad.Core;
 using Macad.Mcp;
 using Macad.Presentation;
 using Macad.Resources;
@@ -111,6 +112,10 @@ public partial class App : Application
             Source = new Uri($"pack://application:,,,/Macad.Presentation;Component/Styles/" + themeName)
         };
         Resources.MergedDictionaries.Add(themeDict);
+
+        ViewportBackgroundDefaults.Variant = theme == ApplicationTheme.Dark
+                                                 ? ViewportBackgroundDefaults.Variants.Dark
+                                                 : ViewportBackgroundDefaults.Variants.Light;
 
         if (theme == ApplicationTheme.Dark)
         {

@@ -38,6 +38,8 @@ public sealed class GradientViewportBackground : BaseObject, IViewportBackground
 
     public static readonly Color DefaultColor1 = new(0.624f, 0.714f, 0.804f);
     public static readonly Color DefaultColor2 = new(0.424f, 0.482f, 0.545f);
+    public static readonly Color DefaultDarkColor1 = new("#3A3F48");
+    public static readonly Color DefaultDarkColor2 = new("#1D2025");
 
     //--------------------------------------------------------------------------------------------------
 

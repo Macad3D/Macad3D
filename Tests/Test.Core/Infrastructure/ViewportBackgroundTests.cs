@@ -24,6 +24,7 @@ public class ViewportBackgroundTests
     public void TearDown()
     {
         ViewportBackgroundDefaults.ClearUserDefault();
+        ViewportBackgroundDefaults.Variant = ViewportBackgroundDefaults.Variants.Light;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -110,6 +111,71 @@ public class ViewportBackgroundTests
 
     //--------------------------------------------------------------------------------------------------
 
+    [Test]
+    public void DarkVariantChangesBuiltInDefault()
+    {
+        ViewportBackgroundDefaults.Variant = ViewportBackgroundDefaults.Variants.Dark;
+
+        var effective = _Viewport.EffectiveBackground as GradientViewportBackground;
+        Assert.That(effective, Is.Not.Null);
+        Assert.That(effective.Color1, Is.EqualTo(GradientViewportBackground.DefaultDarkColor1));
+        Assert.That(effective.Color2, Is.EqualTo(GradientViewportBackground.DefaultDarkColor2));
+        Assert.That(effective.Method, Is.EqualTo(GradientViewportBackground.Methods.Vertical));
+        Assert.That(ViewportBackgroundDefaults.BuiltIn.Color1, Is.EqualTo(GradientViewportBackground.DefaultDarkColor1));
+
+        ViewportBackgroundDefaults.Variant = ViewportBackgroundDefaults.Variants.Light;
+        effective = (GradientViewportBackground)_Viewport.EffectiveBackground;
+        Assert.That(effective.Color1, Is.EqualTo(GradientViewportBackground.DefaultColor1));
+        Assert.That(effective.Color2, Is.EqualTo(GradientViewportBackground.DefaultColor2));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void DarkVariantColorsMatchSpecification()
+    {
+        Assert.That(_ToBytes(GradientViewportBackground.DefaultDarkColor1), Is.EqualTo(new[] { 0x3A, 0x3F, 0x48 }));
+        Assert.That(_ToBytes(GradientViewportBackground.DefaultDarkColor2), Is.EqualTo(new[] { 0x1D, 0x20, 0x25 }));
+
+        static int[] _ToBytes(Color color) => [(int)System.Math.Round(color.Red * 255), (int)System.Math.Round(color.Green * 255), (int)System.Math.Round(color.Blue * 255)];
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void UserDefaultOverridesDarkVariant()
+    {
+        ViewportBackgroundDefaults.Variant = ViewportBackgroundDefaults.Variants.Dark;
+        ViewportBackgroundDefaults.SaveUserDefault(new ColorViewportBackground { Color = new Color(0.1f, 0.2f, 0.3f) });
+
+        var effective = _Viewport.EffectiveBackground as ColorViewportBackground;
+        Assert.That(effective, Is.Not.Null);
+        Assert.That(effective.Color, Is.EqualTo(new Color(0.1f, 0.2f, 0.3f)));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void VariantChangeRaisesEvent()
+    {
+        int count = 0;
+        void Handler() => count++;
+        ViewportBackgroundDefaults.Changed += Handler;
+        try
+        {
+            ViewportBackgroundDefaults.Variant = ViewportBackgroundDefaults.Variants.Dark;
+            ViewportBackgroundDefaults.Variant = ViewportBackgroundDefaults.Variants.Dark;
+        }
+        finally
+        {
+            ViewportBackgroundDefaults.Changed -= Handler;
+        }
+
+        Assert.That(count, Is.EqualTo(1));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     #endregion
 
     #region Switching styles
@@ -157,6 +223,19 @@ public class ViewportBackgroundTests
         Assert.That(gradient.Color1, Is.EqualTo(new Color(0.1f, 0.2f, 0.3f)));
         Assert.That(gradient.Color2, Is.EqualTo(GradientViewportBackground.DefaultColor2));
         Assert.That(gradient.Method, Is.EqualTo(GradientViewportBackground.Methods.Vertical));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SwitchingToGradientTakesSecondColorFromVariant()
+    {
+        ViewportBackgroundDefaults.Variant = ViewportBackgroundDefaults.Variants.Dark;
+        _Viewport.Background = new ColorViewportBackground { Color = new Color(0.1f, 0.2f, 0.3f) };
+
+        var gradient = (GradientViewportBackground)_Viewport.SwitchBackground(typeof(GradientViewportBackground));
+        Assert.That(gradient.Color1, Is.EqualTo(new Color(0.1f, 0.2f, 0.3f)));
+        Assert.That(gradient.Color2, Is.EqualTo(GradientViewportBackground.DefaultDarkColor2));
     }
 
     //--------------------------------------------------------------------------------------------------
