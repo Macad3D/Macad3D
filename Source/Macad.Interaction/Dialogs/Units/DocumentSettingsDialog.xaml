@@ -1,0 +1,134 @@
+﻿<mmp:Dialog x:Class="Macad.Interaction.Dialogs.DocumentSettingsDialog"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
+            xmlns:local="clr-namespace:Macad.Interaction.Dialogs"
+            mc:Ignorable="d"
+            Style="{StaticResource {x:Type mmp:Dialog}}"
+            Title="Document Settings"
+            ResizeMode="NoResize"
+            ShowInTaskbar="False"
+            ShowCloseButton="True"
+            Width="530"
+            SizeToContent="Height"
+            AutomationProperties.AutomationId="DocumentSettingsDialog">
+
+    <mmp:Dialog.Footer>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Cancel" IsCancel="True"
+                    Style="{StaticResource Macad.Styles.Button.DialogFooter}"
+                    AutomationProperties.AutomationId="Cancel" />
+            <Button Content="OK" IsDefault="True"
+                    Style="{StaticResource Macad.Styles.Button.DialogFooter}"
+                    IsEnabled="{Binding CanApply}"
+                    Click="OkButton_Click"
+                    AutomationProperties.AutomationId="Ok" />
+        </StackPanel>
+    </mmp:Dialog.Footer>
+
+    <mmp:Dialog.Resources>
+        <!-- Text of a group that can't be used now, like the original size without a scale -->
+        <Style x:Key="GrayedOutWhenDisabled" TargetType="{x:Type FrameworkElement}">
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="TextElement.Foreground" Value="{StaticResource Macad.Brushes.TextBox.Disabled.Text}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </mmp:Dialog.Resources>
+
+    <Grid Margin="15,10" MinWidth="380">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Description -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Description" Margin="0,4,15,0" VerticalAlignment="Top" />
+        <TextBox Grid.Row="0" Grid.Column="1"
+                 Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                 AcceptsReturn="True" TextWrapping="Wrap"
+                 Height="60" VerticalScrollBarVisibility="Auto"
+                 AutomationProperties.AutomationId="Description" />
+
+        <!-- Scale -->
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Scale" Margin="0,14,15,0" />
+        <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="1 :" VerticalAlignment="Center" Margin="0,0,5,0" />
+                <mmp:ValueEditBox Width="50"
+                                  Margin="0"
+                                  Value="{Binding ScaleValue, Mode=TwoWay}"
+                                  Precision="-1"
+                                  EvaluationError="{Binding IsScaleInvalid, Mode=OneWay}"
+                                  AutomationProperties.AutomationId="Scale" />
+                <TextBlock Text="Ratio original : model. 1 means no scale."
+                           Style="{StaticResource Macad.Styles.TextBlock.PanelHintText}"
+                           Padding="0,2" HorizontalAlignment="Left" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Model size -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Model size" Margin="0,11,15,0" />
+        <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,12,0,0">
+            <RadioButton GroupName="ModelLength"
+                         IsChecked="{Binding ModelLengthUsesDefault}"
+                         AutomationProperties.AutomationId="ModelLengthUseDefault">
+                <TextBlock>
+                    <Run Text="Use default" />
+                    <Run Text="{Binding ModelLengthDefaultText, StringFormat=({0}), Mode=OneWay}" Foreground="{StaticResource Macad.Brushes.TextLight}" />
+                </TextBlock>
+            </RadioButton>
+            <RadioButton GroupName="ModelLength" Margin="0,4,0,0"
+                         IsChecked="{Binding ModelLengthIsOwn}"
+                         Content="Own setting for this document"
+                         AutomationProperties.AutomationId="ModelLengthOwn" />
+            <local:LengthSettingsEditor Margin="20,4,0,0"
+                                        HorizontalAlignment="Left"
+                                        GroupKind="Model"
+                                        Settings="{Binding ModelLength}"
+                                        IsEnabled="{Binding ModelLengthIsOwn}"
+                                        AutomationProperties.AutomationId="ModelLength" />
+        </StackPanel>
+
+        <!-- Original size, only enabled with a scale -->
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Original size" Margin="0,11,15,0"
+                   IsEnabled="{Binding HasScale}"
+                   Style="{StaticResource GrayedOutWhenDisabled}" />
+        <StackPanel Grid.Row="3" Grid.Column="1" Margin="0,12,0,0"
+                    IsEnabled="{Binding HasScale}"
+                    Style="{StaticResource GrayedOutWhenDisabled}"
+                    AutomationProperties.AutomationId="OriginalLengthGroup">
+            <RadioButton GroupName="OriginalLength"
+                         IsChecked="{Binding OriginalLengthUsesDefault}"
+                         AutomationProperties.AutomationId="OriginalLengthUseDefault">
+                <TextBlock>
+                    <Run Text="Use default" />
+                    <Run Text="{Binding OriginalLengthDefaultText, StringFormat=({0}), Mode=OneWay}" Foreground="{StaticResource Macad.Brushes.TextLight}" />
+                </TextBlock>
+            </RadioButton>
+            <RadioButton GroupName="OriginalLength" Margin="0,4,0,0"
+                         IsChecked="{Binding OriginalLengthIsOwn}"
+                         Content="Own setting for this document"
+                         AutomationProperties.AutomationId="OriginalLengthOwn" />
+            <StackPanel Orientation="Horizontal" Margin="20,4,0,0">
+                <local:LengthSettingsEditor GroupKind="Original"
+                                            Settings="{Binding OriginalLength}"
+                                            IsEnabled="{Binding OriginalLengthIsOwn}"
+                                            AutomationProperties.AutomationId="OriginalLength" />
+                <TextBlock Text="{Binding OriginalAutoInfo}" Margin="8,0,0,0" VerticalAlignment="Center"
+                           Foreground="{StaticResource Macad.Brushes.TextLight}"
+                           AutomationProperties.AutomationId="OriginalAutoInfo" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</mmp:Dialog>

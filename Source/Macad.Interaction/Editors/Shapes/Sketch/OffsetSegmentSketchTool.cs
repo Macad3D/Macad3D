@@ -151,7 +151,7 @@ public class OffsetSegmentSketchTool : SketchTool
         _OffsetHudElement = new()
         {
             Label = "Distance",
-            Units = ValueUnits.Length,
+            Quantity = QuantityKind.ScalableLength,
             Value = 0
         };
         Add(_OffsetHudElement);

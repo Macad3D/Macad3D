@@ -62,18 +62,18 @@
 
         <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Text="Offset from Axis"  Style="{DynamicResource Macad.Styles.TextBlock.PropertyLine}" />
         <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center">
-            <mmp:ValueEditBox Units="Length" mmp:GroupControls.Position="Left"
+            <mmp:ValueEditBox Quantity="ScalableLength" mmp:GroupControls.Position="Left"
                               Value="{Binding OffsetX, NotifyOnSourceUpdated=True}" />
-            <mmp:ValueEditBox Units="Length" mmp:GroupControls.Position="HCenter"
+            <mmp:ValueEditBox Quantity="ScalableLength" mmp:GroupControls.Position="HCenter"
                               Value="{Binding OffsetY, NotifyOnSourceUpdated=True}" />
-            <mmp:ValueEditBox Units="Length" mmp:GroupControls.Position="Right"
+            <mmp:ValueEditBox Quantity="ScalableLength" mmp:GroupControls.Position="Right"
                               Value="{Binding OffsetZ, NotifyOnSourceUpdated=True}" />
         </StackPanel>
 
 
         <TextBlock  Grid.Row="4" Grid.Column="0" Text="Segment"  Style="{DynamicResource Macad.Styles.TextBlock.Property}" />
         <mmp:ValueEditBox  Grid.Row="4" Grid.Column="1"
-                        Units="Degree" Value="{Binding Revolve.SegmentAngle, NotifyOnSourceUpdated=True}" 
+                        Quantity="Angle" Value="{Binding Revolve.SegmentAngle, NotifyOnSourceUpdated=True}" 
                         MinValue="-360" MaxValue="360"
                         HorizontalAlignment="Left" />
     </Grid>

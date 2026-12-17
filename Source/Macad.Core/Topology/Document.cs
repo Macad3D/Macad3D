@@ -301,12 +301,16 @@ public abstract class Document<T> : EntityContainer<T>, IDocument, IUndoableTopo
 
     //--------------------------------------------------------------------------------------------------
 
-    protected static TD CreateFromFile<TD>(string filePath, SerializationContext context, Func<Version, bool> verifyVersion)
+    /// <param name="beforeDeserialize">Called with the opened file before the document itself is deserialized,
+    /// to read entries the deserialization depends on.</param>
+    protected static TD CreateFromFile<TD>(string filePath, SerializationContext context, Func<Version, bool> verifyVersion,
+                                           Action<FileSystem> beforeDeserialize = null)
         where TD : Document<T>
     {
         try
         {
             using FileSystem fileSystem = new(filePath);
+            beforeDeserialize?.Invoke(fileSystem);
             var newDoc = fileSystem.Deserialize<TD>(typeof(TD).Name, context, verifyVersion);
 
             if (newDoc != null)

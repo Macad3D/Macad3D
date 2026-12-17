@@ -172,7 +172,7 @@ public sealed class TaperEditor : Editor<Taper>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Angle: {Entity.Angle.ToInvariantString("F2")} °");
+        _HudElement?.SetValue("Angle:", Entity.Angle, QuantityKind.Angle);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -213,7 +213,7 @@ public sealed class TaperEditor : Editor<Taper>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Offset: {Entity.Offset.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Offset:", Entity.Offset, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------

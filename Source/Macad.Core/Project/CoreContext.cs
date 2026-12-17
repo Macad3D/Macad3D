@@ -86,8 +86,11 @@ public abstract class CoreContext: BaseObject, IDisposable
     {
         get
         {
-            if(_ParameterSets == null)
+            if (_ParameterSets == null)
+            {
                 _ParameterSets = LoadLocalSettings<ParameterSets>("Parameters") ?? new ParameterSets();
+                _UnitSettingsPublisher?.AttachParameters(_ParameterSets);
+            }
 
             return _ParameterSets;
         }
@@ -99,6 +102,7 @@ public abstract class CoreContext: BaseObject, IDisposable
     {
         CoreModule.Initialize();
         Current = this;
+        _UnitSettingsPublisher = new UnitSettingsPublisher(this);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -116,6 +120,8 @@ public abstract class CoreContext: BaseObject, IDisposable
         if (disposing)
         {
             MessageHandler?.Dispose();
+            _UnitSettingsPublisher?.Dispose();
+            _UnitSettingsPublisher = null;
         }
 
         _Workspace = null;
@@ -146,6 +152,7 @@ public abstract class CoreContext: BaseObject, IDisposable
     Model _Document;
     Workspace _Workspace;
     ParameterSets _ParameterSets;
+    UnitSettingsPublisher _UnitSettingsPublisher;
 
     //--------------------------------------------------------------------------------------------------
 

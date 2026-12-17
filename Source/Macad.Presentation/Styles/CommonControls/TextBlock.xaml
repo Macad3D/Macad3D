@@ -21,14 +21,25 @@
             </Trigger>
         </Style.Triggers>
     </Style>
-    
+
+    <!-- Hint Text-->
+    <Style x:Key="Macad.Styles.TextBlock.HintText" TargetType="{x:Type TextBlock}">
+        <Setter Property="Padding" Value="10,2" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="FontStyle" Value="Italic"  />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Foreground" Value="{mmp:AppResource Macad.Brushes.TextLight}" />
+    </Style>
+
     <!--Panel Hint Text-->
     <Style x:Key="Macad.Styles.TextBlock.PanelHintText" TargetType="{x:Type TextBlock}">
         <Setter Property="Padding" Value="10,2" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Top" />
-        <Setter Property="Margin" Value="20" />
+        <Setter Property="Margin" Value="20,0" />
         <Setter Property="FontStyle" Value="Italic"  />
         <Setter Property="IsHitTestVisible" Value="False" />
         <Setter Property="Foreground" Value="{mmp:AppResource Macad.Brushes.TextLight}" />

@@ -48,6 +48,10 @@
                                   Style="{StaticResource Macad.Styles.MenuItem.GroupHeader}"/>
                         <MenuItem mmp:Command.Action="{Binding RenameEntityCommand}"
                                   AutomationProperties.AutomationId="RenameEntity"/>
+                        <MenuItem Header="Model"
+                                  Style="{StaticResource Macad.Styles.MenuItem.GroupHeader}"/>
+                        <MenuItem mmp:Command.Action="{x:Static mmi:DocumentCommands.ShowDocumentSettings}"
+                                  AutomationProperties.AutomationId="DocumentSettings"/>
                     </ContextMenu>
                 </Button.ContextMenu>
 

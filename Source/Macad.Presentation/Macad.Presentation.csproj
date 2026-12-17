@@ -32,6 +32,7 @@
   
   <ItemGroup>
     <InternalsVisibleTo Include="Test.App" />
+    <InternalsVisibleTo Include="Test.Interaction" />
     <InternalsVisibleTo Include="Test.Memory" />
   </ItemGroup>
 

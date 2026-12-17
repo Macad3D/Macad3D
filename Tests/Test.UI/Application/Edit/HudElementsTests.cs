@@ -58,6 +58,10 @@ public class HudElementsTests : UITestBase
         Pipe.TypeKey(VirtualKeyShort.ENTER);
         Pipe.TypeText("4..5");
         Pipe.TypeKey(VirtualKeyShort.ENTER);
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBox"), Is.True, "Invalid input is not taken");
+        _DeleteTypedText(4);
+        Pipe.TypeText("4.5");
+        Pipe.TypeKey(VirtualKeyShort.ENTER);
         Pipe.TypeText(".8");
         Pipe.TypeKey(VirtualKeyShort.ENTER);
 
@@ -87,6 +91,10 @@ public class HudElementsTests : UITestBase
         Pipe.TypeKey(VirtualKeyShort.ENTER);
         Pipe.TypeText("4-.5");
         Pipe.TypeKey(VirtualKeyShort.ENTER);
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBox"), Is.True, "Invalid input is not taken");
+        _DeleteTypedText(4);
+        Pipe.TypeText("4.5");
+        Pipe.TypeKey(VirtualKeyShort.ENTER);
         Pipe.TypeText("2");
         Pipe.TypeKey(VirtualKeyShort.BACK);
         Pipe.TypeText("-1");
@@ -114,6 +122,10 @@ public class HudElementsTests : UITestBase
         Pipe.TypeText("=10/2.5");
         Pipe.TypeKey(VirtualKeyShort.ENTER);
         Pipe.TypeText("4==5");
+        Pipe.TypeKey(VirtualKeyShort.ENTER);
+        Assert.That(MainWindow.Ribbon.IsChecked("CreateBox"), Is.True, "Invalid input is not taken");
+        _DeleteTypedText(4);
+        Pipe.TypeText("45");
         Pipe.TypeKey(VirtualKeyShort.ENTER);
         Pipe.TypeText("=.8");
         Pipe.TypeKey(VirtualKeyShort.ENTER);
@@ -150,5 +162,18 @@ public class HudElementsTests : UITestBase
     }
 
     //--------------------------------------------------------------------------------------------------
+    //--------------------------------------------------------------------------------------------------
 
+    #region Helper
+
+    void _DeleteTypedText(int length)
+    {
+        // Invalid input is kept until it is corrected
+        for (int i = 0; i < length; i++)
+        {
+            Pipe.TypeKey(VirtualKeyShort.BACK);
+        }
+    }
+
+    #endregion
 }

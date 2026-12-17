@@ -15,7 +15,7 @@ public class ValueEditBoxTests : UITestBase
     //--------------------------------------------------------------------------------------------------
 
     [Test]
-    public void AcceptOneDecimalPointForValue()
+    public void RejectMultipleDecimalPointsForValue()
     {
         TestDataGenerator.GenerateBox(MainWindow);
 
@@ -25,7 +25,13 @@ public class ValueEditBoxTests : UITestBase
         var boxPanel = MainWindow.PropertyView.FindPanelByClass("BoxPropertyPanel");
         Assert.That(boxPanel, Is.Not.Null);
 
+        // Invalid input is not taken, and kept until it is corrected
+        var lengthBefore = Pipe.GetValue<double>("$Selected.Shape.DimensionX");
         boxPanel.EnterValue("BoxLength", "1.5.5", true);
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(lengthBefore));
+        Assert.That(boxPanel.GetValue<string>("BoxLength"), Is.EqualTo("1.5.5"));
+
+        boxPanel.EnterValue("BoxLength", "1.55", true);
         Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(1.55));
     }
 
@@ -49,7 +55,7 @@ public class ValueEditBoxTests : UITestBase
     //--------------------------------------------------------------------------------------------------
 
     [Test]
-    public void AcceptOneMinusForValue()
+    public void RejectMultipleMinusForValue()
     {
         TestDataGenerator.GenerateBox(MainWindow);
 
@@ -62,7 +68,12 @@ public class ValueEditBoxTests : UITestBase
         boxPanel.EnterValue("BoxLength", "-1.5", true);
         Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(-1.5));
 
+        // Invalid input is not taken, and kept until it is corrected
         boxPanel.EnterValue("BoxLength", "-2.5-5", true);
+        Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(-1.5));
+        Assert.That(boxPanel.GetValue<string>("BoxLength"), Is.EqualTo("-2.5-5"));
+
+        boxPanel.EnterValue("BoxLength", "-2.55", true);
         Assert.That(Pipe.GetValue<double>("$Selected.Shape.DimensionX"), Is.EqualTo(-2.55));
     }
 

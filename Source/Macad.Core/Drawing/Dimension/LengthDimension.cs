@@ -81,6 +81,27 @@ public class LengthDimension : DrawingElement
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// How the automatic text is formatted, or null to use the format of the drawing.
+    /// </summary>
+    [SerializeMember]
+    public DimensionTextFormat TextFormat
+    {
+        get { return _TextFormat; }
+        set
+        {
+            if (_TextFormat != value)
+            {
+                SaveUndo();
+                _TextFormat = value;
+                _Invalidate();
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     [SerializeMember]
     public bool IsNotToScale
     {
@@ -108,6 +129,7 @@ public class LengthDimension : DrawingElement
     string _Text;
     bool _AutoText = true;
     bool _IsNotToScale;
+    DimensionTextFormat _TextFormat;
 
     const double _ExtensionOverlength = 2.0;
 
@@ -118,6 +140,23 @@ public class LengthDimension : DrawingElement
     #endregion
         
     #region Rendering
+
+    /// <summary>
+    /// The format the automatic text uses: the own one, else the one of the drawing, else the default.
+    /// </summary>
+    public DimensionTextFormat EffectiveTextFormat
+    {
+        get { return _TextFormat ?? Drawing?.DimensionTextFormat ?? DimensionTextFormat.Default; }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    protected internal override void OnDrawingSettingsChanged()
+    {
+        _Invalidate();
+    }
+
+    //--------------------------------------------------------------------------------------------------
 
     void _Invalidate()
     {
@@ -232,7 +271,8 @@ public class LengthDimension : DrawingElement
         scale = Math.Min(scale, dimWidth / (DrawingRenderHelper.GetArrowSize().Length * 3));
         if (_AutoText)
         {
-            Text = dimWidth.ToInvariantString("F1");
+            // Drawings always show model sizes, whatever the display mode
+            Text = EffectiveTextFormat.FormatLength(dimWidth);
         }
 
         var rotation = dimDir.Angle(Dir2d.DX);

@@ -295,7 +295,7 @@ public sealed class MirrorEditor : Editor<Mirror>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Offset: {Entity.Offset.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Offset:", Entity.Offset, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------

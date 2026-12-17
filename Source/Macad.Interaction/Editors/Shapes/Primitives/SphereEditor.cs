@@ -141,7 +141,7 @@ public sealed class SphereEditor : Editor<Sphere>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Radius: {Entity.Radius.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Radius:", Entity.Radius, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------

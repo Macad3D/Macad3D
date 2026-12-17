@@ -11,8 +11,13 @@
             d:DesignWidth="120"
              Foreground="White">
     
-    <Grid VerticalAlignment="Center">
-        <TextBlock Grid.Column="0" Text="{Binding Text}"/>
-    </Grid>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <TextBlock Text="{Binding Text}"/>
+        <!-- The value of a structured label, formatted and refreshed by QuantityText. No tooltips in HUDs. -->
+        <TextBlock Margin="3,0,0,0"
+                   mmp:QuantityText.ShowOtherSize="False"
+                   mmp:QuantityText.Value="{Binding Value}"
+                   mmp:QuantityText.Quantity="{Binding Quantity}"/>
+    </StackPanel>
     
 </mmi:HudElement>

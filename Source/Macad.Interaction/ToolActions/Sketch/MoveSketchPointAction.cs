@@ -484,7 +484,7 @@ public class MoveSketchPointAction : ToolAction
             {
                 _ValueHudElement = new ValueHudElement()
                 {
-                    Units = ValueUnits.Degree
+                    Quantity = QuantityKind.Angle
                 };
                 Add(_ValueHudElement);
             }

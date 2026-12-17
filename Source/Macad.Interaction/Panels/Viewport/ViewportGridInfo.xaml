@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
+             xmlns:mmc="clr-namespace:Macad.Common;assembly=Macad.Common"
              xmlns:panels="clr-namespace:Macad.Interaction.Panels"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
@@ -24,7 +25,9 @@
         </StackPanel.Effect>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-            <TextBlock Text="{Binding Context.Workspace.GridStep, StringFormat={}{0:0.####} mm}"
+            <TextBlock mmp:QuantityText.ShowOtherSize="False"
+                       mmp:QuantityText.Value="{Binding Context.Workspace.GridStep}"
+                       mmp:QuantityText.Quantity="{x:Static mmc:QuantityKind.ScalableLength}"
                        Foreground="White">
             </TextBlock>
             <TextBlock Text="{Binding Context.WorkspaceController.VisualGridMultiplier, StringFormat={}x{0}}"

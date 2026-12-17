@@ -124,7 +124,7 @@ public sealed class OffsetEditor : Editor<Offset>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Distance: {Entity.Distance.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Distance:", Entity.Distance, QuantityKind.ScalableLength);
 
         _UpdateActions();
     }

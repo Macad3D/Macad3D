@@ -43,6 +43,31 @@ public class PipeDrawingTests
     //--------------------------------------------------------------------------------------------------
 
     [Test]
+    public void DimensionsUseFormatOfDrawing()
+    {
+        var pipe = TestGeomGenerator.CreatePipe();
+        var pipeDrawing = PipeDrawing.Create(pipe.Body);
+        Drawing drawing = new()
+        {
+            DimensionTextFormat = DimensionTextFormat.Classic
+        };
+        drawing.Add(pipeDrawing);
+
+        // The classic bending template: no unit, one decimal, whole degrees
+        string svg = _ExportText(drawing);
+        Assert.That(svg, Does.Not.Contain(" mm</text>"));
+        Assert.That(svg, Does.Contain("45°</text>"));
+
+        // Without a format, the drawing uses the document's settings with the unit
+        drawing.DimensionTextFormat = null;
+        svg = _ExportText(drawing);
+        Assert.That(svg, Does.Contain(" mm</text>"));
+        Assert.That(svg, Does.Contain("45.0°</text>"));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
     public void SelectBestPosition()
     {
         var sketch = Sketch.Create();
@@ -100,14 +125,25 @@ public class PipeDrawingTests
 
     public MemoryStream _Export(PipeDrawing pipeDrawing)
     {
+        // As the pipe drawing panel creates it
         Drawing drawing = new()
         {
-            Name = "Pipe"
+            Name = "Pipe",
+            DimensionTextFormat = DimensionTextFormat.Classic
         };
 
         drawing.Add(pipeDrawing);
 
         return SvgDrawingExporter.Export(drawing);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    string _ExportText(Drawing drawing)
+    {
+        var stream = SvgDrawingExporter.Export(drawing);
+        stream.Position = 0;
+        return new StreamReader(stream).ReadToEnd();
     }
 
     #endregion

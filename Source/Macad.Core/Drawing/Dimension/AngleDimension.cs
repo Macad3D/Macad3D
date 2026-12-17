@@ -99,6 +99,27 @@ public class AngleDimension : DrawingElement
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// How the automatic text is formatted, or null to use the format of the drawing.
+    /// </summary>
+    [SerializeMember]
+    public DimensionTextFormat TextFormat
+    {
+        get { return _TextFormat; }
+        set
+        {
+            if (_TextFormat != value)
+            {
+                SaveUndo();
+                _TextFormat = value;
+                _Invalidate();
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     [SerializeMember]
     public bool IsNotToScale
     {
@@ -127,6 +148,7 @@ public class AngleDimension : DrawingElement
     string _Text;
     bool _AutoText = true;
     bool _IsNotToScale;
+    DimensionTextFormat _TextFormat;
     Parameters _Parameters;
 
     const double _ExtensionOverlength = 2.0;
@@ -139,6 +161,23 @@ public class AngleDimension : DrawingElement
         
     #region Rendering
         
+    /// <summary>
+    /// The format the automatic text uses: the own one, else the one of the drawing, else the default.
+    /// </summary>
+    public DimensionTextFormat EffectiveTextFormat
+    {
+        get { return _TextFormat ?? Drawing?.DimensionTextFormat ?? DimensionTextFormat.Default; }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    protected internal override void OnDrawingSettingsChanged()
+    {
+        _Invalidate();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     void _Invalidate()
     {
         Extents = null;
@@ -287,7 +326,7 @@ public class AngleDimension : DrawingElement
 
         if (_AutoText)
         {
-            Text = angle.Abs().ToDeg().ToInvariantString("F0") + "°";
+            Text = EffectiveTextFormat.FormatAngle(angle.Abs().ToDeg());
         }
 
         Geom2d_Circle circle = new(new Ax2d(_CenterPoint, Dir2d.DX), radius);

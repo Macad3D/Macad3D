@@ -133,7 +133,7 @@ public class MirrorElementSketchTool : SketchTool
                 _AxisInfoHudElement = new LabelHudElement();
                 Add(_AxisInfoHudElement);
             }
-            _AxisInfoHudElement.Text = $"Orientation: {Maths.NormalizeAngleDegree(orientation.ToDeg(), -180, 180).ToRoundedInt()}°";
+            _AxisInfoHudElement.SetValue("Orientation:", Maths.NormalizeAngleDegree(orientation.ToDeg(), -180, 180), QuantityKind.Angle);
 
             // Create preview structures
             _UpdateElements();

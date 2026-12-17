@@ -25,6 +25,14 @@ public class Model : Document<InteractiveEntity>
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Description, Scale, units and resolutions of the document. Stored as a separate entry in the
+    /// model file, not as part of the model's serialization.
+    /// </summary>
+    public DocumentSettings Settings { get; private set; }
+
+    //--------------------------------------------------------------------------------------------------
+
     public const string FileExtension = "model";
     const int FileVersionMajor = 5;
     const int FileVersionMinor = 0;
@@ -36,6 +44,8 @@ public class Model : Document<InteractiveEntity>
         Layers = new LayerCollection(this);
         Folders = new FolderCollection(this);
         Workspaces = new List<Workspace> {new (this)};
+        Settings = new DocumentSettings();
+        Settings.SetModel(this);
             
         CoreContext.Current.MessageHandler.ClearAllEntityMessages();
     }
@@ -54,6 +64,8 @@ public class Model : Document<InteractiveEntity>
 
     protected override bool SaveData(FileSystem fileSystem)
     {
+        if (!Settings.Write(fileSystem, new Version(FileVersionMajor, FileVersionMinor)))
+            return false;
         _SaveShapeCaches(fileSystem);
         return base.SaveData(fileSystem);
     }
@@ -104,7 +116,17 @@ public class Model : Document<InteractiveEntity>
 
     public static Model CreateFromFile(string filePath, SerializationContext context)
     {
-        return CreateFromFile<Model>(filePath, context, _VerifyVersion);
+        // The document settings are read first, so they are available as soon as the model exists
+        DocumentSettings settings = null;
+        var model = CreateFromFile<Model>(filePath, context, _VerifyVersion,
+                                          fileSystem => settings = DocumentSettings.Read(fileSystem));
+        if (model != null && settings != null)
+        {
+            model.Settings.SetModel(null);
+            model.Settings = settings;
+            settings.SetModel(model);
+        }
+        return model;
     }
 
     //--------------------------------------------------------------------------------------------------

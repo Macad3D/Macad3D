@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
              xmlns:mmi="clr-namespace:Macad.Interaction"
+             xmlns:mmc="clr-namespace:Macad.Common;assembly=Macad.Common"
              mc:Ignorable="d" 
              DataContext="{Binding RelativeSource={RelativeSource Self}}"
             d:DesignHeight="25"
@@ -22,18 +23,21 @@
 
         <StackPanel Grid.Column="0" Orientation="Horizontal">
             <TextBlock Text="&#x394;x" Margin="0,0,3,0" Foreground="#FFB0B0B0" />
-            <TextBlock Text="{Binding DeltaX, StringFormat={}{0:F3}}"/>
-            <TextBlock Text="{Binding Units, Converter={mmp:ValueUnitsToStringConverter}}" Margin="3,0,0,0"/>
+            <TextBlock mmp:QuantityText.ShowOtherSize="False"
+                   mmp:QuantityText.Value="{Binding DeltaX}"
+                   mmp:QuantityText.Quantity="{x:Static mmc:QuantityKind.ScalableLength}"/>
         </StackPanel>
         <StackPanel Grid.Column="2" Orientation="Horizontal">
             <TextBlock Text="&#x394;y" Margin="0,0,3,0" Foreground="#FFB0B0B0" />
-            <TextBlock Text="{Binding DeltaY, StringFormat={}{0:F3}}"/>
-            <TextBlock Text="{Binding Units, Converter={mmp:ValueUnitsToStringConverter}}" Margin="3,0,0,0"/>
+            <TextBlock mmp:QuantityText.ShowOtherSize="False"
+                   mmp:QuantityText.Value="{Binding DeltaY}"
+                   mmp:QuantityText.Quantity="{x:Static mmc:QuantityKind.ScalableLength}"/>
         </StackPanel>
         <StackPanel Grid.Column="4" Orientation="Horizontal">
             <TextBlock Text="&#x394;z" Margin="0,0,3,0" Foreground="#FFB0B0B0" />
-            <TextBlock Text="{Binding DeltaZ, StringFormat={}{0:F3}}"/>
-            <TextBlock Text="{Binding Units, Converter={mmp:ValueUnitsToStringConverter}}" Margin="3,0,0,0"/>
+            <TextBlock mmp:QuantityText.ShowOtherSize="False"
+                   mmp:QuantityText.Value="{Binding DeltaZ}"
+                   mmp:QuantityText.Quantity="{x:Static mmc:QuantityKind.ScalableLength}"/>
         </StackPanel>
     </Grid>
     

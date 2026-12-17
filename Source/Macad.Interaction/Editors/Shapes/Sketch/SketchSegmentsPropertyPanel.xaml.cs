@@ -20,6 +20,8 @@ public partial class SketchSegmentsPropertyPanel : PropertyPanel
         public int Index { get; }
         public string Type { get; }
         public string Info { get; }
+        public double InfoValue { get; }
+        public QuantityKind? InfoQuantity { get; }
         public bool Auxilliary => Segment.IsAuxilliary;
 
         //--------------------------------------------------------------------------------------------------
@@ -55,11 +57,15 @@ public partial class SketchSegmentsPropertyPanel : PropertyPanel
             {
                 case SketchSegmentCircle circle:
                     Type = "Circle";
-                    Info = "Radius: " + circle.Radius(points).Round() + " mm";
+                    Info = "Radius:";
+                    InfoValue = circle.Radius(points);
+                    InfoQuantity = QuantityKind.ScalableLength;
                     break;
                 case SketchSegmentLine line:
                     Type = "Line";
-                    Info = "Length: " + line.Length(points).Round() + " mm";
+                    Info = "Length:";
+                    InfoValue = line.Length(points);
+                    InfoQuantity = QuantityKind.ScalableLength;
                     break;
                 case SketchSegmentEllipse:
                     Type = "Ellipse";
@@ -67,7 +73,9 @@ public partial class SketchSegmentsPropertyPanel : PropertyPanel
                     break;
                 case SketchSegmentArc arc:
                     Type = "Circular Arc";
-                    Info = "Radius: " + arc.Radius(points).Round() + " mm";
+                    Info = "Radius:";
+                    InfoValue = arc.Radius(points);
+                    InfoQuantity = QuantityKind.ScalableLength;
                     break;
                 case SketchSegmentEllipticalArc:
                     Type = "Elliptical Arc";

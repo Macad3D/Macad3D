@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Macad.Common;
 using Macad.Core.Geom;
 using Macad.Core.Shapes;
 using Macad.Occt;
@@ -79,10 +80,10 @@ public sealed class SketchSegmentLineCreator : SketchSegmentCreator
                 _ValueHudElement = new ValueHudElement
                 {
                     Label = "Length:",
-                    Units = ValueUnits.Length
+                    Quantity = QuantityKind.ScalableLength
                 };
                 _ValueHudElement.Label = "Length:";
-                _ValueHudElement.Units = ValueUnits.Length;
+                _ValueHudElement.Quantity = QuantityKind.ScalableLength;
                 _ValueHudElement.ValueEntered += _ValueHudElement_ValueEntered;
                 Add(_ValueHudElement);
             }

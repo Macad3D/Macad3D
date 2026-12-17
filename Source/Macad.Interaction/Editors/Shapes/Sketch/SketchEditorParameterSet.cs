@@ -10,7 +10,7 @@ public sealed partial class SketchEditorParameterSet
         Name = "DeviationAngle",
         DefaultValue = 2.0,
         Description = "Sets the maximum angular difference between tesselated parts of segments, influencing curve smoothness and display performance.",
-        EditorHints = new() { { "Units", "Degree" }, { "MinValue", 0.5 }, { "MaxValue", 45.0 } },
+        EditorHints = new() { { "Quantity", QuantityKind.Angle }, { "MinValue", 0.5 }, { "MaxValue", 45.0 } },
         Flags = Parameter.ParameterFlags.NeedsRestart
     };
 

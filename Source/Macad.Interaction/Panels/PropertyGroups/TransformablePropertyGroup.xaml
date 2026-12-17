@@ -13,14 +13,17 @@
         <TextBlock Text="Position [X, Y, Z]" Style="{StaticResource Macad.Styles.TextBlock.PropertyLine}" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
             <mmp:ValueEditBox Width="75"
+                              Quantity="ScalableLength"
                               mmp:GroupControls.Position="Left"
                               Value="{Binding PositionX, NotifyOnSourceUpdated=True}"
                               AutomationProperties.AutomationId="PositionX" />
             <mmp:ValueEditBox Width="75"
+                              Quantity="ScalableLength"
                               mmp:GroupControls.Position="HCenter"
                               Value="{Binding PositionY, NotifyOnSourceUpdated=True}"
                               AutomationProperties.AutomationId="PositionY" />
             <mmp:ValueEditBox Width="75"
+                              Quantity="ScalableLength"
                               mmp:GroupControls.Position="Right"
                               Value="{Binding PositionZ, NotifyOnSourceUpdated=True}"
                               AutomationProperties.AutomationId="PositionZ" />
@@ -30,17 +33,17 @@
         <TextBlock Text="Orientation [Yaw, Pitch, Roll]" Style="{StaticResource Macad.Styles.TextBlock.PropertyLine}" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
             <mmp:ValueEditBox Width="75"
-                              Units="Degree"  
+                              Quantity="Angle"  
                               mmp:GroupControls.Position="Left"
                               Value="{Binding RotationYaw, NotifyOnSourceUpdated=True}"
                               AutomationProperties.AutomationId="OrientationY" />
             <mmp:ValueEditBox Width="75"
-                              Units="Degree"  
+                              Quantity="Angle"  
                               mmp:GroupControls.Position="HCenter"
                               Value="{Binding RotationPitch, NotifyOnSourceUpdated=True}"
                               AutomationProperties.AutomationId="OrientationP" />
             <mmp:ValueEditBox Width="75"
-                              Units="Degree"  
+                              Quantity="Angle"  
                               mmp:GroupControls.Position="Right"
                               Value="{Binding RotationRoll, NotifyOnSourceUpdated=True}"
                               AutomationProperties.AutomationId="OrientationR" />

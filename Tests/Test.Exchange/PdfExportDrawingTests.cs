@@ -224,13 +224,18 @@ public class PdfExportDrawingTests
     public void Dimension()
     {
         // Create simple geometry
+        // The classic text without unit: the embedded font subset differs between machines,
+        // and the reference variants are made for these characters
         var dim = new LengthDimension()
         {
             FirstPoint = new Pnt2d(-10, 5),
             SecondPoint = new Pnt2d(10, 10),
         };
 
-        Drawing drawing = new();
+        Drawing drawing = new()
+        {
+            DimensionTextFormat = DimensionTextFormat.Classic
+        };
         drawing.Add(dim);
 
         var pdf = PdfDrawingExporter.Export(drawing);
@@ -256,7 +261,10 @@ public class PdfExportDrawingTests
         Assert.That(pipe.Make(Shape.MakeFlags.None));
 
         var pipeDrawing = PipeDrawing.Create(pipe.Body);
-        Drawing drawing = new();
+        Drawing drawing = new()
+        {
+            DimensionTextFormat = DimensionTextFormat.Classic
+        };
         drawing.Add(pipeDrawing);
 
         var dxf = PdfDrawingExporter.Export(drawing);

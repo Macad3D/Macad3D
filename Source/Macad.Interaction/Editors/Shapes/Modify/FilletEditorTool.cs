@@ -163,7 +163,7 @@ public class FilletEditorTool : EdgeModifierTool
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Radius: {_FilletShape.Radius.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Radius:", _FilletShape.Radius, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------

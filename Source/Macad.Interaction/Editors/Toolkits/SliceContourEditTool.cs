@@ -524,9 +524,9 @@ public class SliceContourEditTool : Tool
         {
             _HudElement = new MultiValueHudElement();
             _HudElement.Label1 = "Interval";
-            _HudElement.Units1 = ValueUnits.Length;
+            _HudElement.Quantity1 = QuantityKind.ScalableLength;
             _HudElement.Label2 = "Offset";
-            _HudElement.Units2 = ValueUnits.Length;
+            _HudElement.Quantity2 = QuantityKind.ScalableLength;
             Add(_HudElement);
         }
         _HudElement.SetValues(newInterval[_SliceMovingIndex], newInterval.Take(_SliceMovingIndex+1).Sum());

@@ -8,6 +8,7 @@
              xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
              xmlns:mmi="clr-namespace:Macad.Interaction;assembly=Macad.Interaction"
              xmlns:panels="clr-namespace:Macad.Interaction.Panels;assembly=Macad.Interaction"
+             xmlns:mmc="clr-namespace:Macad.Common;assembly=Macad.Common"
              mc:Ignorable="d" 
              d:DesignWidth="1280" KeyDown="_KeyDown">
 
@@ -60,6 +61,8 @@
                 <Fluent:MenuItem Header="Settings"
                                  Icon="{mmp:IconResource App-Settings}"
                                  AutomationProperties.AutomationId="AppMenuSettings">
+                    <Fluent:MenuItem mmp:Command.Action="{x:Static mmi:DocumentCommands.ShowDocumentSettings}"
+                                     AutomationProperties.AutomationId="AppMenuDocumentSettings"/>
                     <Fluent:MenuItem mmp:Command.Action="{x:Static mmw:AppCommands.ShowPreferencesDialog}"
                                      AutomationProperties.AutomationId="AppMenuPreferencesDialog"/>
                     <Fluent:MenuItem mmp:Command.Action="{x:Static mmw:AppCommands.ResetWindowLayout}" />
@@ -307,7 +310,7 @@
                 <Fluent:DropDownButton mmp:Command.Action="{x:Static mmi:WorkspaceCommands.SetGridStepValue}"
                                        SizeDefinition="Large,Middle,Small">
                     <mmp:ValueEditBox Value="{Binding Context.Workspace.GridStep, NotifyOnSourceUpdated=True}" 
-                                      Units="Length" MinValue="0.01" MaxValue="1000"
+                                      Quantity="ScalableLength" MinValue="0.01" MaxValue="1000"
                                       HorizontalAlignment="Stretch" Width="Auto" SourceUpdated="_CloseMenuOnSourceUpdated" />
                     <Fluent:MenuItem CommandParameter="10.0" mmp:Command.Action="{x:Static mmi:WorkspaceCommands.SetGridStepValue}" />
                     <Fluent:MenuItem CommandParameter="5.0" mmp:Command.Action="{x:Static mmi:WorkspaceCommands.SetGridStepValue}" />
@@ -323,7 +326,7 @@
                 <Fluent:DropDownButton mmp:Command.Action="{x:Static mmi:WorkspaceCommands.SetGridRotationValue}"
                                        SizeDefinition="Large,Middle,Small">
                     <mmp:ValueEditBox Value="{Binding Context.Workspace.GridRotation, NotifyOnSourceUpdated=True}" 
-                                      Units="Degree" MinValue="-359.9" MaxValue="359.9"
+                                      Quantity="Angle" MinValue="-359.9" MaxValue="359.9"
                                       HorizontalAlignment="Stretch" Width="Auto" SourceUpdated="_CloseMenuOnSourceUpdated" />
                     <Fluent:MenuItem CommandParameter="0.0" mmp:Command.Action="{x:Static mmi:WorkspaceCommands.SetGridRotationValue}" />
                     <Fluent:MenuItem CommandParameter="5.0" mmp:Command.Action="{x:Static mmi:WorkspaceCommands.SetGridRotationValue}" />
@@ -341,7 +344,7 @@
                                        IsEnabled="{Binding Context.Workspace.GridType, Converter={mmp:EqualityToBoolConverter}, ConverterParameter=Circular}"
                                        SizeDefinition="Large,Middle,Small">
                     <mmp:ValueEditBox Value="{Binding Context.Workspace.GridDivisions, NotifyOnSourceUpdated=True}" 
-                                      Units="None" Precision="0" MinValue="1" MaxValue="60"
+                                      Quantity="Count" MinValue="1" MaxValue="60"
                                       HorizontalAlignment="Stretch" Width="Auto" SourceUpdated="_CloseMenuOnSourceUpdated" />
                     <Fluent:MenuItem CommandParameter="3" mmp:Command.Action="{x:Static mmi:WorkspaceCommands.SetGridDivisionsValue}" />
                     <Fluent:MenuItem CommandParameter="4" mmp:Command.Action="{x:Static mmi:WorkspaceCommands.SetGridDivisionsValue}" />

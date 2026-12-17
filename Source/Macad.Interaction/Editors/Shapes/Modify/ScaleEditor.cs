@@ -214,16 +214,26 @@ public sealed class ScaleEditor : Editor<Scale>
             Add(_HudElement);
         }
 
-        string hudText = $"Scale Factor: {(Entity.Factor.X * 100.0).ToInvariantString("F0")}%";
-        if (!Entity.Uniform)
+        if (Entity.Uniform)
         {
-            hudText += $" / {(Entity.Factor.Y * 100.0).ToInvariantString("F0")}%";
-            if (Entity.ShapeType != ShapeType.Sketch)
-            {
-                hudText += $" / {(Entity.Factor.Z * 100.0).ToInvariantString("F0")}%";
-            }
+            _HudElement?.SetValue("Scale Factor:", Entity.Factor.X * 100.0, QuantityKind.Percent);
+            return;
+        }
+
+        // Percent doesn't depend on the unit settings, so the joined text needs no refresh
+        string hudText = $"Scale Factor: {_FormatPercent(Entity.Factor.X)} / {_FormatPercent(Entity.Factor.Y)}";
+        if (Entity.ShapeType != ShapeType.Sketch)
+        {
+            hudText += $" / {_FormatPercent(Entity.Factor.Z)}";
         }
         _HudElement?.SetValue(hudText);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static string _FormatPercent(double factor)
+    {
+        return QuantityFormatter.Format(factor * 100.0, QuantityKind.Percent).ToString();
     }
 
     //--------------------------------------------------------------------------------------------------

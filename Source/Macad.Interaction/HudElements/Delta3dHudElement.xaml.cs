@@ -1,5 +1,4 @@
-﻿using Macad.Presentation;
-
+﻿
 namespace Macad.Interaction;
 
 public partial class Delta3DHudElement : HudElement
@@ -49,25 +48,11 @@ public partial class Delta3DHudElement : HudElement
 
     //--------------------------------------------------------------------------------------------------
 
-    public ValueUnits Units
-    {
-        get { return _Units; }
-        set
-        {
-            if (_Units != value)
-            {
-                _Units = value;
-                RaisePropertyChanged();
-            }
-        }
-    }
-
     //--------------------------------------------------------------------------------------------------
 
     double _DeltaX;
     double _DeltaY;
     double _DeltaZ;
-    ValueUnits _Units;
        
     //--------------------------------------------------------------------------------------------------
 

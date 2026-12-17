@@ -297,7 +297,7 @@ public sealed class FlangeSheetEditor : Editor<FlangeSheet>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Angle: {Entity.Angle.ToInvariantString("F2")} °");
+        _HudElement?.SetValue("Angle:", Entity.Angle, QuantityKind.Angle);
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -340,7 +340,7 @@ public sealed class FlangeSheetEditor : Editor<FlangeSheet>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Length: {Entity.Length.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Length:", Entity.Length, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -381,7 +381,7 @@ public sealed class FlangeSheetEditor : Editor<FlangeSheet>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Radius: {Entity.Radius.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Radius:", Entity.Radius, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -428,7 +428,7 @@ public sealed class FlangeSheetEditor : Editor<FlangeSheet>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Start Gap: {Entity.StartGap.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Start Gap:", Entity.StartGap, QuantityKind.ScalableLength);
     }
     
     //--------------------------------------------------------------------------------------------------
@@ -475,7 +475,7 @@ public sealed class FlangeSheetEditor : Editor<FlangeSheet>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"End Gap: {Entity.EndGap.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("End Gap:", Entity.EndGap, QuantityKind.ScalableLength);
     }
     
     //--------------------------------------------------------------------------------------------------

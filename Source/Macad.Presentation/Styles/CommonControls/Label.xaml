@@ -32,4 +32,47 @@
         </Setter>
     </Style>
 
+    <!-- A mouse with the pressed button highlighted, shown inline like a key: Content is Left, Right or Middle -->
+    <Style x:Key="Macad.Styles.Label.Mouse" TargetType="{x:Type Label}">
+        <Setter Property="Padding" Value="1,1" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Label}">
+                    <Canvas Width="12" Height="16"
+                            Margin="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="False">
+                        <!-- Body -->
+                        <Path Fill="{mmp:AppResource Macad.Brushes.Label.Keyboard.Background}"
+                              Data="M 6,0.5 C 9.3,0.5 11.5,2.8 11.5,6 L 11.5,10.5 C 11.5,13.5 9.3,15.5 6,15.5 C 2.7,15.5 0.5,13.5 0.5,10.5 L 0.5,6 C 0.5,2.8 2.7,0.5 6,0.5 Z" />
+                        <!-- Buttons, filled when pressed -->
+                        <Path x:Name="LeftButton" Visibility="Hidden"
+                              Fill="{mmp:AppResource Macad.Brushes.Button.Checked.Background}"
+                              Data="M 6,0.5 L 6,6.5 L 0.5,6.5 L 0.5,6 C 0.5,2.8 2.7,0.5 6,0.5 Z" />
+                        <Path x:Name="RightButton" Visibility="Hidden"
+                              Fill="{mmp:AppResource Macad.Brushes.Button.Checked.Background}"
+                              Data="M 6,0.5 C 9.3,0.5 11.5,2.8 11.5,6 L 11.5,6.5 L 6,6.5 Z" />
+                        <!-- Outline, button divider and wheel -->
+                        <Path Stroke="{mmp:AppResource Macad.Brushes.Label.Keyboard.Text}" StrokeThickness="1"
+                              Data="M 6,0.5 C 9.3,0.5 11.5,2.8 11.5,6 L 11.5,10.5 C 11.5,13.5 9.3,15.5 6,15.5 C 2.7,15.5 0.5,13.5 0.5,10.5 L 0.5,6 C 0.5,2.8 2.7,0.5 6,0.5 Z M 6,0.5 L 6,6.5 M 0.5,6.5 L 11.5,6.5" />
+                        <Path x:Name="Wheel"
+                              Fill="{mmp:AppResource Macad.Brushes.Label.Keyboard.Background}"
+                              Stroke="{mmp:AppResource Macad.Brushes.Label.Keyboard.Text}" StrokeThickness="1"
+                              Data="M 5,2 L 7,2 L 7,5 L 5,5 Z" />
+                    </Canvas>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Content" Value="Left">
+                            <Setter TargetName="LeftButton" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="Content" Value="Right">
+                            <Setter TargetName="RightButton" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="Content" Value="Middle">
+                            <Setter TargetName="Wheel" Property="Fill" Value="{mmp:AppResource Macad.Brushes.Button.Checked.Background}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
 </ResourceDictionary>

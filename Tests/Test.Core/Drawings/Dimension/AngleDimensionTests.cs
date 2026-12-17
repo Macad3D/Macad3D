@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using Macad.Common;
 using Macad.Core.Drawing;
 using Macad.Core.Shapes;
 using Macad.Core.Topology;
@@ -139,7 +140,10 @@ public class AngleDimensionTests
 
         var pipeDrawing = PipeDrawing.Create(pipe.Body);
 
-        Drawing drawing = new();
+        Drawing drawing = new()
+        {
+            DimensionTextFormat = DimensionTextFormat.Classic
+        };
         drawing.Add(pipeDrawing);
 
         var svg = SvgDrawingExporter.Export(drawing);
@@ -147,6 +151,42 @@ public class AngleDimensionTests
 
         // Write to file and compare
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "Sense.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void TextUsesAngleResolution()
+    {
+        var previous = UnitSettings.Current;
+        try
+        {
+            Assert.That(_RenderedText(), Is.EqualTo("44.3°"));
+
+            // The scale and display mode never change angles; the text is computed when the drawing is created
+            UnitSettings.Current = new UnitSettings(new LengthSettings(LengthUnit.Millimeter, Resolution.Decimal(0.01)),
+                                                    new LengthSettings(LengthUnit.Meter, Resolution.Auto),
+                                                    1, 87, DisplayMode.Original);
+            Assert.That(_RenderedText(), Is.EqualTo("44°"));
+        }
+        finally
+        {
+            UnitSettings.Current = previous;
+        }
+
+        static string _RenderedText()
+        {
+            var dim = new AngleDimension()
+            {
+                FirstPoint = new Pnt2d(-8, 5),
+                SecondPoint = new Pnt2d(10, 10),
+                CenterPoint = new Pnt2d(0, 30),
+            };
+            Drawing drawing = new();
+            drawing.Add(dim);
+            SvgDrawingExporter.Export(drawing);
+            return dim.Text;
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

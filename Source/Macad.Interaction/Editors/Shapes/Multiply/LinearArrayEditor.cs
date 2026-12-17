@@ -176,7 +176,7 @@ public sealed class LinearArrayEditor : Editor<LinearArray>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Distance: {newDistance.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Distance:", newDistance, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------

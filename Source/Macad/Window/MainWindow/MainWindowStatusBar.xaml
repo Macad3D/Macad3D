@@ -4,6 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
+             xmlns:mmc="clr-namespace:Macad.Common;assembly=Macad.Common"
+             xmlns:panels="clr-namespace:Macad.Interaction.Panels;assembly=Macad.Interaction"
              mc:Ignorable="d" 
              d:DesignWidth="1024"
              Background="{StaticResource Macad.Brushes.StatusBar.Background}" 
@@ -29,54 +31,64 @@
         </Style>
     </UserControl.Resources>
 
-    <StatusBar HorizontalAlignment="Center">
-        <StatusBarItem Margin="25,0">
-            <Grid Visibility="{Binding Context.WorkspaceController.CursorPosition, Converter={mmp:NotNullToVisibleHiddenConverter}}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition MinWidth="75"/>
-                    <ColumnDefinition MinWidth="75"/>
-                    <ColumnDefinition MinWidth="75"/>
-                </Grid.ColumnDefinitions>
+    <DockPanel>
+        <!-- Always at the right border, never pushed out by the other items -->
+        <panels:ScaleStatusChip DockPanel.Dock="Right"
+                                Margin="10,0,20,0"
+                                VerticalAlignment="Center" />
 
-                <TextBlock Text="World:" />
-                <TextBlock Grid.Column="1" Margin="3,0" Text="{Binding Context.WorkspaceController.CursorPosition.X, StringFormat={}{0:0.00}}" HorizontalAlignment="Right" />
-                <TextBlock Grid.Column="2" Margin="3,0" Text="{Binding Context.WorkspaceController.CursorPosition.Y, StringFormat={}{0:0.00}}" HorizontalAlignment="Right" />
-                <TextBlock Grid.Column="3" Margin="3,0" Text="{Binding Context.WorkspaceController.CursorPosition.Z, StringFormat={}{0:0.00}}" HorizontalAlignment="Right" />
-            </Grid>
-        </StatusBarItem>
+        <!-- If there is not enough place, the items get smaller instead of covering the chip -->
+        <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center">
+            <StatusBar>
+                <StatusBarItem Margin="25,0">
+                    <Grid Visibility="{Binding Context.WorkspaceController.CursorPosition, Converter={mmp:NotNullToVisibleHiddenConverter}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition MinWidth="100"/>
+                            <ColumnDefinition MinWidth="100"/>
+                            <ColumnDefinition MinWidth="100"/>
+                        </Grid.ColumnDefinitions>
 
-        <StatusBarItem Margin="25,0">
-            <Grid Visibility="{Binding Context.WorkspaceController.CursorPosition2d, Converter={mmp:NotNullToVisibleHiddenConverter}}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition MinWidth="75"/>
-                    <ColumnDefinition MinWidth="75"/>
-                </Grid.ColumnDefinitions>
+                        <TextBlock Text="World:" />
+                        <TextBlock Grid.Column="1" Margin="3,0" mmp:QuantityText.ShowOtherSize="False" mmp:QuantityText.Value="{Binding Context.WorkspaceController.CursorPosition.X}" mmp:QuantityText.Quantity="{x:Static mmc:QuantityKind.ScalableLength}" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="2" Margin="3,0" mmp:QuantityText.ShowOtherSize="False" mmp:QuantityText.Value="{Binding Context.WorkspaceController.CursorPosition.Y}" mmp:QuantityText.Quantity="{x:Static mmc:QuantityKind.ScalableLength}" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="3" Margin="3,0" mmp:QuantityText.ShowOtherSize="False" mmp:QuantityText.Value="{Binding Context.WorkspaceController.CursorPosition.Z}" mmp:QuantityText.Quantity="{x:Static mmc:QuantityKind.ScalableLength}" HorizontalAlignment="Right" />
+                    </Grid>
+                </StatusBarItem>
 
-                <TextBlock Text="Plane:" />
-                <TextBlock Grid.Column="1" Margin="3,0" Text="{Binding Context.WorkspaceController.CursorPosition2d.X, StringFormat={}{0:0.00}}" HorizontalAlignment="Right" />
-                <TextBlock Grid.Column="2" Margin="3,0" Text="{Binding Context.WorkspaceController.CursorPosition2d.Y, StringFormat={}{0:0.00}}" HorizontalAlignment="Right" />
-            </Grid>
-        </StatusBarItem>
+                <StatusBarItem Margin="25,0">
+                    <Grid Visibility="{Binding Context.WorkspaceController.CursorPosition2d, Converter={mmp:NotNullToVisibleHiddenConverter}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition MinWidth="100"/>
+                            <ColumnDefinition MinWidth="100"/>
+                        </Grid.ColumnDefinitions>
 
-        <StatusBarItem Margin="25,0">
-            <Grid Visibility="{Binding Context.EditorState.SnapInfo, Converter={mmp:NotNullToVisibleHiddenConverter}}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition MinWidth="120"/>
-                </Grid.ColumnDefinitions>
+                        <TextBlock Text="Plane:" />
+                        <TextBlock Grid.Column="1" Margin="3,0" mmp:QuantityText.ShowOtherSize="False" mmp:QuantityText.Value="{Binding Context.WorkspaceController.CursorPosition2d.X}" mmp:QuantityText.Quantity="{x:Static mmc:QuantityKind.ScalableLength}" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="2" Margin="3,0" mmp:QuantityText.ShowOtherSize="False" mmp:QuantityText.Value="{Binding Context.WorkspaceController.CursorPosition2d.Y}" mmp:QuantityText.Quantity="{x:Static mmc:QuantityKind.ScalableLength}" HorizontalAlignment="Right" />
+                    </Grid>
+                </StatusBarItem>
 
-                <mmp:AutoGreyableImage Source="{mmp:IconResource Snap-Enabled}" 
-                                       Height="18" Width="18"
-                                       Margin="0,0,10,0"
-                                       IsEnabled="{Binding Context.EditorState.SnapInfo.Mode, Converter={mmp:EqualityToNotBoolConverter}, ConverterParameter=None}"/>
-                <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <TextBlock Text="{Binding Context.EditorState.SnapInfo.Mode}" />
-                    <TextBlock Text="{Binding Context.EditorState.SnapInfo.TargetName, StringFormat={} [{0}]}"
-                               Visibility="{Binding Context.EditorState.SnapInfo.TargetName, Converter={mmp:NotNullToVisibleCollapsedConverter}}"/>
-                </StackPanel>
-            </Grid>
-        </StatusBarItem>
-    </StatusBar>
+                <StatusBarItem Margin="25,0">
+                    <Grid Visibility="{Binding Context.EditorState.SnapInfo, Converter={mmp:NotNullToVisibleHiddenConverter}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition MinWidth="120"/>
+                        </Grid.ColumnDefinitions>
+
+                        <mmp:AutoGreyableImage Source="{mmp:IconResource Snap-Enabled}" 
+                                               Height="18" Width="18"
+                                               Margin="0,0,10,0"
+                                               IsEnabled="{Binding Context.EditorState.SnapInfo.Mode, Converter={mmp:EqualityToNotBoolConverter}, ConverterParameter=None}"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <TextBlock Text="{Binding Context.EditorState.SnapInfo.Mode}" />
+                            <TextBlock Text="{Binding Context.EditorState.SnapInfo.TargetName, StringFormat={} [{0}]}"
+                                       Visibility="{Binding Context.EditorState.SnapInfo.TargetName, Converter={mmp:NotNullToVisibleCollapsedConverter}}"/>
+                        </StackPanel>
+                    </Grid>
+                </StatusBarItem>
+            </StatusBar>
+        </Viewbox>
+    </DockPanel>
 </UserControl>

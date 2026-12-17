@@ -74,6 +74,29 @@ public sealed class Workspace : BaseObject, IDisposable
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Whether scalable lengths are shown at model or original size. Only takes effect if the
+    /// document has a scale. View state: saved with the document, but not undoable.
+    /// </summary>
+    [SerializeMember]
+    public DisplayMode DisplayMode
+    {
+        get => _DisplayMode;
+        set
+        {
+            if (_DisplayMode != value)
+            {
+                _DisplayMode = value;
+                Model?.MarkAsUnsaved();
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    DisplayMode _DisplayMode = DisplayMode.Model;
+
+    //--------------------------------------------------------------------------------------------------
+
     public GridTypes GridType
     {
         get => _CurrentWorkingContext.GridType;

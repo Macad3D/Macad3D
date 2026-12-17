@@ -31,8 +31,14 @@
                                    HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0" />
                         <TextBlock Grid.Column="1" Text="{Binding Type}" 
                                    HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,10,0" />
-                        <TextBlock Grid.Column="2" Text="{Binding Info}" 
-                                   HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,5,0" />
+                        <StackPanel Grid.Column="2" Orientation="Horizontal"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,5,0">
+                            <TextBlock Text="{Binding Info}" />
+                            <TextBlock Margin="3,0,0,0"
+                                       mmp:QuantityText.Value="{Binding InfoValue}"
+                                       mmp:QuantityText.Quantity="{Binding InfoQuantity}"
+                                       Visibility="{Binding InfoQuantity, Converter={mmp:NotNullToVisibleCollapsedConverter}}" />
+                        </StackPanel>
                         <mmp:ToggleButton Grid.Column="3"  Width="16" Height="16" Padding="-4" Foreground="#FF3080EF" 
                                           HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontWeight="Bold"
                                           Content="A" FontSize="12" 

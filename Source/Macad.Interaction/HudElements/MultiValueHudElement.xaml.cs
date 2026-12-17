@@ -1,11 +1,48 @@
 ﻿using System.Windows.Data;
 using System.Windows.Input;
+using Macad.Common;
 using Macad.Presentation;
 
 namespace Macad.Interaction;
 
 public partial class MultiValueHudElement : HudElement
 {
+    /// <summary>
+    /// What the first value means. If set, it is formatted and parsed with the current unit settings.
+    /// </summary>
+    public QuantityKind? Quantity1
+    {
+        get { return _Quantity1; }
+        set
+        {
+            if (_Quantity1 != value)
+            {
+                _Quantity1 = value;
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// What the second value means. If set, it is formatted and parsed with the current unit settings.
+    /// </summary>
+    public QuantityKind? Quantity2
+    {
+        get { return _Quantity2; }
+        set
+        {
+            if (_Quantity2 != value)
+            {
+                _Quantity2 = value;
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public string Label1
     {
         get { return _Label1; }
@@ -32,21 +69,6 @@ public partial class MultiValueHudElement : HudElement
                 RaisePropertyChanged();
                 IsInKeyboardMode1 = false;
                 IsInKeyboardMode2 = false;
-            }
-        }
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    public ValueUnits Units1
-    {
-        get { return _Units1; }
-        set
-        {
-            if (_Units1 != value)
-            {
-                _Units1 = value;
-                RaisePropertyChanged();
             }
         }
     }
@@ -100,21 +122,6 @@ public partial class MultiValueHudElement : HudElement
 
     //--------------------------------------------------------------------------------------------------
 
-    public ValueUnits Units2
-    {
-        get { return _Units2; }
-        set
-        {
-            if (_Units2 != value)
-            {
-                _Units2 = value;
-                RaisePropertyChanged();
-            }
-        }
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
     public bool IsInKeyboardMode2
     {
         get { return _IsInKeyboardMode2; }
@@ -132,11 +139,11 @@ public partial class MultiValueHudElement : HudElement
 
     string _Label1;
     double _Value1;
-    ValueUnits _Units1;
+    QuantityKind? _Quantity1;
+    QuantityKind? _Quantity2;
     bool _IsInKeyboardMode1;
     string _Label2;
     double _Value2;
-    ValueUnits _Units2;
     bool _IsInKeyboardMode2;
     bool _FirstFromKeyboard = true;
 

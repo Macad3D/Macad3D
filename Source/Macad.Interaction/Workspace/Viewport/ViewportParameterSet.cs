@@ -30,7 +30,7 @@ public sealed partial class ViewportParameterSet
         Name = "ViewCubeSize",
         DefaultValue = 100u,
         Description = "Sets the size of the view cube in the viewport.",
-        EditorHints = new() { { "Units", "Percent" }, { "MinValue", 10u }, { "MaxValue", 200u }, { "IncDecStep", 10 } }
+        EditorHints = new() { { "Quantity", QuantityKind.Percent }, { "MinValue", 10u }, { "MaxValue", 200u }, { "IncDecStep", 10 } }
     };
 
     //--------------------------------------------------------------------------------------------------
@@ -40,7 +40,7 @@ public sealed partial class ViewportParameterSet
         Name = "CameraAnimationDuration",
         DefaultValue = 0.3,
         Description = "Defines the duration of the camera view rotation when switching to a defined view.",
-        EditorHints = new() { { "Units", "Seconds" }, { "MinValue", 0.0 }, { "MaxValue", 10.0 }, { "Precision", 1 } }
+        EditorHints = new() { { "Quantity", QuantityKind.Seconds }, { "MinValue", 0.0 }, { "MaxValue", 10.0 } }
     };
 
     //--------------------------------------------------------------------------------------------------
@@ -70,7 +70,7 @@ public sealed partial class ViewportParameterSet
         Name = "SelectionPixelTolerance",
         DefaultValue = 5,
         Description = "Defines the pixel tolerance for selecting elements in the viewport. Higher values make selection easier but may lead to unintended selections.",
-        EditorHints = new() { { "Units", "Pixel" }, { "MinValue", 1 }, { "MaxValue", 20 } },
+        EditorHints = new() { { "Quantity", QuantityKind.Pixels }, { "MinValue", 1 }, { "MaxValue", 20 } },
         Flags = Parameter.ParameterFlags.NeedsRestart
     };
 
@@ -82,7 +82,7 @@ public sealed partial class ViewportParameterSet
         DisplayName = "Minimum Grid Pixel Size",
         DefaultValue = 10u,
         Description = "Sets the minimum pixel size for each step of the grid before the grid step is automatically increased.",
-        EditorHints = new() { { "Units", "Pixel" }, { "MinValue", 1u }, { "MaxValue", 50u } }
+        EditorHints = new() { { "Quantity", QuantityKind.Pixels }, { "MinValue", 1u }, { "MaxValue", 50u } }
     };
 
     //--------------------------------------------------------------------------------------------------

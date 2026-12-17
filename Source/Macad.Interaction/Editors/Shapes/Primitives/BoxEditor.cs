@@ -162,7 +162,7 @@ public sealed class BoxEditor : Editor<Box>
                 _HudElements[0] = new LabelHudElement();
                 Add(_HudElements[0]);
             }
-            _HudElements[0].SetValue($"Length: {Entity.DimensionX.ToInvariantString("F2")} mm");
+            _HudElements[0].SetValue("Length:", Entity.DimensionX, QuantityKind.ScalableLength);
         }
 
         if (scale.Y != 0)
@@ -178,7 +178,7 @@ public sealed class BoxEditor : Editor<Box>
                 _HudElements[1] = new LabelHudElement();
                 Add(_HudElements[1]);
             }
-            _HudElements[1].SetValue($"Width:  {Entity.DimensionY.ToInvariantString("F2")} mm");
+            _HudElements[1].SetValue("Width:", Entity.DimensionY, QuantityKind.ScalableLength);
         }
             
         if (scale.Z != 0)
@@ -194,7 +194,7 @@ public sealed class BoxEditor : Editor<Box>
                 _HudElements[2] = new LabelHudElement();
                 Add(_HudElements[2]);
             }
-            _HudElements[2].SetValue($"Height:  {Entity.DimensionZ.ToInvariantString("F2")} mm");
+            _HudElements[2].SetValue("Height:", Entity.DimensionZ, QuantityKind.ScalableLength);
         }
 
         if (center)

@@ -1,4 +1,4 @@
-using Macad.Common;
+﻿using Macad.Common;
 using Macad.Common.Serialization;
 using Macad.Core.Drawing;
 using Macad.Core.Topology;
@@ -71,7 +71,8 @@ public partial class PipeDrawingPanel : DrawingExportPanelBase
     {
         Drawing drawing = new()
         {
-            Name = "Pipe"
+            Name = "Pipe",
+            DimensionTextFormat = DimensionTextFormat.Classic
         };
         drawing.Add(PipeDrawing.Create(_Body));
         Drawing = drawing;

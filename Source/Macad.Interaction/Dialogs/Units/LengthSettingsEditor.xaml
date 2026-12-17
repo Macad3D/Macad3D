@@ -1,0 +1,29 @@
+﻿<UserControl x:Class="Macad.Interaction.Dialogs.LengthSettingsEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="25" d:DesignWidth="200">
+    <!-- The resolution box takes the remaining width, up to its maximum, so the editor fits narrow places -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" MinWidth="80" MaxWidth="110" />
+        </Grid.ColumnDefinitions>
+        <ComboBox x:Name="UnitBox"
+                  Grid.Column="0"
+                  MinWidth="55"
+                  IsEditable="False"
+                  SelectionChanged="UnitBox_SelectionChanged"
+                  ToolTip="Unit"
+                  AutomationProperties.AutomationId="Unit" />
+        <ComboBox x:Name="ResolutionBox"
+                  Grid.Column="1"
+                  Margin="4,0,0,0"
+                  IsEditable="False"
+                  SelectionChanged="ResolutionBox_SelectionChanged"
+                  ToolTip="Resolution: the step values are rounded to"
+                  AutomationProperties.AutomationId="Resolution" />
+    </Grid>
+</UserControl>

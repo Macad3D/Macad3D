@@ -252,7 +252,7 @@ public sealed class RevolveEditor : Editor<Revolve>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Offset X: {Entity.Offset.X.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Offset X:", Entity.Offset.X, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -286,7 +286,7 @@ public sealed class RevolveEditor : Editor<Revolve>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Offset Y: {Entity.Offset.Y.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Offset Y:", Entity.Offset.Y, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -320,7 +320,7 @@ public sealed class RevolveEditor : Editor<Revolve>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Offset Z: {Entity.Offset.Z.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Offset Z:", Entity.Offset.Z, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------

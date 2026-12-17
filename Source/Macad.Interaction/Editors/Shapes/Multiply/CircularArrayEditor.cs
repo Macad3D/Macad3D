@@ -228,7 +228,7 @@ public sealed class CircularArrayEditor : Editor<CircularArray>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement.SetValue($"Radius: {newRadius.ToInvariantString("F2")} mm");
+        _HudElement.SetValue("Radius:", newRadius, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -261,7 +261,7 @@ public sealed class CircularArrayEditor : Editor<CircularArray>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement.SetValue($"Original Angle: {newAngle.ToInvariantString("F2")}°");
+        _HudElement.SetValue("Original Angle:", newAngle, QuantityKind.Angle);
     }
 
     //--------------------------------------------------------------------------------------------------

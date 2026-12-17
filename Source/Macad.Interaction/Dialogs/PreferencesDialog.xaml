@@ -11,7 +11,7 @@
              Title="Preferences"
              ResizeMode="NoResize" 
              ShowInTaskbar="False" 
-             Width="600" Height="500"
+             Width="650" Height="500"
              Padding="0"
              SizeToContent="Manual"
              ShowCloseButton="True"
@@ -144,7 +144,7 @@
         <DataTemplate x:Key="ValueTemplate">
             <mmp:ValueEditBox MinWidth="80"
                               Value="{Binding Value}"
-                              Units="{Binding Mode=OneTime, Converter={x:Static local:PreferencesDialog.EditorHintConverter}, ConverterParameter=Units}"
+                              Quantity="{Binding Mode=OneTime, Converter={x:Static local:PreferencesDialog.EditorHintConverter}, ConverterParameter=Quantity}"
                               Precision="{Binding Mode=OneTime, Converter={x:Static local:PreferencesDialog.EditorHintConverter}, ConverterParameter=Precision}"
                               MinValue="{Binding Mode=OneTime, Converter={x:Static local:PreferencesDialog.EditorHintConverter}, ConverterParameter=MinValue}"
                               MaxValue="{Binding Mode=OneTime, Converter={x:Static local:PreferencesDialog.EditorHintConverter}, ConverterParameter=MaxValue}"/>
@@ -155,10 +155,15 @@
                               Value="{Binding Value}"
                               IncDecButtons="True"
                               Precision="0"
-                              Units="{Binding Mode=OneTime, Converter={x:Static local:PreferencesDialog.EditorHintConverter}, ConverterParameter=Units}"
+                              Quantity="{Binding Mode=OneTime, Converter={x:Static local:PreferencesDialog.EditorHintConverter}, ConverterParameter=Quantity}"
                               MinValue="{Binding Mode=OneTime, Converter={x:Static local:PreferencesDialog.EditorHintConverter}, ConverterParameter=MinValue}"
                               MaxValue="{Binding Mode=OneTime, Converter={x:Static local:PreferencesDialog.EditorHintConverter}, ConverterParameter=MaxValue}"
                               IncDecStep="{Binding Mode=OneTime, Converter={x:Static local:PreferencesDialog.EditorHintConverter}, ConverterParameter=IncDecStep}"/>
+        </DataTemplate>
+
+        <DataTemplate x:Key="LengthSettingsTemplate">
+            <local:LengthSettingsEditor Settings="{Binding Value}"
+                                        GroupKind="{Binding Mode=OneTime, Converter={x:Static local:PreferencesDialog.EditorHintConverter}, ConverterParameter=LengthGroup}" />
         </DataTemplate>
 
         <DataTemplate x:Key="CheckboxTemplate">
@@ -182,6 +187,18 @@
                       DisplayMemberPath="Item2"
                       AutomationProperties.AutomationId="{Binding Name}">
             </ComboBox>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ChoiceTemplate">
+            <ComboBox SelectedValue="{Binding Value}"
+                      IsEditable="False"
+                      StaysOpenOnEdit="False"
+                      HorizontalAlignment="Left"
+                      MinWidth="100"
+                      ItemsSource="{Binding Mode=OneTime, Converter={x:Static local:PreferencesDialog.EditorHintConverter}, ConverterParameter=ChoiceItems}"
+                      SelectedValuePath="Item1"
+                      DisplayMemberPath="Item2"
+                      AutomationProperties.AutomationId="{Binding Name}" />
         </DataTemplate>
 
         <DataTemplate x:Key="ColorTemplate">

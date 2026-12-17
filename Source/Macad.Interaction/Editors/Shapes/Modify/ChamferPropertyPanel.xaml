@@ -63,9 +63,9 @@
         <TextBlock  Grid.Row="2" Grid.Column="0"  Style="{DynamicResource Macad.Styles.TextBlock.Property}"
                     Text="Distance" />
         <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
-            <mmp:ValueEditBox Units="Length"
+            <mmp:ValueEditBox Quantity="ScalableLength"
                               Value="{Binding Chamfer.Distance, NotifyOnSourceUpdated=True}" />
-            <mmp:ValueEditBox Units="Length" Margin="4,2" 
+            <mmp:ValueEditBox Quantity="ScalableLength" Margin="4,2" 
                               Value="{Binding Chamfer.SecondDistance, NotifyOnSourceUpdated=True}" 
                               Visibility="{Binding Chamfer.Mode, Converter={mmp:EqualityToVisibleHiddenConverter}, ConverterParameter=TwoDistances}"/>
         </StackPanel>
@@ -75,7 +75,7 @@
                     Visibility="{Binding Chamfer.Mode, Converter={mmp:EqualityToVisibleCollapsedConverter}, ConverterParameter=DistanceAngle}"/>
         <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal"
                     Visibility="{Binding Chamfer.Mode, Converter={mmp:EqualityToVisibleCollapsedConverter}, ConverterParameter=DistanceAngle}">
-            <mmp:ValueEditBox Units="Degree" Value="{Binding Chamfer.Angle, NotifyOnSourceUpdated=True}" />
+            <mmp:ValueEditBox Quantity="Angle" Value="{Binding Chamfer.Angle, NotifyOnSourceUpdated=True}" />
             <Button Content="Swap Side" Margin="5,0,0,0"
                               Command="{Binding SwitchAngleSideCommand}" CommandParameter="DistanceAngle"/>
         </StackPanel>

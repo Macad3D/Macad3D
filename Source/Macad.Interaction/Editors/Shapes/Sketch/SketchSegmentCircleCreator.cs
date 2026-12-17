@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Macad.Interaction.Visual;
+using Macad.Common;
 using Macad.Core.Shapes;
 using Macad.Occt;
 using Macad.Presentation;
@@ -60,7 +61,7 @@ public sealed class SketchSegmentCircleCreator : SketchSegmentCreator
                 _ValueHudElement = new ValueHudElement
                 {
                     Label = "Radius:",
-                    Units = ValueUnits.Length
+                    Quantity = QuantityKind.ScalableLength
                 };
                 _ValueHudElement.ValueEntered += _ValueHudElement_ValueEntered;
                 Add(_ValueHudElement);

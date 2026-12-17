@@ -77,6 +77,7 @@ public partial class PreferencesDialog : Dialog
         ParameterSets.Sort((a, b) => string.Compare(a.GetType().Name, b.GetType().Name, StringComparison.Ordinal));
 
         CoreContext.Current.Parameters.ParameterChanged += _Parameters_ParameterChanged;
+        Closed += (_, _) => CoreContext.Current.Parameters.ParameterChanged -= _Parameters_ParameterChanged;
 
         InitializeComponent();
 
@@ -178,6 +179,7 @@ public partial class PreferencesDialog : Dialog
                 templateName = selectorValue switch
                 {
                     "FontFamily" => "FontFamilyTemplate",
+                    "Choices" => "ChoiceTemplate",
                     _ => null
                 };
             }
@@ -191,6 +193,7 @@ public partial class PreferencesDialog : Dialog
                     { } t when t == typeof(uint) => "NumberTemplate",
                     { } t when t == typeof(bool) => "CheckboxTemplate",
                     { } t when t == typeof(string) => "TextboxTemplate",
+                    { } t when t == typeof(LengthSettings) => "LengthSettingsTemplate",
                     { } t when t == typeof(Color) => "ColorTemplate",
                     { IsEnum: true } => "EnumTemplate",
                     _ => "UnknownTemplate"
@@ -221,6 +224,17 @@ public partial class PreferencesDialog : Dialog
             if (editorHints?.TryGetValue(stringParam, out var objectValue) ?? false)
             {
                 return objectValue;
+            }
+
+            if (stringParam == "ChoiceItems"
+                && (editorHints?.TryGetValue("Choices", out var choicesObj) ?? false)
+                && choicesObj is System.Collections.IEnumerable choices)
+            {
+                // A fixed list of values, shown with an optional unit, like 0.1°
+                string unit = (editorHints.TryGetValue("ChoiceUnit", out var unitObj) ? unitObj as string : null) ?? "";
+                return choices.Cast<object>()
+                              .Select(choice => new Tuple<object, string>(choice, string.Format(CultureInfo.InvariantCulture, "{0}{1}", choice, unit)))
+                              .ToList();
             }
 
             if (stringParam == "EnumNames" && paramDesc.ParameterType.IsEnum)

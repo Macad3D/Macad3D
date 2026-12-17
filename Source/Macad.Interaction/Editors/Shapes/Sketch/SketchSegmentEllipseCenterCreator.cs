@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Macad.Interaction.Visual;
+using Macad.Common;
 using Macad.Core.Shapes;
 using Macad.Occt;
 using Macad.Presentation;
@@ -76,7 +77,7 @@ public sealed class SketchSegmentEllipseCenterCreator : SketchSegmentCreator
                     _ValueHudElement = new ValueHudElement
                     {
                         Label = "Distance:",
-                        Units = ValueUnits.Length
+                        Quantity = QuantityKind.ScalableLength
                     };
                     Add(_ValueHudElement);
                     _ValueHudElement.ValueEntered += _ValueHudElement_ValueEntered;

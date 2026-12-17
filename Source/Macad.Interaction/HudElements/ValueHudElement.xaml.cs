@@ -1,5 +1,6 @@
 ﻿using System.Windows.Data;
 using System.Windows.Input;
+using Macad.Common;
 using Macad.Presentation;
 
 namespace Macad.Interaction;
@@ -37,21 +38,6 @@ public partial class ValueHudElement : HudElement
 
     //--------------------------------------------------------------------------------------------------
 
-    public ValueUnits Units
-    {
-        get { return _Units; }
-        set
-        {
-            if (_Units != value)
-            {
-                _Units = value;
-                RaisePropertyChanged();
-            }
-        }
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
     public bool IsInKeyboardMode
     {
         get { return _IsInKeyboardMode; }
@@ -67,9 +53,27 @@ public partial class ValueHudElement : HudElement
 
     //--------------------------------------------------------------------------------------------------
         
+    /// <summary>
+    /// What the value means. If set, the value is formatted and parsed with the current unit settings.
+    /// </summary>
+    public QuantityKind? Quantity
+    {
+        get { return _Quantity; }
+        set
+        {
+            if (_Quantity != value)
+            {
+                _Quantity = value;
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    QuantityKind? _Quantity;
     string _Label;
     double _Value;
-    ValueUnits _Units;
     bool _IsInKeyboardMode;
 
     //--------------------------------------------------------------------------------------------------

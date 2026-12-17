@@ -33,6 +33,7 @@ internal static class ShortcutDefinition
             new(Key.I, WorkspaceCommands.ToggleIsolateSelection),
             new(Key.E, WorkspaceCommands.StartEditing),
             new(Key.F11, WorkspaceCommands.ToggleMaximizeViewport),
+            new(Key.U, WorkspaceCommands.ToggleDisplayMode),
             new(Key.Escape, WorkspaceCommands.Escape)
         ]);
 

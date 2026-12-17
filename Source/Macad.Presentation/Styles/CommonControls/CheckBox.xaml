@@ -2,6 +2,16 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mmp="clr-namespace:Macad.Presentation">
 
+    <!-- Keeps the template of the system theme, only the text is greyed out when disabled -->
+    <Style TargetType="{x:Type RadioButton}">
+        <Setter Property="Foreground" Value="{mmp:AppResource Macad.Brushes.Text}" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{mmp:AppResource Macad.Brushes.Button.Disabled.Text}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <Style TargetType="{x:Type CheckBox}">
         <Setter Property="SnapsToDevicePixels" Value="true" />
         <Setter Property="Focusable" Value="True" />
@@ -60,6 +70,7 @@
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="false">
                             <Setter TargetName="Border" Property="Opacity" Value="0.5" />
+                            <Setter Property="Foreground" Value="{mmp:AppResource Macad.Brushes.Button.Disabled.Text}" />
                         </Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>

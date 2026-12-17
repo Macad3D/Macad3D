@@ -28,7 +28,7 @@
         <!-- Depth -->
         <TextBlock Grid.Column="0" Text="Depth" Style="{DynamicResource Macad.Styles.TextBlock.Property}" />
         <mmp:ValueEditBox Grid.Column="1" 
-                        Units="Length" Value="{Binding Extrude.Depth, NotifyOnSourceUpdated=True}" />
+                        Quantity="ScalableLength" Value="{Binding Extrude.Depth, NotifyOnSourceUpdated=True}" />
         
         <!-- Symmetric -->
         <CheckBox Grid.Row="1" Grid.Column="1"

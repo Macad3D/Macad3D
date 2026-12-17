@@ -150,7 +150,7 @@ public sealed class ImprintEditor : Editor<Imprint>
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement?.SetValue($"Depth: {Entity.Depth.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Depth:", Entity.Depth, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------

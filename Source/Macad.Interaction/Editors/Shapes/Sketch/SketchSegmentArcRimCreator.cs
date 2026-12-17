@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Macad.Interaction.Visual;
+using Macad.Common;
 using Macad.Core.Geom;
 using Macad.Core.Shapes;
 using Macad.Occt;
@@ -92,7 +93,7 @@ public sealed class SketchSegmentArcRimCreator : SketchSegmentCreator
                         _ValueHudElement = new ValueHudElement
                         {
                             Label = "Radius:",
-                            Units = ValueUnits.Length
+                            Quantity = QuantityKind.ScalableLength
                         };
                         Add(_ValueHudElement);
                         _ValueHudElement.ValueEntered += _ValueHudElement_RadiusEntered;

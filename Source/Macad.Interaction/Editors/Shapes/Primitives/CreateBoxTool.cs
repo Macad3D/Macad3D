@@ -96,9 +96,9 @@ public class CreateBoxTool : Tool
             _MultiValueHudElement = new MultiValueHudElement()
             {
                 Label1 = "Length:",
-                Units1 = ValueUnits.Length,
+                Quantity1 = QuantityKind.ScalableLength,
                 Label2 = "Width:",
-                Units2 = ValueUnits.Length
+                Quantity2 = QuantityKind.ScalableLength
             };
             _MultiValueHudElement.MultiValueEntered += _MultiValueEntered;
             Add(_MultiValueHudElement);
@@ -198,7 +198,7 @@ public class CreateBoxTool : Tool
             _ValueHudElement = new ValueHudElement()
             {
                 Label = "Height:",
-                Units = ValueUnits.Length
+                Quantity = QuantityKind.ScalableLength
             };
             _ValueHudElement.ValueEntered += _ValueEntered;
             Add(_ValueHudElement);

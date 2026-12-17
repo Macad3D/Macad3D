@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
              xmlns:mmi="clr-namespace:Macad.Interaction"
+             xmlns:mmc="clr-namespace:Macad.Common;assembly=Macad.Common"
              mc:Ignorable="d" 
              DataContext="{Binding RelativeSource={RelativeSource Self}}"
             d:DesignHeight="25"
@@ -20,9 +21,15 @@
             <ColumnDefinition Width="Auto" SharedSizeGroup="LC" />
         </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Column="0" Text="{Binding CoordinateX, StringFormat={}{0:F3}}"/>
-        <TextBlock Grid.Column="2" Text="{Binding CoordinateY, StringFormat={}{0:F3}}"/>
-        <TextBlock Grid.Column="4" Text="{Binding CoordinateZ, StringFormat={}{0:F3}}"/>
+        <TextBlock mmp:QuantityText.ShowOtherSize="False" Grid.Column="0"
+                   mmp:QuantityText.Value="{Binding CoordinateX}"
+                   mmp:QuantityText.Quantity="{x:Static mmc:QuantityKind.ScalableLength}"/>
+        <TextBlock mmp:QuantityText.ShowOtherSize="False" Grid.Column="2"
+                   mmp:QuantityText.Value="{Binding CoordinateY}"
+                   mmp:QuantityText.Quantity="{x:Static mmc:QuantityKind.ScalableLength}"/>
+        <TextBlock mmp:QuantityText.ShowOtherSize="False" Grid.Column="4"
+                   mmp:QuantityText.Value="{Binding CoordinateZ}"
+                   mmp:QuantityText.Quantity="{x:Static mmc:QuantityKind.ScalableLength}"/>
     </Grid>
     
 </mmi:HudElement>

@@ -29,6 +29,7 @@
                         </Grid.ColumnDefinitions>
 
                         <Border x:Name="PART_TextBox" Grid.Column="1"
+                                ToolTip="{TemplateBinding OtherSizeText}"
                                 Opacity="1" BorderBrush="{TemplateBinding BorderBrush}" 
                                 BorderThickness="{TemplateBinding BorderThickness}" 
                                 Background="{TemplateBinding Background}"
@@ -45,10 +46,17 @@
                                               Grid.Column="0" 
                                               Margin="0" Padding="0" 
                                               Style="{mmp:AppResource Macad.Styles.ScrollViewer}" />
-                                <TextBlock Grid.Column="1" 
-                                           Text="{Binding Units, RelativeSource={RelativeSource Mode=TemplatedParent}, Converter={mmp:ValueUnitsToStringConverter}}" 
+                                <TextBlock x:Name="UnitLabel"
+                                           Grid.Column="1" 
+                                           Text="{TemplateBinding UnitText}" 
                                            Margin="0,0,2,1" 
                                            VerticalAlignment="Center"/>
+                                <!-- One continuous line under text and unit, see "Original size" in CONTEXT.md -->
+                                <mmp:OriginalSizeUnderline x:Name="OriginalSizeUnderline"
+                                                           Grid.Column="0" Grid.ColumnSpan="2"
+                                                           Visibility="Collapsed"
+                                                           Target="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                           TrailingElement="{Binding ElementName=UnitLabel}" />
                             </Grid>
                         </Border>
 
@@ -102,6 +110,9 @@
                         </Trigger>
                         <Trigger Property="IsHighlighted" Value="True">
                             <Setter Property="BorderBrush" TargetName="PART_TextBox" Value="{mmp:AppResource Macad.Brushes.TextBox.MouseOver.Background}" />
+                        </Trigger>
+                        <Trigger Property="DisplayMode" Value="Original">
+                            <Setter TargetName="OriginalSizeUnderline" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="EvaluationError" Value="True">
                             <Setter Property="Background" TargetName="PART_TextBox" Value="{mmp:AppResource Macad.Brushes.TextBox.Invalid.Background}" />

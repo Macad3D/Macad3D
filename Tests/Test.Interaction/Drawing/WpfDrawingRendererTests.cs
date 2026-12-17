@@ -1,4 +1,4 @@
-using Macad.Core;
+﻿using Macad.Core;
 using Macad.Core.Drawing;
 using Macad.Core.Shapes;
 using Macad.Core.Toolkits;
@@ -374,7 +374,10 @@ public class WpfDrawingRendererTests
         var pipeDrawing = Core.Drawing.PipeDrawing.Create(pipe.Body);
         Assert.That(pipeDrawing.Extents, Is.Not.Null);
 
-        var drawing = new Macad.Core.Drawing.Drawing();
+        var drawing = new Macad.Core.Drawing.Drawing
+        {
+            DimensionTextFormat = Macad.Core.Drawing.DimensionTextFormat.Classic
+        };
         drawing.Add(pipeDrawing);
 
         var xaml = SerializeToXaml(WpfDrawingRenderer.CreateDrawingGroup(drawing));

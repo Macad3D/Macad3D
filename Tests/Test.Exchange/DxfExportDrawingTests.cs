@@ -443,7 +443,10 @@ public class DxfExportDrawingTests
         Assert.That(pipe.Make(Shape.MakeFlags.None));
 
         var pipeDrawing = PipeDrawing.Create(pipe.Body);
-        Drawing drawing = new();
+        Drawing drawing = new()
+        {
+            DimensionTextFormat = DimensionTextFormat.Classic
+        };
         drawing.Add(pipeDrawing);
 
         var dxf = DxfDrawingExporter.Export(drawing, DxfVersion.AC1015);

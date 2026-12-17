@@ -29,11 +29,13 @@
                                    HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0" />
                         <mmp:ValueEditBox Grid.Column="1" 
                                           Tag="{Binding}"
+                                          Quantity="ScalableLength"
                                           Value="{Binding X, NotifyOnSourceUpdated=True}" 
                                           HorizontalAlignment="Left"
                                           AutomationProperties.AutomationId="PointX"/>
                         <mmp:ValueEditBox Grid.Column="2" 
                                           Tag="{Binding}"
+                                          Quantity="ScalableLength"
                                           Value="{Binding Y, NotifyOnSourceUpdated=True}" 
                                           HorizontalAlignment="Left"
                                           AutomationProperties.AutomationId="PointY"/>

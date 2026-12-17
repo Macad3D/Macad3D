@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+﻿using System;
 using System.Linq;
 using System.Windows.Data;
 using Macad.Common;
@@ -152,7 +152,7 @@ public static class WorkspaceCommands
         },
         CanExecuteOnWorkspace)
     {
-        Header = param => double.IsNaN(param) ? "Stepping" : $"{param.ToString(CultureInfo.InvariantCulture)} mm",
+        Header = param => double.IsNaN(param) ? "Stepping" : QuantityFormatter.Format(param, QuantityKind.ScalableLength).ToString(),
         Description = param => double.IsNaN(param) ? "Set the stepping between the grid lines." : null,
         Icon = param => double.IsNaN(param) ? "Grid-Step" : null,
         IsCheckedBinding = param => BindingHelper.Create(InteractiveContext.Current, $"{nameof(Workspace)}.{nameof(Workspace.GridStep)}", BindingMode.OneWay, EqualityToBoolConverter.Instance, param)
@@ -171,7 +171,7 @@ public static class WorkspaceCommands
         },
         CanExecuteOnWorkspace)
     {
-        Header = param => double.IsNaN(param) ? "Rotation" : $"{param.ToString(CultureInfo.InvariantCulture)} °",
+        Header = param => double.IsNaN(param) ? "Rotation" : QuantityFormatter.Format(param, QuantityKind.Angle).ToString(),
         Description = param => double.IsNaN(param) ? "Set the rotation of the whole grid around it's origin'." : null,
         Icon = param => double.IsNaN(param) ? "Grid-Rotation" : null,
         IsCheckedBinding = param => BindingHelper.Create(InteractiveContext.Current, $"{nameof(Workspace)}.{nameof(Workspace.GridRotation)}", BindingMode.OneWay, EqualityToBoolConverter.Instance, param)
@@ -179,6 +179,52 @@ public static class WorkspaceCommands
 
     //--------------------------------------------------------------------------------------------------
         
+    static bool _CanChangeDisplayMode()
+    {
+        return InteractiveContext.Current?.Workspace != null
+               && (InteractiveContext.Current.Document?.Settings.Scale.HasValue ?? false);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public static ActionCommand ToggleDisplayMode { get; } = new(
+        () =>
+        {
+            var workspace = InteractiveContext.Current.Workspace;
+            workspace.DisplayMode = workspace.DisplayMode == DisplayMode.Original ? DisplayMode.Model : DisplayMode.Original;
+        },
+        _CanChangeDisplayMode)
+    {
+        Header = () => "Toggle Model / Original Size",
+        Description = () => "Switches all lengths between model size and the size of the original. Only available if the document has a scale."
+    };
+
+    //--------------------------------------------------------------------------------------------------
+
+    public static ActionCommand<DisplayMode> SetDisplayMode { get; } = new(
+        mode =>
+        {
+            InteractiveContext.Current.Workspace.DisplayMode = mode;
+        },
+        _CanChangeDisplayMode)
+    {
+        Header = mode => mode switch
+        {
+            DisplayMode.Model => "Model size",
+            DisplayMode.Original => "Original size",
+            _ => throw new NotImplementedException("Unknown display mode: " + mode)
+        },
+        Description = mode => mode switch
+        {
+            DisplayMode.Model => "Show all lengths at the size of the model.",
+            DisplayMode.Original => "Show all lengths at the size of the original.",
+            _ => throw new NotImplementedException("Unknown display mode: " + mode)
+        },
+        IsCheckedBinding = mode => BindingHelper.Create(InteractiveContext.Current, $"{nameof(Workspace)}.{nameof(Workspace.DisplayMode)}", BindingMode.OneWay, EqualityToBoolConverter.Instance, mode.ToString())
+    };
+
+    //--------------------------------------------------------------------------------------------------
+
     public static ActionCommand<int> SetGridDivisionsValue { get; } = new(
         param =>
         {

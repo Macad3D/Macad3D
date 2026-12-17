@@ -28,7 +28,7 @@ public sealed partial class VisualParameterSet
         Name = "OutlineWidth",
         DefaultValue = 5,
         Description = "Sets the width of the outline used in modern highlighting style.",
-        EditorHints = new() { { "Units", "Pixel" }, { "MinValue", 1 }, { "MaxValue", 20 } },
+        EditorHints = new() { { "Quantity", QuantityKind.Pixels }, { "MinValue", 1 }, { "MaxValue", 20 } },
     };
 
     //--------------------------------------------------------------------------------------------------
@@ -38,7 +38,7 @@ public sealed partial class VisualParameterSet
         Name = "DeviationAngle",
         DefaultValue = 12.0,
         Description = "Sets the maximum angular difference between adjacent mesh facets, influencing surface smoothness and display performance.",
-        EditorHints = new() { { "Units", "Degree" }, { "MinValue", 0.5 }, { "MaxValue", 45.0 } },
+        EditorHints = new() { { "Quantity", QuantityKind.Angle }, { "MinValue", 0.5 }, { "MaxValue", 45.0 } },
         Flags = Parameter.ParameterFlags.NeedsRestart
     };
 

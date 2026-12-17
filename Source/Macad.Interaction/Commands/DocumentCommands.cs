@@ -77,6 +77,17 @@ public static class DocumentCommands
 
     //--------------------------------------------------------------------------------------------------
 
+    public static ActionCommand ShowDocumentSettings { get; } = new(
+        () => { DocumentSettingsDialog.Execute(InteractiveContext.Current.Document); },
+        () => InteractiveContext.Current?.Document != null)
+    {
+        Header = () => "Document Settings...",
+        Description = () => "Edit the description, the scale, and the units and resolutions of the model.",
+        Icon = () => "App-DocumentSettings"
+    };
+
+    //--------------------------------------------------------------------------------------------------
+
     public static ActionCommand OpenModelFrom { get; } = new(
         () =>
         {

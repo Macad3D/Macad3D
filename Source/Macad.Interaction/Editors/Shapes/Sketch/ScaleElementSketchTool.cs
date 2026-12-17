@@ -90,7 +90,7 @@ public class ScaleElementSketchTool : SketchTool
             _HudElement = new LabelHudElement();
             Add(_HudElement);
         }
-        _HudElement.Text = $"Scale: {scale:P0}";
+        _HudElement.SetValue("Scale:", scale * 100.0, QuantityKind.Percent);
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -24,7 +24,7 @@ public partial class SketchConstraintsPropertyPanel : PropertyPanel
         public string ParameterName { get; set; }
         public string ToggleName { get; set; }
         public bool ToggleState { get; set; }
-        public ValueUnits Units { get; set; }
+        public QuantityKind? Quantity { get; set; }
 
         //--------------------------------------------------------------------------------------------------
 
@@ -112,31 +112,31 @@ public partial class SketchConstraintsPropertyPanel : PropertyPanel
                     Type = "Inner Angle";
                     ParameterName = "Angle";
                     Parameter = constraint.Parameter;
-                    Units = ValueUnits.Degree;
+                    Quantity = QuantityKind.Angle;
                     break;
                 case SketchConstraintHorizontalDistance _:
                     Type = swapOrientation ? "Horiz. Distance" : "Vert. Distance";
                     ParameterName = "Distance";
                     Parameter = constraint.Parameter;
-                    Units = ValueUnits.Length;
+                    Quantity = QuantityKind.ScalableLength;
                     break;
                 case SketchConstraintVerticalDistance _:
                     Type = swapOrientation ? "Vert. Distance" : "Horiz. Distance";
                     ParameterName = "Distance";
                     Parameter = constraint.Parameter;
-                    Units = ValueUnits.Length;
+                    Quantity = QuantityKind.ScalableLength;
                     break;
                 case SketchConstraintLength _:
                     Type = "Length";
                     ParameterName = "Length";
                     Parameter = constraint.Parameter;
-                    Units = ValueUnits.Length;
+                    Quantity = QuantityKind.ScalableLength;
                     break;
                 case SketchConstraintRadius _:
                     Type = "Radius";
                     ParameterName = "Radius";
                     Parameter = constraint.Parameter;
-                    Units = ValueUnits.Length;
+                    Quantity = QuantityKind.ScalableLength;
                     break;
                 case SketchConstraintTangent _:
                     Type = "Tangent";

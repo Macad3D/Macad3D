@@ -27,9 +27,73 @@ public sealed class Drawing : EntityContainer<DrawingElement>
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// How the automatic texts of the dimensions in this drawing are formatted, or null for
+    /// <see cref="Core.Drawing.DimensionTextFormat.Default"/>. A dimension with its own format keeps it.
+    /// </summary>
+    [SerializeMember]
+    public DimensionTextFormat DimensionTextFormat
+    {
+        get { return _DimensionTextFormat; }
+        set
+        {
+            if (_DimensionTextFormat != value)
+            {
+                SaveUndo();
+                _DimensionTextFormat = value;
+                _NotifyElements();
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    DimensionTextFormat _DimensionTextFormat;
+
+    //--------------------------------------------------------------------------------------------------
+
     public Drawing()
     {
         _Name = CoreContext.Current?.Document?.AddNextNameSuffix(nameof(Drawing)) ?? "Drawing";
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public override void Add(DrawingElement entity, bool update = true)
+    {
+        base.Add(entity, update);
+        entity.Drawing = this;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public override void Remove(DrawingElement entity, bool update = true)
+    {
+        base.Remove(entity, update);
+        if (entity.Drawing == this)
+        {
+            entity.Drawing = null;
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public override void OnDeserialized(SerializationContext context)
+    {
+        base.OnDeserialized(context);
+        foreach (var element in this)
+        {
+            element.Drawing = this;
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _NotifyElements()
+    {
+        foreach (var element in this)
+        {
+            element.OnDrawingSettingsChanged();
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

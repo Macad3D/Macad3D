@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Macad.Common;
 using Macad.Core.Shapes;
 using Macad.Occt;
 using Macad.Presentation;
@@ -64,9 +65,9 @@ public sealed class SketchSegmentRectangleCreator : SketchSegmentCreator
                 _ValueHudElement = new MultiValueHudElement
                 {
                     Label1 = "Size X:",
-                    Units1 = ValueUnits.Length,
+                    Quantity1 = QuantityKind.ScalableLength,
                     Label2 = "Size Y:",
-                    Units2 = ValueUnits.Length
+                    Quantity2 = QuantityKind.ScalableLength
                 };
                 _ValueHudElement.MultiValueEntered += _ValueHudElement_MultiValueEntered;
                 Add(_ValueHudElement);

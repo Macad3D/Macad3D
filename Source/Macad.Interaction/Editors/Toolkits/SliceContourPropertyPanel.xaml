@@ -55,7 +55,7 @@
                        Style="{DynamicResource Macad.Styles.TextBlock.Property}"
                        Text="Layer Count" />
             <mmp:ValueEditBox  Grid.Row="3" Grid.Column="1"
-                               Units="None" MinValue="1" MaxValue="1000" Precision="0" IncDecButtons="True"
+                               Quantity="Count" MinValue="1" MaxValue="1000" IncDecButtons="True"
                                Value="{Binding Tool.Component.LayerCount, NotifyOnSourceUpdated=True}"
                                AutomationProperties.AutomationId="LayerCount"/>
 
@@ -116,6 +116,7 @@
                             <mmp:ValueEditBox Name="CustomValueBox"
                                               Grid.Column="1" 
                                               Tag="{Binding}"
+                                              Quantity="ScalableLength"
                                               Value="{Binding Value, NotifyOnSourceUpdated=True}" 
                                               HorizontalAlignment="Left" Width="72"
                                               mmp:GroupControls.Position="Left" 
@@ -123,6 +124,7 @@
                             <mmp:ValueEditBox Name="CustomOffsetBox"
                                               Grid.Column="2" 
                                               Tag="{Binding}"
+                                              Quantity="ScalableLength"
                                               Value="{Binding Offset, NotifyOnSourceUpdated=True}" 
                                               HorizontalAlignment="Left" Width="72"
                                               mmp:GroupControls.Position="Right"

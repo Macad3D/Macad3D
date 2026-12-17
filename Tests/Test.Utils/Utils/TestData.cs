@@ -199,6 +199,19 @@ public static class TestData
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Returns the full path of a file in the temp directory. An existing file of that name is deleted,
+    /// so a test always starts without leftovers of a former run.
+    /// </summary>
+    public static string GetTempFilePath(string fileName)
+    {
+        var fullPath = Path.Combine(TempDirectory, fileName);
+        File.Delete(fullPath);
+        return fullPath;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public static Guid CreateGuid(int no)
     {
         Span<byte> bytes = stackalloc byte[16];

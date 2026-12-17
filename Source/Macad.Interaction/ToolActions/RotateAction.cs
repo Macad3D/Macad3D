@@ -273,7 +273,7 @@ public class RotateAction : ToolAction
             {
                 _DeltaHudElement = new DeltaHudElement
                 {
-                    Units = ValueUnits.Degree,
+                    Quantity = QuantityKind.Angle,
                 };
                 Add(_DeltaHudElement);
             }

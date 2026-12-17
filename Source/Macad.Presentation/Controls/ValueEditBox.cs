@@ -58,13 +58,80 @@ public class ValueEditBox : TextBox
 
     //--------------------------------------------------------------------------------------------------
 
-    public static readonly DependencyProperty UnitsProperty =
-        DependencyProperty.Register(nameof(Units), typeof (ValueUnits), typeof (ValueEditBox), new(default(ValueUnits), PropertyChangedCallbackStatic));
+    public static readonly DependencyProperty QuantityProperty =
+        DependencyProperty.Register(nameof(Quantity), typeof(QuantityKind?), typeof(ValueEditBox), new(null, PropertyChangedCallbackStatic));
 
-    public ValueUnits Units
+    /// <summary>
+    /// What the value means. If set, the value is formatted and parsed by the <see cref="QuantityFormatter"/>
+    /// and <see cref="Precision"/> is ignored. If not set, the value is a plain number without a unit,
+    /// shown with <see cref="Precision"/> decimals.
+    /// </summary>
+    public QuantityKind? Quantity
     {
-        get { return (ValueUnits) GetValue(UnitsProperty); }
-        set { SetValue(UnitsProperty, value); }
+        get { return (QuantityKind?) GetValue(QuantityProperty); }
+        set { SetValue(QuantityProperty, value); }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public static readonly DependencyProperty SettingsProperty =
+        DependencyProperty.Register(nameof(Settings), typeof(UnitSettings), typeof(ValueEditBox), new(null, PropertyChangedCallbackStatic));
+
+    /// <summary>
+    /// The unit settings used for <see cref="Quantity"/>. If null, <see cref="UnitSettings.Current"/> is used.
+    /// </summary>
+    public UnitSettings Settings
+    {
+        get { return (UnitSettings) GetValue(SettingsProperty); }
+        set { SetValue(SettingsProperty, value); }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static readonly DependencyPropertyKey UnitTextPropertyKey =
+        DependencyProperty.RegisterReadOnly(nameof(UnitText), typeof(string), typeof(ValueEditBox), new(""));
+
+    public static readonly DependencyProperty UnitTextProperty = UnitTextPropertyKey.DependencyProperty;
+
+    /// <summary>
+    /// The unit shown after the value.
+    /// </summary>
+    public string UnitText
+    {
+        get { return (string) GetValue(UnitTextProperty); }
+        private set { SetValue(UnitTextPropertyKey, value); }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static readonly DependencyPropertyKey DisplayModePropertyKey =
+        DependencyProperty.RegisterReadOnly(nameof(DisplayMode), typeof(DisplayMode), typeof(ValueEditBox), new(DisplayMode.Model));
+
+    public static readonly DependencyProperty DisplayModeProperty = DisplayModePropertyKey.DependencyProperty;
+
+    /// <summary>
+    /// Whether the value is shown at model or original size. An original size is dot-underlined.
+    /// </summary>
+    public DisplayMode DisplayMode
+    {
+        get { return (DisplayMode) GetValue(DisplayModeProperty); }
+        private set { SetValue(DisplayModePropertyKey, value); }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static readonly DependencyPropertyKey OtherSizeTextPropertyKey =
+        DependencyProperty.RegisterReadOnly(nameof(OtherSizeText), typeof(string), typeof(ValueEditBox), new(null));
+
+    public static readonly DependencyProperty OtherSizeTextProperty = OtherSizeTextPropertyKey.DependencyProperty;
+
+    /// <summary>
+    /// The size that is not displayed, like <c>Model size: 0.30 mm</c>, shown as tooltip. Null if there is none.
+    /// </summary>
+    public string OtherSizeText
+    {
+        get { return (string) GetValue(OtherSizeTextProperty); }
+        private set { SetValue(OtherSizeTextPropertyKey, value); }
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -136,7 +203,7 @@ public class ValueEditBox : TextBox
         {
             _UpdateText((double) e.NewValue);
         }
-        else if(e.Property == PrecisionProperty)
+        else if (e.Property == PrecisionProperty || e.Property == QuantityProperty || e.Property == SettingsProperty)
         {
             _UpdateText(Value);
         }
@@ -248,6 +315,8 @@ public class ValueEditBox : TextBox
         DataObject.AddPastingHandler(this, _PastingHandler);
         DataObject.AddCopyingHandler(this, (sender, e) => { if (e.IsDragDrop) e.CancelCommand(); });
         Text = "0";
+        Loaded += _OnLoaded;
+        Unloaded += _OnUnloaded;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -261,16 +330,154 @@ public class ValueEditBox : TextBox
 
     #endregion
 
+    #region Quantity formatting
+
+    // True while the text is changed by code, not by the user
+    bool _IsUpdatingText;
+
+    // True if the user changed the text since it was last formatted. Only text the user changed is committed.
+    bool _HasUserText;
+
+    //--------------------------------------------------------------------------------------------------
+
     void _UpdateText(double value)
     {
-        int precision = Precision;
-        Text = value.ToString("F" + (precision >= 0 ? precision : ""), CultureInfo.InvariantCulture);
+        _IsUpdatingText = true;
+        try
+        {
+            if (Quantity is { } kind)
+            {
+                var formatted = QuantityFormatter.Format(value, kind, Settings);
+                Text = formatted.Number;
+                _UpdateUnitInfo(value, kind, formatted);
+                SetCurrentValue(EvaluationErrorProperty, false); // keeps a binding
+            }
+            else
+            {
+                int precision = Precision;
+                // A negative precision shows as many decimals as needed, like 87 or 22.5
+                Text = precision >= 0
+                           ? value.ToString("F" + precision, CultureInfo.InvariantCulture)
+                           : value.ToString("0.##########", CultureInfo.InvariantCulture);
+                UnitText = "";
+                DisplayMode = DisplayMode.Model;
+                OtherSizeText = null;
+            }
+        }
+        finally
+        {
+            _IsUpdatingText = false;
+        }
+        _HasUserText = false;
     }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _UpdateUnitInfo(double value, QuantityKind kind, FormattedQuantity formatted)
+    {
+        UnitText = formatted.Unit;
+        DisplayMode = formatted.DisplayMode;
+        OtherSizeText = QuantityFormatter.FormatOtherSize(value, kind, Settings);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _OnLoaded(object sender, RoutedEventArgs e)
+    {
+        UnitSettings.CurrentChanged -= _UnitSettings_CurrentChanged;
+        UnitSettings.CurrentChanged += _UnitSettings_CurrentChanged;
+        RefreshFromUnitSettings();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        UnitSettings.CurrentChanged -= _UnitSettings_CurrentChanged;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _UnitSettings_CurrentChanged(object sender, EventArgs e)
+    {
+        RefreshFromUnitSettings();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Formats the value again with the current unit settings. Text the user is typing is kept; it is
+    /// read with the settings that apply when it is committed.
+    /// </summary>
+    internal void RefreshFromUnitSettings()
+    {
+        if (Quantity is not { } kind)
+            return;
+
+        if (_HasUserText)
+        {
+            _UpdateUnitInfo(Value, kind, QuantityFormatter.Format(Value, kind, Settings));
+            return;
+        }
+
+        _UpdateText(Value);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Commits the text the user typed, as on Enter or when the box loses the focus.
+    /// </summary>
+    internal void CommitText()
+    {
+        _CommitTextChange();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Discards the text the user typed and shows the value again, as on Escape.
+    /// </summary>
+    internal void CancelText()
+    {
+        _UpdateText(Value);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _CommitQuantity(QuantityKind kind)
+    {
+        // Text that was only formatted, never edited, is not written back: a rounded value would replace the exact one
+        if (!_HasUserText)
+            return;
+
+        if (!QuantityFormatter.TryParse(Text, kind, out double newValue, out _, Settings))
+        {
+            // Keep the text, so the user can correct it
+            SetCurrentValue(EvaluationErrorProperty, true); // keeps a binding
+            return;
+        }
+
+        newValue = newValue.Clamp(MinValue, MaxValue);
+        if (Math.Abs(Value - newValue) >= SourceUpdateThreshold)
+        {
+            Value = newValue;
+        }
+        _UpdateText(Value);
+    }
+
+    #endregion
 
     //--------------------------------------------------------------------------------------------------
 
     void _CommitTextChange()
     {
+        if (Quantity is { } kind)
+        {
+            _CommitQuantity(kind);
+            return;
+        }
+
         BindingExpression exp = GetBindingExpression(TextBox.TextProperty);
         exp?.UpdateSource();
 
@@ -313,10 +520,10 @@ public class ValueEditBox : TextBox
         {
             // Evaluate Expression
             double? result = Common.Evaluator.Evaluator.EvaluateExpression(Text.Remove(0, 1), out _);
-            EvaluationError = !result.HasValue;
+            SetCurrentValue(EvaluationErrorProperty, !result.HasValue); // keeps a binding
             return result;
         }
-        EvaluationError = false;
+        SetCurrentValue(EvaluationErrorProperty, false); // keeps a binding
         return null;
     }
 
@@ -342,6 +549,10 @@ public class ValueEditBox : TextBox
 
     bool _IsTextAllowed(string text)
     {
+        // Units, fractions and feet-inches need letters, spaces, ', " and /. The parser checks the text on commit.
+        if (Quantity.HasValue)
+            return true;
+
         if (Text.StartsWith("=") || ((CaretIndex==0) && text.StartsWith("=")))
             return true;
 
@@ -379,7 +590,16 @@ public class ValueEditBox : TextBox
             keyboardFocus?.MoveFocus(tRequest);
 
             e.Handled = true;
-        } 
+        }
+        else if (Quantity.HasValue)
+        {
+            if (e.Key == Key.Escape && _HasUserText)
+            {
+                CancelText();
+                SelectAll();
+                e.Handled = true;
+            }
+        }
         else if (e.Key is Key.OemPeriod or Key.OemComma or Key.Decimal)
         {
             if (Text.Contains(".") && !IsEvaluating)
@@ -435,7 +655,11 @@ public class ValueEditBox : TextBox
             clearTextOnValidEntry = true;
         }
 
-        if (e.Key is Key.OemPeriod or Key.OemComma or Key.Decimal)
+        if (Quantity.HasValue)
+        {
+            // No restrictions while typing, the parser checks the text on commit
+        }
+        else if (e.Key is Key.OemPeriod or Key.OemComma or Key.Decimal)
         {
             if (Text.Contains(".") && !IsEvaluating && !clearTextOnValidEntry)
             {
@@ -496,7 +720,19 @@ public class ValueEditBox : TextBox
             }
         }
 
-        _EvaluateExpression();
+        if (Quantity is { } kind)
+        {
+            if (!_IsUpdatingText)
+            {
+                _HasUserText = true;
+                // Expressions are checked while typing; plain text is checked on commit
+                SetCurrentValue(EvaluationErrorProperty, IsEvaluating && !QuantityFormatter.TryParse(Text, kind, out _, out _, Settings)); // keeps a binding
+            }
+        }
+        else
+        {
+            _EvaluateExpression();
+        }
 
         base.OnTextChanged(e);
     }

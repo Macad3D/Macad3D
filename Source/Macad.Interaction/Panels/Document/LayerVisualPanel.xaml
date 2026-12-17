@@ -38,7 +38,7 @@
                    Style="{DynamicResource Macad.Styles.TextBlock.Property}" />
         <DockPanel Grid.Row="1" Grid.Column="1">
             <mmp:ValueEditBox Width="50" HorizontalAlignment="Left"
-                              Units="Percent" Precision="0"
+                              Quantity="Percent"
                               SourceUpdated="OnLayerPropSourceUpdated"
                               Value="{Binding Transparency, NotifyOnSourceUpdated=True, Converter={mmp:PercentageConverter}}" />
             <Slider Maximum="1" LargeChange="0.25" Margin="10,0,0,0"

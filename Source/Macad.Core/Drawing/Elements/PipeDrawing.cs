@@ -172,6 +172,14 @@ public class PipeDrawing : DrawingElement
 
     //--------------------------------------------------------------------------------------------------
 
+    protected internal override void OnDrawingSettingsChanged()
+    {
+        // The dimensions are created again, with the settings of the drawing
+        _Invalidate();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     AngleDimension _CreateAngleDimension(Pipe.ArcInfo arcInfo, Pnt2d p1, Pnt2d p2)
     {
         double u = 0, v = 0;
@@ -208,7 +216,8 @@ public class PipeDrawing : DrawingElement
             Position = position,
             FirstPoint = p1,
             SecondPoint = p2,
-            CenterPoint = pc
+            CenterPoint = pc,
+            Drawing = Drawing
         };
     }
 
@@ -294,7 +303,8 @@ public class PipeDrawing : DrawingElement
         {
             Position = position,
             FirstPoint = p1,
-            SecondPoint = p2
+            SecondPoint = p2,
+            Drawing = Drawing
         };
     }
 

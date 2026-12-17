@@ -389,7 +389,7 @@ public class ChamferEditorTool : EdgeModifierTool
             Add(_HudElement);
         }
 
-        _HudElement?.SetValue($"Distance: {newDistance.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Distance:", newDistance, QuantityKind.ScalableLength);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -434,7 +434,7 @@ public class ChamferEditorTool : EdgeModifierTool
             Add(_HudElement);
         }
 
-        _HudElement?.SetValue($"Angle: {newAngle.ToInvariantString("F2")} mm");
+        _HudElement?.SetValue("Angle:", newAngle, QuantityKind.Angle);
     }
 
     //--------------------------------------------------------------------------------------------------

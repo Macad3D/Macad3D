@@ -1,4 +1,5 @@
-﻿using Macad.Presentation;
+﻿using Macad.Common;
+using Macad.Presentation;
 
 namespace Macad.Interaction;
 
@@ -19,14 +20,17 @@ public partial class DeltaHudElement : HudElement
 
     //--------------------------------------------------------------------------------------------------
 
-    public ValueUnits Units
+    /// <summary>
+    /// What <see cref="Delta"/> means. It is formatted with the current unit settings.
+    /// </summary>
+    public QuantityKind? Quantity
     {
-        get { return _Units; }
+        get { return _Quantity; }
         set
         {
-            if (_Units != value)
+            if (_Quantity != value)
             {
-                _Units = value;
+                _Quantity = value;
                 RaisePropertyChanged();
             }
         }
@@ -35,7 +39,7 @@ public partial class DeltaHudElement : HudElement
     //--------------------------------------------------------------------------------------------------
 
     double _Delta;
-    ValueUnits _Units;
+    QuantityKind? _Quantity;
 
     //--------------------------------------------------------------------------------------------------
 
@@ -49,12 +53,5 @@ public partial class DeltaHudElement : HudElement
     public void SetValue(double value)
     {
         Delta = value;
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    public void SetUnits(ValueUnits valueUnits)
-    {
-        Units = valueUnits;
     }
 }
