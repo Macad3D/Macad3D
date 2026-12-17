@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Windows;
 using System.Windows.Input;
@@ -6,8 +7,10 @@ using Macad.Common;
 using Macad.Core;
 using Macad.Test.Utils;
 using Macad.Core.Shapes;
+using Macad.Core.Topology;
 using Macad.Interaction;
 using Macad.Interaction.Editors.Shapes;
+using Macad.Interaction.Panels;
 using Macad.Interaction.Visual;
 using Macad.Occt;
 using NUnit.Framework;
@@ -495,4 +498,54 @@ public class ViewportTests
         ctx.ViewportController.SetPredefinedView(ViewUtils.PredefinedView.Right);
         Assert.That(ctx.ViewportController.Label, Is.EqualTo("Right"));
     }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void ClickAfterContextMenuUsesClickPosition()
+    {
+        var ctx = Context.Current;
+        double expectedHeight = _CreateBoxWithHeightClick(ctx, false);
+
+        // The context menu makes the mouse leave the viewport, and the click that
+        // follows its closing arrives without any mouse move before.
+        double height = 0;
+        Assert.DoesNotThrow(() => height = _CreateBoxWithHeightClick(ctx, true));
+        Assert.That(ctx.WorkspaceController.CurrentTool, Is.Null);
+        Assert.That(height, Is.EqualTo(expectedHeight).Within(1e-6));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+    //--------------------------------------------------------------------------------------------------
+
+    #region Helper
+
+    static double _CreateBoxWithHeightClick(Context ctx, bool openContextMenuBefore)
+    {
+        ctx.WorkspaceController.StartTool(new CreateBoxTool());
+        ctx.ClickAt(150, 150); // Start point
+        ctx.ClickAt(350, 350); // Rectangle
+        ctx.MoveTo(350, 200);
+
+        if (openContextMenuBefore)
+        {
+            // The right button up opens the context menu, and the mouse leaves the viewport panel
+            ctx.MouseDown(350, 200, MouseButtons.Right);
+            ctx.MouseUp(350, 200, MouseButtons.Right);
+            ctx.MouseControl.Cancel();
+
+            // Height, clicked without a mouse move to this position
+            ctx.MouseDown(350, 250, MouseButtons.Left);
+            ctx.MouseUp(350, 250, MouseButtons.Left);
+        }
+        else
+        {
+            ctx.ClickAt(350, 250); // Height
+        }
+
+        var body = ctx.WorkspaceController.Selection.SelectedEntities.OfType<Body>().Single();
+        return ((Box)body.Shape).DimensionZ;
+    }
+
+    #endregion
 }

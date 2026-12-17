@@ -11,11 +11,14 @@ internal class ViewportMouseControlDefault : IViewportMouseControl
     ViewportController.MouseMoveMode _CurrentMouseMoveMode;
     Point _MouseDownPos;
     bool _LeftButtonDown;
+    bool _MouseMoveMissing;
 
     //--------------------------------------------------------------------------------------------------
 
     public void MouseMove(ViewportController viewport, Point pos, MouseButtons pressedButtons, ModifierKeys modifierKeys)
     {
+        _MouseMoveMissing = false;
+
         if (viewport != null)
         {
             _LastHoveredViewport = viewport;
@@ -98,6 +101,8 @@ internal class ViewportMouseControlDefault : IViewportMouseControl
         if (viewport == null)
             return;
 
+        _CatchUpMouseMove(viewport, pos, modifierKeys);
+
         if (changedButtons.HasFlag(MouseButtons.Left)
             && _CurrentMouseMoveMode == ViewportController.MouseMoveMode.None)
         {
@@ -127,6 +132,8 @@ internal class ViewportMouseControlDefault : IViewportMouseControl
         if (viewport == null)
             return;
 
+        _CatchUpMouseMove(viewport, pos, modifierKeys);
+
         if (changedButtons.HasFlag(MouseButtons.Left))
         {
             viewport.MouseUp(modifierKeys);
@@ -142,6 +149,24 @@ internal class ViewportMouseControlDefault : IViewportMouseControl
         (_CurrentViewport ?? _LastHoveredViewport)?.MouseLeave();
         _CurrentMouseMoveMode = ViewportController.MouseMoveMode.None;
         _CurrentViewport = null;
+        _MouseMoveMissing = true;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// After the mouse has left, the mouse data of the workspace is cleared. A button can arrive before
+    /// any mouse move, e.g. a click right after the context menu was closed, so the move is done first:
+    /// the tools need to know where the button was pressed.
+    /// </summary>
+    void _CatchUpMouseMove(ViewportController viewport, Point pos, ModifierKeys modifierKeys)
+    {
+        if (!_MouseMoveMissing)
+            return;
+
+        _MouseMoveMissing = false;
+        _LastHoveredViewport = viewport;
+        viewport.MouseMove(pos, modifierKeys);
     }
 
     //--------------------------------------------------------------------------------------------------

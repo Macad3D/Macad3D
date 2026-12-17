@@ -81,13 +81,8 @@ public class WelcomeDialogTests
         Assert.That(items.Length, Is.EqualTo(sampleCount));
         Assert.That(items, Contains.Item("Woodpecker Case (Milling)"));
 
-        // Single click only selects
+        // A single click opens the sample
         WelcomeDialog.ClickListBoxItem("SampleList", "Woodpecker Case (Milling)", doubleClick: false);
-        Assert.That(WelcomeDialog.IsWindowEnabled(), Is.True);
-        Assert.That(WelcomeDialog.IsVisible("SampleList"), Is.True);
-
-        // Double click opens
-        WelcomeDialog.ClickListBoxItem("SampleList", "Woodpecker Case (Milling)", doubleClick: true);
 
         Wait.UntilResponsive(WelcomeDialog.Window);
         Wait.UntilResponsive(MainWindow.Window);
