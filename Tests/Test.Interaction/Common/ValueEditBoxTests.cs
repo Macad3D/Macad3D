@@ -1,6 +1,8 @@
 ﻿using System.Threading;
 using System.ComponentModel;
 using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Interop;
 using Macad.Common;
 using Macad.Presentation;
 using NUnit.Framework;
@@ -11,6 +13,7 @@ namespace Macad.Test.Interaction.Common;
 public class ValueEditBoxTests
 {
     UnitSettings _PreviousSettings;
+    HwndSource _KeySource;
 
     [SetUp]
     public void SetUp()
@@ -23,6 +26,8 @@ public class ValueEditBoxTests
     public void TearDown()
     {
         UnitSettings.Current = _PreviousSettings;
+        _KeySource?.Dispose();
+        _KeySource = null;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -249,9 +254,50 @@ public class ValueEditBoxTests
     }
 
     //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [TestCase(Key.Escape)]
+    [TestCase(Key.Tab)]
+    [TestCase(Key.Left)]
+    [TestCase(Key.Delete)]
+    [TestCase(Key.F5)]
+    public void SimulatedKeyDownPassesOnKeysWithoutText(Key key)
+    {
+        // Keys forwarded from the viewport: a key that types no text must reach the tool, e.g. Escape to stop it
+        var box = _CreateBox(12.5);
+        var args = _CreateKeyDownArgs(key);
+        box.SimulatedKeyDown(args, true);
+        Assert.That(args.Handled, Is.False);
+        Assert.That(box.Text, Is.EqualTo("12.50"));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SimulatedKeyDownTakesDigits()
+    {
+        var box = _CreateBox(12.5);
+        var args = _CreateKeyDownArgs(Key.D7);
+        box.SimulatedKeyDown(args, true);
+        Assert.That(args.Handled, Is.True);
+    }
+
+    //--------------------------------------------------------------------------------------------------
     //--------------------------------------------------------------------------------------------------
 
     #region Helper
+
+    KeyEventArgs _CreateKeyDownArgs(Key key)
+    {
+        _KeySource ??= new HwndSource(new HwndSourceParameters());
+        return new KeyEventArgs(Keyboard.PrimaryDevice, _KeySource, 0, key)
+        {
+            RoutedEvent = Keyboard.KeyDownEvent
+        };
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
 
     sealed class _ErrorSource : INotifyPropertyChanged
     {

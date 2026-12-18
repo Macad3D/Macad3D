@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -681,7 +682,11 @@ public class ValueEditBox : TextBox
             SelectAll();
         }
 
+        // Keys that type no text (Escape, Tab, arrows, function keys, Ctrl shortcuts) belong to the tool and the shortcuts
         string keyText = InputHelper.ConvertKeyToText(e);
+        if (keyText.Length == 0 || keyText.Any(char.IsControl))
+            return;
+
         if (!_IsTextAllowed((clearTextOnValidEntry ? "" : Text) + keyText))
             return;
 
