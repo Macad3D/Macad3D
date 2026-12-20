@@ -36,7 +36,7 @@
 								</Style>
 								<Style TargetType="{x:Type TextBlock}">
 									<Setter Property="TextWrapping" Value="Wrap"/>
-									<Setter Property="Foreground" Value="#FF212121"/>
+									<Setter Property="Foreground" Value="{DynamicResource Macad.Brushes.Text}"/>
 								</Style>
 							</Grid.Resources>
 							<Grid.ColumnDefinitions>
@@ -57,7 +57,7 @@
 							<TextBlock x:Name="CommandLinkText" Grid.Column="1" FontSize="16">
 								<AccessText Text="{Binding Text, ConverterParameter=1, Converter={StaticResource CommandLinkTextConverter}, Mode=OneWay}"/>
 							</TextBlock>
-							<TextBlock x:Name="CommandLinkTextExtra" Grid.Column="1" Grid.Row="1" Text="{Binding Text, ConverterParameter=2, Converter={StaticResource CommandLinkTextConverter}, Mode=OneWay}" FontSize="12" Visibility="{Binding Text, Converter={StaticResource CommandLinkExtraTextVisibilityConverter}, Mode=OneWay}" Margin="0,1,0,0"/>
+							<TextBlock x:Name="CommandLinkTextExtra" Grid.Column="1" Grid.Row="1" Text="{Binding Text, ConverterParameter=2, Converter={StaticResource CommandLinkTextConverter}, Mode=OneWay}" FontSize="12" Visibility="{Binding Text, Converter={StaticResource CommandLinkExtraTextVisibilityConverter}, Mode=OneWay}" Margin="0,1,0,0" Foreground="{DynamicResource Macad.Brushes.TextLight}"/>
 						</Grid>
 					</Border>
 					<ControlTemplate.Triggers>
