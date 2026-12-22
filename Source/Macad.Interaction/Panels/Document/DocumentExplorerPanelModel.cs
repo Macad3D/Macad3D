@@ -12,6 +12,7 @@ using System.Windows.Threading;
 using Macad.Common;
 using Macad.Common.Serialization;
 using Macad.Core;
+using Macad.Core.Measurements;
 using Macad.Core.Shapes;
 using Macad.Core.Topology;
 using Macad.Presentation;
@@ -202,6 +203,19 @@ public class DocumentExplorerPanelModel : BaseObject
                     if (brep != null)
                     {
                         InteractiveContext.Current.ViewportController.ZoomFit(brep.BoundingBox());
+                    }
+                    break;
+                }
+
+                case MeasurementSet measurementSet:
+                {
+                    var box = measurementSet.GetBoundingBox();
+                    if (!box.IsVoid())
+                    {
+                        // The visual must be up to date to fit its labels
+                        var visualObjects = InteractiveContext.Current.WorkspaceController?.VisualObjects;
+                        visualObjects?.UpdateInvalidatedEntities();
+                        InteractiveContext.Current.ViewportController.ZoomFit(box, visualObjects?.Get(measurementSet));
                     }
                     break;
                 }
@@ -961,6 +975,8 @@ public class DocumentExplorerPanelModel : BaseObject
                        ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        //--------------------------------------------------------------------------------------------------
+
         public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
         {
             throw new NotImplementedException();
@@ -979,6 +995,8 @@ public class DocumentExplorerPanelModel : BaseObject
         {
             return value is DocumentExplorerFolderNode;
         }
+
+        //--------------------------------------------------------------------------------------------------
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
@@ -1018,6 +1036,8 @@ public class DocumentExplorerPanelModel : BaseObject
 
             return TypeToImageSourceConverter.Instance.Convert(type, targetType, parameter, culture);
         }
+
+        //--------------------------------------------------------------------------------------------------
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {

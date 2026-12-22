@@ -1,0 +1,79 @@
+﻿<panels:PropertyPanel x:Class="Macad.Interaction.Editors.Measurements.MeasurementSetPropertyPanel"
+                      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                      xmlns:panels="clr-namespace:Macad.Interaction.Panels"
+                      xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
+                      xmlns:mmc="clr-namespace:Macad.Core;assembly=Macad.Core"
+                      xmlns:mmi="clr-namespace:Macad.Interaction"
+                      mc:Ignorable="d"
+                      DataContext="{Binding RelativeSource={RelativeSource Self}}"
+                      Style="{DynamicResource Macad.Styles.PropertyPanel}"
+                      Header="{Binding PanelHeader}">
+
+    <StackPanel>
+        <!-- Saved set -->
+        <StackPanel Visibility="{Binding MeasurementSet.IsScratch, Converter={mmp:BoolToInvisibleCollapsedConverter}}">
+            <panels:InteractivePropertyGroup Entity="{Binding MeasurementSet}" />
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Color" Style="{StaticResource Macad.Styles.TextBlock.Property}" />
+                <DockPanel Grid.Column="1">
+                    <CheckBox DockPanel.Dock="Left"
+                              VerticalAlignment="Center"
+                              Margin="0,0,6,0"
+                              Content="Own"
+                              IsChecked="{Binding HasOwnColor}"
+                              AutomationProperties.AutomationId="HasOwnColor" />
+                    <mmp:ColorPicker Margin="0,2"
+                                     IsEnabled="{Binding HasOwnColor}"
+                                     RecentUsedColors="{Binding RecentUsedColors, Source={x:Static mmc:CoreContext.Current}}"
+                                     SelectedColor="{Binding OwnColor, Converter={mmp:ColorConverter}}"
+                                     PickerSessionEnded="_ColorPicker_SessionEnded"
+                                     AutomationProperties.AutomationId="SetColorPicker" />
+                </DockPanel>
+            </Grid>
+        </StackPanel>
+
+        <!-- Scratch set -->
+        <StackPanel Visibility="{Binding MeasurementSet.IsScratch, Converter={mmp:BoolToVisibleCollapsedConverter}}">
+            <TextBlock TextWrapping="Wrap"
+                       Text="Measurements made while no measurement set is selected. They are not saved." />
+            <Button Command="{x:Static mmi:MeasurementCommands.CreateSetFromScratchSet}"
+                    HorizontalAlignment="Center"
+                    Padding="16,3"
+                    Margin="0,20,0,20"
+                    Content="Create Set from Scratch Set"
+                    AutomationProperties.AutomationId="CreateSetFromScratchSet" />
+        </StackPanel>
+
+        <!-- Measurements -->
+        <ListBox ItemsSource="{Binding Editor.Items}"
+                 Margin="0,0,0,8"
+                 SelectedItem="{Binding Editor.SelectedItem, Mode=TwoWay}"
+                 SelectionMode="Single"
+                 MaxHeight="200"
+                 HorizontalContentAlignment="Stretch"
+                 AutomationProperties.AutomationId="MeasurementList">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <DockPanel Margin="0,2">
+                        <Image DockPanel.Dock="Left" Width="16" Height="16" Margin="0,0,4,0"
+                               Source="{Binding Measurement, Converter={mmp:TypeToImageSourceConverter}}" />
+                        <Image DockPanel.Dock="Right" Width="16" Height="16" Margin="4,0,0,0"
+                               Source="{mmp:IconResource Generic-Error}"
+                               ToolTip="{Binding WarningText}"
+                               Visibility="{Binding HasWarning, Converter={mmp:BoolToVisibleHiddenConverter}}" />
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding ValueText}" />
+                        <TextBlock Text="{Binding TypeName}" TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </StackPanel>
+
+</panels:PropertyPanel>

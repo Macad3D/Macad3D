@@ -7,18 +7,19 @@
            xmlns:panels="clr-namespace:Macad.Interaction.Panels"
            mc:Ignorable="d" >
 
-    <Grid DataContext="{Binding Mode=OneTime, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type panels:BodyShapeReferenceGroup}}}" >
+    <Grid DataContext="{Binding Mode=OneTime, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type panels:BodyShapeReferenceGroup}}}" 
+          Margin="0,0,0,5">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="90" />
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Row ="0" Grid.Column="0" Style="{DynamicResource Macad.Styles.TextBlock.Property}"
-                   Text="Use Shape:" />
+        <TextBlock Grid.Row ="0" Grid.Column="0"
+                   Style="{DynamicResource Macad.Styles.TextBlock.Property}"
+                   Text="Use Shape" />
         <Button Grid.Row ="0" Grid.Column="1"
                 Content="{Binding ShapeDescription}"
-                HorizontalAlignment="Left" Margin="0,0,0,5"
-                Width="150" 
+                HorizontalAlignment="Stretch"
                 Style="{DynamicResource Macad.Styles.Button.DropDown}"
                 AutomationProperties.AutomationId="ShapeGuidSelectButton">
             <mmp:Behaviors.Behavior>

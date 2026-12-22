@@ -109,6 +109,12 @@ public class MouseEventData
         get { return DetectedElements.Count > 0 ? DetectedElements[0].AisObject : null; }
     }
 
+    /// <summary>
+    /// The detected selection owner under the mouse, e.g. to tell which part of an interactive object was
+    /// hit; null if nothing is detected.
+    /// </summary>
+    public SelectMgr_EntityOwner DetectedOwner { get; set; }
+
     //--------------------------------------------------------------------------------------------------
 
     public void Clear()
@@ -117,6 +123,7 @@ public class MouseEventData
         ScreenPoint = default;
         PointOnPlane = default;
         DetectedElements.Clear();
+        DetectedOwner = null;
         Return.Clear();
     }
     

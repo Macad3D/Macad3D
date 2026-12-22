@@ -43,3 +43,39 @@ _Avoid_: Unscaled length, paper length
 **Resolution**:
 The step a displayed value is rounded to, such as 0.01, 0.25 or 1/16 in. It also determines how many decimals are shown.
 _Avoid_: Precision, decimals
+
+### Measuring
+
+**Measurement**:
+A value measured on the model's geometry, such as a distance, an edge length, a radius or an angle. It follows the geometry it was taken from when that geometry changes. Measured lengths are **Scalable lengths**.
+_Avoid_: Dimension (that is a drawing element), annotation
+
+**Measurement set**:
+A named group of **Measurements** that is part of the document. It can be shown or hidden as a whole and belongs to a layer like the geometry it describes.
+_Avoid_: Measurement group, dimension set
+
+**Scratch set**:
+The **Measurement set** of a workspace that collects measurements while no **Measurement set** is selected. It is not part of the document and can be kept as a normal set.
+_Avoid_: Temp group, temporary set
+
+**Active set**:
+The selected **Measurement set**, which new **Measurements** go into. Without one, they go into the **Scratch set**.
+_Avoid_: Current set, target set
+
+**Measure point**:
+A point a **Measurement** refers to: on a vertex, an edge or a face of a body, or a free point in space.
+_Avoid_: Anchor, pick point
+
+**Broken**:
+The state of a **Measurement** whose geometry can no longer be found. It keeps its last value and shows a warning until the geometry is found again or the reference is re-picked.
+_Avoid_: Invalid, orphaned
+
+### Drawings
+
+**Drawing**:
+A 2D view of the model with hidden lines removed, made for paper or another CAD program and exported as DXF, SVG or PDF.
+_Avoid_: Sheet, plan, 2D export
+
+**Dimension**:
+A drawing element that shows a length, radius, diameter, arc length or angle with arrows and the value, in the 2D plane of a **Drawing**. A **Measurement** included in a drawing is projected into one; its value stays the true 3D value, even where the view shortens the geometry.
+_Avoid_: Measurement (that is the value on the model), annotation

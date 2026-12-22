@@ -10,34 +10,14 @@ namespace Macad.Core.Topology;
 
 [SerializeType]
 [DebuggerDisplay("Body: {Body.Name}, Shape: {Shape?.Name ?? \"<Root>\"}")]
-public sealed class BodyShapeOperand : IShapeOperand, IEquatable<BodyShapeOperand>
+public sealed class BodyShapeOperand : BodyShapeReference, IShapeOperand, IEquatable<BodyShapeOperand>
 {
-    [SerializeMember(ReaderFunc = nameof(DeserializeBody))]
-    public Body Body { get; private set; } // Setter needed for serialization
-
-    //--------------------------------------------------------------------------------------------------
-
-    [SerializeMember(Redirect = true)]
-    public Guid ShapeId { get; private set; } // Setter needed for serialization
-
-    //--------------------------------------------------------------------------------------------------
-
+    /// <summary>
+    /// The referenced shape. If the pinned shape cannot be found anymore, the body's current shape is used.
+    /// </summary>
     public Shape Shape
     {
-        get
-        {
-            if (Body == null)
-                return null;
-
-            if (ShapeId.Equals(Guid.Empty))
-                return Body.Shape;
-
-            var shape = Body.Model?.FindInstance(ShapeId) as Shape;
-            if (shape == null || shape.Body != Body)
-                return Body.Shape;
-
-            return shape;
-        }
+        get { return ReferencedShape ?? Body?.Shape; }
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -50,9 +30,8 @@ public sealed class BodyShapeOperand : IShapeOperand, IEquatable<BodyShapeOperan
     //--------------------------------------------------------------------------------------------------
 
     public BodyShapeOperand(Body body, Guid shapeId)
+        : base(body, shapeId)
     {
-        Body = body;
-        ShapeId = shapeId;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -60,56 +39,6 @@ public sealed class BodyShapeOperand : IShapeOperand, IEquatable<BodyShapeOperan
     BodyShapeOperand()
     {
         // needed for serialization
-    }
-
-    //--------------------------------------------------------------------------------------------------
-        
-    bool DeserializeBody(Reader reader, SerializationContext context)
-    {
-        IDocument document = context.GetInstance<IDocument>();
-        bool reuseModelBodies = false;
-        CloneOptions cloneOptions = default;
-
-        switch (context.Scope)
-        {
-            case SerializationScope.UndoRedo:
-                reuseModelBodies = true;
-                break;
-
-            case SerializationScope.CopyPaste:
-                context.TryGetInstance(out cloneOptions);
-                reuseModelBodies = true; // ask later
-                break;
-        }
-
-        if (reuseModelBodies && document != null)
-        {
-            // Try to find referenced body shapes in current model
-            var anticipated = ClassSerializer.AnticipateType(reader, context);
-            if (anticipated.Type != null 
-                && typeof(Body).IsAssignableFrom(anticipated.Type)
-                && !(cloneOptions?.IsEntityToClone(anticipated.Guid) ?? false))
-            {
-                // Try finding body in model?
-                var body = document.FindInstance(anticipated.Guid) as Body;
-                if (body != null)
-                {
-                    // Ask if options are available, otherwise assume re-using
-                    if (!(cloneOptions?.CloneReferencedBodies ?? false))
-                    {
-                        // operand already in model, use this
-                        Body = body;
-                        reader.SkipListOrMapValue();
-                        return true;
-                    }
-                }
-            }
-        }
-
-        Body oldBody = context.GetInstance<Body>();
-        Body = reader.ReadType<Body>(null, context);
-        context.SetInstance(oldBody);
-        return true;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -134,7 +63,9 @@ public sealed class BodyShapeOperand : IShapeOperand, IEquatable<BodyShapeOperan
 
     // Cache for subshape reference finding
     Tuple<Ax3, Ax3, TopLoc_Location> _CachedLocation = new(Ax3.XOY, Ax3.XOY, new TopLoc_Location());
-        
+
+    //--------------------------------------------------------------------------------------------------
+
     TopLoc_Location _GetCachedLocation(Ax3 targetFrame)
     {
         if (Body == null)

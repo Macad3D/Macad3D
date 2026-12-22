@@ -7,6 +7,7 @@ public class TestClipboard : Clipboard
 {
     byte[] _Data;
     string _Format;
+    string _Text;
 
     //--------------------------------------------------------------------------------------------------
 
@@ -30,6 +31,22 @@ public class TestClipboard : Clipboard
     {
         _Format = format;
         _Data = data.ToArray();
+        _Text = null;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    protected override void SetDataAndTextCore(string format, MemoryStream data, string text)
+    {
+        SetDataCore(format, data);
+        _Text = text;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    protected override string GetTextCore()
+    {
+        return _Text;
     }
 
     //--------------------------------------------------------------------------------------------------

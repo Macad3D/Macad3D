@@ -62,6 +62,8 @@ public static class Colors
     public static Color ActionRed = new(0.8f, 0.2f, 0.2f);
     public static Color ActionGreen = new(0.2f, 0.8f, 0.2f);
     public static Color ActionWhite = new(0.8f, 0.8f, 0.8f);
+    public static Color Measurement = new(1.0f, 0.655f, 0.149f);
+    public static Color MeasurementScratch = new(0.702f, 0.533f, 1.0f);
 }
 
 //--------------------------------------------------------------------------------------------------

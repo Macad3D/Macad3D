@@ -212,6 +212,85 @@ public abstract class Editor : WorkspaceControl
 
     #endregion
     
+    #region Delete, Duplicate, Clipboard
+
+    /// <summary>
+    /// Whether Delete, Duplicate and Copy are about something selected inside the edited entity, like a
+    /// measurement of a set, instead of the entity: the editor then answers them alone, as a tool does.
+    /// By default, an editor asks the editors it forwards to.
+    /// </summary>
+    public virtual bool HandlesEditCommands
+    {
+        get { return _ChildEditors.Any(child => child.HandlesEditCommands); }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    IEnumerable<Editor> _ChildEditors
+    {
+        get { return GetChildren().OfType<Editor>(); }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public virtual bool CanDelete()
+    {
+        return _ChildEditors.Any(child => child.CanDelete());
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public virtual void Delete()
+    {
+        _ChildEditors.FirstOrDefault(child => child.CanDelete())?.Delete();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public virtual bool CanDuplicate()
+    {
+        return _ChildEditors.Any(child => child.CanDuplicate());
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public virtual void Duplicate()
+    {
+        _ChildEditors.FirstOrDefault(child => child.CanDuplicate())?.Duplicate();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public virtual bool CanCopyToClipboard()
+    {
+        return _ChildEditors.Any(child => child.CanCopyToClipboard());
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public virtual void CopyToClipboard()
+    {
+        _ChildEditors.FirstOrDefault(child => child.CanCopyToClipboard())?.CopyToClipboard();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public virtual bool CanPasteFromClipboard()
+    {
+        return _ChildEditors.Any(child => child.CanPasteFromClipboard());
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public virtual IEnumerable<InteractiveEntity> PasteFromClipboard()
+    {
+        return _ChildEditors.FirstOrDefault(child => child.CanPasteFromClipboard())?.PasteFromClipboard();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    #endregion
+
     #region Start Editing
 
     public virtual (IActionCommand Command, object Parameter) GetStartEditingCommand()

@@ -88,12 +88,13 @@ public sealed class InteractiveDialogs : IDialogs
             MainIcon = TaskDialogIcon.Question,
             AllowDialogCancellation = true,
             Title = "Foreign Body References",
-            MainInstruction = $"The new bodies contain references to foreign bodies.",
+            MainInstruction = "The pasted content references bodies that already exist in this document.",
             CommandButtons = new[]
             {
-                "Use existing bodies\nThe bodies in the model will be used for the new bodies as reference.",
-                "Duplicate referenced bodies\nAll foreign bodies will be duplicated and be referenced by the new bodies."
+                "Use existing bodies\nThe pasted content refers to the bodies already in the model.",
+                "Duplicate referenced bodies\nThe referenced bodies are duplicated, and the pasted content refers to the duplicates."
             },
+            DefaultButtonIndex = 0,
             CommonButtons = TaskDialogCommonButtons.None
         };
 
@@ -103,6 +104,34 @@ public sealed class InteractiveDialogs : IDialogs
             return result.CommandButtonResult == 1 ? ReferencedBodiesAnswer.Duplicate : ReferencedBodiesAnswer.UseExisting;
         }
         return ReferencedBodiesAnswer.Cancel;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public ReferringMeasurementsAnswer AskDeleteReferringMeasurements(int count)
+    {
+        var plural = count == 1 ? "" : "s";
+        var options = new TaskDialogOptions()
+        {
+            Owner = _Owner,
+            MainIcon = TaskDialogIcon.Question,
+            AllowDialogCancellation = true,
+            Title = "Delete Bodies",
+            MainInstruction = $"{count} measurement{plural} refer{(count == 1 ? "s" : "")} to the bodies being deleted.",
+            CommandButtons = new[]
+            {
+                $"Delete {count} measurement{plural} too\nThey can be restored with undo.",
+                $"Keep {(count == 1 ? "it" : "them")} (broken)\nShown with a warning until the bodies are back."
+            },
+            CommonButtons = TaskDialogCommonButtons.Cancel
+        };
+
+        var result = TaskDialog.Show(options);
+        if (result.Result == TaskDialogResults.Command)
+        {
+            return result.CommandButtonResult == 0 ? ReferringMeasurementsAnswer.Delete : ReferringMeasurementsAnswer.Keep;
+        }
+        return ReferringMeasurementsAnswer.Cancel;
     }
 
     //--------------------------------------------------------------------------------------------------

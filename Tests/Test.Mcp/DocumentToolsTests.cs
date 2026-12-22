@@ -2,6 +2,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using Macad.Core;
+using Macad.Core.Measurements;
 using Macad.Core.Shapes;
 using Macad.Core.Topology;
 using Macad.Mcp;
@@ -231,6 +232,32 @@ public class DocumentToolsTests
         Assert.That(CoreContext.Current.Document.OfType<Body>().Select(b => b.Name), Is.EqualTo(new[] { "Target" }));
         Assert.That((await _Tools.GetBody("Target")).Volume, Is.EqualTo(volumeBefore).Within(1e-3));
         Assert.That(target.HasErrors, Is.False);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public async Task DeleteBody_KeepsMeasurementsBroken()
+    {
+        await _Primitives.CreateBox(10, 10, 10, name: "A");
+        var body = FindBody("A");
+        var vertices = body.Shape.GetBRep().Vertices();
+        var distance = new PointDistanceMeasurement(MeasurePoint.CreateAtVertex(body, body.Shape.GetSubshapeReference(vertices[0])),
+                                                    MeasurePoint.CreateFree(new Pnt(50, 0, 0)));
+        var measurementSet = MeasurementSet.Create();
+        CoreContext.Current.Document.Add(measurementSet);
+        measurementSet.Add(distance);
+        CoreContext.Current.UndoHandler.Commit();
+
+        await _Tools.DeleteBody("A");
+
+        // There is no user to ask: the measurement is kept
+        Assert.That(Context.Current.Dialogs.WasShown(nameof(Macad.Interaction.Dialogs.IDialogs.AskDeleteReferringMeasurements)), Is.False);
+        Assert.That(measurementSet.Measurements, Is.EqualTo(new[] { distance }));
+        Assert.That(distance.Evaluate().State, Is.EqualTo(MeasurementState.Broken));
+
+        CoreContext.Current.UndoHandler.DoUndo(1);
+        Assert.That(measurementSet.Measurements.Single().Evaluate().State, Is.EqualTo(MeasurementState.Ok));
     }
 
     #endregion

@@ -188,6 +188,49 @@ public sealed class EditorState : BaseObject, IDisposable
 
     #endregion
 
+    #region Measurements
+
+    /// <summary>
+    /// Whether the Scratch set of a workspace is shown. Kept in the local settings for the next session.
+    /// </summary>
+    [SerializeMember]
+    public bool IsScratchMeasurementSetVisible
+    {
+        get;
+        set
+        {
+            if (field != value)
+            {
+                field = value;
+                RaisePropertyChanged();
+            }
+        }
+    } = true;
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The id of the measure tool started last, to start it again; null if none was started yet.
+    /// Kept in the local settings for the next session.
+    /// </summary>
+    [SerializeMember]
+    public string LastMeasureTool
+    {
+        get;
+        set
+        {
+            if (field != value)
+            {
+                field = value;
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    #endregion
+
     #region Snapping
 
     [SerializeMember]

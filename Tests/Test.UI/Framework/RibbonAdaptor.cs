@@ -13,6 +13,7 @@ public enum RibbonTabs
     File,
     Edit,
     Model,
+    Measure,
     Sketch,
     Toolbox,
     View

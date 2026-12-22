@@ -10,6 +10,7 @@ using System.Windows.Shell;
 using Macad.Interaction.Dialogs;
 using Macad.Common;
 using Macad.Core;
+using Macad.Core.Measurements;
 using Macad.Common.Serialization;
 using Macad.Core.Topology;
 using Macad.Presentation;
@@ -47,10 +48,14 @@ public sealed class ModelController : BaseObject, IDisposable
         Dispose(false);
     }
 
+    //--------------------------------------------------------------------------------------------------
+
     public void Dispose()
     {
         Dispose(true);
     }
+
+    //--------------------------------------------------------------------------------------------------
 
     void Dispose(bool disposing)
     {
@@ -399,15 +404,55 @@ public sealed class ModelController : BaseObject, IDisposable
 
     //--------------------------------------------------------------------------------------------------
         
+    /// <summary>
+    /// Deletes entities from the model. If saved measurements refer to deleted bodies, the user is asked
+    /// whether to delete them too, keep them (Broken), or cancel. Measurements of the Scratch set referring
+    /// to deleted bodies are deleted without asking. Everything is recorded for undo, to be committed by the caller.
+    /// </summary>
     internal void Delete(List<InteractiveEntity> entities)
     {
         if (!CanDelete(entities))
             return;
 
-        // Delete all bodies. Use array copy, since the list will change.
+        // Use array copy, since the list will change
         var entitiesToDelete = entities.ToArray();
+        var model = InteractiveContext.Current.Document;
+
+        var bodies = entitiesToDelete.OfType<Body>().ToArray();
+        IReadOnlyList<Measurement> referringMeasurements = [];
+        if (bodies.Length > 0)
+        {
+            // Measurements of sets deleted along with the bodies need no question
+            referringMeasurements = model.OfType<MeasurementSet>()
+                                         .Except(entitiesToDelete.OfType<MeasurementSet>())
+                                         .SelectMany(measurementSet => measurementSet.GetMeasurementsReferringTo(bodies))
+                                         .ToList();
+            if (referringMeasurements.Count > 0)
+            {
+                var answer = InteractiveContext.Current.Dialogs.AskDeleteReferringMeasurements(referringMeasurements.Count);
+                if (answer == ReferringMeasurementsAnswer.Cancel)
+                    return;
+                if (answer == ReferringMeasurementsAnswer.Keep)
+                {
+                    referringMeasurements = [];
+                }
+            }
+
+            // Not undoable, like every change to the Scratch set
+            var scratch = InteractiveContext.Current.WorkspaceController?.ScratchMeasurementSet;
+            if (scratch != null)
+            {
+                referringMeasurements = referringMeasurements.Concat(scratch.GetMeasurementsReferringTo(bodies)).ToList();
+            }
+        }
+
         InteractiveContext.Current.WorkspaceController.Selection.ChangeEntitySelection(new InteractiveEntity[0], entitiesToDelete);
-        InteractiveContext.Current.Document.SafeDelete(entitiesToDelete);
+        foreach (var measurement in referringMeasurements)
+        {
+            // A measurement referring to several bodies goes as a whole
+            measurement.Set?.Remove(measurement);
+        }
+        model.SafeDelete(entitiesToDelete);
     }
 
     //--------------------------------------------------------------------------------------------------

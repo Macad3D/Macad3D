@@ -633,6 +633,48 @@
         </Fluent:RibbonTabItem>
         <!--endregion-->
 
+        <!--region Measure -->
+        <Fluent:RibbonTabItem Header="MEASURE"
+                              AutomationProperties.AutomationId="Measure">
+
+            <Fluent:RibbonGroupBox Header="Measure"
+                                   Name="Measurement">
+
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.MeasureAuto}"
+                                     AutomationProperties.AutomationId="MeasureAuto"
+                                     SizeDefinition="Large,Large,Large"/>
+
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.MeasureDistance}"
+                                     AutomationProperties.AutomationId="MeasureDistance"/>
+
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.MeasureEdgeLength}"
+                                     AutomationProperties.AutomationId="MeasureEdgeLength"/>
+
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.MeasureRadius}"
+                                     AutomationProperties.AutomationId="MeasureRadius"/>
+
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.MeasurePointAngle}"
+                                     AutomationProperties.AutomationId="MeasurePointAngle"/>
+
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.MeasureEdgeAngle}"
+                                     AutomationProperties.AutomationId="MeasureEdgeAngle"/>
+            </Fluent:RibbonGroupBox>
+
+            <Fluent:RibbonGroupBox Header="Scratch"
+                                   Name="Scratch">
+
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.ToggleScratchSetVisibility}"
+                                     AutomationProperties.AutomationId="ToggleScratchMeasurementSetVisibility"/>
+
+                <Fluent:Button mmp:Command.Action="{x:Static mmi:MeasurementCommands.ClearScratchMeasurementSet}"
+                               AutomationProperties.AutomationId="ClearScratchMeasurementSet"/>
+
+                <Fluent:Button mmp:Command.Action="{x:Static mmi:MeasurementCommands.CreateSetFromScratchSet}"
+                               AutomationProperties.AutomationId="CreateSetFromScratchSet"/>
+            </Fluent:RibbonGroupBox>
+        </Fluent:RibbonTabItem>
+        <!--endregion-->
+
         <!--region Toolbox -->
         <Fluent:RibbonTabItem Header="TOOLBOX"
                               AutomationProperties.AutomationId="Toolbox">

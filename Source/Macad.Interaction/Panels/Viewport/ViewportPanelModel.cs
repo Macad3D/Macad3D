@@ -178,12 +178,16 @@ public class ViewportPanelModel : BaseObject, IHudManager
 
     public bool KeyDown(KeyEventArgs keyEventArgs)
     {
-        var elements = HudElements.ToArray();
-        foreach (var hudElement in elements )
+        // Tab is no input for value boxes, it goes to the tool
+        if (keyEventArgs.Key != Key.Tab)
         {
-            hudElement.SimulatedKeyDown(keyEventArgs);
-            if (keyEventArgs.Handled)
-                return true;
+            var elements = HudElements.ToArray();
+            foreach (var hudElement in elements)
+            {
+                hudElement.SimulatedKeyDown(keyEventArgs);
+                if (keyEventArgs.Handled)
+                    return true;
+            }
         }
 
         // Forward to workspace

@@ -1,5 +1,6 @@
 ﻿using Macad.Common;
 using Macad.Core;
+using Macad.Interaction.Visual;
 using Macad.Occt;
 using Macad.Occt.Extensions;
 using Macad.Occt.Helper;
@@ -8,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Input;
 using Color = Macad.Common.Color;
 using Point = System.Windows.Point;
@@ -220,6 +222,8 @@ public sealed class ViewportController : BaseObject, IDisposable
     {
         Dispose();
     }
+
+    //--------------------------------------------------------------------------------------------------
 
     public void Dispose()
     {
@@ -764,6 +768,7 @@ public sealed class ViewportController : BaseObject, IDisposable
         }
         WorkspaceController.VisualObjects.UpdateInvalidatedEntities();
         V3dView.FitAll(0.1, false);
+        _FitScreenSizedParts(V3dView.View().MinMaxValues(), WorkspaceController.VisualObjects.GetAll());
         V3dView.ZFitAll(1.0);
         WorkspaceController.Invalidate();
         _SyncViewportFromV3d();
@@ -777,7 +782,9 @@ public sealed class ViewportController : BaseObject, IDisposable
     /// <remarks>If the bounding box has a too small square extent, the method does nothing.
     /// A margin of 10% will be added around the bounding box.</remarks>
     /// <param name="boxToFit">The bounding box to fit within the viewport. Must have a positive square extent.</param>
-    public void ZoomFit(Bnd_Box boxToFit)
+    /// <param name="visualToFit">An optional visual object whose parts with a constant size in pixels,
+    /// like labels, are fitted too.</param>
+    public void ZoomFit(Bnd_Box boxToFit, VisualObject visualToFit = null)
     {
         if (!IsVisible)
             return;
@@ -788,8 +795,37 @@ public sealed class ViewportController : BaseObject, IDisposable
         }
 
         V3dView.FitAll(boxToFit, 0.1);
+        if (visualToFit != null)
+        {
+            _FitScreenSizedParts(boxToFit, [visualToFit]);
+        }
         WorkspaceController.Invalidate();
         _SyncViewportFromV3d();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _FitScreenSizedParts(Bnd_Box box, IEnumerable<VisualObject> visuals)
+    {
+        if (box.IsVoid())
+            return;
+
+        // The size of these parts in world units shrinks while zooming in, a few passes converge
+        var visualList = visuals.ToList();
+        for (int pass = 0; pass < 3; pass++)
+        {
+            var extendedBox = new Bnd_Box();
+            extendedBox.Add(box);
+            foreach (var visual in visualList)
+            {
+                visual.AddScreenSizedPartsToBox(extendedBox, V3dView);
+            }
+
+            if (extendedBox.SquareExtent() <= box.SquareExtent())
+                return;
+
+            V3dView.FitAll(extendedBox, 0.1, false);
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

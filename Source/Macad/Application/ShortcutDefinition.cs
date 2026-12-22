@@ -34,6 +34,8 @@ internal static class ShortcutDefinition
             new(Key.E, WorkspaceCommands.StartEditing),
             new(Key.F11, WorkspaceCommands.ToggleMaximizeViewport),
             new(Key.U, WorkspaceCommands.ToggleDisplayMode),
+            new(Key.M, MeasurementCommands.ToggleScratchSetVisibility),
+            new(Key.M, ModifierKeys.Control, MeasurementCommands.MeasureAuto),
             new(Key.Escape, WorkspaceCommands.Escape)
         ]);
 

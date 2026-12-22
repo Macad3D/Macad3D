@@ -73,7 +73,7 @@ public abstract class InteractiveEntity : Entity
         }
     }
 
-    public Layer Layer
+    public virtual Layer Layer
     {
         get { return CoreContext.Current?.Layers?.Find(_LayerId); }
         set

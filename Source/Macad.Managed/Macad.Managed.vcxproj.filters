@@ -57,6 +57,9 @@
     <ClInclude Include="AisExtensions\AISX_InstanceFilter.h">
       <Filter>AisExtensions</Filter>
     </ClInclude>
+    <ClInclude Include="AisExtensions\AISX_MeasurementSet.h">
+      <Filter>AisExtensions</Filter>
+    </ClInclude>
     <ClInclude Include="AisExtensions\AISX_Grid.h">
       <Filter>AisExtensions</Filter>
     </ClInclude>
@@ -165,7 +168,13 @@
     <ClCompile Include="AisExtensions\AISX_InstanceFilter.cpp">
       <Filter>AisExtensions</Filter>
     </ClCompile>
+    <ClCompile Include="AisExtensions\AISX_MeasurementSet.cpp">
+      <Filter>AisExtensions</Filter>
+    </ClCompile>
     <ClCompile Include="AisExtensions\AISX_InstanceFilter.Managed.cpp">
+      <Filter>AisExtensions</Filter>
+    </ClCompile>
+    <ClCompile Include="AisExtensions\AISX_MeasurementSet.Managed.cpp">
       <Filter>AisExtensions</Filter>
     </ClCompile>
     <ClCompile Include="AisExtensions\AISX_Grid.cpp">

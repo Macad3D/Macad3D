@@ -400,9 +400,10 @@ public partial class ViewportPanel : AirspaceOverlay
     {
         base.OnKeyDown(e);
 
-        // Do not tab away
+        // Do not tab away, but tools may use the key, e.g. to toggle an option
         if (e.Key == Key.Tab)
         {
+            Model?.KeyDown(e);
             e.Handled = true;
             return;
         }

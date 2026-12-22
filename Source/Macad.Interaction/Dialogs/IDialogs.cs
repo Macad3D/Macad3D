@@ -40,6 +40,21 @@ public enum ReferencedBodiesAnswer
 //--------------------------------------------------------------------------------------------------
 
 /// <summary>
+/// Answer to the question what happens to the measurements referring to bodies that are deleted.
+/// </summary>
+public enum ReferringMeasurementsAnswer
+{
+    /// <summary>The measurements are deleted with the bodies.</summary>
+    Delete,
+    /// <summary>The measurements are kept; they are Broken until the bodies are back.</summary>
+    Keep,
+    /// <summary>Nothing is deleted.</summary>
+    Cancel
+}
+
+//--------------------------------------------------------------------------------------------------
+
+/// <summary>
 /// Answer to the notification that an update is available.
 /// </summary>
 /// <param name="UpdateNow">True if the user wants to go to the download page now.</param>
@@ -89,6 +104,11 @@ public interface IDialogs
     SaveChangesAnswer AskForSavingModelChanges();
     ImportTarget AskDropImportBehaviour();
     ReferencedBodiesAnswer AskBodyCloneBehaviour();
+    /// <summary>
+    /// Asks whether the measurements referring to bodies about to be deleted are deleted too.
+    /// </summary>
+    /// <param name="count">The number of measurements referring to the bodies.</param>
+    ReferringMeasurementsAnswer AskDeleteReferringMeasurements(int count);
     bool AssureComponentDeletion(string componentName);
     bool AssureAssetDeletion(bool multiple);
     bool AssureLayerDeletion(IReadOnlyCollection<string> names);

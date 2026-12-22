@@ -168,6 +168,53 @@ public class FormAdaptor
     {
         return _FormControl.FindFirstDescendant(cf => cf.ByAutomationId(id)) != null;
     }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public bool IsVisible(string id)
+    {
+        var control = _FormControl.FindFirstDescendant(cf => cf.ByAutomationId(id));
+        return control != null && !control.IsOffscreen;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public string GetText(string id)
+    {
+        var control = _FormControl.FindFirstDescendant(cf => cf.ByAutomationId(id));
+        Assert.That(control, Is.Not.Null, $"Element {id} not found in form.");
+        return control.Name;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public int GetListItemCount(string id)
+    {
+        var listControl = _FormControl.FindFirstDescendant(cf => cf.ByAutomationId(id))?.AsListBox();
+        Assert.That(listControl, Is.Not.Null, $"List {id} not found in form.");
+        return listControl.Items.Length;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public int GetListSelectedIndex(string id)
+    {
+        var listControl = _FormControl.FindFirstDescendant(cf => cf.ByAutomationId(id))?.AsListBox();
+        Assert.That(listControl, Is.Not.Null, $"List {id} not found in form.");
+        return listControl.Items.IndexOfFirst(item => item.IsSelected);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public void SelectListItem(string id, int index)
+    {
+        var listControl = _FormControl.FindFirstDescendant(cf => cf.ByAutomationId(id))?.AsListBox();
+        Assert.That(listControl, Is.Not.Null, $"List {id} not found in form.");
+        Assert.That(index, Is.LessThan(listControl.Items.Length), $"List {id} has no item {index}.");
+        Mouse.LeftClick(listControl.Items[index].BoundingRectangle.Center());
+        Wait.UntilInputIsProcessed();
+        Wait.UntilResponsive(_FormControl);
+    }
         
     //--------------------------------------------------------------------------------------------------
 

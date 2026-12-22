@@ -153,14 +153,6 @@ public class WindowAdaptor : FormAdaptor
 
     //--------------------------------------------------------------------------------------------------
 
-    public bool IsVisible(string id)
-    {
-        var control = Window.FindFirstDescendant(cf => cf.ByAutomationId(id));
-        return control != null && !control.IsOffscreen;
-    }
-        
-    //--------------------------------------------------------------------------------------------------
-
     public void Close()
     {
         Window.Close();

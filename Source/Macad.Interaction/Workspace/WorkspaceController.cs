@@ -6,9 +6,11 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
+using Macad.Interaction.Editors.Measurements;
 using Macad.Interaction.Visual;
 using Macad.Common;
 using Macad.Core;
+using Macad.Core.Measurements;
 using Macad.Core.Topology;
 using Macad.Occt;
 using Macad.Occt.Extensions;
@@ -152,6 +154,7 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
 
         InteractiveContext.Current.Parameters.Get<VisualParameterSet>().ParameterChanged += _ParameterSet_ParameterChanged;
         InteractiveContext.Current.Parameters.Get<ViewportParameterSet>().ParameterChanged += _ParameterSet_ParameterChanged;
+        InteractiveContext.Current.EditorState.PropertyChanged += _EditorState_PropertyChanged;
 
         _RedrawTimer = new DispatcherTimer(DispatcherPriority.Render)
         {
@@ -178,10 +181,14 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
         Dispose(false);
     }
 
+    //--------------------------------------------------------------------------------------------------
+
     public void Dispose()
     {
         Dispose(true);
     }
+
+    //--------------------------------------------------------------------------------------------------
 
     void Dispose(bool disposing)
     {
@@ -210,10 +217,20 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
 
         InteractiveContext.Current.Parameters.Get<VisualParameterSet>().ParameterChanged -= _ParameterSet_ParameterChanged;
         InteractiveContext.Current.Parameters.Get<ViewportParameterSet>().ParameterChanged -= _ParameterSet_ParameterChanged;
+        InteractiveContext.Current.EditorState.PropertyChanged -= _EditorState_PropertyChanged;
 
         Selection.SelectionChanged -= _Selection_SelectionChanged;
         Selection.SelectionChanging -= _Selection_SelectionChanging;
         Selection.Dispose();
+
+        // The Scratch set goes away with the workspace; stop following the bodies. Only after the
+        // selection is gone: removing a selected set would change the selection and start an editor.
+        if (_ScratchMeasurementSet != null)
+        {
+            _ScratchMeasurementSet.PropertyChanged -= _ScratchMeasurementSet_PropertyChanged;
+            _ScratchMeasurementSet.Remove();
+            _ScratchMeasurementSet = null;
+        }
 
         Highlighter.Dispose();
         VisualObjects.Dispose();
@@ -521,6 +538,7 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
             TopoDS_Shape detectedShape = AisHelper.GetShapeFromEntityOwner(_LastDetectedOwner);
             InteractiveEntity detectedEntity = VisualObjects.GetEntity(_LastDetectedAisObject);
             _MouseEventData.SetDetectedElement(_LastDetectedAisObject, detectedEntity, detectedShape);
+            _MouseEventData.DetectedOwner = _LastDetectedOwner;
         }
 
         CursorPosition = planePoint;
@@ -799,6 +817,7 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
     }
 
     //--------------------------------------------------------------------------------------------------
+
         
     public void UpdateSelection()
     {
@@ -1009,6 +1028,110 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
         }
 
         UpdateEditor();
+        RaisePropertyChanged(nameof(HasActiveMeasurementSet));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    #endregion
+
+    #region Measurement sets
+
+    /// <summary>
+    /// The Scratch set of this workspace: collects the measurements made while no measurement set is
+    /// selected. Created on first use, it is never part of the model: not saved, not undoable, not in the
+    /// Document Explorer. It goes away with the workspace.
+    /// </summary>
+    public MeasurementSet ScratchMeasurementSet
+    {
+        get
+        {
+            if (_ScratchMeasurementSet == null)
+            {
+                _ScratchMeasurementSet = MeasurementSet.CreateScratch(Workspace.Model);
+                _ScratchMeasurementSet.IsVisible = InteractiveContext.Current.EditorState.IsScratchMeasurementSetVisible;
+                _ScratchMeasurementCount = 0;
+                _ScratchMeasurementSet.PropertyChanged += _ScratchMeasurementSet_PropertyChanged;
+            }
+            return _ScratchMeasurementSet;
+        }
+    }
+
+    MeasurementSet _ScratchMeasurementSet;
+    int _ScratchMeasurementCount;
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Shows the Scratch set when a measurement was added to it, so the new measurement is not hidden.
+    /// </summary>
+    void _ScratchMeasurementSet_PropertyChanged(object sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(MeasurementSet.Measurements) || _ScratchMeasurementSet == null)
+            return;
+
+        int count = _ScratchMeasurementSet.Measurements.Count;
+        if (count > _ScratchMeasurementCount)
+        {
+            InteractiveContext.Current.EditorState.IsScratchMeasurementSetVisible = true;
+        }
+        _ScratchMeasurementCount = count;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _EditorState_PropertyChanged(object sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(EditorState.IsScratchMeasurementSetVisible) && _ScratchMeasurementSet != null)
+        {
+            _ScratchMeasurementSet.IsVisible = InteractiveContext.Current.EditorState.IsScratchMeasurementSetVisible;
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Whether there is an Active set new measurements can go into; see <see cref="GetActiveMeasurementSet"/>.
+    /// </summary>
+    public bool HasActiveMeasurementSet
+    {
+        get { return _TryGetSelectedMeasurementSet(out _); }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Returns the Active set, the set new measurements go into: the selected set if exactly one set
+    /// is selected, the <see cref="ScratchMeasurementSet"/> if no set is selected. There is no Active set
+    /// if two or more sets are selected, or if the layer of the selected set is locked.
+    /// </summary>
+    /// <returns>The Active set, or <c>null</c> if there is none.</returns>
+    public MeasurementSet GetActiveMeasurementSet()
+    {
+        if (!_TryGetSelectedMeasurementSet(out var selectedSet))
+            return null;
+
+        return selectedSet ?? ScratchMeasurementSet;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Finds the selected set that is the Active set.
+    /// </summary>
+    /// <param name="selectedSet">The selected set, or <c>null</c> if no set is selected and the Scratch set is the Active set.</param>
+    /// <returns>False if there is no Active set.</returns>
+    bool _TryGetSelectedMeasurementSet(out MeasurementSet selectedSet)
+    {
+        selectedSet = null;
+        foreach (var measurementSet in Selection.SelectedEntities.OfType<MeasurementSet>())
+        {
+            if (selectedSet != null)
+                return false; // Two or more sets selected
+            selectedSet = measurementSet;
+        }
+
+        return !(selectedSet?.Layer?.IsLocked ?? false);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -1260,20 +1383,34 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
 
     #region Delete, Duplicate, Clipboard
 
+    // Delete, Duplicate and the clipboard are asked in this order: the current tool, the current editor if
+    // something is selected inside its entity, then the selected entities of the document.
+    // Measurements on the clipboard are pasted into the Active set.
+
+    Editor _EditCommandEditor
+    {
+        get { return CurrentTool == null && (_CurrentEditor?.HandlesEditCommands ?? false) ? _CurrentEditor : null; }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public bool CanDelete()
     {
-        if(CurrentTool != null)
+        if (CurrentTool != null)
             return CurrentTool.CanDelete();
-        else
-            return InteractiveContext.Current.DocumentController.CanDelete(Selection.SelectedEntities);
+        if (_EditCommandEditor != null)
+            return _EditCommandEditor.CanDelete();
+        return InteractiveContext.Current.DocumentController.CanDelete(Selection.SelectedEntities);
     }
 
     //--------------------------------------------------------------------------------------------------
 
     public void Delete()
     {
-        if(CurrentTool != null)
+        if (CurrentTool != null)
             CurrentTool.Delete();
+        else if (_EditCommandEditor != null)
+            _EditCommandEditor.Delete();
         else
             InteractiveContext.Current.DocumentController.Delete(Selection.SelectedEntities);
     }
@@ -1282,18 +1419,21 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
 
     public bool CanDuplicate()
     {
-        if(CurrentTool != null)
+        if (CurrentTool != null)
             return CurrentTool.CanDuplicate();
-        else
-            return InteractiveContext.Current.DocumentController.CanDuplicate(Selection.SelectedEntities);
+        if (_EditCommandEditor != null)
+            return _EditCommandEditor.CanDuplicate();
+        return InteractiveContext.Current.DocumentController.CanDuplicate(Selection.SelectedEntities);
     }
 
     //--------------------------------------------------------------------------------------------------
 
     public void Duplicate()
     {
-        if(CurrentTool != null)
+        if (CurrentTool != null)
             CurrentTool.Duplicate();
+        else if (_EditCommandEditor != null)
+            _EditCommandEditor.Duplicate();
         else
             InteractiveContext.Current.DocumentController.Duplicate(Selection.SelectedEntities);
     }
@@ -1302,18 +1442,21 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
 
     public bool CanCopyToClipboard()
     {
-        if(CurrentTool != null)
+        if (CurrentTool != null)
             return CurrentTool.CanCopyToClipboard();
-        else
-            return InteractiveContext.Current.DocumentController.CanCopyToClipboard(Selection.SelectedEntities);
+        if (_EditCommandEditor != null)
+            return _EditCommandEditor.CanCopyToClipboard();
+        return InteractiveContext.Current.DocumentController.CanCopyToClipboard(Selection.SelectedEntities);
     }
 
     //--------------------------------------------------------------------------------------------------
 
     public void CopyToClipboard()
     {
-        if(CurrentTool != null)
+        if (CurrentTool != null)
             CurrentTool.CopyToClipboard();
+        else if (_EditCommandEditor != null)
+            _EditCommandEditor.CopyToClipboard();
         else
             InteractiveContext.Current.DocumentController.CopyToClipboard(Selection.SelectedEntities);
     }
@@ -1322,20 +1465,26 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
 
     public bool CanPasteFromClipboard()
     {
-        if(CurrentTool != null)
+        if (CurrentTool != null)
             return CurrentTool.CanPasteFromClipboard();
-        else
-            return InteractiveContext.Current.DocumentController.CanPasteFromClipboard();
+        if (_CurrentEditor?.CanPasteFromClipboard() ?? false)
+            return true;
+        if (MeasurementClipboard.ContainsMeasurement())
+            return HasActiveMeasurementSet;
+        return InteractiveContext.Current.DocumentController.CanPasteFromClipboard();
     }
 
     //--------------------------------------------------------------------------------------------------
 
     public IEnumerable<InteractiveEntity> PasteFromClipboard()
     {
-        if(CurrentTool != null)
+        if (CurrentTool != null)
             return CurrentTool.PasteFromClipboard();
-        else
-            return InteractiveContext.Current.DocumentController.PasteFromClipboard();
+        if (_CurrentEditor?.CanPasteFromClipboard() ?? false)
+            return _CurrentEditor.PasteFromClipboard();
+        if (MeasurementClipboard.ContainsMeasurement())
+            return MeasurementClipboard.Paste(this);
+        return InteractiveContext.Current.DocumentController.PasteFromClipboard();
     }
 
     //--------------------------------------------------------------------------------------------------

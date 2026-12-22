@@ -25,4 +25,21 @@ public sealed class WindowsClipboard : Clipboard
     }
 
     //--------------------------------------------------------------------------------------------------
+
+    protected override void SetDataAndTextCore(string format, MemoryStream data, string text)
+    {
+        var dataObject = new System.Windows.DataObject();
+        dataObject.SetData(format, data);
+        dataObject.SetText(text);
+        System.Windows.Clipboard.SetDataObject(dataObject, true);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    protected override string GetTextCore()
+    {
+        return System.Windows.Clipboard.ContainsText() ? System.Windows.Clipboard.GetText() : null;
+    }
+
+    //--------------------------------------------------------------------------------------------------
 }

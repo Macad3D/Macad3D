@@ -73,6 +73,21 @@ public abstract class VisualObject
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Adds the parts which are drawn with a constant size in pixels to a box the view is fitted to.
+    /// </summary>
+    /// <remarks>
+    /// The view only knows the anchor points of such parts. Their size in world units depends on the
+    /// current scale of the view, so fitting is repeated until the box converges.
+    /// </remarks>
+    /// <param name="box">The box to extend.</param>
+    /// <param name="view">The view whose scale defines the size of the parts.</param>
+    public virtual void AddScreenSizedPartsToBox(Bnd_Box box, V3d_View view)
+    {
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public virtual void SetSelectionModes(bool activate, SubshapeTypes subshapeTypes)
     {
         if (activate && IsSelectable)

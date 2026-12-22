@@ -116,6 +116,15 @@
 #include <Graphic3d_Group.hxx>
 #include <Graphic3d_TextureParams.hxx>
 #include <Graphic3d_Texture2Dmanual.hxx>
+#include <Graphic3d_ArrayOfTriangles.hxx>
+#include <Graphic3d_ArrayOfPolylines.hxx>
+#include <Graphic3d_AspectMarker3d.hxx>
+#include <Graphic3d_AspectText3d.hxx>
+#include <Graphic3d_Text.hxx>
+#include <Graphic3d_TransformPers.hxx>
+
+#include <Font_FTFont.hxx>
+#include <Font_TextFormatter.hxx>
 
 #include <V3d.hxx>
 #pragma warning( suppress: 4996 ) // Deprecation warning for Handle_Graphic3d_CLight

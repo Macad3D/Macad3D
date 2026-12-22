@@ -154,6 +154,11 @@ public sealed class TestDialogs : IDialogs
 
     //--------------------------------------------------------------------------------------------------
 
+    public ReferringMeasurementsAnswer AskDeleteReferringMeasurements(int count)
+        => _Ask(nameof(AskDeleteReferringMeasurements), ReferringMeasurementsAnswer.Cancel, count);
+
+    //--------------------------------------------------------------------------------------------------
+
     public bool AssureComponentDeletion(string componentName)
         => _Ask(nameof(AssureComponentDeletion), true, componentName);
 

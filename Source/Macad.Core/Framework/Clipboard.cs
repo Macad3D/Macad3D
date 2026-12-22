@@ -12,8 +12,35 @@ namespace Macad.Core;
 public abstract class Clipboard
 {
     protected abstract bool ContainsDataCore(string format);
+
+    //--------------------------------------------------------------------------------------------------
+
     protected abstract MemoryStream GetDataStreamCore(string format);
+
+    //--------------------------------------------------------------------------------------------------
+
     protected abstract void SetDataCore(string format, MemoryStream data);
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Stores data in a format together with plain text, replacing the content of the clipboard.
+    /// Without an override, only the data is stored.
+    /// </summary>
+    protected virtual void SetDataAndTextCore(string format, MemoryStream data, string text)
+    {
+        SetDataCore(format, data);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Returns the plain text on the clipboard, or null if there is none.
+    /// </summary>
+    protected virtual string GetTextCore()
+    {
+        return null;
+    }
 
     //--------------------------------------------------------------------------------------------------
 
@@ -62,6 +89,43 @@ public abstract class Clipboard
     public void SetData(in string format, in string data)
     {
         SetData(format, new MemoryStream(Encoding.Unicode.GetBytes(data)));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Stores data in a format together with plain text, e.g. a copied value for other applications.
+    /// </summary>
+    /// <param name="format">The format of the data.</param>
+    /// <param name="data">The data.</param>
+    /// <param name="text">The plain text.</param>
+    public void SetData(in string format, in string data, in string text)
+    {
+        try
+        {
+            SetDataAndTextCore(format, new MemoryStream(Encoding.Unicode.GetBytes(data)), text);
+        }
+        catch (ExternalException e)
+        {
+            Messages.Warning("The data could not be copied to the clipboard, it may be in use by another application.", e.Message);
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Returns the plain text on the clipboard, or null if there is none.
+    /// </summary>
+    public string GetText()
+    {
+        try
+        {
+            return GetTextCore();
+        }
+        catch (ExternalException)
+        {
+            return null;
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

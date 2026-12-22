@@ -88,6 +88,7 @@
     <ClInclude Include="AisExtensions\AISX_Grid.h" />
     <ClInclude Include="AisExtensions\AISX_Guid.h" />
     <ClInclude Include="AisExtensions\AISX_InstanceFilter.h" />
+    <ClInclude Include="AisExtensions\AISX_MeasurementSet.h" />
     <ClInclude Include="AisExtensions\AISX_OutlinePostProcess.h" />
     <ClInclude Include="AisExtensions\AISX_Plane.h" />
     <ClInclude Include="AisExtensions\AISX_PrsTool.h" />
@@ -108,6 +109,8 @@
     <ClCompile Include="AisExtensions\AISX_Guid.Managed.cpp" />
     <ClCompile Include="AisExtensions\AISX_InstanceFilter.cpp" />
     <ClCompile Include="AisExtensions\AISX_InstanceFilter.Managed.cpp" />
+    <ClCompile Include="AisExtensions\AISX_MeasurementSet.cpp" />
+    <ClCompile Include="AisExtensions\AISX_MeasurementSet.Managed.cpp" />
     <ClCompile Include="AisExtensions\AISX_OutlinePostProcess.cpp" />
     <ClCompile Include="AisExtensions\AISX_OutlinePostProcess.Managed.cpp" />
     <ClCompile Include="AisExtensions\AISX_Plane.cpp" />

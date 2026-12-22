@@ -26,9 +26,14 @@
   "Shapes-Sphere": "Icons\\Model\\Prim-Sphere.xaml",
   "Shapes-Taper": "Icons\\Model\\Form-Taper.xaml",
   "Shapes-UnfoldSheet": "Icons\\Model\\Mod-UnfoldSheet.xaml",
-
   "Editors-Toolkits-SliceContourEditTool": "Icons\\Make\\Make-SliceContour.xaml",
   "Editors-Toolkits-EtchingMaskEditTool": "Icons\\Make\\Make-EtchingMask.xaml",
-  
+  "Editors-Measurements-MeasurementSetEditor": "Types\\Measurements-MeasurementSet.xaml",
+  "Editors-Measurements-MeasurementItem": "Types\\Measurements-MeasurementSet.xaml",
+  "Measurements-PointDistanceMeasurement": "Icons\\Measure\\Measure-Distance.xaml",
+  "Measurements-EdgeLengthMeasurement": "Icons\\Measure\\Measure-EdgeLength.xaml",
+  "Measurements-RadiusMeasurement": "Icons\\Measure\\Measure-Radius.xaml",
+  "Measurements-PointAngleMeasurement": "Icons\\Measure\\Measure-Angle.xaml",
+  "Measurements-EdgeAngleMeasurement": "Icons\\Measure\\Measure-EdgeAngle.xaml",
   "Topology-Model": "Icons\\App\\App-OpenModel.xaml"
 }

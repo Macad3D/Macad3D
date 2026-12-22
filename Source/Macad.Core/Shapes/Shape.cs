@@ -137,6 +137,16 @@ public abstract class Shape : Entity, IShapeOperand, IShapeDependent
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Whether the BRep was read from the document's cache and not made since, so the shape has no history.
+    /// </summary>
+    internal bool IsLoadedFromCache
+    {
+        get { return _IsLoadedFromCache; }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     protected TopoDS_Shape BRep
     {
         get { return _BRep; }
