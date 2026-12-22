@@ -25,8 +25,7 @@ internal abstract class SvgExporterBase
     protected void InitPathExport()
     {
         CurrentPath = new SvgDomPath() {Style = CurrentStyle};
-        _PathStart = new Pnt2d();
-        _PathPosition = new Pnt2d();
+        _IsSubPathOpen = false;
         _SubPathStartIndex = 0;
     }
 
@@ -37,33 +36,28 @@ internal abstract class SvgExporterBase
         if (CurrentPath == null)
         {
             InitPathExport();
-            _PathStart = segment.Start;
-            CurrentPath.Segments.Add(new SvgPathSegMoveto(segment.Start));
         }
-        else
+
+        // If Segment-Start does not match current subpath end...
+        if (!_IsSubPathOpen || !_AreEqual(_PathPosition, segment.Start))
         {
-            // If Segment-Start does not match current subpath end...
-            if (!_AreEqual(_PathPosition, segment.Start))
+            if (_IsSubPathOpen && _AreEqual(_PathStart, segment.End))
             {
-                if (_AreEqual(_PathStart, segment.End))
-                {
-                    // Segment-End matches path start, but Segment-Start
-                    // not to current subpath end, so insert on top
-                    CurrentPath.Segments.Insert(_SubPathStartIndex + 1, segment);
-                    CurrentPath.Segments[_SubPathStartIndex] = new SvgPathSegMoveto(segment.Start);
-                    _PathStart = segment.Start;
-                    return;
-                }
-                else
-                {
-                    // Both Segment-Points do not match to any side of the path
-                    // Start new subpath
-                    ClosePath();
-                    _SubPathStartIndex = CurrentPath.Segments.Count;
-                    CurrentPath.Segments.Add(new SvgPathSegMoveto(segment.Start));
-                    _PathStart = segment.Start;
-                }
+                // Segment-End matches path start, but Segment-Start
+                // not to current subpath end, so insert on top
+                CurrentPath.Segments.Insert(_SubPathStartIndex + 1, segment);
+                CurrentPath.Segments[_SubPathStartIndex] = new SvgPathSegMoveto(segment.Start);
+                _PathStart = segment.Start;
+                return;
             }
+
+            // No subpath is open, or both Segment-Points do not match
+            // to any side of it. Start new subpath
+            ClosePath();
+            _SubPathStartIndex = CurrentPath.Segments.Count;
+            CurrentPath.Segments.Add(new SvgPathSegMoveto(segment.Start));
+            _PathStart = segment.Start;
+            _IsSubPathOpen = true;
         }
 
         // Append to current / just created subpath
@@ -75,15 +69,11 @@ internal abstract class SvgExporterBase
 
     protected void ClosePath()
     {
-        SvgDomPath path = CurrentPath;
-
-        if (path?.Segments.Count > 0)
+        if (_IsSubPathOpen && _AreEqual(_PathStart, _PathPosition))
         {
-            if (_PathPosition != Pnt2d.Origin && _AreEqual(_PathStart, _PathPosition))
-                path.Segments.Add(new SvgPathSegClosePath());
+            CurrentPath.Segments.Add(new SvgPathSegClosePath());
         }
-        _PathPosition = new Pnt2d();
-        _PathStart = new Pnt2d();
+        _IsSubPathOpen = false;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -110,8 +100,9 @@ internal abstract class SvgExporterBase
     protected SvgDomGroup CurrentDomGroup;
     protected SvgDomPath CurrentPath;
     protected SvgStyle CurrentStyle;
-    Pnt2d _PathStart;
-    Pnt2d _PathPosition;
+    bool _IsSubPathOpen;
+    Pnt2d _PathStart;       // Only valid if subpath is open
+    Pnt2d _PathPosition;    // Only valid if subpath is open
     int _SubPathStartIndex;
 
     #endregion

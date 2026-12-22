@@ -397,6 +397,24 @@ public class SvgExportDrawingTests
 
     //--------------------------------------------------------------------------------------------------
 
+    [Test]
+    [Description("Edges starting or ending exactly at the drawing origin must be handled like all others")]
+    public void EdgesAtOrigin()
+    {
+        // The box corner at the world origin is projected to the drawing origin
+        var box = TestGeomGenerator.CreateBox();
+        box.DimensionX = 20;
+        Assert.That(box.Make(Shape.MakeFlags.None), Is.True);
+
+        // Create Hlr Exporter
+        var isoProjection = new Ax3(Pnt.Origin, new Vec(1, 1, 1).ToDir(), new Vec(-1, 1, 0).ToDir());
+        var svg = RunExporter(false, isoProjection, null, box.Body);
+
+        // Write to file and compare
+        AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "EdgesAtOrigin.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+    }
+
+    //--------------------------------------------------------------------------------------------------
 
     #region Helper
 
