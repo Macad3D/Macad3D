@@ -120,6 +120,52 @@ public class LengthDimension : DrawingElement
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// The direction of the extension lines, or null to draw them square to the span. Oblique extension
+    /// lines show a length that is seen at an angle, like a projected measurement. The sign does not matter:
+    /// the extension lines always run from the span to the dimension line. A direction along the span is
+    /// ignored.
+    /// </summary>
+    [SerializeMember]
+    public Dir2d? ExtensionDirection
+    {
+        get { return _ExtensionDirection; }
+        set
+        {
+            if (_ExtensionDirection != value)
+            {
+                SaveUndo();
+                _ExtensionDirection = value;
+                _Invalidate();
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The true length the automatic text shows, at model size, or null to show the drawn length.
+    /// A projected measurement shows its 3D value, even where the view shortens it.
+    /// </summary>
+    [SerializeMember]
+    public double? MeasuredValue
+    {
+        get { return _MeasuredValue; }
+        set
+        {
+            if (_MeasuredValue != value)
+            {
+                SaveUndo();
+                _MeasuredValue = value;
+                _Invalidate();
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     #endregion
 
     #region Members
@@ -130,8 +176,15 @@ public class LengthDimension : DrawingElement
     bool _AutoText = true;
     bool _IsNotToScale;
     DimensionTextFormat _TextFormat;
+    Dir2d? _ExtensionDirection;
+    double? _MeasuredValue;
 
     const double _ExtensionOverlength = 2.0;
+
+    /// <summary>
+    /// The smallest sine of the angle between oblique extension lines and the span; below it they are drawn square.
+    /// </summary>
+    internal const double MinObliqueSine = 0.05;
 
     static bool _Debug_DrawPoints = false;
 
@@ -177,6 +230,16 @@ public class LengthDimension : DrawingElement
         bb.Add(_FirstPoint.Translated(parameters.ExtensionVector));
         bb.Add(SecondPoint.Translated(parameters.ExtensionVector));
 
+        bb.Add(parameters.LineStart);
+        bb.Add(parameters.LineEnd);
+        DrawingRenderHelper.AddArrowToBox(bb, parameters.FirstArrow);
+        DrawingRenderHelper.AddArrowToBox(bb, parameters.SecondArrow);
+
+        if (!Text.IsNullOrWhiteSpace())
+        {
+            DrawingRenderHelper.AddTextToBox(bb, parameters.TextOrigin, parameters.DimensionRotation, parameters.TextWidth, parameters.TextHeight);
+        }
+
         Extents = bb;
     }
 
@@ -192,7 +255,7 @@ public class LengthDimension : DrawingElement
 
         // Render each element separately
         renderer.SetStyle(new StrokeStyle(Color.Black, 0.1f, LineStyle.Solid), null, null);
-        renderer.BeginGroup("Dimension");
+        renderer.BeginGroup(DrawingRenderHelper.DimensionGroupName);
 
         if (_Debug_DrawPoints)
         {
@@ -206,25 +269,18 @@ public class LengthDimension : DrawingElement
         renderer.Line(_SecondPoint, _SecondPoint.Translated(p.ExtensionVector));
 
         // Dimension line
-        var arrowSize = DrawingRenderHelper.GetArrowSize();
-        renderer.Line(_FirstPoint.Translated(p.DimensionOffset)
-                                 .Translated(p.DimensionDirection.ToVec(arrowSize.Length * p.Scale)), 
-                      _SecondPoint.Translated(p.DimensionOffset)
-                                  .Translated(p.DimensionDirection.Reversed().ToVec(arrowSize.Length * p.Scale)));
-        DrawingRenderHelper.RenderArrow(renderer, new Ax2d(_FirstPoint.Translated(p.DimensionOffset), p.DimensionDirection.Reversed()), p.Scale);
-        DrawingRenderHelper.RenderArrow(renderer, new Ax2d(_SecondPoint.Translated(p.DimensionOffset), p.DimensionDirection), p.Scale);
+        renderer.Line(p.LineStart, p.LineEnd);
+        DrawingRenderHelper.RenderArrow(renderer, p.FirstArrow);
+        DrawingRenderHelper.RenderArrow(renderer, p.SecondArrow);
 
         // Dimension text
         if (!Text.IsNullOrWhiteSpace())
         {
-            var fontStyle = DrawingRenderHelper.GetDefaultFontStyle();
-            renderer.SetStyle(null, new FillStyle(Color.Black),
-                              new FontStyle(fontStyle.Family, (float)(fontStyle.Size * p.TextScale)));
+            renderer.SetStyle(null, new FillStyle(Color.Black), DrawingRenderHelper.GetDefaultFontStyle());
             renderer.Text(Text, p.TextOrigin, p.DimensionRotation);
             if (_IsNotToScale)
             {
-                var start = p.TextOrigin.Translated(p.ExtensionVector.Normalized().Scaled(-0.5));
-                renderer.Line(start, start.Translated(p.DimensionDirection.ToVec(p.TextWidth)));
+                DrawingRenderHelper.RenderTextUnderline(renderer, p.TextOrigin, p.DimensionRotation, p.TextWidth);
             }
         }
 
@@ -241,15 +297,24 @@ public class LengthDimension : DrawingElement
 
     public struct Parameters
     {
+        /// <summary>From a point of the span to the end of its extension line.</summary>
         public Vec2d ExtensionVector;
+        /// <summary>The normal of the dimension line, from the span towards the dimension line.</summary>
+        public Dir2d Normal;
         public Dir2d DimensionDirection;
         public Vec2d DimensionOffset;
         public double DimensionRotation;
         public Pnt2d TextOrigin;
         public double TextWidth;
         public double TextHeight;
-        public double Scale;
-        public double TextScale;
+        /// <summary>The arrow with its tip at the first point's end of the dimension line.</summary>
+        public Ax2d FirstArrow;
+        /// <summary>The arrow with its tip at the second point's end of the dimension line.</summary>
+        public Ax2d SecondArrow;
+        /// <summary>Where the dimension line starts, at the back of the first arrow.</summary>
+        public Pnt2d LineStart;
+        /// <summary>Where the dimension line ends, at the back of the second arrow or below a text outside.</summary>
+        public Pnt2d LineEnd;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -262,17 +327,14 @@ public class LengthDimension : DrawingElement
             return false;
         }
 
-        double scale = 1.0;
-
         // Dimension line direction
         var dimDir = new Vec2d(_FirstPoint, _SecondPoint).ToDir();
         var dimMid = _FirstPoint.Lerped(_SecondPoint, 0.5);
         var dimWidth = _FirstPoint.Distance(_SecondPoint);
-        scale = Math.Min(scale, dimWidth / (DrawingRenderHelper.GetArrowSize().Length * 3));
         if (_AutoText)
         {
             // Drawings always show model sizes, whatever the display mode
-            Text = EffectiveTextFormat.FormatLength(dimWidth);
+            Text = EffectiveTextFormat.FormatLength(_MeasuredValue ?? dimWidth);
         }
 
         var rotation = dimDir.Angle(Dir2d.DX);
@@ -288,59 +350,120 @@ public class LengthDimension : DrawingElement
             dimRightToLeft = true;
         }
 
-        // Extension line
-        var extDir = new Dir2d(dimDir.Y, -dimDir.X);
-        if (dimDir.Angle(new Vec2d(dimMid, Position).ToDir()) > 0)
+        // Normal of the dimension line, towards the position
+        var normal = new Dir2d(dimDir.Y, -dimDir.X);
+        var obliqueDir = _GetObliqueDirection(dimDir);
+        var side = dimDir.ToVec().Crossed(new Vec2d(_FirstPoint, Position));
+        if (Math.Abs(side) > Precision.Confusion())
         {
-            extDir.Reverse();
+            if (side > 0)
+            {
+                normal.Reverse();
+            }
+        }
+        else if (obliqueDir is { } towards && normal.ToVec().Dot(towards.ToVec()) < 0)
+        {
+            // The position lies on the span: the oblique direction decides the side
+            normal.Reverse();
         }
 
+        // Extension line, square or oblique
         var dimToPos = new gp_Lin2d(_FirstPoint, dimDir).Distance(Position);
-        var extVector = extDir.ToVec(dimToPos + _ExtensionOverlength);
-        var dimOffset = extDir.ToVec(dimToPos);
+        var extDir = normal;
+        var extLength = dimToPos;
+        if (obliqueDir is { } oblique)
+        {
+            extDir = normal.ToVec().Dot(oblique.ToVec()) < 0 ? oblique.Reversed() : oblique;
+            extLength = dimToPos / Math.Abs(dimDir.ToVec().Crossed(extDir.ToVec()));
+        }
+        var extVector = extDir.ToVec(extLength + _ExtensionOverlength);
+        var dimOffset = extDir.ToVec(extLength);
+
+        // Arrows, the dimension line reaches to their backs
+        var firstEnd = _FirstPoint.Translated(dimOffset);
+        var secondEnd = _SecondPoint.Translated(dimOffset);
+        var areArrowsOutside = DimensionPlacement.AreArrowsOutside(dimWidth);
+        var firstArrow = DimensionPlacement.GetArrow(firstEnd, dimDir.Reversed(), areArrowsOutside, out var lineStart);
+        var secondArrow = DimensionPlacement.GetArrow(secondEnd, dimDir, areArrowsOutside, out var lineEnd);
 
         // Text
         var textOrigin = _FirstPoint.Lerped(_SecondPoint, 0.5)
                                     .Translated(dimOffset);
         var textWidth = 1.0;
         var textHeight = 1.0;
-        var textScale = scale;
         if (!Text.IsNullOrWhiteSpace())
         {
-            var fontStyle = DrawingRenderHelper.GetDefaultFontStyle();
-            var textSize = DrawingRenderHelper.MeasureText(Text, fontStyle);
-            textScale = Math.Min(1.0, dimWidth * 0.90 / textSize.X);
-            scale = Math.Min(scale, textScale);
-                
-            // Exact positioning on above dim line
-            var textOffset = dimDir.Angle(extDir) > 0 ? 1.0 : -1.0;
-            if (dimRightToLeft)
+            var textSize = DrawingRenderHelper.MeasureText(Text, DrawingRenderHelper.GetDefaultFontStyle());
+            textWidth = textSize.X;
+            textHeight = textSize.Y;
+
+            var textDir = dimRightToLeft ? dimDir.Reversed() : dimDir;
+            if (DimensionPlacement.IsTextOutside(dimWidth, textWidth))
             {
-                textOffset *= -1;
+                DimensionPlacement.GetArrow(secondEnd, dimDir, true, out var secondBackOutside);
+                textOrigin = DimensionPlacement.PlaceTextOutside(secondBackOutside, dimDir, textDir, textWidth, out lineEnd);
             }
-            textOrigin.Translate(extDir.ToVec(textOffset));
-
-            // Center
-            textOrigin.Translate(dimDir.ToVec((dimRightToLeft ? 1.0 : -1.0) * textSize.X / 2 * textScale));
-
-            textWidth = textSize.X * textScale;
-            textHeight = textSize.Y * textScale;
+            else
+            {
+                // Centred above the dimension line
+                textOrigin.Translate(textDir.Rotated(Maths.HalfPI).ToVec(DimensionPlacement.TextGap));
+                textOrigin.Translate(textDir.ToVec(-textWidth / 2));
+            }
         }
 
         parameters = new Parameters()
         {
             ExtensionVector = extVector,
+            Normal = normal,
             DimensionDirection = dimDir,
             DimensionOffset = dimOffset,
             DimensionRotation = rotation,
             TextOrigin = textOrigin,
             TextWidth = textWidth,
             TextHeight = textHeight,
-            Scale = scale,
-            TextScale = textScale
+            FirstArrow = firstArrow,
+            SecondArrow = secondArrow,
+            LineStart = lineStart,
+            LineEnd = lineEnd
         };
 
         return true;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The oblique direction of the extension lines, or null if they are square to the span, also if the
+    /// direction runs (nearly) along the span.
+    /// </summary>
+    Dir2d? _GetObliqueDirection(Dir2d dimDir)
+    {
+        if (_ExtensionDirection is not { } direction)
+            return null;
+
+        var sine = Math.Abs(dimDir.ToVec().Crossed(direction.ToVec()));
+        if (sine < MinObliqueSine || sine > 1.0 - 1e-12)
+            return null;
+
+        return direction;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The angle from the span to the extension lines, in radians from 0 to PI; PI/2 if they are square.
+    /// </summary>
+    public double GetObliqueAngle()
+    {
+        if (FirstPoint.IsEqual(SecondPoint, 0.01))
+            return Maths.HalfPI;
+
+        var dimDir = new Vec2d(_FirstPoint, _SecondPoint).ToDir();
+        if (_GetObliqueDirection(dimDir) is not { } oblique)
+            return Maths.HalfPI;
+
+        var angle = dimDir.Angle(oblique); // -PI..PI
+        return angle < 0 ? angle + Maths.PI : angle;
     }
 
     //--------------------------------------------------------------------------------------------------

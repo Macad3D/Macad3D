@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Macad.Common;
@@ -22,6 +23,7 @@ internal sealed class DxfDrawingExporter: IDrawingRenderer, IRendererCapabilitie
 
     DxfDomDocument _Document;
     DxfDomLayer _CurrentLayer;
+    readonly List<string> _Groups = new(); // The open groups, the outermost first
     DxfDomBlock _CurrentBlock;
     string _CurrentLayerName => _CurrentLayer?.Name ?? "0";
     StrokeStyle _CurrentStrokeStyle;
@@ -102,18 +104,17 @@ internal sealed class DxfDrawingExporter: IDrawingRenderer, IRendererCapabilitie
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Groups can be nested, like the dimensions in the group of a measurement set. The outermost group
+    /// decides the layer, so everything in a group lands on its layer.
+    /// </summary>
     void IDrawingRenderer.BeginGroup(string name)
     {
-        _CurrentLayer = _Document.Layers.FirstOrDefault(layer => layer.Name == name);
-        if (_CurrentLayer != null)
-            return;
-
-        _CurrentLayer = new DxfDomLayer(name)
+        _Groups.Add(name);
+        if (_Groups.Count == 1)
         {
-            Lineweight = _CurrentStrokeStyle?.Width ?? 0.1, 
-            LinetypeName = _CurrentStrokeStyle?.LineStyle.ToString() ?? "CONTINUOUS"
-        };
-        _Document.Layers.Add(_CurrentLayer);
+            _CurrentLayer = _GetOrAddLayer(name);
+        }
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -121,6 +122,42 @@ internal sealed class DxfDrawingExporter: IDrawingRenderer, IRendererCapabilitie
     void IDrawingRenderer.EndGroup()
     {
         _CurrentBlock = null;
+        if (_Groups.Count == 0)
+            return;
+
+        _Groups.RemoveAt(_Groups.Count - 1);
+        if (_Groups.Count == 0)
+        {
+            _CurrentLayer = null;
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    DxfDomLayer _GetOrAddLayer(string name)
+    {
+        var layer = _Document.Layers.FirstOrDefault(layer => layer.Name == name);
+        if (layer != null)
+            return layer;
+
+        layer = new DxfDomLayer(name)
+        {
+            Lineweight = _CurrentStrokeStyle?.Width ?? 0.1,
+            LinetypeName = _CurrentStrokeStyle?.LineStyle.ToString() ?? "CONTINUOUS"
+        };
+        _Document.Layers.Add(layer);
+        return layer;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The layer of a DIMENSION entity: the layer of the enclosing group, or the dimension's own layer.
+    /// The entity is added before the dimension opens its own group.
+    /// </summary>
+    string _DimensionLayerName
+    {
+        get { return _Groups.Count > 0 ? _CurrentLayerName : DrawingRenderHelper.DimensionGroupName; }
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -282,6 +319,18 @@ internal sealed class DxfDrawingExporter: IDrawingRenderer, IRendererCapabilitie
             case AngleDimension angleDim:
                 _AddAngleDimension(angleDim);
                 break;
+
+            case RadialDimension radialDim:
+                _AddRadialDimension(radialDim);
+                break;
+
+            case ArcLengthDimension arcLengthDim:
+                _AddArcLengthDimension(arcLengthDim);
+                break;
+
+            case Leader leader:
+                _AddLeader(leader);
+                break;
         }
 
         return false;
@@ -308,12 +357,23 @@ internal sealed class DxfDrawingExporter: IDrawingRenderer, IRendererCapabilitie
 
         dim.ComputeParameters(out var p);
 
-        var textMidPos = p.TextOrigin.Translated(p.DimensionDirection.ToVec(p.TextWidth * 0.5))
-                          .Translated(p.ExtensionVector.Normalized().Scaled(p.TextHeight * 0.5));
+        var textMidPos = _GetTextMiddle(p.TextOrigin, p.DimensionRotation, p.TextWidth, p.TextHeight);
         var dimLinePoint = dim.SecondPoint.Translated(p.DimensionOffset);
 
-        var entity = new DxfDomDimension(_CurrentLayerName, _CurrentBlock.Name, textMidPos, -Maths.NormalizeAngleRad(p.DimensionRotation).ToDeg());
-        entity.SetAlignedDimension(dimLinePoint, dim.FirstPoint, dim.SecondPoint);
+        var entity = new DxfDomDimension(_DimensionLayerName, _CurrentBlock.Name, textMidPos, -Maths.NormalizeAngleRad(p.DimensionRotation).ToDeg());
+        var obliqueAngle = dim.GetObliqueAngle();
+        if (obliqueAngle.IsEqual(Maths.HalfPI, 1e-9))
+        {
+            entity.SetAlignedDimension(dimLinePoint, dim.FirstPoint, dim.SecondPoint);
+        }
+        else
+        {
+            // Oblique: a linear dimension rotated to the span, whose extension lines are at the
+            // oblique angle to its dimension line
+            var spanAngle = Maths.NormalizeAngleRad(Dir2d.DX.Angle(p.DimensionDirection)).ToDeg();
+            entity.SetLinearDimension(dimLinePoint, dim.FirstPoint, dim.SecondPoint, spanAngle);
+            entity.ObliqueAngle = obliqueAngle.ToDeg();
+        }
         if (!dim.AutoText)
         {
             entity.Text = dim.Text;
@@ -330,18 +390,118 @@ internal sealed class DxfDrawingExporter: IDrawingRenderer, IRendererCapabilitie
 
         var p = dim.ComputeParameters();
 
-        var textMidPos = p.TextOrigin.Translated(Dir2d.DX.Rotated(-p.TextRotation).ToVec(p.TextWidth * 0.5))
-                          .Translated(Dir2d.DX.Rotated(-p.TextRotation + Maths.HalfPI).ToVec(p.TextHeight * 0.5));
-        var rimPoint = dim.CenterPoint.Translated(p.FirstExtensionVector.Normalized().Lerped(p.SecondExtensionVector.Normalized(), 0.5).Normalized().Scaled(p.Radius));
+        var textMidPos = _GetTextMiddle(p.TextOrigin, p.TextRotation, p.TextWidth, p.TextHeight);
 
-        var entity = new DxfDomDimension(_CurrentLayerName, _CurrentBlock.Name, textMidPos, -Maths.NormalizeAngleRad(p.TextRotation).ToDeg());
-        entity.SetAngularDimension(rimPoint, dim.FirstPoint, dim.SecondPoint, dim.CenterPoint);
-        if (!dim.AutoText)
+        // The point on the arc tells the sector, also for a reflex arc. A reader that draws the dimension
+        // itself makes an elliptical arc circular; ours in the block keeps the projected shape.
+        var entity = new DxfDomDimension(_DimensionLayerName, _CurrentBlock.Name, textMidPos, -Maths.NormalizeAngleRad(p.TextRotation).ToDeg());
+        entity.SetAngularDimension(p.ArcMiddle, dim.FirstPoint, dim.SecondPoint, dim.CenterPoint);
+        if (!dim.AutoText || dim.MeasuredValue.HasValue || !dim.ValueSuffix.IsNullOrEmpty())
         {
+            // A reader measuring the drawn angle would not show the true value
             entity.Text = dim.Text;
         }
 
         _Document.Entities.Add(entity); // Add to document, not to block
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _AddRadialDimension(RadialDimension dim)
+    {
+        _InitDimensionBlock();
+
+        var p = dim.ComputeParameters();
+
+        var textMidPos = _GetTextMiddle(p.TextOrigin, p.TextRotation, p.TextWidth, p.TextHeight);
+
+        var entity = new DxfDomDimension(_DimensionLayerName, _CurrentBlock.Name, textMidPos, -Maths.NormalizeAngleRad(p.TextRotation).ToDeg());
+        switch (dim)
+        {
+            case RadiusDimension radius:
+                entity.SetRadiusDimension(radius.CenterPoint, radius.CurvePoint, _GetLeaderLength(radius.CurvePoint, p, radius.CenterPoint));
+                break;
+
+            case DiameterDimension diameter:
+                // The point next to the text is the one the leader starts at
+                var (near, far) = _GetLeaderLength(diameter.FirstPoint, p, diameter.CenterPoint) >= _GetLeaderLength(diameter.SecondPoint, p, diameter.CenterPoint)
+                                      ? (diameter.FirstPoint, diameter.SecondPoint)
+                                      : (diameter.SecondPoint, diameter.FirstPoint);
+                entity.SetDiameterDimension(far, near, _GetLeaderLength(near, p, diameter.CenterPoint));
+                break;
+
+            default:
+                throw new NotSupportedException($"Unknown radial dimension {dim.GetType().Name}.");
+        }
+        if (!dim.AutoText || dim.MeasuredValue.HasValue)
+        {
+            // A reader measuring the drawn points would not show the true value
+            entity.Text = dim.Text;
+        }
+
+        _Document.Entities.Add(entity); // Add to document, not to block
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// How far the text lies beyond a point of the curve, outwards from the centre along the dimension
+    /// line; zero if it is inside.
+    /// </summary>
+    static double _GetLeaderLength(Pnt2d curvePoint, RadialDimension.Parameters p, Pnt2d center)
+    {
+        var outwards = new Vec2d(center, curvePoint);
+        if (outwards.Magnitude() < Precision.Confusion())
+            return 0.0;
+        return Math.Max(0.0, new Vec2d(curvePoint, p.TextAnchor).Dot(outwards.Normalized()));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The arc length dimension goes out as a 3-point angular dimension, which has the same points and lines,
+    /// with the length as its text. The native arc length dimension is not used: it is circular only.
+    /// </summary>
+    void _AddArcLengthDimension(ArcLengthDimension dim)
+    {
+        _InitDimensionBlock();
+
+        var p = dim.ComputeParameters();
+
+        var textMidPos = _GetTextMiddle(p.TextOrigin, p.TextRotation, p.TextWidth, p.TextHeight);
+        var entity = new DxfDomDimension(_DimensionLayerName, _CurrentBlock.Name, textMidPos, -Maths.NormalizeAngleRad(p.TextRotation).ToDeg());
+        entity.SetAngularDimension(p.ArcMiddle, dim.FirstPoint, dim.SecondPoint, dim.CenterPoint);
+        entity.Text = dim.Text; // A reader measuring the points would show an angle
+
+        _Document.Entities.Add(entity); // Add to document, not to block
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The leader goes out as a radius dimension from its knee to its tip. A reader that draws the dimension
+    /// itself then makes the same line, with the arrow at the tip.
+    /// </summary>
+    void _AddLeader(Leader leader)
+    {
+        _InitDimensionBlock();
+
+        var p = leader.ComputeParameters();
+
+        var textMidPos = _GetTextMiddle(p.TextOrigin, p.TextRotation, p.TextWidth, p.TextHeight);
+        var entity = new DxfDomDimension(_DimensionLayerName, _CurrentBlock.Name, textMidPos, -Maths.NormalizeAngleRad(p.TextRotation).ToDeg());
+        entity.SetRadiusDimension(leader.Position, leader.TipPoint, 0.0);
+        entity.Text = leader.Text; // A reader measuring the points would show the length of the leader
+
+        _Document.Entities.Add(entity); // Add to document, not to block
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static Pnt2d _GetTextMiddle(Pnt2d origin, double rotation, double width, double height)
+    {
+        return origin.Translated(Dir2d.DX.Rotated(-rotation).ToVec(width * 0.5))
+                     .Translated(Dir2d.DX.Rotated(-rotation + Maths.HalfPI).ToVec(height * 0.5));
     }
 
     //--------------------------------------------------------------------------------------------------

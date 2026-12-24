@@ -2,6 +2,7 @@ using Macad.Common;
 using Macad.Common.Serialization;
 using Macad.Core;
 using Macad.Core.Drawing;
+using Macad.Core.Measurements;
 using Macad.Core.Topology;
 using Macad.Occt;
 using Macad.Occt.Helper;
@@ -107,6 +108,23 @@ public class ViewportHlrDrawingSettings : BaseObject
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Whether the measurement sets are drawn: the shown ones, or the selected ones if only the selected
+    /// elements are included.
+    /// </summary>
+    [SerializeMember]
+    public bool IncludeMeasurements
+    {
+        get;
+        set
+        {
+            field = value;
+            RaisePropertyChanged();
+        }
+    } = true;
+
+    //--------------------------------------------------------------------------------------------------
+
     #endregion
 }
 
@@ -137,6 +155,24 @@ public partial class ViewportHlrDrawingPanel : DrawingExportPanelBase
         {
             field = value;
             _RecreateDrawing();
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Whether there are measurements to include, see <see cref="ViewportHlrDrawingSettings.IncludeMeasurements"/>.
+    /// </summary>
+    public bool MeasurementsOptionAvailable
+    {
+        get;
+        private set
+        {
+            if (field != value)
+            {
+                field = value;
+                RaisePropertyChanged();
+            }
         }
     }
 
@@ -173,7 +209,7 @@ public partial class ViewportHlrDrawingPanel : DrawingExportPanelBase
 
     void _Settings_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        if(e.PropertyName == nameof(Settings.UseTriangulation))
+        if(e.PropertyName is nameof(Settings.UseTriangulation) or nameof(Settings.IncludeMeasurements))
         {
             _RecreateDrawing();
         }
@@ -197,9 +233,11 @@ public partial class ViewportHlrDrawingPanel : DrawingExportPanelBase
         var projection = new Ax3(_Viewport.EyePoint, _Viewport.GetViewDirection().Reversed(), _Viewport.GetRightDirection());
         var hlrEdgeTypes = _GetSelectedEdgeTypes();
 
-        var breps = (SelectedElementsOptionAvailable && IncludeSelectedElementsOnly
-                          ? InteractiveContext.Current.WorkspaceController.Selection.SelectedEntities
-                          : InteractiveContext.Current.WorkspaceController.VisualObjects.GetVisibleEntities())
+        var workspaceController = InteractiveContext.Current.WorkspaceController;
+        bool selectedOnly = SelectedElementsOptionAvailable && IncludeSelectedElementsOnly;
+        var breps = (selectedOnly
+                          ? workspaceController.Selection.SelectedEntities
+                          : workspaceController.VisualObjects.GetVisibleEntities())
                     .OfType<Body>()
                     .Select(body => body.GetTransformedBRep(true))
                     .Where(shape => shape != null);
@@ -209,6 +247,22 @@ public partial class ViewportHlrDrawingPanel : DrawingExportPanelBase
 
         var drawing = new Drawing();
         drawing.Add(HlrBrepDrawing);
+
+        // One element per measurement set, in the same projection
+        var measurementSets = (selectedOnly
+                                   ? workspaceController.Selection.SelectedEntities.OfType<MeasurementSet>()
+                                   : workspaceController.VisualObjects.GetVisibleMeasurementSets())
+                              .Where(measurementSet => measurementSet.Measurements.Count > 0)
+                              .ToList();
+        MeasurementsOptionAvailable = measurementSets.Count > 0;
+        if (Settings.IncludeMeasurements)
+        {
+            foreach (var measurementSet in measurementSets)
+            {
+                drawing.Add(MeasurementSetDrawing.Create(measurementSet, projection));
+            }
+        }
+
         Drawing = drawing;
     }
 

@@ -29,13 +29,28 @@ public sealed class EdgeLengthMeasurement : Measurement
     [SerializeMember]
     bool LastIsClosed { get; set; }
 
-    // The position of the closed edge's circle: its centre and the normal of its plane
+    // The position of the edge's circle, closed or an arc: its centre and the normal of its plane
     [SerializeMember]
     Ax2 LastCircle { get; set; } = new(Pnt.Origin, Dir.DZ);
 
-    // The radius of the closed edge's circle, or 0 for a closed edge that is no circle
+    // The radius of the edge's circle, or 0 for an edge that is no circle
     [SerializeMember]
     double LastRadius { get; set; }
+
+    // The point halfway along an open edge; null if closed, or in files written before it was kept
+    [SerializeMember]
+    Pnt? LastMiddle { get; set; }
+
+    // The direction of an open edge at its middle
+    [SerializeMember]
+    Dir LastMiddleTangent { get; set; } = Dir.DX;
+
+    // The direction of a closed edge at its start, where its leader stands; null for a circle
+    [SerializeMember]
+    Dir? LastStartTangent { get; set; }
+
+    // The segments an edge is divided into to find its middle
+    const int _MiddleSegments = 256;
 
     //--------------------------------------------------------------------------------------------------
 
@@ -106,23 +121,86 @@ public sealed class EdgeLengthMeasurement : Measurement
         LastStart = adaptor.Value(adaptor.FirstParameter());
         LastEnd = adaptor.Value(adaptor.LastParameter());
         LastIsClosed = BRep_Tool.IsClosed(edge) || LastStart.Distance(LastEnd) < 1e-7;
-        if (LastIsClosed)
+        LastRadius = 0;
+        LastStartTangent = null;
+        if (adaptor.GetCurveType() == GeomAbs_CurveType.Circle)
         {
-            if (adaptor.GetCurveType() == GeomAbs_CurveType.Circle)
-            {
-                var circle = adaptor.Circle();
-                LastCircle = circle.Position();
-                LastRadius = circle.Radius();
-            }
-            else
-            {
-                // Leader from the start of the curve
-                LastCircle = new Ax2(LastStart, MeasurementPlacement.ProjectIntoPlane(Dir.DZ, OffsetDirection) ?? Dir.DX);
-                LastRadius = 0;
-            }
+            var circle = adaptor.Circle();
+            LastCircle = circle.Position();
+            LastRadius = circle.Radius();
+        }
+        else if (LastIsClosed)
+        {
+            // Leader from the start of the curve
+            LastCircle = new Ax2(LastStart, MeasurementPlacement.ProjectIntoPlane(Dir.DZ, OffsetDirection) ?? Dir.DX);
+
+            var start = new Pnt();
+            var tangent = new Vec();
+            adaptor.D1(adaptor.FirstParameter(), ref start, ref tangent);
+            LastStartTangent = tangent.Magnitude() < 1e-9 ? null : tangent.ToDir();
+        }
+
+        LastMiddle = null;
+        if (!LastIsClosed)
+        {
+            _ReadMiddle(adaptor);
         }
 
         return edge.GetLinearProperties().Mass();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _ReadMiddle(BRepAdaptor_Curve adaptor)
+    {
+        // Halfway along the polyline through points of the curve
+        var first = adaptor.FirstParameter();
+        var step = (adaptor.LastParameter() - first) / _MiddleSegments;
+        var lengths = new double[_MiddleSegments + 1];
+        var previous = LastStart;
+        for (int i = 1; i <= _MiddleSegments; i++)
+        {
+            var point = adaptor.Value(first + step * i);
+            lengths[i] = lengths[i - 1] + previous.Distance(point);
+            previous = point;
+        }
+        var half = lengths[^1] / 2;
+        var segment = 1;
+        while (segment < _MiddleSegments && lengths[segment] < half)
+        {
+            segment++;
+        }
+        var segmentLength = lengths[segment] - lengths[segment - 1];
+        var part = segmentLength > 0 ? (half - lengths[segment - 1]) / segmentLength : 0;
+
+        var middle = new Pnt();
+        var tangent = new Vec();
+        adaptor.D1(first + step * (segment - 1 + part), ref middle, ref tangent);
+        LastMiddle = middle;
+        if (tangent.Magnitude() < 1e-9)
+        {
+            tangent = new Vec(LastStart, LastEnd); // A cusp
+        }
+        LastMiddleTangent = tangent.ToDir();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The curve of an open edge, as last resolved. A Broken measurement gives its last positions.
+    /// </summary>
+    /// <returns>The curve, or null if the edge is closed, see <see cref="GetLeaderCircle"/>.</returns>
+    public OpenCurve? GetOpenCurve()
+    {
+        Evaluate();
+        if (!LastIsClosed && LastMiddle == null && Edge.Resolve(out var shape) == MeasureReferenceState.Resolved)
+        {
+            // Read from a file written before the middle was kept
+            _ReadEdge(shape.ToEdge());
+        }
+        return LastIsClosed || LastMiddle == null
+                   ? null
+                   : new OpenCurve(LastStart, LastEnd, LastMiddle.Value, LastMiddleTangent, LastCircle, LastRadius);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -155,6 +233,18 @@ public sealed class EdgeLengthMeasurement : Measurement
     {
         Evaluate();
         return LastIsClosed ? (LastCircle, LastRadius) : null;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The direction of a closed edge where its leader stands, as last resolved.
+    /// </summary>
+    /// <returns>The direction, or null if the edge is open, is a circle, or has no direction there.</returns>
+    public Dir? GetLeaderTangent()
+    {
+        Evaluate();
+        return LastIsClosed ? LastStartTangent : null;
     }
 
     //--------------------------------------------------------------------------------------------------

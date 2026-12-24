@@ -1,4 +1,6 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
+using System.Linq;
 using Macad.Common;
 using Macad.Core.Drawing;
 using Macad.Exchange.Svg;
@@ -202,6 +204,142 @@ public class LengthDimensionTests
 
         SvgDrawingExporter.Export(drawing);
         Assert.That(dim.Text, Is.EqualTo("Custom"));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void ZeroOffset()
+    {
+        // The position lies on the span, in its middle
+        var dim = new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(-10, 0),
+            SecondPoint = new Pnt2d(10, 0),
+            Position = new Pnt2d(0, 0),
+        };
+
+        Assert.That(dim.ComputeParameters(out var p));
+        Assert.That(p.DimensionOffset.Magnitude(), Is.EqualTo(0).Within(1e-9));
+        Assert.That(p.ExtensionVector.Magnitude(), Is.EqualTo(2.0).Within(1e-9));
+
+        var recorder = new TestDrawingRenderer();
+        Assert.That(dim.Render(recorder));
+        Assert.That(dim.Extents.IsVoid(), Is.False);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void ObliqueExtensionLines()
+    {
+        var dim = new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(0, 0),
+            SecondPoint = new Pnt2d(20, 0),
+            Position = new Pnt2d(10, 5),
+            ExtensionDirection = new Dir2d(1, 1),
+        };
+
+        Assert.That(dim.ComputeParameters(out var p));
+        // The dimension line goes through the position, the extension lines run along the direction
+        Assert.That(p.DimensionOffset.X, Is.EqualTo(5).Within(1e-9));
+        Assert.That(p.DimensionOffset.Y, Is.EqualTo(5).Within(1e-9));
+        Assert.That(p.ExtensionVector.ToDir().IsEqual(new Dir2d(1, 1), 1e-9));
+        Assert.That(p.ExtensionVector.Magnitude(), Is.EqualTo(Math.Sqrt(50) + 2.0).Within(1e-9));
+        // The text stands square above the dimension line
+        Assert.That(p.Normal.IsEqual(Dir2d.DY, 1e-9));
+
+        var recorder = new TestDrawingRenderer();
+        Assert.That(dim.Render(recorder));
+        var extensionEnd = new Pnt2d(5, 5).Translated(new Dir2d(1, 1).ToVec(2.0));
+        Assert.That(recorder.Points.Any(point => point.IsEqual(extensionEnd, 1e-9)));
+        Assert.That(recorder.Points.Any(point => point.IsEqual(new Pnt2d(25, 5).Translated(new Dir2d(1, 1).ToVec(2.0)), 1e-9)));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void ObliqueExtensionLinesPointToThePosition()
+    {
+        // The direction points away from the position, the extension lines still reach the dimension line
+        var dim = new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(0, 0),
+            SecondPoint = new Pnt2d(20, 0),
+            Position = new Pnt2d(10, 5),
+            ExtensionDirection = new Dir2d(-1, -1),
+        };
+
+        Assert.That(dim.ComputeParameters(out var p));
+        Assert.That(p.DimensionOffset.X, Is.EqualTo(5).Within(1e-9));
+        Assert.That(p.DimensionOffset.Y, Is.EqualTo(5).Within(1e-9));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void ObliqueExtensionLinesWithZeroOffset()
+    {
+        var dim = new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(0, 0),
+            SecondPoint = new Pnt2d(20, 0),
+            Position = new Pnt2d(10, 0),
+            ExtensionDirection = new Dir2d(-1, -1),
+        };
+
+        Assert.That(dim.ComputeParameters(out var p));
+        Assert.That(p.DimensionOffset.Magnitude(), Is.EqualTo(0).Within(1e-9));
+        Assert.That(p.ExtensionVector.ToDir().IsEqual(new Dir2d(-1, -1), 1e-9));
+        Assert.That(p.Normal.IsEqual(Dir2d.DY.Reversed(), 1e-9));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void ExtensionDirectionAlongTheSpanIsSquare()
+    {
+        var dim = new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(0, 0),
+            SecondPoint = new Pnt2d(20, 0),
+            Position = new Pnt2d(10, 5),
+            ExtensionDirection = new Dir2d(1, 0),
+        };
+
+        Assert.That(dim.ComputeParameters(out var p));
+        Assert.That(p.ExtensionVector.ToDir().IsEqual(Dir2d.DY, 1e-9));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void MeasuredValueIsShown()
+    {
+        // Drawn 20 long, but the true value is 30
+        var dim = new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(0, 0),
+            SecondPoint = new Pnt2d(20, 0),
+            Position = new Pnt2d(10, 5),
+            MeasuredValue = 30.0
+        };
+        Drawing drawing = new();
+        drawing.Add(dim);
+
+        SvgDrawingExporter.Export(drawing);
+        Assert.That(dim.Text, Is.EqualTo("30.00 mm"));
+
+        // The format of the drawing applies
+        drawing.DimensionTextFormat = DimensionTextFormat.Classic;
+        SvgDrawingExporter.Export(drawing);
+        Assert.That(dim.Text, Is.EqualTo("30.0"));
+
+        // Without a true value, the drawn length is shown
+        dim.MeasuredValue = null;
+        SvgDrawingExporter.Export(drawing);
+        Assert.That(dim.Text, Is.EqualTo("20.0"));
     }
 
     //--------------------------------------------------------------------------------------------------

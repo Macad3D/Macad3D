@@ -558,6 +558,48 @@ public sealed class EdgeAngleMeasurement : Measurement
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
+    /// The arc between the arms of the measured sector. Skew lines are measured around the vertex on A,
+    /// with B's direction carried to it; B does not reach along its arm there.
+    /// </summary>
+    /// <returns>The arms, or null for parallel lines or planes, or if the measurement was never evaluated
+    /// successfully.</returns>
+    public override AngleArms? GetAngleArms()
+    {
+        Evaluate();
+        if (LastConfiguration is EdgeAngleConfiguration.None or EdgeAngleConfiguration.Parallel)
+            return null;
+
+        var armA = _ReverseA ? LastArmA.Reversed() : LastArmA;
+        var armB = _ReverseB ? LastArmB.Reversed() : LastArmB;
+        var normal = MeasurementPlacement.ProjectIntoPlane(armA.ToVec().Crossed(armB.ToVec())) ?? _AnyNormal(armA);
+        double radius = OffsetDistance > 0 ? OffsetDistance : MeasurementPlacement.DefaultArcRadius(_ShorterArmLength());
+        double reachA = _ArmLength(_ReverseA, LastStartA, LastEndA);
+        double reachB = LastConfiguration == EdgeAngleConfiguration.Skew ? 0 : _ArmLength(_ReverseB, LastStartB, LastEndB);
+        return new AngleArms(LastVertex, armA, armB, normal, armA.Angle(armB), radius, reachA, reachB);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The ends of the edges nearest to a vertex the lines meet at outside an edge, one for each edge that
+    /// does not reach the vertex.
+    /// </summary>
+    /// <returns>The ends, empty unless the configuration is <see cref="EdgeAngleConfiguration.VirtualIntersection"/>.</returns>
+    public IReadOnlyList<Pnt> GetNearEdgeEnds()
+    {
+        Evaluate();
+        if (LastConfiguration != EdgeAngleConfiguration.VirtualIntersection)
+            return [];
+
+        var segments = new List<DimensionSegment>();
+        _AddConstruction(segments, LastVertex, LastArmA, LastStartA, LastEndA, DimensionLineKind.Extension);
+        _AddConstruction(segments, LastVertex, LastArmB, LastStartB, LastEndB, DimensionLineKind.Extension);
+        return segments.ConvertAll(segment => segment.End);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
     /// Places the arc through a point: its radius is the distance of the point from the vertex, in the
     /// plane of the arms, and the sector the point lies in becomes the measured sector. Recorded for undo.
     /// Parallel lines have no sectors; only the radius is set.

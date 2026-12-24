@@ -1,15 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="27.390533mm" height="25.837278mm" viewBox="0, 0, 103.52327, 97.6527" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns="http://www.w3.org/2000/svg">
+<svg width="45.100212mm" height="30.373234mm" viewBox="0, 0, 170.45749, 114.79648" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns="http://www.w3.org/2000/svg">
   <sodipodi:namedview inkscape:document-units="mm" />
-  <g id="Drawing" transform="translate(49.133858,48.518845)">
+  <g id="Drawing" transform="translate(57.978848,48.518845)">
     <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
       <line x1="-11.338583" y1="1.8897638" x2="-6.0830264" y2="-10.723571" />
       <line x1="11.338583" y1="11.338583" x2="16.59414" y2="-1.2747519" />
-      <line x1="-3.743895" y1="-1.5599562" x2="8.44035" y2="3.5168123" />
-      <path d="M-8.9903555,-3.7459815 L-3.3795574,-2.4343662 L-4.1082325,-0.68554616 L-8.9903555,-3.7459815 Z" style="fill:black;" />
-      <path d="M13.68681,5.7028375 L8.076012,4.3912225 L8.804687,2.6424022 L13.68681,5.7028375 Z" style="fill:black;" />
-      <text x="-6.402833" y="-6.7623353" style="fill:black;" font-family="Arial" font-size="5.6836653" transform="rotate(22.619865,-6.402833,-6.7623353)">6.50 mm</text>
+      <line x1="-19.45674" y1="-8.106975" x2="68.35765" y2="28.482355" />
+      <path d="M-8.9903555,-3.7459815 L-20.18357,-6.3625774 L-18.729908,-9.851372 L-8.9903555,-3.7459815 Z" style="fill:black;" />
+      <path d="M13.68681,5.7028375 L24.880026,8.319433 L23.426361,11.8082285 L13.68681,5.7028375 Z" style="fill:black;" />
+      <text x="29.095654" y="8.028701" style="fill:black;" font-family="Arial" font-size="11.338583" transform="rotate(22.619865,29.095654,8.028701)">6.50 mm</text>
     </g>
   </g>
 </svg>

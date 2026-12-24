@@ -415,6 +415,19 @@ public abstract class Measurement
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
+    /// What an angle measures, as last resolved: vertex, arms and arc. A Broken measurement gives its
+    /// last positions.
+    /// </summary>
+    /// <returns>The arms, or null if the measurement is no angle, or has no angle to draw, like parallel
+    /// lines or coinciding points.</returns>
+    public virtual AngleArms? GetAngleArms()
+    {
+        return null;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
     /// Places the arc of an angle through a point, see <see cref="GetArcPlane"/>. Does nothing if the
     /// measurement is not drawn with an arc.
     /// </summary>

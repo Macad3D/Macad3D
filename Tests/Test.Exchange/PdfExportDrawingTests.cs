@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -246,6 +247,53 @@ public class PdfExportDrawingTests
     }
 
     //--------------------------------------------------------------------------------------------------
+
+    static IEnumerable<TestCaseData> _DimensionTypes()
+    {
+        yield return new TestCaseData(typeof(LengthDimension));
+        yield return new TestCaseData(typeof(AngleDimension));
+        yield return new TestCaseData(typeof(RadiusDimension));
+        yield return new TestCaseData(typeof(DiameterDimension));
+        yield return new TestCaseData(typeof(ArcLengthDimension));
+        yield return new TestCaseData(typeof(Leader));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [TestCaseSource(nameof(_DimensionTypes))]
+    public void NotToScaleUnderlineIsStroked(System.Type type)
+    {
+        // One more line is stroked in black than without the underline
+        Assert.That(_CountStrokes(true), Is.EqualTo(_CountStrokes(false) + 1));
+
+        int _CountStrokes(bool isNotToScale)
+        {
+            Drawing drawing = new();
+            drawing.Add(_CreateDimension(type, isNotToScale));
+            var pdf = PdfDrawingExporter.Export(drawing);
+            var text = Encoding.Latin1.GetString(pdf.ToArray());
+            return Regex.Matches(text, @"^S\r?$", RegexOptions.Multiline).Count;
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static DrawingElement _CreateDimension(System.Type type, bool isNotToScale)
+    {
+        if (type == typeof(LengthDimension))
+            return new LengthDimension { FirstPoint = new(-10, 5), SecondPoint = new(10, 10), IsNotToScale = isNotToScale };
+        if (type == typeof(AngleDimension))
+            return new AngleDimension { CenterPoint = new(0, 0), FirstPoint = new(20, 0), SecondPoint = new(0, 20), Position = new(20, 20), IsNotToScale = isNotToScale };
+        if (type == typeof(RadiusDimension))
+            return new RadiusDimension { CenterPoint = new(0, 0), CurvePoint = new(10, 0), Position = new(20, 0), IsNotToScale = isNotToScale };
+        if (type == typeof(DiameterDimension))
+            return new DiameterDimension { FirstPoint = new(-10, 0), SecondPoint = new(10, 0), Position = new(20, 0), IsNotToScale = isNotToScale };
+        if (type == typeof(ArcLengthDimension))
+            return new ArcLengthDimension { CenterPoint = new(0, 0), FirstPoint = new(20, 0), SecondPoint = new(0, 20), Position = new(20, 20), IsNotToScale = isNotToScale };
+        return new Leader { TipPoint = new(0, 0), Position = new(10, 10), Text = "12.5 mm", IsNotToScale = isNotToScale };
+    }
+
+    //--------------------------------------------------------------------------------------------------
         
     [Test]
     public void MultipleDimensions()
@@ -358,6 +406,30 @@ public class PdfExportDrawingTests
         Assert.That((exchanger as IDrawingExporter).DoExport(path, drawing), Is.True);
         Assert.That(File.Exists(path));
         File.Delete(path);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void DegenerateAngleDimensions()
+    {
+        // PDF draws arcs as curves, which cannot be made from an empty arc
+        Drawing drawing = new();
+        drawing.Add(new AngleDimension { CenterPoint = Pnt2d.Origin, FirstPoint = new Pnt2d(3, 0), SecondPoint = new Pnt2d(3, 0), Position = new Pnt2d(5, 5) });
+        drawing.Add(new AngleDimension { CenterPoint = Pnt2d.Origin, FirstPoint = new Pnt2d(3, 0), SecondPoint = new Pnt2d(6, 0), Position = new Pnt2d(5, 0) });
+        drawing.Add(new AngleDimension { CenterPoint = Pnt2d.Origin, FirstPoint = Pnt2d.Origin, SecondPoint = new Pnt2d(0, 3), Position = new Pnt2d(5, 5) });
+        drawing.Add(new AngleDimension { CenterPoint = Pnt2d.Origin, FirstPoint = new Pnt2d(3, 0), SecondPoint = new Pnt2d(0, 3), Position = Pnt2d.Origin });
+
+        // And one to draw: reflex and elliptical
+        drawing.Add(new AngleDimension
+        {
+            CenterPoint = new Pnt2d(20, 20), FirstPoint = new Pnt2d(23, 20), SecondPoint = new Pnt2d(20, 23), Position = new Pnt2d(10, 20),
+            ArcXAxis = new Vec2d(1, 0), ArcYAxis = new Vec2d(0.3, 0.5), Reflex = true
+        });
+
+        var pdf = PdfDrawingExporter.Export(drawing);
+        Assert.That(pdf, Is.Not.Null);
+        Assert.That(pdf.Length, Is.GreaterThan(0));
     }
 
     //--------------------------------------------------------------------------------------------------

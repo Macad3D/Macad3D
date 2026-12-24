@@ -416,6 +416,54 @@ public class SvgExportDrawingTests
 
     //--------------------------------------------------------------------------------------------------
 
+    [Test]
+    public void LengthMeasurements()
+    {
+        Context.InitWithDefault();
+        var drawing = TestMeasurementGenerator.Create();
+
+        var svg = SvgDrawingExporter.Export(drawing);
+        AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "LengthMeasurements.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void AngleMeasurements()
+    {
+        Context.InitWithDefault();
+        var drawing = TestMeasurementGenerator.CreateAngles();
+
+        var svg = SvgDrawingExporter.Export(drawing);
+        AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "AngleMeasurements.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void RadiusMeasurements()
+    {
+        Context.InitWithDefault();
+        var drawing = TestMeasurementGenerator.CreateRadii();
+
+        var svg = SvgDrawingExporter.Export(drawing);
+        AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "RadiusMeasurements.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void CurvedLengthMeasurements()
+    {
+        Context.InitWithDefault();
+        var drawing = TestMeasurementGenerator.CreateCurvedLengths();
+
+        var svg = SvgDrawingExporter.Export(drawing);
+        AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "CurvedLengthMeasurements.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     #region Helper
 
     MemoryStream RunExporter(bool useTriangulation, Ax3 projection, HlrEdgeTypes? hlrEdgeTypes = null, params Body[] bodies)

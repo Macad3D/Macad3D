@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="49.807407mm" height="48.503834mm" viewBox="0, 0, 188.24846, 183.32158" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns="http://www.w3.org/2000/svg">
+  <sodipodi:namedview inkscape:document-units="mm" />
+  <g id="Drawing_1" transform="translate(123.7279,78.64023)">
+    <g id="HiddenSharp" stroke-width="0.37795275" stroke-dasharray="2 0.5" style="stroke:black;fill:none;">
+      <path d="M26.725296,30.859713 L0,15.429856 L0,-15.429856 M0,15.429856 L-53.450592,46.28957" />
+    </g>
+    <g id="VisibleSharp" stroke-width="0.7559055" style="stroke:black;fill:none;">
+      <path d="M-53.450592,15.429856 L0,-15.429856 L26.725296,-0 M26.725296,30.859713 L-26.725296,61.719425 M26.725296,-0 L26.725296,30.859713 M26.725296,-0 L-26.725296,30.859713 L-53.450592,15.429856 L-53.450592,46.28957 L-26.725296,61.719425 L-26.725296,30.859713" />
+    </g>
+    <g id="Box sizes" stroke-width="0.37795275" style="stroke:black;fill:none;">
+      <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
+        <line x1="0" y1="15.429856" x2="-27.92657" y2="-0.69355625" />
+        <line x1="-53.450592" y1="46.28957" x2="-81.37716" y2="30.166157" />
+        <line x1="-31.199738" y1="8.755262" x2="-65.01133" y2="28.276394" />
+        <path d="M-21.380236,3.0859714 L-30.254856,10.391846 L-32.14462,7.118679 L-21.380236,3.0859714 Z" style="fill:black;" />
+        <path d="M-74.830826,33.945686 L-65.95621,26.63981 L-64.066444,29.912977 L-74.830826,33.945686 Z" style="fill:black;" />
+        <text x="-71.82546" y="27.846315" style="fill:black;" font-family="Arial" font-size="11.338583" transform="rotate(330,-71.82546,27.846315)">20.00 mm</text>
+      </g>
+      <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
+        <line x1="-53.450592" y1="46.28957" x2="-76.032104" y2="59.32701" />
+        <line x1="-53.450592" y1="15.429856" x2="-76.032104" y2="28.467299" />
+        <line x1="-69.48577" y1="66.88607" x2="-69.48577" y2="-40.844955" />
+        <path d="M-69.48577,55.547485 L-67.59601,66.88607 L-71.375534,66.88607 L-69.48577,55.547485 Z" style="fill:black;" />
+        <path d="M-69.48577,24.68777 L-71.375534,13.349188 L-67.59601,13.349188 L-69.48577,24.68777 Z" style="fill:black;" />
+        <text x="-73.2653" y="9.56966" style="fill:black;" font-family="Arial" font-size="11.338583" transform="rotate(270,-73.2653,9.56966)">10.00 mm</text>
+      </g>
+      <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
+        <line x1="26.725296" y1="-0" x2="26.725296" y2="-26.074883" />
+        <line x1="-26.725296" y1="30.859713" x2="-26.725296" y2="4.78483" />
+        <line x1="16.905794" y1="-12.846537" x2="-16.905794" y2="6.674594" />
+        <path d="M26.725296,-18.515827 L17.850677,-11.209953 L15.960913,-14.48312 L26.725296,-18.515827 Z" style="fill:black;" />
+        <path d="M-26.725296,12.343885 L-17.850677,5.0380106 L-15.960913,8.311177 L-26.725296,12.343885 Z" style="fill:black;" />
+        <text x="-23.719933" y="6.244516" style="fill:black;" font-family="Arial" font-size="11.338583" transform="rotate(330,-23.719933,6.244516)">20.00 mm</text>
+      </g>
+    </g>
+  </g>
+</svg>

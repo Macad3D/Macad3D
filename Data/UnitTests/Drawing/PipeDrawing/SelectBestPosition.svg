@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="59.287487mm" height="84.88678mm" viewBox="0, 0, 224.07869, 320.83194" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns="http://www.w3.org/2000/svg">
+<svg width="59.287487mm" height="86.97742mm" viewBox="0, 0, 224.07869, 328.73355" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns="http://www.w3.org/2000/svg">
   <sodipodi:namedview inkscape:document-units="mm" />
-  <g id="Pipe" transform="translate(140.9291,101.61933)">
+  <g id="Pipe" transform="translate(140.9291,109.52096)">
     <g id="Contour" stroke-width="0.18897638" style="stroke:black;fill:black;">
       <path d="M-1.8897638,-14.674904 L-1.8897638,181.41733 L1.8897638,181.41733 L1.8897638,-14.674904 A5.6692915,5.6692915 0 0 0 -4.4055963,-20.30952 L-32.692608,-17.16652 A5.6692915,5.6692915 0 0 0 -36.454327,-15.121912 L-69.494095,25.260023 L-66.5689,27.653362 L-33.529133,-12.728573 A1.8897638,1.8897638 0 0 1 -32.275227,-13.410109 L-3.988217,-16.55311 A1.8897638,1.8897638 0 0 1 -1.8897638,-14.674904 Z" />
     </g>
@@ -25,17 +25,17 @@
     <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
       <line x1="-1.3546028" y1="-18.747126" x2="-6.3631506" y2="-63.82406" />
       <line x1="-33.79297" y1="-15.142863" x2="-38.801514" y2="-60.219795" />
-      <line x1="-16.34118" y1="-55.109814" x2="-27.153969" y2="-53.908394" />
-      <path d="M-5.528393,-56.311237 L-16.140944,-53.307682 L-16.541418,-56.911945 L-5.528393,-56.311237 Z" style="fill:black;" />
-      <path d="M-37.96676,-52.706974 L-27.354206,-55.710526 L-26.953732,-52.106262 L-37.96676,-52.706974 Z" style="fill:black;" />
+      <line x1="5.74084" y1="-57.563374" x2="-49.23599" y2="-51.454838" />
+      <path d="M-5.528393,-56.311237 L5.5321507,-59.441578 L5.9495296,-55.68517 L-5.528393,-56.311237 Z" style="fill:black;" />
+      <path d="M-37.96676,-52.706974 L-49.0273,-49.57663 L-49.44468,-53.333042 L-37.96676,-52.706974 Z" style="fill:black;" />
       <text x="-29.99784" y="-57.395195" style="fill:black;" font-family="Arial" font-size="11.338583" transform="rotate(353.65982,-29.99784,-57.395195)">8.6</text>
     </g>
     <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
       <line x1="-33.79297" y1="-15.142863" x2="-38.801514" y2="-60.219795" />
       <line x1="-34.15769" y1="-14.944626" x2="-69.26" y2="-43.664703" />
-      <path d="M-47.555256,-50.363297 A38.344948,38.344948 0 0 0 -56.227776,-45.64953" />
-      <path d="M-37.994026,-52.703934 L-47.2175,-48.75121 L-48.000896,-51.95627 L-37.994026,-52.703934 Z" style="fill:black;" />
-      <path d="M-63.39224,-38.89925 L-57.322136,-46.889896 L-55.05869,-44.48929 L-63.39224,-38.89925 Z" style="fill:black;" />
+      <path d="M-37.96676,-52.706974 A38.344948,38.344948 0 0 0 -63.40962,-38.87802 M-37.96676,-52.706974 L-26.697525,-53.95911 M-63.40962,-38.87802 L-70.58964,-30.102444" />
+      <path d="M-37.96676,-52.706974 L-26.906214,-55.837315 L-26.488834,-52.080906 L-37.96676,-52.706974 Z" style="fill:black;" />
+      <path d="M-63.40962,-38.87802 L-69.127045,-28.905775 L-72.05223,-31.299114 L-63.40962,-38.87802 Z" style="fill:black;" />
       <text x="-61.381145" y="-47.513264" style="fill:black;" font-family="Arial" font-size="11.338583" transform="rotate(331.4746,-61.381145,-47.513264)">44°</text>
     </g>
     <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">

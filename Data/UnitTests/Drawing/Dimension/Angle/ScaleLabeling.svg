@@ -1,15 +1,15 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="22.876982mm" height="31.97443mm" viewBox="0, 0, 86.46418, 120.84824" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns="http://www.w3.org/2000/svg">
+<svg width="35.254948mm" height="34.16424mm" viewBox="0, 0, 133.24706, 129.1247" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns="http://www.w3.org/2000/svg">
   <sodipodi:namedview inkscape:document-units="mm" />
-  <g id="Drawing" transform="translate(42.629204,45.25769)">
+  <g id="Drawing" transform="translate(78.37075,53.53414)">
     <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
       <line x1="-3.7795277" y1="18.897638" x2="-4.8339295" y2="-7.462415" />
       <line x1="3.7795277" y1="37.795277" x2="6.039699" y2="-7.408157" />
-      <path d="M2.2652264,0.02262965 A113.385826,113.385826 0 0 0 -1.1338007,0.005668858" />
-      <path d="M5.663236,0.14146644 L2.2463102,0.58881104 L2.2859242,-0.5435619 L5.663236,0.14146644 Z" style="fill:black;" />
-      <path d="M-4.532827,0.09058915 L-1.1488472,-0.5607011 L-1.1205357,0.5720108 L-4.532827,0.09058915 Z" style="fill:black;" />
-      <text x="-4.004223" y="-3.8009667" style="fill:black;" font-family="Arial" font-size="5.127168" transform="rotate(0.28589758,-4.004223,-3.8009667)">5.2°</text>
+      <path d="M5.662218,0.1414671 A113.385826,113.385826 0 0 0 -4.531809,0.090599954 M5.662218,0.1414671 L16.986654,0.70768887 M-4.531809,0.090599954 L-39.91813,1.5060527" />
+      <path d="M5.662218,0.1414671 L17.081024,-1.1797171 L16.892284,2.595095 L5.662218,0.1414671 Z" style="fill:black;" />
+      <path d="M-4.531809,0.090599954 L-15.785802,2.4320347 L-15.936862,-1.3444729 L-4.531809,0.090599954 Z" style="fill:black;" />
+      <text x="-40.069187" y="-2.270455" style="fill:black;" font-family="Arial" font-size="11.338583" transform="rotate(357.70938,-40.069187,-2.270455)">5.2°</text>
     </g>
   </g>
 </svg>

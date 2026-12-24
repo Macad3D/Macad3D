@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="79.462296mm" height="64.88254mm" viewBox="0, 0, 300.32993, 245.22536" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns="http://www.w3.org/2000/svg">
+  <sodipodi:namedview inkscape:document-units="mm" />
+  <g id="Drawing_1" transform="translate(156.98294,82.11927)">
+    <g id="HiddenSharp" stroke-width="0.37795275" stroke-dasharray="2 0.5" style="stroke:black;fill:none;">
+      <path d="M56.692913,92.57914 A56.692913,32.73167 0 1 0 -56.692913,92.57914" />
+    </g>
+    <g id="VisibleOutline" stroke-width="0.7559055" style="stroke:black;fill:none;">
+      <path d="M56.692913,92.57914 L56.692913,30.859713 M-56.692913,92.57914 L-56.692913,30.859713" />
+    </g>
+    <g id="VisibleSharp" stroke-width="0.7559055" style="stroke:black;fill:none;">
+      <path d="M-40.087944,54.004498 A56.692913,32.73167 0 0 0 56.692913,30.859713 A56.692913,32.73167 0 1 0 -56.692913,30.859713 A56.692913,32.73167 0 0 0 -40.087944,54.004498 Z M-40.087944,115.72392 A56.692913,32.73167 0 0 0 56.692913,92.57914 M-56.692913,92.57914 A56.692913,32.73167 0 0 0 -40.087944,115.72392" />
+    </g>
+    <g id="Radii" stroke-width="0.37795275" style="stroke:black;fill:none;">
+      <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
+        <line x1="0" y1="30.859713" x2="105.55172" y2="-30.0806" />
+        <path d="M40.087944,7.714928 L31.213326,15.020803 L29.32356,11.747636 L40.087944,7.714928 Z" style="fill:black;" />
+        <text x="52.91029" y="-4.052279" style="fill:black;" font-family="Arial" font-size="11.338583" transform="rotate(330,52.91029,-4.052279)">R15.00 mm</text>
+      </g>
+      <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
+        <line x1="40.087944" y1="115.72392" x2="-119.18767" y2="23.76611" />
+        <path d="M-40.087944,69.43436 L-29.32356,73.467064 L-31.213326,76.74023 L-40.087944,69.43436 Z" style="fill:black;" />
+        <path d="M40.087944,115.72392 L29.32356,111.691216 L31.213326,108.41805 L40.087944,115.72392 Z" style="fill:black;" />
+        <text x="-117.297905" y="20.492943" style="fill:black;" font-family="Arial" font-size="11.338583" transform="rotate(30,-117.297905,20.492943)">Ø30.00 mm</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,8 +1,13 @@
-﻿using System.IO;
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text;
 using Macad.Core;
 using Macad.Test.Utils;
+using Macad.Common;
 using Macad.Core.Drawing;
 using Macad.Exchange.Dxf;
 using Macad.Core.Shapes;
@@ -455,7 +460,448 @@ public class DxfExportDrawingTests
 
     //--------------------------------------------------------------------------------------------------
 
+    [Test]
+    public void LengthMeasurements()
+    {
+        var drawing = TestMeasurementGenerator.Create();
+
+        var dxf = DxfDrawingExporter.Export(drawing, DxfVersion.AC1015);
+        AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "LengthMeasurements.dxf"), dxf, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+
+        // The dimensions are on the layer of their set
+        var dimensionLayers = _ReadEntities(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015))
+                              .Where(entity => entity.Type == "DIMENSION")
+                              .Select(entity => entity.Layer);
+        Assert.That(dimensionLayers, Is.EqualTo(new[] { "Box sizes", "Box sizes", "Box sizes" }));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void AngleMeasurements()
+    {
+        var drawing = TestMeasurementGenerator.CreateAngles();
+
+        var dxf = DxfDrawingExporter.Export(drawing, DxfVersion.AC1015);
+        AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "AngleMeasurements.dxf"), dxf, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+
+        // Native 3-point angular dimensions on the layer of their set, showing the true values
+        var entities = _ReadEntities(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015));
+        var dimensions = entities.Where(entity => entity.Type == "DIMENSION").ToList();
+        Assert.That(dimensions.Select(entity => entity.Layer), Is.EqualTo(new[] { "Angles", "Angles", "Angles" }));
+        Assert.That(dimensions.Select(entity => entity.Codes.Single(code => code.Code == 70).Value % 32), Is.All.EqualTo(5));
+
+        // The marks of the virtual intersection: two lines and the dot, also on the set's layer
+        var dot = entities.Single(entity => entity.Type == "CIRCLE");
+        Assert.That(dot.Layer, Is.EqualTo("Angles"));
+        Assert.That(dot.Codes.Single(code => code.Code == 40).Value, Is.EqualTo(0.25).Within(1e-9));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void RadiusMeasurements()
+    {
+        var drawing = TestMeasurementGenerator.CreateRadii();
+
+        var dxf = DxfDrawingExporter.Export(drawing, DxfVersion.AC1015);
+        AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "RadiusMeasurements.dxf"), dxf, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+
+        // A radius and a diameter dimension on the layer of their set
+        var dimensions = _ReadEntities(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015))
+                         .Where(entity => entity.Type == "DIMENSION").ToList();
+        Assert.That(dimensions.Select(entity => entity.Layer), Is.EqualTo(new[] { "Radii", "Radii" }));
+        Assert.That(dimensions.Select(entity => entity.Codes.Single(code => code.Code == 70).Value % 32), Is.EqualTo(new[] { 4, 3 }));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void CurvedLengthMeasurements()
+    {
+        var drawing = TestMeasurementGenerator.CreateCurvedLengths();
+
+        var dxf = DxfDrawingExporter.Export(drawing, DxfVersion.AC1015);
+        AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "CurvedLengthMeasurements.dxf"), dxf, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+
+        // The leader of the circle and the arc length dimension, on the layer of their set
+        var dimensions = _ReadEntities(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015))
+                         .Where(entity => entity.Type == "DIMENSION").ToList();
+        Assert.That(dimensions.Select(entity => entity.Layer), Is.EqualTo(new[] { "Curved lengths", "Curved lengths" }));
+        Assert.That(dimensions.Select(entity => entity.Codes.Single(code => code.Code == 70).Value % 32), Is.EqualTo(new[] { 4, 5 }));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void TopLevelDimensionIsOnDimensionLayer()
+    {
+        Drawing drawing = new();
+        drawing.Add(new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(0, 0),
+            SecondPoint = new Pnt2d(20, 0),
+            Position = new Pnt2d(10, 5),
+        });
+
+        var entities = _ReadEntities(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015));
+        Assert.That(entities.Where(entity => entity.Type == "DIMENSION").Select(entity => entity.Layer), Is.EqualTo(new[] { "Dimension" }));
+        Assert.That(entities.Where(entity => entity.Type == "LINE").Select(entity => entity.Layer).Distinct(), Is.EqualTo(new[] { "Dimension" }));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void DimensionInGroupIsOnLayerOfGroup()
+    {
+        Drawing drawing = new();
+        drawing.Add(new _GroupElement("Set A", new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(0, 0),
+            SecondPoint = new Pnt2d(20, 0),
+            Position = new Pnt2d(10, 5),
+        }));
+        // After the group, a dimension is on its own layer again
+        drawing.Add(new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(0, 20),
+            SecondPoint = new Pnt2d(20, 20),
+            Position = new Pnt2d(10, 25),
+        });
+
+        var entities = _ReadEntities(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015));
+        Assert.That(entities.Where(entity => entity.Type == "DIMENSION").Select(entity => entity.Layer), Is.EqualTo(new[] { "Set A", "Dimension" }));
+        var lineLayers = entities.Where(entity => entity.Type == "LINE").Select(entity => entity.Layer).Distinct();
+        Assert.That(lineLayers, Is.EquivalentTo(new[] { "Set A", "Dimension" }));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void ObliqueLengthDimension()
+    {
+        Drawing drawing = new();
+        drawing.Add(new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(0, 0),
+            SecondPoint = new Pnt2d(20, 0),
+            Position = new Pnt2d(10, 5),
+            ExtensionDirection = new Dir2d(-1, 1),
+        });
+        drawing.Add(new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(0, 20),
+            SecondPoint = new Pnt2d(20, 20),
+            Position = new Pnt2d(10, 25),
+        });
+
+        // Vertical span, extension lines along (1, 1)
+        drawing.Add(new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(40, 0),
+            SecondPoint = new Pnt2d(40, 20),
+            Position = new Pnt2d(45, 10),
+            ExtensionDirection = new Dir2d(1, 1),
+        });
+
+        var entities = _ReadEntities(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015));
+        var dimensions = entities.Where(entity => entity.Type == "DIMENSION").ToList();
+        Assert.That(dimensions.Count, Is.EqualTo(3));
+
+        // Oblique: a rotated linear dimension; readers add 52 to 50 for the angle of the extension lines
+        double __Code(int index, int code) => dimensions[index].Codes.Single(pair => pair.Code == code).Value;
+        Assert.That(__Code(0, 70), Is.EqualTo(32), "Linear");
+        Assert.That(__Code(0, 50), Is.EqualTo(0).Within(1e-9));
+        Assert.That(__Code(0, 52), Is.EqualTo(135).Within(1e-9));
+        Assert.That(__Code(2, 70), Is.EqualTo(32), "Linear");
+        Assert.That(__Code(2, 50), Is.EqualTo(90).Within(1e-9));
+        Assert.That((__Code(2, 50) + __Code(2, 52)) % 180, Is.EqualTo(45).Within(1e-9));
+
+        // Square: an aligned dimension
+        Assert.That(__Code(1, 70), Is.EqualTo(33), "Aligned");
+        Assert.That(dimensions[1].Codes.Any(pair => pair.Code is 50 or 52), Is.False);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void RadiusAndDiameterDimensions()
+    {
+        Drawing drawing = new();
+        drawing.Add(new _GroupElement("Set A", new RadiusDimension()
+        {
+            CenterPoint = new Pnt2d(10, 10),
+            CurvePoint = new Pnt2d(16, 18),
+            Position = new Pnt2d(22, 26),
+        }));
+        drawing.Add(new _GroupElement("Set A", new DiameterDimension()
+        {
+            FirstPoint = new Pnt2d(50, 15),
+            SecondPoint = new Pnt2d(40, 5),
+            Position = new Pnt2d(60, 25),
+            MeasuredValue = 20
+        }));
+
+        var entities = _ReadEntities(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015));
+        var dimensions = entities.Where(entity => entity.Type == "DIMENSION").ToList();
+        Assert.That(dimensions.Count, Is.EqualTo(2));
+        Assert.That(dimensions.Select(entity => entity.Layer), Is.All.EqualTo("Set A"));
+        double __Code(int index, int code) => dimensions[index].Codes.Single(pair => pair.Code == code).Value;
+
+        // Radius: the centre and the point on the curve
+        Assert.That(__Code(0, 70) % 32, Is.EqualTo(4), "Radius");
+        Assert.That(__Code(0, 10), Is.EqualTo(10).Within(1e-9));
+        Assert.That(__Code(0, 20), Is.EqualTo(10).Within(1e-9));
+        Assert.That(__Code(0, 15), Is.EqualTo(16).Within(1e-9));
+        Assert.That(__Code(0, 25), Is.EqualTo(18).Within(1e-9));
+
+        // Diameter: the two opposite points, the one next to the text in 15
+        Assert.That(__Code(1, 70) % 32, Is.EqualTo(3), "Diameter");
+        Assert.That(__Code(1, 10), Is.EqualTo(40).Within(1e-9));
+        Assert.That(__Code(1, 20), Is.EqualTo(5).Within(1e-9));
+        Assert.That(__Code(1, 15), Is.EqualTo(50).Within(1e-9));
+        Assert.That(__Code(1, 25), Is.EqualTo(15).Within(1e-9));
+
+        // Our graphics are in the block of each dimension, on the set's layer
+        foreach (var dimension in dimensions)
+        {
+            var graphics = entities.Where(entity => entity.Block == dimension.BlockName).ToList();
+            Assert.That(dimension.BlockName, Does.StartWith("*D"));
+            Assert.That(graphics.Select(entity => entity.Type), Does.Contain("LINE").And.Contain("TEXT"));
+            Assert.That(graphics.Select(entity => entity.Layer), Is.All.EqualTo("Set A"));
+        }
+        Assert.That(entities.Where(entity => entity.Block == null).Select(entity => entity.Type), Is.All.EqualTo("DIMENSION"));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void DiameterWithTextBeyondTheSecondPoint()
+    {
+        Drawing drawing = new();
+        drawing.Add(new DiameterDimension()
+        {
+            FirstPoint = new Pnt2d(10, 0),
+            SecondPoint = new Pnt2d(-10, 0),
+            Position = new Pnt2d(-30, 0),
+        });
+
+        var dimension = _ReadEntities(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015)).Single(entity => entity.Type == "DIMENSION");
+        double __Code(int code) => dimension.Codes.Single(pair => pair.Code == code).Value;
+
+        // The point next to the text is group 15, the leader reaches from it to the text
+        Assert.That(__Code(10), Is.EqualTo(10).Within(1e-9));
+        Assert.That(__Code(15), Is.EqualTo(-10).Within(1e-9));
+        Assert.That(__Code(40), Is.EqualTo(20).Within(1e-9));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void ArcLengthDimensionAndLeader()
+    {
+        Drawing drawing = new();
+        drawing.Add(new _GroupElement("Set A", new ArcLengthDimension()
+        {
+            CenterPoint = new Pnt2d(10, 10),
+            FirstPoint = new Pnt2d(40, 10),
+            SecondPoint = new Pnt2d(10, 40),
+            Position = new Pnt2d(48, 10),
+        }));
+        drawing.Add(new _GroupElement("Set A", new Leader()
+        {
+            TipPoint = new Pnt2d(80, 10),
+            Position = new Pnt2d(90, 20),
+            MeasuredValue = 125.66,
+            ArcSymbol = true
+        }));
+
+        var dxf = DxfDrawingExporter.Export(drawing, DxfVersion.AC1015);
+        var entities = _ReadEntities(dxf);
+        var dimensions = entities.Where(entity => entity.Type == "DIMENSION").ToList();
+        Assert.That(dimensions.Count, Is.EqualTo(2));
+        Assert.That(dimensions.Select(entity => entity.Layer), Is.All.EqualTo("Set A"));
+        Pnt2d __Point(int index, int code) => new(dimensions[index].Codes.Single(pair => pair.Code == code).Value,
+                                                  dimensions[index].Codes.Single(pair => pair.Code == code + 10).Value);
+
+        // Arc length: the ends, the centre and a point on the dimension arc
+        Assert.That(dimensions[0].Codes.Single(pair => pair.Code == 70).Value % 32, Is.EqualTo(5));
+        Assert.That(__Point(0, 13).IsEqual(new Pnt2d(40, 10), 1e-6));
+        Assert.That(__Point(0, 14).IsEqual(new Pnt2d(10, 40), 1e-6));
+        Assert.That(__Point(0, 15).IsEqual(new Pnt2d(10, 10), 1e-6));
+        Assert.That(__Point(0, 10).Distance(new Pnt2d(10, 10)), Is.EqualTo(38).Within(1e-6));
+
+        // Leader: from the knee to the tip
+        Assert.That(dimensions[1].Codes.Single(pair => pair.Code == 70).Value % 32, Is.EqualTo(4));
+        Assert.That(__Point(1, 10).IsEqual(new Pnt2d(90, 20), 1e-6));
+        Assert.That(__Point(1, 15).IsEqual(new Pnt2d(80, 10), 1e-6));
+
+        // Our graphics are in the block of each dimension, the arc symbol as lines
+        foreach (var dimension in dimensions)
+        {
+            var graphics = entities.Where(entity => entity.Block == dimension.BlockName).ToList();
+            Assert.That(dimension.BlockName, Does.StartWith("*D"));
+            Assert.That(graphics.Count(entity => entity.Type == "TEXT"), Is.EqualTo(1));
+            Assert.That(graphics.Count(entity => entity.Type == "LINE"), Is.GreaterThan(12));
+            Assert.That(graphics.Select(entity => entity.Layer), Is.All.EqualTo("Set A"));
+        }
+        Assert.That(entities.Where(entity => entity.Block == null).Select(entity => entity.Type), Is.All.EqualTo("DIMENSION"));
+
+        // The entities carry the values as text: once in the entity, once in its block
+        var text = Encoding.UTF8.GetString(dxf.ToArray());
+        Assert.That(text.Split('\n').Count(line => line.Trim() == "47.12 mm"), Is.EqualTo(2));
+        Assert.That(text.Split('\n').Count(line => line.Trim() == "125.66 mm"), Is.EqualTo(2));
+    }
+
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void TextPointOfALengthDimensionIsTheMiddleOfItsText([Values(0, 30, 90, 135, 180, 225, 270, 315)] double direction,
+                                                                [Values(8, -8)] double offset, [Values(4, 40)] double length)
+    {
+        Pnt2d __Rotated(double x, double y) => new Pnt2d(x, y).Rotated(Pnt2d.Origin, direction.ToRad());
+        var dimension = new LengthDimension
+        {
+            FirstPoint = __Rotated(0, 0),
+            SecondPoint = __Rotated(length, 0),
+            Position = __Rotated(length / 2, offset)
+        };
+        Drawing drawing = new();
+        drawing.Add(dimension);
+        var native = _ReadEntities(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015)).Single(entity => entity.Type == "DIMENSION");
+        double __Code(int code) => native.Codes.Single(pair => pair.Code == code).Value;
+
+        // The middle of the text as it is drawn
+        var recorder = new TestDrawingRenderer();
+        Assert.That(dimension.Render(recorder));
+        var topRight = recorder.TextCorners[3];
+        var middle = recorder.TextOrigins[0].Lerped(topRight, 0.5);
+        Assert.That(new Pnt2d(__Code(11), __Code(21)).Distance(middle), Is.LessThan(1e-4));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static IEnumerable<TestCaseData> _ShortDimensions()
+    {
+        // Each 4 mm wide between X = -2 and X = 2, the arrows outside reach about 3 mm farther
+        yield return new TestCaseData(new LengthDimension { FirstPoint = new(-2, 0), SecondPoint = new(2, 0), Position = new(0, 10) }).SetArgDisplayNames("Length");
+        yield return new TestCaseData(new AngleDimension { CenterPoint = new(0, -100), FirstPoint = new(2, 0), SecondPoint = new(-2, 0), Position = new(0, 0) }).SetArgDisplayNames("Angle");
+        yield return new TestCaseData(new ArcLengthDimension { CenterPoint = new(0, -100), FirstPoint = new(2, 0), SecondPoint = new(-2, 0), Position = new(0, 0) }).SetArgDisplayNames("ArcLength");
+        yield return new TestCaseData(new DiameterDimension { FirstPoint = new(-2, 0), SecondPoint = new(2, 0), Position = new(0, 0) }).SetArgDisplayNames("Diameter");
+    }
+
+    [Test]
+    [TestCaseSource(nameof(_ShortDimensions))]
+    public void ShortDimensionHasItsArrowsOutsideInTheBlock(DrawingElement dimension)
+    {
+        Drawing drawing = new();
+        drawing.Add(dimension);
+        var entities = _ReadEntities(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015));
+
+        // Still a native dimension, and nothing beside it
+        var native = entities.Single(entity => entity.Block == null);
+        Assert.That(native.Type, Is.EqualTo("DIMENSION"));
+
+        // The arrows are outlined in its block; the lines at their backs are as long as the arrows are wide
+        var width = DrawingRenderHelper.GetArrowSize().Width;
+        var backs = entities.Where(entity => entity.Block == native.BlockName && entity.Type == "LINE")
+                            .Select(entity =>
+                            {
+                                double __Code(int code) => entity.Codes.Single(pair => pair.Code == code).Value;
+                                return (Start: new Pnt2d(__Code(10), __Code(20)), End: new Pnt2d(__Code(11), __Code(21)));
+                            })
+                            .Where(line => Math.Abs(line.Start.Distance(line.End) - width) < 1e-4)
+                            .Select(line => line.Start.Lerped(line.End, 0.5).X)
+                            .Order()
+                            .ToArray();
+        Assert.That(backs, Is.EqualTo(new[] { -5.0, 5.0 }).Within(0.05));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     #region Helper
+
+    /// <summary>
+    /// Renders its child inside a group, like the group of a measurement set.
+    /// </summary>
+    sealed class _GroupElement(string groupName, DrawingElement child) : DrawingElement
+    {
+        public override bool Render(IDrawingRenderer renderer)
+        {
+            renderer.BeginGroup(groupName);
+            var result = child.Render(renderer);
+            renderer.EndGroup();
+            return result;
+        }
+
+        protected override void CalculateExtents()
+        {
+            Extents = child.Extents;
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <param name="Block">The name of the block the entity is in, or null in the ENTITIES section.</param>
+    /// <param name="BlockName">The name of the block a DIMENSION draws, or null.</param>
+    sealed record _DxfEntity(string Type, string Layer, List<(int Code, double Value)> Codes, string Block = null, string BlockName = null);
+
+    /// <summary>
+    /// The entities of the ENTITIES section and of all blocks, with their layer and numeric group codes.
+    /// </summary>
+    static List<_DxfEntity> _ReadEntities(MemoryStream dxf)
+    {
+        var lines = Encoding.UTF8.GetString(dxf.ToArray()).Split('\n').Select(line => line.Trim()).ToArray();
+        var entities = new List<_DxfEntity>();
+        _DxfEntity current = null;
+        string block = null;
+        bool inBlockHeader = false;
+        for (int i = 0; i + 1 < lines.Length; i += 2)
+        {
+            int code = int.Parse(lines[i], CultureInfo.InvariantCulture);
+            var value = lines[i + 1];
+            if (code == 0)
+            {
+                inBlockHeader = value == "BLOCK";
+                if (value is "ENDBLK" or "ENDSEC")
+                {
+                    block = null;
+                }
+                current = value is "LINE" or "DIMENSION" or "TEXT" or "CIRCLE" or "ARC" or "SOLID" or "LWPOLYLINE"
+                              ? new _DxfEntity(value, null, new(), block)
+                              : null;
+                if (current != null)
+                {
+                    entities.Add(current);
+                }
+                continue;
+            }
+            if (inBlockHeader && code == 2)
+            {
+                block = value;
+                continue;
+            }
+            if (current == null)
+                continue;
+
+            if (code == 8)
+            {
+                entities[^1] = current = current with { Layer = value };
+            }
+            else if (code == 2 && current.Type == "DIMENSION")
+            {
+                entities[^1] = current = current with { BlockName = value };
+            }
+            else if (double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var number))
+            {
+                current.Codes.Add((code, number));
+            }
+        }
+        return entities;
+    }
+
+    //--------------------------------------------------------------------------------------------------
 
     MemoryStream RunExporter(bool useTriangulation, Ax3 projection, DxfVersion version, DxfFlags flags, params Body[] bodies)
     {

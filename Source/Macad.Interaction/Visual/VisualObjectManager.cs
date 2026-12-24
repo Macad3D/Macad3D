@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Linq;
 using Macad.Common;
 using Macad.Core;
+using Macad.Core.Measurements;
 using Macad.Core.Topology;
 using Macad.Occt;
 using Macad.Occt.Extensions;
@@ -142,6 +143,43 @@ public sealed class VisualObjectManager : BaseObject, IDisposable
             return null;
 
         return _IsolatedEntities;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Whether layers and isolation let a measurement set be shown: its layer is visible, and it passes
+    /// Isolate. Isolation does not hide the Scratch set, and layers do not apply to it. The set's own
+    /// visibility is not checked.
+    /// </summary>
+    /// <param name="measurementSet">The set.</param>
+    internal bool AllowsMeasurementSet(MeasurementSet measurementSet)
+    {
+        if (measurementSet.Layer != null && !measurementSet.Layer.IsVisible)
+            return false;
+
+        if (!measurementSet.IsScratch
+            && EntityIsolationEnabled
+            && !_IsolatedEntities.Contains(measurementSet))
+            return false;
+
+        return true;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The measurement sets shown in the viewport: visible themselves, on a visible layer and passing
+    /// Isolate; the Scratch set when it is shown. Sets showing measurements being created are not included.
+    /// </summary>
+    public IEnumerable<MeasurementSet> GetVisibleMeasurementSets()
+    {
+        return _InteractiveToVisualDictionary.Keys
+                                             .OfType<MeasurementSet>()
+                                             .Where(measurementSet => measurementSet.IsVisible
+                                                                      && !measurementSet.IsPreview
+                                                                      && AllowsMeasurementSet(measurementSet))
+                                             .ToList();
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="134.96477mm" height="75.0057mm" viewBox="0, 0, 510.1031, 283.4861" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns="http://www.w3.org/2000/svg">
+  <sodipodi:namedview inkscape:document-units="mm" />
+  <g id="Drawing_1" transform="translate(279.5242,35.14793)">
+    <g id="HiddenSharp" stroke-width="0.37795275" stroke-dasharray="2 0.5" style="stroke:black;fill:none;">
+      <path d="M75.59055,92.57914 A75.59055,43.642223 0 1 0 -75.59055,92.57914 M-133.62648,108.008995 L-133.62648,138.86871 L-53.450592,185.15828 M-133.62648,138.86871 L-213.80237,185.15828" />
+    </g>
+    <g id="VisibleOutline" stroke-width="0.7559055" style="stroke:black;fill:none;">
+      <path d="M75.59055,92.57914 L75.59055,46.28957 M-75.59055,92.57914 L-75.59055,46.28957" />
+    </g>
+    <g id="VisibleSharp" stroke-width="0.7559055" style="stroke:black;fill:none;">
+      <path d="M-53.450592,77.149284 A75.59055,43.642223 0 0 0 75.59055,46.28957 A75.59055,43.642223 0 1 0 -75.59055,46.28957 A75.59055,43.642223 0 0 0 -53.450592,77.149284 Z M-53.450592,123.43885 A75.59055,43.642223 0 0 0 75.59055,92.57914 M-53.450592,154.29857 L-133.62648,108.008995 M-213.80237,154.29857 A113.385826,65.46334 0 0 0 -53.450592,154.29857 L-53.450592,185.15828 A113.385826,65.46334 0 0 1 -213.80237,185.15828 L-213.80237,154.29857 L-133.62648,108.008995 M-75.59055,92.57914 A75.59055,43.642223 0 0 0 -53.450592,123.43885" />
+    </g>
+    <g id="Curved lengths" stroke-width="0.37795275" style="stroke:black;fill:none;">
+      <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
+        <line x1="75.59055" y1="46.28957" x2="132.28346" y2="46.28957" />
+        <line x1="132.28346" y1="46.28957" x2="192.78358" y2="46.28957" />
+        <path d="M75.59055,46.28957 L86.92913,44.399807 L86.92913,48.179333 L75.59055,46.28957 Z" style="fill:black;" />
+        <text x="134.17323" y="42.510044" style="fill:black;" font-family="Arial" font-size="11.338583">125.66 mm</text>
+      </g>
+      <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
+        <line x1="-213.80237" y1="154.29857" x2="-241.72894" y2="170.42198" />
+        <line x1="-53.450592" y1="154.29857" x2="-25.524021" y2="170.42198" />
+        <path d="M-235.1826,166.64246 A143.62204,82.92023 180 0 0 -32.070354,166.64246" />
+        <path d="M-235.1826,166.64246 L-224.2656,170.24156 L-226.02298,173.58766 L-235.1826,166.64246 Z" style="fill:black;" />
+        <path d="M-32.070354,166.64246 L-41.229977,173.58766 L-42.987362,170.24156 L-32.070354,166.64246 Z" style="fill:black;" />
+        <line x1="-165.04576" y1="203.9745" x2="-164.59381" y2="203.04099" stroke-width="0.9070866" style="stroke:black;fill:none;" />
+        <line x1="-164.59381" y1="203.04099" x2="-163.96243" y2="202.21815" stroke-width="0.9070866" style="stroke:black;fill:none;" />
+        <line x1="-163.96243" y1="202.21815" x2="-163.1777" y2="201.54" stroke-width="0.9070866" style="stroke:black;fill:none;" />
+        <line x1="-163.1777" y1="201.54" x2="-162.27205" y2="201.03455" stroke-width="0.9070866" style="stroke:black;fill:none;" />
+        <line x1="-162.27205" y1="201.03455" x2="-161.2829" y2="200.72266" stroke-width="0.9070866" style="stroke:black;fill:none;" />
+        <line x1="-161.2829" y1="200.72266" x2="-160.25111" y2="200.61725" stroke-width="0.9070866" style="stroke:black;fill:none;" />
+        <line x1="-160.25111" y1="200.61725" x2="-159.21931" y2="200.72266" stroke-width="0.9070866" style="stroke:black;fill:none;" />
+        <line x1="-159.21931" y1="200.72266" x2="-158.23016" y2="201.03455" stroke-width="0.9070866" style="stroke:black;fill:none;" />
+        <line x1="-158.23016" y1="201.03455" x2="-157.32451" y2="201.54" stroke-width="0.9070866" style="stroke:black;fill:none;" />
+        <line x1="-157.32451" y1="201.54" x2="-156.53978" y2="202.21815" stroke-width="0.9070866" style="stroke:black;fill:none;" />
+        <line x1="-156.53978" y1="202.21815" x2="-155.9084" y2="203.04099" stroke-width="0.9070866" style="stroke:black;fill:none;" />
+        <line x1="-155.9084" y1="203.04099" x2="-155.45645" y2="203.9745" stroke-width="0.9070866" style="stroke:black;fill:none;" />
+        <text x="-152.62181" y="207.37607" style="fill:black;" font-family="Arial" font-size="11.338583">47.12 mm</text>
+      </g>
+    </g>
+  </g>
+</svg>

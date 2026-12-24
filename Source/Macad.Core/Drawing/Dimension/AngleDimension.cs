@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Macad.Common;
 using Macad.Common.Serialization;
 using Macad.Occt;
@@ -138,6 +139,116 @@ public class AngleDimension : DrawingElement
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Whether the reflex angle is drawn and shown, the outer arc between the arms, instead of the inner one.
+    /// </summary>
+    [SerializeMember]
+    public bool Reflex
+    {
+        get { return _Reflex; }
+        set
+        {
+            if (_Reflex != value)
+            {
+                SaveUndo();
+                _Reflex = value;
+                _Invalidate();
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The first axis of the circle the arc lies on, as it is seen, or null for a circular arc. With
+    /// <see cref="ArcYAxis"/>, it shows a circle seen at an angle as an ellipse: they are the images of two
+    /// perpendicular radii of the circle, from the centre. Only their directions and the ratio of their
+    /// lengths count; the size of the arc comes from <see cref="DrawingElement.Position"/>, which lies on it.
+    /// </summary>
+    [SerializeMember]
+    public Vec2d? ArcXAxis
+    {
+        get { return _ArcXAxis; }
+        set
+        {
+            if (_ArcXAxis != value)
+            {
+                SaveUndo();
+                _ArcXAxis = value;
+                _Invalidate();
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The second axis of the circle the arc lies on, as it is seen, or null for a circular arc; see
+    /// <see cref="ArcXAxis"/>.
+    /// </summary>
+    [SerializeMember]
+    public Vec2d? ArcYAxis
+    {
+        get { return _ArcYAxis; }
+        set
+        {
+            if (_ArcYAxis != value)
+            {
+                SaveUndo();
+                _ArcYAxis = value;
+                _Invalidate();
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The true angle the automatic text shows, in degrees, or null to show the drawn angle.
+    /// A projected measurement shows its 3D value, even where the view distorts it.
+    /// </summary>
+    [SerializeMember]
+    public double? MeasuredValue
+    {
+        get { return _MeasuredValue; }
+        set
+        {
+            if (_MeasuredValue != value)
+            {
+                SaveUndo();
+                _MeasuredValue = value;
+                _Invalidate();
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// A text the automatic text ends with, like " skew", or null.
+    /// </summary>
+    [SerializeMember]
+    public string ValueSuffix
+    {
+        get { return _ValueSuffix; }
+        set
+        {
+            if (_ValueSuffix != value)
+            {
+                SaveUndo();
+                _ValueSuffix = value;
+                _Invalidate();
+                RaisePropertyChanged();
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     #endregion
 
     #region Members
@@ -149,9 +260,22 @@ public class AngleDimension : DrawingElement
     bool _AutoText = true;
     bool _IsNotToScale;
     DimensionTextFormat _TextFormat;
-    Parameters _Parameters;
+    bool _Reflex;
+    Vec2d? _ArcXAxis;
+    Vec2d? _ArcYAxis;
+    double? _MeasuredValue;
+    string _ValueSuffix;
+    Parameters _Parameters; // _NoParameters if the angle cannot be drawn
+
+    static readonly Parameters _NoParameters = new();
 
     const double _ExtensionOverlength = 2.0;
+
+    // Below this, a length or an angle counts as zero
+    const double _Tolerance = 1e-7;
+
+    // Closer than this to 180°, in radians, the position tells which half circle is drawn
+    const double _HalfCircleTolerance = 1e-6;
 
     static bool _Debug_DrawPoints = false;
 
@@ -194,10 +318,34 @@ public class AngleDimension : DrawingElement
 
         var parameters = ComputeParameters();
         if (parameters == null)
+        {
+            Extents = bb;
             return;
+        }
 
         bb.Add(_FirstPoint.Translated(parameters.FirstExtensionVector));
         bb.Add(SecondPoint.Translated(parameters.SecondExtensionVector));
+
+        if (_IsElliptical)
+        {
+            DrawingRenderHelper.AddEllipticalArcToBox(bb, _CenterPoint, parameters.ArcXVector, parameters.ArcYVector, parameters.StartAngle, parameters.EndAngle);
+        }
+        else
+        {
+            DrawingRenderHelper.AddArcToBox(bb, _CenterPoint, parameters.Radius, parameters.StartAngle, parameters.EndAngle);
+        }
+        DrawingRenderHelper.AddArrowToBox(bb, new Ax2d(parameters.FirstArrowPoint, parameters.FirstArrowTangent));
+        DrawingRenderHelper.AddArrowToBox(bb, new Ax2d(parameters.SecondArrowPoint, parameters.SecondArrowTangent));
+
+        foreach (var (_, lineEnd) in parameters.OutsideLines)
+        {
+            bb.Add(lineEnd);
+        }
+
+        if (!Text.IsNullOrWhiteSpace())
+        {
+            DrawingRenderHelper.AddTextToBox(bb, parameters.TextOrigin, parameters.TextRotation, parameters.TextWidth, parameters.TextHeight);
+        }
 
         Extents = bb;
     }
@@ -215,7 +363,7 @@ public class AngleDimension : DrawingElement
 
         // Render each element separately
         renderer.SetStyle(new StrokeStyle(Color.Black, 0.1f, LineStyle.Solid), null, null);
-        renderer.BeginGroup("Dimension");
+        renderer.BeginGroup(DrawingRenderHelper.DimensionGroupName);
 
         if (_Debug_DrawPoints)
         {
@@ -230,21 +378,29 @@ public class AngleDimension : DrawingElement
         renderer.Line(_SecondPoint, _SecondPoint.Translated(p.SecondExtensionVector));
 
         // Dimension line
-        BrepRenderHelper.RenderCircle(renderer, new Geom2d_Circle(new Ax2d(_CenterPoint, Dir2d.DX), p.Radius), p.StartAngle, p.EndAngle, false);
-        DrawingRenderHelper.RenderArrow(renderer, new Ax2d(p.FirstArrowPoint, p.FirstArrowTangent), p.Scale);
-        DrawingRenderHelper.RenderArrow(renderer, new Ax2d(p.SecondArrowPoint, p.SecondArrowTangent), p.Scale);
+        if (_IsElliptical)
+        {
+            DrawingRenderHelper.RenderEllipticalArc(renderer, _CenterPoint, p.ArcXVector, p.ArcYVector, p.StartAngle, p.EndAngle);
+        }
+        else
+        {
+            BrepRenderHelper.RenderCircle(renderer, new Geom2d_Circle(new Ax2d(_CenterPoint, Dir2d.DX), p.Radius), p.StartAngle, p.EndAngle, false);
+        }
+        foreach (var (lineStart, lineEnd) in p.OutsideLines)
+        {
+            renderer.Line(lineStart, lineEnd);
+        }
+        DrawingRenderHelper.RenderArrow(renderer, new Ax2d(p.FirstArrowPoint, p.FirstArrowTangent));
+        DrawingRenderHelper.RenderArrow(renderer, new Ax2d(p.SecondArrowPoint, p.SecondArrowTangent));
 
         // Dimension text
         if (!Text.IsNullOrWhiteSpace())
         {
-            var fontStyle = DrawingRenderHelper.GetDefaultFontStyle();
-            renderer.SetStyle(null, new FillStyle(Color.Black),
-                              new FontStyle(fontStyle.Family, (float)(fontStyle.Size * p.TextScale)));
+            renderer.SetStyle(null, new FillStyle(Color.Black), DrawingRenderHelper.GetDefaultFontStyle());
             renderer.Text(Text, p.TextOrigin, p.TextRotation);
             if (_IsNotToScale)
             {
-                var start = p.TextOrigin.Translated(Dir2d.DX.Rotated(-p.TextRotation + Maths.HalfPI).ToVec(-0.5));
-                renderer.Line(start, start.Translated(Dir2d.DX.Rotated(-p.TextRotation).ToVec(p.TextWidth)));
+                DrawingRenderHelper.RenderTextUnderline(renderer, p.TextOrigin, p.TextRotation, p.TextWidth);
             }
         }
 
@@ -254,7 +410,7 @@ public class AngleDimension : DrawingElement
     }
 
     //--------------------------------------------------------------------------------------------------
-        
+
     #endregion
 
     #region Helper
@@ -267,49 +423,105 @@ public class AngleDimension : DrawingElement
         public Vec2d SecondExtensionVector;
         public Pnt2d SecondArrowPoint;
         public Dir2d SecondArrowTangent;
+        /// <summary>The radius of a circular arc; for an elliptical one, the radius of the circle it shows.</summary>
         public double Radius;
+        /// <summary>
+        /// The arc is drawn counter-clockwise from the start to the end angle, in radians: between the backs of
+        /// arrows inside, or the tips of arrows outside. The point at the angle t is the centre plus
+        /// cos(t)·ArcXVector + sin(t)·ArcYVector.
+        /// </summary>
         public double StartAngle;
         public double EndAngle;
+        /// <summary>The first radius of the arc, from the centre to the point at the angle 0.</summary>
+        public Vec2d ArcXVector;
+        /// <summary>The second radius of the arc, from the centre to the point at the angle PI/2.</summary>
+        public Vec2d ArcYVector;
+        /// <summary>The point of the arc halfway between the arms.</summary>
+        public Pnt2d ArcMiddle;
         public Pnt2d TextOrigin;
         public double TextRotation;
         public double TextWidth;
         public double TextHeight;
-        public double Scale;
-        public double TextScale;
+        /// <summary>The straight lines past the ends of the arc, to the arrows and below a text outside.</summary>
+        public IReadOnlyList<(Pnt2d Start, Pnt2d End)> OutsideLines;
     }
 
     //--------------------------------------------------------------------------------------------------
 
+    bool _IsElliptical
+    {
+        get { return _ArcXAxis.HasValue && _ArcYAxis.HasValue; }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The axes of the arc as given, or the X and Y axis for a circular arc.
+    /// </summary>
+    (Vec2d X, Vec2d Y) _GetArcAxes()
+    {
+        return _IsElliptical ? (_ArcXAxis.Value, _ArcYAxis.Value) : (new Vec2d(1, 0), new Vec2d(0, 1));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Computes how the dimension is drawn.
+    /// </summary>
+    /// <returns>The parameters, or null if the angle cannot be drawn: an arm or the position at the
+    /// centre, no angle between the arms, or arc axes along one line.</returns>
     public Parameters ComputeParameters()
     {
         if(_Parameters != null)
         {
-            return _Parameters;
+            return ReferenceEquals(_Parameters, _NoParameters) ? null : _Parameters;
         }
 
+        _Parameters = _ComputeParameters() ?? _NoParameters;
+        return ReferenceEquals(_Parameters, _NoParameters) ? null : _Parameters;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    Parameters _ComputeParameters()
+    {
         if (FirstPoint.IsEqual(SecondPoint, 0.01))
-        {
-            _Parameters = new();
             return null;
+
+        // The arc is computed on the circle it shows, where the arc axes are the X and Y axis
+        var (xAxis, yAxis) = _GetArcAxes();
+        var determinant = xAxis.Crossed(yAxis);
+        if (Math.Abs(determinant) < _Tolerance * xAxis.Magnitude() * yAxis.Magnitude() || Math.Abs(determinant) < _Tolerance)
+            return null;
+
+        Vec2d __ToCircle(Pnt2d point)
+        {
+            var v = new Vec2d(_CenterPoint, point);
+            return _IsElliptical
+                       ? new Vec2d(yAxis.Y * v.X - yAxis.X * v.Y, -xAxis.Y * v.X + xAxis.X * v.Y).Divided(determinant)
+                       : v;
         }
 
-        var arrowSize = DrawingRenderHelper.GetArrowSize();
-        double scale = 1.0;
+        var first = __ToCircle(_FirstPoint);
+        var second = __ToCircle(_SecondPoint);
+        var position = __ToCircle(Position);
+        if (first.Magnitude() < _Tolerance || second.Magnitude() < _Tolerance || position.Magnitude() < _Tolerance)
+            return null;
 
         // Dimension line
-        var radius = _CenterPoint.Distance(Position);
+        var radius = position.Magnitude();
+        var arcX = xAxis.Multiplied(radius);
+        var arcY = yAxis.Multiplied(radius);
 
-        // Extension line
-        var extDir1 = new Vec2d(_CenterPoint, _FirstPoint).ToDir();
-        var angle1 = Maths.NormalizeAngleRad(-extDir1.Angle(Dir2d.DX));
-        var extVector1 = extDir1.ToVec(radius - _CenterPoint.Distance(_FirstPoint) + _ExtensionOverlength);
+        // Angles of the arms
+        var angle1 = Maths.NormalizeAngleRad(-first.ToDir().Angle(Dir2d.DX));
+        var angle2 = Maths.NormalizeAngleRad(-second.ToDir().Angle(Dir2d.DX));
 
-        var extDir2 = new Vec2d(_CenterPoint, _SecondPoint).ToDir();
-        var angle2 = Maths.NormalizeAngleRad(-extDir2.Angle(Dir2d.DX));
-        var extVector2 = extDir2.ToVec(radius - _CenterPoint.Distance(_SecondPoint) + _ExtensionOverlength);
+        // The sense check may swap them
+        var (firstArmAngle, secondArmAngle) = (angle1, angle2);
 
-        // Check sense
-        var posAngle = Maths.NormalizeAngleRad(-new Vec2d(_CenterPoint, Position).ToDir().Angle(Dir2d.DX));
+        // Check sense: the inner arc, counter-clockwise from angle1 to angle2
+        var posAngle = Maths.NormalizeAngleRad(-position.ToDir().Angle(Dir2d.DX));
         if (posAngle < angle1 || posAngle > angle2)
         {
             angle1.Swap(ref angle2);
@@ -317,93 +529,157 @@ public class AngleDimension : DrawingElement
                 angle1 -= Maths.DoublePI;
         }
 
-        var angle = Maths.NormalizeAngleRad(angle2 - angle1);
-        if (angle > Math.PI)
+        if (Maths.NormalizeAngleRad(angle2 - angle1) > Math.PI)
         {
             angle1.Swap(ref angle2);
             angle1 -= Maths.DoublePI;
         }
 
-        if (_AutoText)
+        if (Math.Abs(Maths.NormalizeAngleRad(angle2 - angle1) - Math.PI) < _HalfCircleTolerance)
         {
-            Text = EffectiveTextFormat.FormatAngle(angle.Abs().ToDeg());
+            // Neither side is the inner one: the arc is on the side of the position
+            if (Maths.NormalizeAngleRad(posAngle - angle1) > Math.PI)
+            {
+                (angle1, angle2) = (angle2, angle1 + Maths.DoublePI);
+            }
+        }
+        else if (_Reflex)
+        {
+            // The outer arc
+            (angle1, angle2) = (angle2, angle1 + Maths.DoublePI);
         }
 
-        Geom2d_Circle circle = new(new Ax2d(_CenterPoint, Dir2d.DX), radius);
-        var dimWidth = circle.Circ2d().Length() / circle.Period() * angle;
-        scale = Math.Min(scale, dimWidth / (arrowSize.Length * 3));
+        var angle = angle2 - angle1;
+        if (angle < _Tolerance || angle > Maths.DoublePI - _Tolerance)
+            return null;
+
+        if (_AutoText)
+        {
+            Text = EffectiveTextFormat.FormatAngle(_MeasuredValue ?? angle.ToDeg()) + _ValueSuffix;
+        }
+
+        var arc = new DimensionArc(_CenterPoint, arcX, arcY, angle1, angle2);
+
+        // Extension lines
+        Vec2d __ExtensionVector(Pnt2d point, double armAngle)
+        {
+            return new Vec2d(_CenterPoint, point).ToDir()
+                                                 .ToVec(_CenterPoint.Distance(arc.PointAt(armAngle)) - _CenterPoint.Distance(point) + _ExtensionOverlength);
+        }
 
         // Text
-        Pnt2d textOrigin = new();
-        Vec2d textTangent = new();
-        circle.D1(angle1.Lerp(angle2, 0.5), ref textOrigin, ref textTangent);
+        var middleAngle = angle1.Lerp(angle2, 0.5);
+        var arcMiddle = arc.PointAt(middleAngle);
+        var textOrigin = arcMiddle;
+        var textTangent = arc.TangentAt(middleAngle);
         if (textTangent.X < 0.0)
         {
             textTangent.Reverse();
         }
         var textDirection = textTangent.ToDir();
         var textNormal = new Vec2d(_CenterPoint, textOrigin).ToDir();
+        if (_IsElliptical)
+        {
+            // Square to the arc, away from the centre
+            textNormal = new Dir2d(-textDirection.Y, textDirection.X);
+            if (textNormal.ToVec().Dot(new Vec2d(_CenterPoint, textOrigin)) < 0)
+            {
+                textNormal.Reverse();
+            }
+        }
         var textWidth = 1.0;
         var textHeight = 1.0;
         var textRotation = textDirection.Angle(Dir2d.DX);
-        var textScale = scale;
-
         if (!Text.IsNullOrWhiteSpace())
         {
-            var fontStyle = DrawingRenderHelper.GetDefaultFontStyle();
-            var textSize = DrawingRenderHelper.MeasureText(Text, fontStyle);
-            textScale = Math.Min(1.0, dimWidth * 0.90 / textSize.X);
-            scale = Math.Min(scale, textScale);
-            var textOffset = textNormal.Y < 0 ? -1.0 : 1.0; // Exact positioning on above dim line
+            var textSize = DrawingRenderHelper.MeasureText(Text, DrawingRenderHelper.GetDefaultFontStyle());
+            textWidth = textSize.X;
+            textHeight = textSize.Y;
+
+            // Centred above the dimension line
+            var textOffset = textNormal.Y < 0 ? -DimensionPlacement.TextGap : DimensionPlacement.TextGap;
             textOrigin.Translate(textNormal.ToVec(textOffset));
-            textOrigin.Translate(textDirection.ToVec(-textSize.X / 2 * textScale));
-            textWidth = textSize.X * textScale;
-            textHeight = textSize.Y * textScale;
+            textOrigin.Translate(textDirection.ToVec(-textWidth / 2));
         }
 
-        // Arrows
-        bool reverse = angle1 < angle2;
-        double arrowAngle = circle.Period() / circle.Circ2d().Length() * arrowSize.Length * scale * (reverse ? 0.5 : -0.5);
-        angle1 += arrowAngle;
-        angle2 -= arrowAngle;
-
-        Pnt2d arrowP1 = new(), arrowP2 = new();
-        Vec2d arrowT1 = new(), arrowT2 = new();
-        circle.D1(angle1, ref arrowP1, ref arrowT1);
-        circle.D1(angle2, ref arrowP2, ref arrowT2);
-        if(reverse)
-            arrowT1.Reverse();
-        else
-            arrowT2.Reverse();
-
-        arrowP1.Translate(arrowT1.ToDir().ToVec(arrowSize.Length * scale * 0.5));
-        arrowP2.Translate(arrowT2.ToDir().ToVec(arrowSize.Length * scale * 0.5)); 
-
-        // Move arrows slightly towards center, to compensate that the tangent is taken from the middle of the arrow
-        double arrowOffset = _CenterPoint.Distance(circle.Value(angle1)) - _CenterPoint.Distance(arrowP1);
-        arrowP1.Translate(extDir1.ToVec(arrowOffset)); 
-        arrowP2.Translate(extDir2.ToVec(arrowOffset));
-
-        _Parameters = new ()
+        var outside = arc.PlaceOutside(Text.IsNullOrWhiteSpace() ? 0 : textWidth);
+        if (outside.Text is var (outsideOrigin, outsideRotation))
         {
-            FirstExtensionVector = extVector1,
-            FirstArrowPoint = arrowP1,
-            FirstArrowTangent = arrowT1.ToDir(),
-            SecondExtensionVector = extVector2,
-            SecondArrowPoint = arrowP2,
-            SecondArrowTangent = arrowT2.ToDir(),
+            textOrigin = outsideOrigin;
+            textRotation = outsideRotation;
+        }
+
+        // Arrows, the arc reaches to their backs if they are inside, else from end to end
+        var (firstArrow, secondArrow, startAngle, endAngle) = outside.HasArrows
+                                                                  ? (outside.FirstArrow, outside.SecondArrow, angle1, angle2)
+                                                                  : _GetInsideArrows(arc, angle1, angle2);
+
+        return new Parameters
+        {
+            FirstExtensionVector = __ExtensionVector(_FirstPoint, firstArmAngle),
+            FirstArrowPoint = firstArrow.Location,
+            FirstArrowTangent = firstArrow.Direction,
+            SecondExtensionVector = __ExtensionVector(_SecondPoint, secondArmAngle),
+            SecondArrowPoint = secondArrow.Location,
+            SecondArrowTangent = secondArrow.Direction,
             Radius = radius,
-            StartAngle = angle1 + arrowAngle,
-            EndAngle = angle2 - arrowAngle,
+            StartAngle = startAngle,
+            EndAngle = endAngle,
+            ArcXVector = arcX,
+            ArcYVector = arcY,
+            ArcMiddle = arcMiddle,
             TextOrigin = textOrigin,
             TextRotation = textRotation,
             TextWidth = textWidth,
             TextHeight = textHeight,
-            Scale = scale,
-            TextScale = textScale
+            OutsideLines = outside.Lines
         };
+    }
 
-        return _Parameters;
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The arrows inside the arc from angle1 to angle2, and the angles of the arc where their backs are. They
+    /// are placed by the tangents at their middles on a circular arc. On an elliptical one, where the tangent
+    /// and its length change along the arrow, they are placed by the chord, like those of an arc length.
+    /// </summary>
+    (Ax2d First, Ax2d Second, double StartAngle, double EndAngle) _GetInsideArrows(DimensionArc arc, double angle1, double angle2)
+    {
+        if (_IsElliptical)
+        {
+            var first = arc.GetStartArrowInside(out var firstBack);
+            var second = arc.GetEndArrowInside(out var secondBack);
+            return firstBack < secondBack
+                       ? (first, second, firstBack, secondBack)
+                       : (first, second, angle1, angle2);
+        }
+
+        // Their middle is half an arrow length inside the ends of the arc
+        var halfArrow = DrawingRenderHelper.GetArrowSize().Length * 0.5;
+        var arrowAngle1 = halfArrow / arc.TangentAt(angle1).Magnitude();
+        var arrowAngle2 = halfArrow / arc.TangentAt(angle2).Magnitude();
+        var arrowMiddle1 = angle1 + arrowAngle1;
+        var arrowMiddle2 = angle2 - arrowAngle2;
+
+        var arrowT1 = arc.TangentAt(arrowMiddle1).Reversed().ToDir();
+        var arrowT2 = arc.TangentAt(arrowMiddle2).ToDir();
+        var arrowP1 = arc.PointAt(arrowMiddle1).Translated(arrowT1.ToVec(halfArrow));
+        var arrowP2 = arc.PointAt(arrowMiddle2).Translated(arrowT2.ToVec(halfArrow));
+
+        // Move arrows slightly outwards along the arm each one ends at, to compensate that the tangent is
+        // taken from the middle of the arrow. The sense check may have swapped the arms, so the arm is
+        // the one through the end of the arc.
+        arrowP1.Translate(new Vec2d(_CenterPoint, arc.PointAt(angle1)).ToDir().ToVec(_CenterPoint.Distance(arc.PointAt(arrowMiddle1)) - _CenterPoint.Distance(arrowP1)));
+        arrowP2.Translate(new Vec2d(_CenterPoint, arc.PointAt(angle2)).ToDir().ToVec(_CenterPoint.Distance(arc.PointAt(arrowMiddle2)) - _CenterPoint.Distance(arrowP2)));
+
+        // Overlapping arrows, on a tiny arc of more than a half circle, leave no arc between them
+        var startAngle = arrowMiddle1 + arrowAngle1;
+        var endAngle = arrowMiddle2 - arrowAngle2;
+        if (startAngle >= endAngle)
+        {
+            (startAngle, endAngle) = (angle1, angle2);
+        }
+        return (new Ax2d(arrowP1, arrowT1), new Ax2d(arrowP2, arrowT2), startAngle, endAngle);
     }
 
     //--------------------------------------------------------------------------------------------------

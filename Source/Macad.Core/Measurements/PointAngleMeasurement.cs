@@ -229,6 +229,27 @@ public sealed class PointAngleMeasurement : Measurement
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
+    /// The arc from the start to the end ray, the outer one for a reflex angle.
+    /// </summary>
+    /// <returns>The arms, or null if two points coincide.</returns>
+    public override AngleArms? GetAngleArms()
+    {
+        var (start, vertex, end) = _GetPositions();
+        if (!_TryGetFrame(start, vertex, end, out var frame))
+            return null;
+
+        var radius = OffsetDistance > 0 ? OffsetDistance : MeasurementPlacement.DefaultOffsetDistance(Math.Min(frame.StartLength, frame.EndLength));
+        var endArm = new Vec(vertex, end).ToDir();
+
+        // The reflex angle turns clockwise around the normal from the start ray
+        return _Reflex
+                   ? new AngleArms(vertex, frame.StartArm, endArm, frame.Normal.Reversed(), 2 * Math.PI - frame.Inner, radius, frame.StartLength, frame.EndLength)
+                   : new AngleArms(vertex, frame.StartArm, endArm, frame.Normal, frame.Inner, radius, frame.StartLength, frame.EndLength);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
     /// Places the arc through a point: its radius is the distance of the point from the vertex, in the
     /// plane of the angle. A point outside the inner angle switches to the reflex angle, a point inside
     /// back to the inner angle. Recorded for undo.

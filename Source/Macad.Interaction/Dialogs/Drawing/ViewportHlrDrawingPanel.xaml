@@ -73,5 +73,12 @@
                   Visibility="{Binding SelectedElementsOptionAvailable, Converter={mmp:BoolToVisibleCollapsedConverter}}"
                   AutomationProperties.AutomationId="IncludeSelectedElementsOnly"/>
 
+        <CheckBox Margin="10,10,0,0"
+                  Content="Include measurements"
+                  IsChecked="{Binding Settings.IncludeMeasurements}"
+                  IsEnabled="{Binding MeasurementsOptionAvailable}"
+                  ToolTip="Draws the shown measurement sets, or the selected ones, as dimensions with their true values."
+                  AutomationProperties.AutomationId="IncludeMeasurements"/>
+
     </StackPanel>
 </dialogs:DrawingExportPanelBase>

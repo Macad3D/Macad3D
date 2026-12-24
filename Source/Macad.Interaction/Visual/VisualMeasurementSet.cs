@@ -462,16 +462,8 @@ public sealed class VisualMeasurementSet : VisualObject
         if (IsGhost || IsPreview)
             return true;
 
-        if (Entity.Layer != null && !Entity.Layer.IsVisible)
-            return false;
-
-        // Isolation does not hide the Scratch set
-        if (!_Set.IsScratch
-            && WorkspaceController.VisualObjects.EntityIsolationEnabled
-            && !WorkspaceController.VisualObjects.GetIsolatedEntities().Contains(Entity))
-            return false;
-
-        return true;
+        // The same rule picks the sets of a drawing
+        return WorkspaceController.VisualObjects.AllowsMeasurementSet(_Set);
     }
 
     //--------------------------------------------------------------------------------------------------

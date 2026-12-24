@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using Macad.Common;
+using Macad.Common.Serialization;
 using Macad.Core;
 using Macad.Core.Geom;
 using Macad.Core.Measurements;
@@ -78,6 +79,20 @@ public class MeasurementTests
             return adaptor.GetCurveType() == GeomAbs_CurveType.Circle && adaptor.Circle().Location().Z > 5;
         });
         return new MeasureReference(_CylinderBody, _Cylinder.GetSubshapeReference(edge));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    // The length of a single curve in the XY plane
+    EdgeLengthMeasurement _SketchCurveLength(Action<SketchBuilder> build)
+    {
+        var sketch = Sketch.Create();
+        build(new SketchBuilder(sketch));
+        var body = Body.Create(sketch);
+        _Model.Add(body);
+        var length = new EdgeLengthMeasurement(new MeasureReference(body, sketch.GetSubshapeReference(sketch.GetBRep().Edges().Single())));
+        _Set.Add(length);
+        return length;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -258,6 +273,79 @@ public class MeasurementTests
         // Measuring does not change the sketch
         double first = 0, last = 0;
         Assert.That(BRep_Tool.Curve(edge, ref first, ref last), Is.Null);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void OpenCurveOfAnArc()
+    {
+        var length = _SketchCurveLength(builder => builder.Arc(10, 0, 0, 10, 10 * Math.Sqrt(0.5), 10 * Math.Sqrt(0.5)));
+        var curve = length.GetOpenCurve();
+        Assert.That(curve, Is.Not.Null);
+        Assert.That(curve.Value.Radius, Is.EqualTo(10).Within(_Precision));
+        Assert.That(curve.Value.Circle.Location.IsEqual(Pnt.Origin, _Precision));
+
+        // Counterclockwise around the circle's axis from the start to the end
+        var axis = curve.Value.Circle.Direction.ToVec();
+        Assert.That(new Vec(Pnt.Origin, curve.Value.Start).Crossed(new Vec(Pnt.Origin, curve.Value.End)).Dot(axis), Is.GreaterThan(0));
+        Assert.That(curve.Value.Middle.IsEqual(new Pnt(10 * Math.Sqrt(0.5), 10 * Math.Sqrt(0.5), 0), _Precision));
+        Assert.That(Math.Abs(curve.Value.MiddleTangent.Dot(new Vec(1, -1, 0).ToDir())), Is.EqualTo(1).Within(_Precision));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void OpenCurveOfASplineHasNoCircle()
+    {
+        // The control points gather at the start, so the middle of the parameters is not the middle of the length
+        var length = new EdgeLengthMeasurement(TestMeasurementGenerator.CreateBezierEdge(new Pnt2d(30, 0), new Pnt2d(0, 1), new Pnt2d(1, 2)));
+        var curve = length.GetOpenCurve();
+        Assert.That(curve, Is.Not.Null);
+        Assert.That(curve.Value.Radius, Is.Zero);
+
+        // Bezier point and its distance along the curve from the start
+        Pnt2d __At(double t)
+        {
+            double a = 3 * (1 - t) * (1 - t) * t, b = 3 * (1 - t) * t * t, c = t * t * t;
+            return new Pnt2d(b * 1 + c * 30, a * 1 + b * 2);
+        }
+        double walked = 0;
+        double t = 0;
+        while (walked < length.Evaluate().Value / 2)
+        {
+            walked += __At(t).Distance(__At(t + 1e-4));
+            t += 1e-4;
+        }
+        Assert.That(new Pnt2d(curve.Value.Middle.X, curve.Value.Middle.Y).Distance(__At(t)), Is.LessThan(0.01));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void ClosedEdgeHasNoOpenCurve()
+    {
+        var length = new EdgeLengthMeasurement(_CylinderTopCircle());
+        Assert.That(length.GetOpenCurve(), Is.Null);
+        Assert.That(length.GetLeaderCircle(), Is.Not.Null);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void OpenCurveSurvivesSavingAndABrokenReference()
+    {
+        var length = _SketchCurveLength(builder => builder.Arc(10, 0, 0, 10, 10 * Math.Sqrt(0.5), 10 * Math.Sqrt(0.5)));
+        var curve = length.GetOpenCurve().Value;
+
+        var serialized = Serializer.Serialize(length, new SerializationContext());
+        var read = Serializer.Deserialize<EdgeLengthMeasurement>(serialized, new SerializationContext());
+        Assert.That(read.GetOpenCurve().Value.Middle.IsEqual(curve.Middle, _Precision));
+        Assert.That(read.GetOpenCurve().Value.Radius, Is.EqualTo(10).Within(_Precision));
+
+        _Model.Remove(length.Edge.Body);
+        Assert.That(length.Evaluate().State, Is.EqualTo(MeasurementState.Broken));
+        Assert.That(length.GetOpenCurve().Value.Middle.IsEqual(curve.Middle, _Precision));
     }
 
     //--------------------------------------------------------------------------------------------------

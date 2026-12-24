@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="120.15915mm" height="88.908905mm" viewBox="0, 0, 454.1448, 336.03366" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns="http://www.w3.org/2000/svg">
+  <sodipodi:namedview inkscape:document-units="mm" />
+  <g id="Drawing_1" transform="translate(309.44836,68.65499)">
+    <g id="HiddenSharp" stroke-width="0.37795275" stroke-dasharray="2 0.5" style="stroke:black;fill:none;">
+      <path d="M106.901184,61.719425 L0,-0 L0,-30.859713 M0,-0 L-160.35178,92.57914 M-127.42485,111.58951 L-109.171135,122.128296 M-109.171135,145.27309 L-200.43971,131.15378 L-200.43971,100.29407 M-200.43971,131.15378 L-239.56827,215.46408" />
+    </g>
+    <g id="VisibleSharp" stroke-width="0.7559055" style="stroke:black;fill:none;">
+      <path d="M-53.450592,154.29857 L-53.450592,123.43885 M106.901184,30.859713 L106.901184,61.719425 L-53.450592,154.29857 L-109.171135,122.128296 M-109.171135,114.41337 L-148.29968,198.72368 M-148.29968,229.58339 L-109.171135,145.27309 L-109.171135,114.41337 M-160.35178,61.719425 L0,-30.859713 L106.901184,30.859713 L-53.450592,123.43885 L-160.35178,61.719425 L-160.35178,92.57914 L-127.42485,111.58951 M-109.171135,114.41337 L-200.43971,100.29407 L-239.56827,184.60437 L-148.29968,198.72368 L-148.29968,229.58339 L-239.56827,215.46408 L-239.56827,184.60437" />
+    </g>
+    <g id="Angles" stroke-width="0.37795275" style="stroke:black;fill:none;">
+      <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
+        <line x1="-26.725296" y1="-15.429856" x2="-33.27163" y2="-11.650329" />
+        <line x1="26.725296" y1="-15.429856" x2="33.27163" y2="-11.650329" />
+        <path d="M-16.224848,-11.151532 A37.795277,21.821112 180 0 0 16.224848,-11.151532" />
+        <path d="M-26.725296,-15.429856 L-15.511794,-12.9016075 L-16.937902,-9.401458 L-26.725296,-15.429856 Z" style="fill:black;" />
+        <path d="M26.725296,-15.429856 L16.937902,-9.401458 L15.511794,-12.9016075 L26.725296,-15.429856 Z" style="fill:black;" />
+        <text x="-13.301243" y="-12.818129" style="fill:black;" font-family="Arial" font-size="11.338583">90.0°</text>
+      </g>
+      <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
+        <line x1="-137.20699" y1="48.356777" x2="-130.66066" y2="44.57725" />
+        <line x1="-210.22185" y1="121.37164" x2="-213.40402" y2="128.22826" />
+        <path d="M-127.92457,54.868317 A75.59055,43.642223 4.3509987E-13 0 1 -198.9495,122.595345" />
+        <path d="M-137.20699,48.356777 L-126.83931,53.321247 L-129.00983,56.415386 L-137.20699,48.356777 Z" style="fill:black;" />
+        <path d="M-210.22185,121.37164 L-198.74554,120.71662 L-199.15344,124.474075 L-210.22185,121.37164 Z" style="fill:black;" />
+        <text x="-139.50168" y="109.99998" style="fill:black;" font-family="Arial" font-size="11.338583" transform="rotate(315,-139.50168,109.99998)">150.0°</text>
+      </g>
+      <line x1="-160.35178" y1="61.719425" x2="-197.20392" y2="82.99602" stroke-width="0.37795275" style="stroke:black;fill:none;" />
+      <line x1="-200.43971" y1="100.29407" x2="-187.47542" y2="72.35988" stroke-width="0.37795275" style="stroke:black;fill:none;" />
+      <circle cx="-190.65758" cy="79.21649" r="0.9448819" style="fill:black;" />
+      <g id="Dimension" stroke-width="0.37795275" style="stroke:black;fill:none;">
+        <line x1="-177.29494" y1="102.361275" x2="-170.7486" y2="98.58175" />
+        <line x1="-195.54865" y1="120.61499" x2="-198.73082" y2="127.4716" />
+        <path d="M-172.2355,112.50848 A18.897638,10.910556 -0 0 1 -184.21358,120.33284 M-195.54865,120.61499 L-271.65308,108.8416" />
+        <path d="M-177.29494,102.361275 L-170.54431,111.66524 L-173.9267,113.351715 L-177.29494,102.361275 Z" style="fill:black;" />
+        <path d="M-195.54865,120.61499 L-184.2606,118.44366 L-184.16655,122.222015 L-195.54865,120.61499 Z" style="fill:black;" />
+        <text x="-271.07526" y="105.1065" style="fill:black;" font-family="Arial" font-size="11.338583" transform="rotate(8.793977,-271.07526,105.1065)">150.0° skew</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -29,6 +29,16 @@ internal sealed class DxfDomDimension : DxfDomEntity
     public Type DimensionType;
     public string Text;
 
+    // The angle of the dimension line of a linear dimension in degrees (group 50)
+    public double DimensionLineAngle;
+
+    // The angle from the dimension line to the extension lines of a linear dimension in degrees (group 52),
+    // or null if they are square. Readers add it to the angle of the dimension line.
+    public double? ObliqueAngle;
+
+    // The length of the leader of a radius or diameter dimension (group 40)
+    public double LeaderLength;
+
     //--------------------------------------------------------------------------------------------------
 
     public DxfDomDimension()
@@ -46,9 +56,10 @@ internal sealed class DxfDomDimension : DxfDomEntity
 
     //--------------------------------------------------------------------------------------------------
 
-    public void SetLinearDimension(Pnt2d dimLinePoint, Pnt2d firstExtLineStart, Pnt2d secondExtLineStart)
+    public void SetLinearDimension(Pnt2d dimLinePoint, Pnt2d firstExtLineStart, Pnt2d secondExtLineStart, double dimensionLineAngle)
     {
         DimensionType = Type.Linear;
+        DimensionLineAngle = dimensionLineAngle;
         RefPoint0 = dimLinePoint;
         RefPoint3 = firstExtLineStart;
         RefPoint4 = secondExtLineStart;
@@ -73,6 +84,36 @@ internal sealed class DxfDomDimension : DxfDomEntity
         RefPoint3 = firstPoint;
         RefPoint4 = secondPoint;
         RefPoint5 = centerPoint;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Sets a radius dimension: the centre is the definition point (group 10), the point on the curve
+    /// the arrow points to is group 15.
+    /// </summary>
+    /// <param name="leaderLength">The length of the leader from the curve to the text (group 40).</param>
+    public void SetRadiusDimension(Pnt2d centerPoint, Pnt2d curvePoint, double leaderLength)
+    {
+        DimensionType = Type.Radius;
+        RefPoint0 = centerPoint;
+        RefPoint5 = curvePoint;
+        LeaderLength = leaderLength;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Sets a diameter dimension: the point opposite to the text is the definition point (group 10),
+    /// the point next to the text is group 15.
+    /// </summary>
+    /// <param name="leaderLength">The length of the leader from the curve to the text (group 40).</param>
+    public void SetDiameterDimension(Pnt2d farPoint, Pnt2d nearPoint, double leaderLength)
+    {
+        DimensionType = Type.Diameter;
+        RefPoint0 = farPoint;
+        RefPoint5 = nearPoint;
+        LeaderLength = leaderLength;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -119,6 +160,28 @@ internal sealed class DxfDomDimension : DxfDomEntity
             writer.Write(14, RefPoint4.X);
             writer.Write(24, RefPoint4.Y);
             writer.Write(34, 0.0);
+
+            if (DimensionType is Type.Linear)
+            {
+                writer.Write(50, DimensionLineAngle);
+                if (ObliqueAngle is { } obliqueAngle)
+                {
+                    writer.Write(52, obliqueAngle);
+                }
+
+                writer.WriteSubclass("AcDbRotatedDimension");
+            }
+        }
+
+        if (DimensionType is Type.Radius or Type.Diameter)
+        {
+            writer.WriteSubclass(DimensionType is Type.Radius ? "AcDbRadialDimension" : "AcDbDiametricDimension");
+
+            writer.Write(15, RefPoint5.X);
+            writer.Write(25, RefPoint5.Y);
+            writer.Write(35, 0.0);
+
+            writer.Write(40, LeaderLength);
         }
 
         if (DimensionType is Type.Angular3Point)
