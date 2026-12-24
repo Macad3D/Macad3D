@@ -182,7 +182,7 @@ internal sealed class PdfContentBuilder
         EndPath();
 
         _Write("BT\n");
-        _Write($"/{font.Name} {size.ToInvariantString()} Tf\n");
+        _Write($"/{font.Name} {PdfWriter.FormatNumber(size)} Tf\n");
 
         Mat2d rotmat = new();
         rotmat.SetRotation(rotation);

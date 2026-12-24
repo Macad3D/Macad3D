@@ -97,6 +97,36 @@ internal sealed class PdfWriter
 
     //--------------------------------------------------------------------------------------------------
 
+    // PDF numbers have no exponent. Values which would get one are written with up to 20 decimals.
+    const string _NoExponentFormat = "0.####################";
+
+    /// <summary>
+    /// Formats a number for a PDF file, always without an exponent.
+    /// </summary>
+    public static string FormatNumber(double value)
+    {
+        var text = value.ToInvariantString("G14");
+        return text.Contains('E') ? _WithoutNegativeZero(value.ToInvariantString(_NoExponentFormat)) : text;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <inheritdoc cref="FormatNumber(double)"/>
+    public static string FormatNumber(float value)
+    {
+        var text = value.ToInvariantString("G7");
+        return text.Contains('E') ? _WithoutNegativeZero(value.ToInvariantString(_NoExponentFormat)) : text;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static string _WithoutNegativeZero(string text)
+    {
+        return text == "-0" ? "0" : text;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public void Write(object value)
     {
         bool first;
@@ -127,11 +157,11 @@ internal sealed class PdfWriter
                 break;
 
             case double doubleValue:
-                Write(doubleValue.ToInvariantString("G14"));
+                Write(FormatNumber(doubleValue));
                 break;
 
             case float floatValue:
-                Write(floatValue.ToInvariantString("G7"));
+                Write(FormatNumber(floatValue));
                 break;
 
             case PdfDomObject pdfObject:
