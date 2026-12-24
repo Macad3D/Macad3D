@@ -122,9 +122,7 @@ public sealed class EdgeLengthMeasurement : Measurement
             }
         }
 
-        var properties = new GProp_GProps();
-        BRepGProp.LinearProperties(edge, properties);
-        return properties.Mass();
+        return edge.GetLinearProperties().Mass();
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -208,15 +208,14 @@ public class TopologyTools : ToolsBase
             }
         }
 
-        var props = new GProp_GProps();
-        BRepGProp.LinearProperties(edge, props, false, false);
+        var length = edge.GetLinearProperties().Mass();
 
         var faces = allFaces.Select((face, i) => (face, i))
                             .Where(t => t.face.Edges().IndexOfSame(edge) >= 0)
                             .Select(t => t.i)
                             .ToArray();
 
-        return new EdgeInfo(index, degenerated ? "Degenerated" : curveType.ToString(), _Round(props.Mass()),
+        return new EdgeInfo(index, degenerated ? "Degenerated" : curveType.ToString(), _Round(length),
                             _ToArray(start), _ToArray(end), _ToArray(mid), direction, center, axis, radius, faces);
     }
 

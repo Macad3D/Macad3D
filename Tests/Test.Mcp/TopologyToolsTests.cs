@@ -1,6 +1,9 @@
 ﻿using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Macad.Core;
+using Macad.Core.Shapes;
+using Macad.Core.Topology;
 using Macad.Mcp;
 using Macad.Test.Utils;
 using ModelContextProtocol;
@@ -116,6 +119,22 @@ public class TopologyToolsTests
         Assert.That(circles.Select(c => c.Center[2]).Order(), Is.EqualTo(new double[] { 0, 10 }).Within(1e-9));
         Assert.That(circles[0].Axis, Is.EqualTo(new double[] { 0, 0, 1 }).Or.EqualTo(new double[] { 0, 0, -1 }).Within(1e-9));
         Assert.That(circles[0].Length, Is.EqualTo(2 * System.Math.PI * 5).Within(1e-6));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public async Task ListEdges_BezierSketch()
+    {
+        // The edges of a sketch have no 3D curve
+        var sketch = Sketch.Create();
+        new SketchBuilder(sketch).Bezier(0, 0, 20, 0, 0, 10, 20, 10);
+        var body = Body.Create(sketch);
+        body.Name = "Sketch";
+        CoreContext.Current.Document.Add(body);
+
+        var edge = (await _Tools.ListEdges("Sketch")).Single();
+        Assert.That(edge.Length, Is.EqualTo(27.89309).Within(1e-4));
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -222,6 +222,47 @@ public class MeasurementTests
     //--------------------------------------------------------------------------------------------------
 
     [Test]
+    public void EdgeLengthOfABezierSketchEdge()
+    {
+        // The edges of a sketch have no 3D curve
+        var sketch = Sketch.Create();
+        new SketchBuilder(sketch).Bezier(0, 0, 20, 0, 0, 10, 20, 10);
+        var body = Body.Create(sketch);
+        _Model.Add(body);
+        var edge = sketch.GetBRep().Edges().Single();
+        var length = new EdgeLengthMeasurement(new MeasureReference(body, sketch.GetSubshapeReference(edge)))
+        {
+            OffsetDirection = Dir.DY,
+            OffsetDistance = 5
+        };
+
+        // Length of the curve as a fine polyline
+        double expected = 0;
+        var previous = new Pnt2d(0, 0);
+        const int steps = 20000;
+        for (int i = 1; i <= steps; i++)
+        {
+            double t = (double)i / steps;
+            var point = new Pnt2d(20 * t * t * (3 - 2 * t), 30 * t * (1 - t));
+            expected += previous.Distance(point);
+            previous = point;
+        }
+
+        var result = length.Evaluate();
+        Assert.That(result.State, Is.EqualTo(MeasurementState.Ok));
+        Assert.That(result.Value, Is.EqualTo(expected).Within(1e-4));
+
+        // Symmetric about X = 10
+        Assert.That(edge.CenterOfMass().X, Is.EqualTo(10).Within(1e-4));
+
+        // Measuring does not change the sketch
+        double first = 0, last = 0;
+        Assert.That(BRep_Tool.Curve(edge, ref first, ref last), Is.Null);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
     public void EdgeLengthNeedsAnEdge()
     {
         var face = _Box.GetSubshapeReference(SubshapeType.Face, 0);

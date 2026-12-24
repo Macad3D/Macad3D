@@ -198,17 +198,40 @@ public static class TopoDSShapeExtensions
         
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// The linear properties of an edge; the mass is its length. Also works for edges with only a curve on
+    /// a surface, like those of a sketch, where BRepGProp.LinearProperties can crash. The edge is not changed.
+    /// </summary>
+    public static GProp_GProps GetLinearProperties(this TopoDS_Edge edge)
+    {
+        double first = 0, last = 0;
+        if (!BRep_Tool.Degenerated(edge) && BRep_Tool.Curve(edge, ref first, ref last) == null)
+        {
+            // Build the 3D curve on a new edge with the same curves; BRepBuilderAPI_Copy would lose the curve
+            // on the surface
+            var edge3d = edge.EmptyCopied().ToEdge();
+            if (BRepLib.BuildCurve3d(edge3d))
+            {
+                edge = edge3d;
+            }
+        }
+
+        var properties = new GProp_GProps();
+        BRepGProp.LinearProperties(edge, properties);
+        return properties;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public static Pnt CenterOfMass(this TopoDS_Shape shape)
     {
-        GProp_GProps massProps = new GProp_GProps();
         if (shape.ShapeType() == TopAbs_ShapeEnum.EDGE)
         {
-            BRepGProp.LinearProperties(shape, massProps);
+            return shape.ToEdge().GetLinearProperties().CentreOfMass();
         }
-        else
-        {
-            BRepGProp.SurfaceProperties(shape, massProps);
-        }
+
+        GProp_GProps massProps = new GProp_GProps();
+        BRepGProp.SurfaceProperties(shape, massProps);
         return massProps.CentreOfMass();
     }
 
