@@ -1,0 +1,80 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <!-- Stamp the version into the splash screen images and embed the stamped images as resources -->
+
+  <Import Project="Macad.Common.props" Condition="!Exists('$(MMRootDir)')" />
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+  <PropertyGroup>
+    <SplashScreenOutputDirectory>$(BaseIntermediateOutputPath)SplashScreen\$(Configuration)\</SplashScreenOutputDirectory>
+    <SplashScreenVersionFile>$(SplashScreenOutputDirectory)Version.txt</SplashScreenVersionFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SplashScreenImage Update="@(SplashScreenImage)">
+      <StampedFile>$(SplashScreenOutputDirectory)%(Filename)%(Extension)</StampedFile>
+    </SplashScreenImage>
+
+    <!-- Fast up to date check -->
+    <UpToDateCheckInput Include="@(SplashScreenImage)" />
+  </ItemGroup>
+
+  <!-- Reference the BuildTools project for the StampSplashScreen task -->
+  <ItemGroup Condition="@(SplashScreenImage) != ''">
+    <ProjectReference Include="..\..\Tools\BuildTools\BuildTools.csproj"> 
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+  <!-- The file is only touched when the version changes, which triggers the stamping -->
+  <Target Name="_WriteSplashScreenVersion">
+
+    <MakeDir Directories="$(SplashScreenOutputDirectory)" />
+    <WriteLinesToFile File="$(SplashScreenVersionFile)" 
+                      Lines="$(InformationalVersion)" 
+                      Overwrite="true" 
+                      WriteOnlyWhenDifferent="true" />
+
+  </Target>
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+  <Target Name="_StampSplashScreenImages"
+          DependsOnTargets="_WriteSplashScreenVersion"
+          Inputs="@(SplashScreenImage);$(SplashScreenVersionFile);$(TargetDir)BuildTools.dll"
+          Outputs="@(SplashScreenImage -> '%(StampedFile)')">
+
+    <Exec Command="dotnet &quot;$(TargetDir)BuildTools.dll&quot; StampSplashScreen In=&quot;%(SplashScreenImage.FullPath)&quot; Out=&quot;%(SplashScreenImage.StampedFile)&quot; Version=&quot;$(InformationalVersion)&quot;" />
+
+  </Target>
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+  <Target Name="StampSplashScreens"
+          AfterTargets="ResolveProjectReferences"
+          DependsOnTargets="_StampSplashScreenImages">
+
+    <!-- The link keeps the resource name of the original image -->
+    <ItemGroup>
+      <Resource Include="@(SplashScreenImage -> '%(StampedFile)')" Link="%(SplashScreenImage.RelativeDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+
+  </Target>
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+  <Target Name="CleanSplashScreens"
+          AfterTargets="AfterClean">
+
+    <RemoveDir Directories="$(SplashScreenOutputDirectory)" />
+
+  </Target>
+
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+</Project>

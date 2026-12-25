@@ -8,7 +8,8 @@
   <ItemGroup>
     <Resource Include="Visual\**\*.png" />
     <Resource Include="Cursors\**\*.cur" />
-    <Resource Include="Controls\**\*.png" />
+    <Resource Include="Controls\**\*.png" Exclude="Controls\SplashScreen\*.png" />
+    <SplashScreenImage Include="Controls\SplashScreen\SplashScreen*.png" />
     <Resource Include="Icons\App\App-MainLogo.ico" />
     <Content Include="Types\Aliases.txt" />
     <Content Include="Licenses.txt" />
@@ -46,5 +47,6 @@
   <!-- Import the custom build targets -->
   
   <Import Project="$(MMBuildPropsDir)Macad.Icons.targets" />
+  <Import Project="$(MMBuildPropsDir)Macad.SplashScreen.targets" />
 
 </Project>

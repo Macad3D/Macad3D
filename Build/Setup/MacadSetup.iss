@@ -59,8 +59,8 @@ DisableReadyMemo=True
 DisableReadyPage=True
 
 WizardStyle=classic dynamic
-WizardSmallImageFile=WizModernSmallImage.bmp
-WizardImageFile=WizModernImage.bmp
+WizardSmallImageFile=WizardSmallImage-*.png
+WizardImageFile=WizardImage-*.png
 
 ;///////////////////////////////////////////////////////////////////////////////
 DisableProgramGroupPage=yes

@@ -14,7 +14,7 @@
                      BorderThickness="1"
                      Title="Welcome to Macad|3D" 
                      ShowInTaskbar="False" 
-                     Icon="/Macad.Resources;component/Controls/SplashScreen/SplashScreen96.png"
+                     Icon="pack://application:,,,/Macad.Resources;Component/Icons/App/App-MainLogo.ico"
                      AutomationProperties.AutomationId="WelcomeDialog">
 
     <WindowChrome.WindowChrome>
