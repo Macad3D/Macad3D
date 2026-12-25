@@ -5,6 +5,7 @@
     <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
     <RootNamespace>Macad.Test.Memory</RootNamespace>
     <Platforms>x64</Platforms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
     
   <ItemGroup>

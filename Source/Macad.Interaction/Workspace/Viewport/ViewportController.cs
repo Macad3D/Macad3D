@@ -768,7 +768,12 @@ public sealed class ViewportController : BaseObject, IDisposable
         }
         WorkspaceController.VisualObjects.UpdateInvalidatedEntities();
         V3dView.FitAll(0.1, false);
-        _FitScreenSizedParts(V3dView.View().MinMaxValues(), WorkspaceController.VisualObjects.GetAll());
+        // Dispose the wrapper at once, it must never hold the last reference to the view: The view would then be deleted
+        // by the finalizer thread together with its OpenGL context, which crashes in the graphics driver.
+        using (var graphicView = V3dView.View())
+        {
+            _FitScreenSizedParts(graphicView.MinMaxValues(), WorkspaceController.VisualObjects.GetAll());
+        }
         V3dView.ZFitAll(1.0);
         WorkspaceController.Invalidate();
         _SyncViewportFromV3d();
