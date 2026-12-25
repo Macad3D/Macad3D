@@ -112,6 +112,9 @@
             <Trigger Property="Selector.IsSelected" Value="True">
                 <Setter Property="Foreground" Value="{mmp:AppResource Macad.Brushes.ListView.Text}" />
             </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="{mmp:AppResource Macad.Brushes.ListView.Disabled.Text}" />
+            </Trigger>
         </Style.Triggers>
     </Style>
 

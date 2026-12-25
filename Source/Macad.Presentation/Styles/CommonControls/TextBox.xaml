@@ -36,7 +36,7 @@
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Background" TargetName="Border" Value="{mmp:AppResource Macad.Brushes.TextBox.Disabled.Background}" />
                             <!--<Setter Property="BorderBrush" TargetName="Border" Value="{StaticResource DisabledBorderBrush}" />-->
-                            <!--<Setter Property="Foreground" Value="{StaticResource DisabledForegroundBrush}" />-->
+                            <Setter Property="Foreground" Value="{mmp:AppResource Macad.Brushes.TextBox.Disabled.Text}" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Background" TargetName="Border" Value="{mmp:AppResource Macad.Brushes.TextBox.MouseOver.Background}" />

@@ -7,18 +7,6 @@ using System.Xml.Linq;
 
 namespace Macad.Build.Xaml;
 
-record IconVariantModifier(
-    double ColorScale,
-    Dictionary<string, string> ColorMap
-);
-
-record IconVariantConfig(
-    IconVariantModifier Fill,
-    IconVariantModifier Stroke
-);
-
-//--------------------------------------------------------------------------------------------------
-
 public class CreateIconsVariantTool : BuildTool
 {
     public override bool Execute(Parameters parameters)
@@ -74,126 +62,110 @@ public class CreateIconsVariantTool : BuildTool
             return false;
         }
 
-        string jsonContent = File.ReadAllText(configFileName);
-        var configs = JsonSerializer.Deserialize<Dictionary<string, IconVariantConfig>>(jsonContent);
-        if (configs == null)
+        IconVariantConfig config;
+        try
         {
-            LogError($"{Path.GetFileName(jsonContent)} is not a valid json map.");
+            config = IconVariantConfig.Load(configFileName);
+        }
+        catch (JsonException e)
+        {
+            LogError($"{Path.GetFileName(configFileName)} is not a valid icon variant configuration: {e.Message}");
             return false;
         }
 
         bool result = true;
 
-        // iterate through files
-        foreach (var kvp in drawingGroups)
+        // iterate through icons
+        foreach (var (key, element) in drawingGroups)
         {
-            foreach (var config in configs)
+            var rule = config.GetRule(key);
+            if (!rule.IsComplete)
             {
-                _ModifyElement(kvp.Value, config.Value);
+                LogError($"{Path.GetFileName(configFileName)} does not define all color ranges for icon {key}.");
+                result = false;
+                continue;
+            }
+
+            if (rule.Unchanged != true)
+            {
+                _ModifyElement(element, rule);
             }
         }
 
-        // Write
-        if (result)
+        if (!result)
         {
-            doc.Save(outputFileName);
+            return false;
         }
+
+        // Write
+        doc.Save(outputFileName);
 
         LogInfo($"{Path.GetFileName(outputFileName)} generated with {drawingGroups.Count} icons.");
 
-        return result;
+        return true;
     }
 
     //--------------------------------------------------------------------------------------------------
 
-    void _ModifyElement(XElement element, IconVariantConfig config)
+    static void _ModifyElement(XElement element, IconVariantRule rule)
     {
         switch (element.Name.LocalName)
         {
             case "GeometryDrawing":
-                _ModifyColorAttribute(element, "Brush", config.Fill);
+                bool hasOutline = element.Element(XamlUtils.PresentationNameSpace + "GeometryDrawing.Pen") != null;
+                _ModifyBrush(element, rule, hasOutline ? [rule.Fill] : [rule.PlainFill, rule.Fill]);
                 break;
 
             case "Pen":
-                _ModifyColorAttribute(element, "Brush", config.Stroke);
+                _ModifyBrush(element, rule, [rule.Stroke]);
                 break;
-
-            case "GeometryDrawing.Brush":
-                _ModifyBrushElement(element, config.Fill);
-                return; // No child iteration
-
-            case "Pen.Brush":
-                _ModifyBrushElement(element, config.Fill);
-                return; // No child iteration
         }
 
         foreach (var child in element.Elements())
         {
-            _ModifyElement(child, config);
+            _ModifyElement(child, rule);
         }
     }
 
     //--------------------------------------------------------------------------------------------------
 
-    void _ModifyBrushElement(XElement parent, IconVariantModifier modifier)
+    static void _ModifyBrush(XElement owner, IconVariantRule rule, Dictionary<string, string>[] colorMaps)
     {
-        var element = parent.Elements().FirstOrDefault();
-        if(element == null)
+        // Simple brushes are specified as attribute
+        _ModifyColorAttribute(owner, "Brush", rule, colorMaps);
+
+        // All others as element: SolidColorBrush has the color itself, gradient brushes have it in their stops
+        var brushElement = owner.Element(XamlUtils.PresentationNameSpace + (owner.Name.LocalName + ".Brush"));
+        if (brushElement == null)
             return;
 
-        switch (element.Name.LocalName)
+        foreach (var element in brushElement.Descendants())
         {
-            case "SolidColorBrush":
-                _ModifyColorAttribute(element, "Color", modifier);
-                break;
-
-            case "LinearGradientBrush":
-                foreach (var colorStopElement in element.Elements(XamlUtils.PresentationNameSpace + "GradientStop"))
-                {
-                    _ModifyColorAttribute(colorStopElement, "Color", modifier);
-                }
-                break;
+            _ModifyColorAttribute(element, "Color", rule, colorMaps);
         }
     }
 
     //--------------------------------------------------------------------------------------------------
 
-    void _ModifyColorAttribute(XElement element, string attributeName, IconVariantModifier modifier)
+    static void _ModifyColorAttribute(XElement element, string attributeName, IconVariantRule rule, Dictionary<string, string>[] colorMaps)
     {
         var attribute = element.Attribute(attributeName);
-        if (attribute != null)
-        {
-            attribute.Value = _ModifyColor(attribute.Value, modifier);
-        }
-    }
+        if (attribute == null || attribute.Value == "Transparent")
+            return;
 
-    //--------------------------------------------------------------------------------------------------
+        var color = (Color)ColorConverter.ConvertFromString(attribute.Value);
 
-    string _ModifyColor(string value, IconVariantModifier modifier)
-    {
-        if (value == "Transparent")
+        // A direct mapping for this color precedes the common translation
+        foreach (var colorMap in colorMaps)
         {
-            return value;
-        }
-
-        // Check if there is a direct mapping for this color
-        if (modifier.ColorMap.TryGetValue(value, out string newValue))
-        {
-            return newValue;
+            if (colorMap.TryGetValue(color.ToString(), out string mappedColor))
+            {
+                attribute.Value = mappedColor;
+                return;
+            }
         }
 
-        // If not, apply the color scale if needed
-        if (modifier.ColorScale != 1.0)
-        {
-            Color color = (Color)ColorConverter.ConvertFromString(value);
-            color = Color.FromArgb(color.A,
-                                   (byte)(color.R * modifier.ColorScale),
-                                   (byte)(color.G * modifier.ColorScale),
-                                   (byte)(color.B * modifier.ColorScale));
-            value = color.ToString();
-        }
-
-        return value;
+        attribute.Value = rule.Translate(color).ToString();
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -21,13 +21,13 @@
     <Color x:Key="Macad.Colors.Base90">#FFF6F4F2</Color>
     <Color x:Key="Macad.Colors.Base100">#FFFAF9F8</Color>
 
-    <Color x:Key="Macad.Colors.Accent">#FF555553</Color>
-    <Color x:Key="Macad.Colors.AccentDark">#FF6C6C69</Color>
-    <Color x:Key="Macad.Colors.AccentLight">#FF4e4e4b</Color>
-    <Color x:Key="Macad.Colors.Complementary">#285eff</Color>
+    <Color x:Key="Macad.Colors.Accent">#FF6A5314</Color>
+    <Color x:Key="Macad.Colors.AccentDark">#FFFECA34</Color>
+    <Color x:Key="Macad.Colors.AccentLight">#FF7D631C</Color>
+    <Color x:Key="Macad.Colors.Complementary">#8da0f9</Color>
 
-    <Color x:Key="Macad.Colors.Error">#ffb22222</Color>
-    <Color x:Key="Macad.Colors.ErrorLight">#ffe28888</Color>
+    <Color x:Key="Macad.Colors.Error">#ffff7a70</Color>
+    <Color x:Key="Macad.Colors.ErrorLight">#ff5c2626</Color>
     <Color x:Key="Macad.Colors.Warning">#ffef6c00</Color>
 
     <!--#endregion-->
@@ -78,7 +78,7 @@
 
     <mmp:AppResource x:Key="Macad.Brushes.StatusBar.Background" ResourceKey="Macad.Brushes.Base20" />
     <mmp:AppResource x:Key="Macad.Brushes.StatusBar.Text" ResourceKey="Macad.Brushes.Text" />
-    <SolidColorBrush x:Key="Macad.Brushes.MessageBar.Background" Color="LemonChiffon" />
+    <SolidColorBrush x:Key="Macad.Brushes.MessageBar.Background" Color="#FF4A3F1C" />
 
     <mmp:AppResource x:Key="Macad.Brushes.Pane.Background" ResourceKey="Macad.Brushes.Window.Background" />
     <mmp:AppResource x:Key="Macad.Brushes.Pane.Border" ResourceKey="Macad.Brushes.Base30" />
@@ -99,38 +99,38 @@
     <!--#region Controls -->
 
     <mmp:AppResource x:Key="Macad.Brushes.Button.Text" ResourceKey="Macad.Brushes.Text" />
-    <mmp:AppResource x:Key="Macad.Brushes.Button.Border" ResourceKey="Macad.Brushes.Base20" />
+    <mmp:AppResource x:Key="Macad.Brushes.Button.Border" ResourceKey="Macad.Brushes.Base30" />
     <mmp:AppResource x:Key="Macad.Brushes.Button.Background" ResourceKey="Macad.Brushes.Base12" />
-    <mmp:AppResource x:Key="Macad.Brushes.Button.MouseOver.Border" ResourceKey="Macad.Brushes.Base25" />
+    <mmp:AppResource x:Key="Macad.Brushes.Button.MouseOver.Border" ResourceKey="Macad.Brushes.Base40" />
     <mmp:AppResource x:Key="Macad.Brushes.Button.MouseOver.Background" ResourceKey="Macad.Brushes.Base25" />
     <mmp:AppResource x:Key="Macad.Brushes.Button.Pressed.Border" ResourceKey="Macad.Brushes.Base50" />
-    <mmp:AppResource x:Key="Macad.Brushes.Button.Pressed.Background" ResourceKey="Macad.Brushes.Base50" />
+    <mmp:AppResource x:Key="Macad.Brushes.Button.Pressed.Background" ResourceKey="Macad.Brushes.Base30" />
     <mmp:AppResource x:Key="Macad.Brushes.Button.Checked.Border" ResourceKey="Macad.Brushes.AccentDark" />
     <mmp:AppResource x:Key="Macad.Brushes.Button.Checked.Background" ResourceKey="Macad.Brushes.Accent" />
-    <mmp:AppResource x:Key="Macad.Brushes.Button.CheckedMouseOver.Border" ResourceKey="Macad.Brushes.Accent" />
+    <mmp:AppResource x:Key="Macad.Brushes.Button.CheckedMouseOver.Border" ResourceKey="Macad.Brushes.AccentDark" />
     <mmp:AppResource x:Key="Macad.Brushes.Button.CheckedMouseOver.Background" ResourceKey="Macad.Brushes.AccentLight" />
-    <mmp:AppResource x:Key="Macad.Brushes.Button.Disabled.Border" ResourceKey="Macad.Brushes.Base50" />
-    <mmp:AppResource x:Key="Macad.Brushes.Button.Disabled.Text" ResourceKey="Macad.Brushes.Base50" />
-    <SolidColorBrush x:Key="Macad.Brushes.Button.Link.Text"  Color="SteelBlue" />
+    <mmp:AppResource x:Key="Macad.Brushes.Button.Disabled.Border" ResourceKey="Macad.Brushes.Base25" />
+    <mmp:AppResource x:Key="Macad.Brushes.Button.Disabled.Text" ResourceKey="Macad.Brushes.Base35" />
+    <SolidColorBrush x:Key="Macad.Brushes.Button.Link.Text"  Color="CornflowerBlue" />
     <mmp:AppResource x:Key="Macad.Brushes.Button.Link.MouseOver.Text" ResourceKey="Macad.Brushes.Complementary" />
 
     <mmp:AppResource x:Key="Macad.Brushes.TextBox.Text" ResourceKey="Macad.Brushes.Text" />
-    <mmp:AppResource x:Key="Macad.Brushes.TextBox.Border" ResourceKey="Macad.Brushes.Base20" />
+    <mmp:AppResource x:Key="Macad.Brushes.TextBox.Border" ResourceKey="Macad.Brushes.Base30" />
     <mmp:AppResource x:Key="Macad.Brushes.TextBox.Background" ResourceKey="Macad.Brushes.Base12" />
     <mmp:AppResource x:Key="Macad.Brushes.TextBox.MouseOver.Border" ResourceKey="Macad.Brushes.Base40" />
     <mmp:AppResource x:Key="Macad.Brushes.TextBox.MouseOver.Background" ResourceKey="Macad.Brushes.Base25" />
     <mmp:AppResource x:Key="Macad.Brushes.TextBox.Focused.Border" ResourceKey="Macad.Brushes.Base50" />
     <mmp:AppResource x:Key="Macad.Brushes.TextBox.Focused.Background" ResourceKey="Macad.Brushes.Base10" />
     <mmp:AppResource x:Key="Macad.Brushes.TextBox.Disabled.Background" ResourceKey="Macad.Brushes.Base20" />
-    <mmp:AppResource x:Key="Macad.Brushes.TextBox.Disabled.Border" ResourceKey="Macad.Brushes.Base50" />
-    <mmp:AppResource x:Key="Macad.Brushes.TextBox.Disabled.Text" ResourceKey="Macad.Brushes.Base50" />
+    <mmp:AppResource x:Key="Macad.Brushes.TextBox.Disabled.Border" ResourceKey="Macad.Brushes.Base25" />
+    <mmp:AppResource x:Key="Macad.Brushes.TextBox.Disabled.Text" ResourceKey="Macad.Brushes.Base35" />
     <mmp:AppResource x:Key="Macad.Brushes.TextBox.Invalid.Background" ResourceKey="Macad.Brushes.ErrorLight" />
 
     <mmp:AppResource x:Key="Macad.Brushes.ListView.Text" ResourceKey="Macad.Brushes.Base80" />
     <mmp:AppResource x:Key="Macad.Brushes.ListView.Border" ResourceKey="Macad.Brushes.Base20" />
     <mmp:AppResource x:Key="Macad.Brushes.ListView.Background" ResourceKey="Macad.Brushes.Base15" />
-    <mmp:AppResource x:Key="Macad.Brushes.ListView.MouseOver.Border" ResourceKey="Macad.Brushes.Base20" />
-    <mmp:AppResource x:Key="Macad.Brushes.ListView.MouseOver.Background" ResourceKey="Macad.Brushes.Base10" />
+    <mmp:AppResource x:Key="Macad.Brushes.ListView.MouseOver.Border" ResourceKey="Macad.Brushes.Base25" />
+    <mmp:AppResource x:Key="Macad.Brushes.ListView.MouseOver.Background" ResourceKey="Macad.Brushes.Base20" />
     <mmp:AppResource x:Key="Macad.Brushes.ListView.Focused.Border" ResourceKey="Macad.Brushes.Base20" />
     <SolidColorBrush x:Key="Macad.Brushes.ListView.Focused.Background" Color="Transparent" />
     <mmp:AppResource x:Key="Macad.Brushes.ListView.Selected.Text" ResourceKey="Macad.Brushes.Text" />
@@ -140,8 +140,8 @@
     <mmp:AppResource x:Key="Macad.Brushes.ListView.SelectedFocused.Background" ResourceKey="Macad.Brushes.Accent" />
     <mmp:AppResource x:Key="Macad.Brushes.ListView.SelectedMouseOver.Border" ResourceKey="Macad.Brushes.AccentDark" />
     <mmp:AppResource x:Key="Macad.Brushes.ListView.SelectedMouseOver.Background" ResourceKey="Macad.Brushes.AccentLight" />
-    <mmp:AppResource x:Key="Macad.Brushes.ListView.Disabled.Border" ResourceKey="Macad.Brushes.Base50" />
-    <mmp:AppResource x:Key="Macad.Brushes.ListView.Disabled.Text" ResourceKey="Macad.Brushes.Base50" />
+    <mmp:AppResource x:Key="Macad.Brushes.ListView.Disabled.Border" ResourceKey="Macad.Brushes.Base25" />
+    <mmp:AppResource x:Key="Macad.Brushes.ListView.Disabled.Text" ResourceKey="Macad.Brushes.Base35" />
 
     <mmp:AppResource x:Key="Macad.Brushes.Glyph" ResourceKey="Macad.Brushes.Base80" />
     <mmp:AppResource x:Key="Macad.Brushes.Glyph.MouseOver" ResourceKey="Macad.Brushes.Base100" />

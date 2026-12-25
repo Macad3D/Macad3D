@@ -96,7 +96,7 @@
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
   <Target Name="BuildXamlIconVariants"
-          Inputs="@(IconVariant);@(IconVariant -> '%(BasedOnXamlFile)')"
+          Inputs="@(IconVariant);@(IconVariant -> '%(BasedOnXamlFile)');$(TargetDir)BuildTools.dll"
           Outputs="@(IconVariant -> '%(TargetXamlFile)')"
           AfterTargets="ResolveProjectReferences"
           DependsOnTargets="_MergeXamlIcons">

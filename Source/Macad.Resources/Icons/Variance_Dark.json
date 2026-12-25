@@ -1,16 +1,62 @@
 {
+    // Translates the icon colors for the dark theme. The keys are patterns for icon names, all matching
+    // patterns are applied in the order of this file. See IconVariantRule for a description of the values.
+    // Use the build tool CreateIconsContactSheet to review the result.
     "*": {
+        "NeutralChroma": 0.06,
+        "FaceLightness": 0.72,
+        "Ink": { "From": [0.0, 0.72], "To": [1.0, 0.85] },
+        "Face": { "From": [0.72, 1.0], "To": [0.26, 0.42] },
+        "Chromatic": { "From": [0.3, 0.7], "To": [0.64, 0.76] },
         "Fill": {
-            "ColorScale": 0.75,
-            "ColorMap": {
-                "#FF595959": "#FFBAB8B6",
-                "#FF808080": "#FF6C6C67"
-            }
+            // Halos, which are only visible on other backgrounds than the light one
+            "#FFF6F6F6": "Transparent",
+            "#FFF0EFF1": "Transparent",
+            // Selected areas, need contrast to their light outline
+            "#FFB3BBE5": "#FF56639F",
+            "#FFB2BBE6": "#FF56639F"
         },
         "Stroke": {
-            "ColorScale": 0.75,
-            "ColorMap": {
-            }
+            "#FFF0EFF1": "Transparent"
         }
+    },
+
+    "App-MainLogo": { "Unchanged": true },
+
+    // White text and paper on a colored cover
+    "App-UserGuide": {
+        "Fill": {
+            "#FFFFFFFF": "#FFFFFFFF",
+            "#FFE0E3EB": "#FFC9CCD4",
+            "#FF64739B": "#FF64739B"
+        }
+    },
+
+    // White symbol on a colored background
+    "Generic-Info": { "Fill": { "#FFFFFFFF": "#FFFFFFFF" } },
+
+    // Brighter symbols in the lens
+    "Zoom-*": {
+        "Fill": {
+            "#FF4C5580": "#FFB4C3F8",
+            "#FF4D557F": "#FFB4C3F8"
+        }
+    },
+
+    // Pale shapes behind the question mark
+    "OCCT-TopoDS_Shape": {
+        "Fill": { "#FFCBCBCB": "#FF76767A" },
+        "Stroke": { "#FFCBCBCB": "#FF76767A" }
+    },
+
+    // White plates behind the grid lines, and white gaps around the symbols in front of them
+    "Grid-*": {
+        "PlainFill": { "#FFFFFFFF": "Transparent" },
+        "Stroke": { "#FFFFFFFF": "Transparent" }
+    },
+    "Snap-Grid": { "PlainFill": { "#FFFFFFFF": "Transparent" } },
+    "Sketch-RecenterGrid": {
+        "PlainFill": { "#FFFFFFFF": "Transparent" },
+        "Stroke": { "#FFFFFFFF": "Transparent" }
     }
 }

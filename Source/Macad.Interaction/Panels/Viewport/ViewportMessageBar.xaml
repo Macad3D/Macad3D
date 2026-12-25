@@ -9,7 +9,8 @@
            FontSize="14"
            d:DesignWidth="800">
 
-    <StackPanel Background="{StaticResource Macad.Brushes.MessageBar.Background}">
+    <StackPanel Background="{StaticResource Macad.Brushes.MessageBar.Background}"
+                TextElement.Foreground="{StaticResource Macad.Brushes.Text}">
         
         <!-- Error message -->
         <Border Height="Auto"

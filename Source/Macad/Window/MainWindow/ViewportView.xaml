@@ -25,6 +25,7 @@
             <Border  DockPanel.Dock="Top"
                      Height="Auto"
                      Background="{StaticResource Macad.Brushes.MessageBar.Background}"
+                     TextElement.Foreground="{StaticResource Macad.Brushes.Text}"
                      BorderBrush="{StaticResource Macad.Brushes.Panel.Border}"
                      BorderThickness="0,0,0,1"
                      Visibility="{Binding UpdateMessage, Converter={mmp:StringNotEmptyToVisibleCollapsedConverter}, FallbackValue=Collapsed}" 
