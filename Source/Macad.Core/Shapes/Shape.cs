@@ -172,7 +172,7 @@ public abstract class Shape : Entity, IShapeOperand, IShapeDependent
     string _Name;
     TopoDS_Shape _BRep;
     TopoDS_Shape _TransformedBRep;
-    protected readonly List<NamedSubshape> NamedSubshapes = new();
+    protected readonly NamedSubshapes NamedSubshapes = new();
 
     #endregion
 
@@ -351,6 +351,9 @@ public abstract class Shape : Entity, IShapeOperand, IShapeDependent
 
         bool result = ProcessingScope.ExecuteWithGuards(this, "Making Shape", () =>
         {
+            // Names of subshapes which do not exist anymore must not be found again
+            ClearSubshapeLists();
+
             bool result = MakeInternal(flags);
             if (result)
             {
@@ -567,90 +570,6 @@ public abstract class Shape : Entity, IShapeOperand, IShapeDependent
 
     #region Subshapes
 
-    [DebuggerDisplay("{Type,nq} {Name,nq} {Index,nq} {Sources?.Length}")]
-    protected class NamedSubshape
-    {
-        internal SubshapeType Type;
-        internal string Name;
-        internal int Index;
-        internal TopoDS_Shape Shape;
-        internal TopoDS_Shape[] Sources;
-
-        public bool IsSameName(NamedSubshape other)
-        {
-            if(Type != other.Type || Name != other.Name || Index != other.Index)
-                return false;
-
-            if(Sources == null)
-                return other.Sources == null;
-
-            if (Sources.Length != other.Sources.Length)
-                return false;
-
-            return Sources.ContainsAllSame(other.Sources);
-        }
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    protected void AddNamedSubshape(string name, TopoDS_Shape shape, int index, TopoDS_Shape[] sources = null)
-    {
-        var newItem = new NamedSubshape()
-        {
-            Type = SubshapeTypeHelper.GetType(shape),
-            Name = name,
-            Index = index,
-            Shape = shape,
-            Sources = sources
-        };
-
-        // Update shape if type/name/index already exists
-        var sameIndex = NamedSubshapes.FindIndex(ns => ns.IsSameName(newItem));
-        if (sameIndex >= 0)
-        {
-            NamedSubshapes[sameIndex] = newItem;
-        }
-        else
-        {
-            NamedSubshapes.Add(newItem);
-        }
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    protected void AddNamedSubshapes(string name, TopoDS_Shape sourceShape)
-    {
-        if (sourceShape == null)
-            return;
-
-        __Add(sourceShape.Faces());
-        __Add(sourceShape.Edges());
-        __Add(sourceShape.Vertices());
-
-        //----
-
-        void __Add(IList shapes)
-        {
-            for (var index = 0; index < shapes.Count; index++)
-            {
-                AddNamedSubshape(name, shapes[index] as TopoDS_Shape, index);
-            }
-        }
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    protected void AddNamedSubshapes(string name, IEnumerable<TopoDS_Shape> sourceShapes)
-    {
-        var index = 0;
-        foreach (var shape in sourceShapes)
-        {
-            AddNamedSubshapes($"{name}{index}.", shape);
-        }
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
     protected virtual void ClearSubshapeLists()
     {
         NamedSubshapes.Clear();
@@ -703,19 +622,19 @@ public abstract class Shape : Entity, IShapeOperand, IShapeDependent
         switch (subShape.ShapeType())
         {
             case TopAbs_ShapeEnum.FACE:
-                var faceIndex = referenceShape.Faces().IndexOfSame(subShape);
+                var faceIndex = referenceShape.Faces().IndexOf(subShape.ToFace());
                 if (faceIndex >= 0)
                     return GetSubshapeReference(SubshapeType.Face, faceIndex);
                 break;
 
             case TopAbs_ShapeEnum.EDGE:
-                var edgeIndex = referenceShape.Edges().IndexOfSame(subShape);
+                var edgeIndex = referenceShape.Edges().IndexOf(subShape.ToEdge());
                 if (edgeIndex >= 0)
                     return GetSubshapeReference(SubshapeType.Edge, edgeIndex);
                 break;
 
             case TopAbs_ShapeEnum.VERTEX:
-                var vertexIndex = referenceShape.Vertices().IndexOfSame(subShape);
+                var vertexIndex = referenceShape.Vertices().IndexOf(subShape.ToVertex());
                 if (vertexIndex >= 0)
                     return GetSubshapeReference(SubshapeType.Vertex, vertexIndex);
                 break;
@@ -730,18 +649,36 @@ public abstract class Shape : Entity, IShapeOperand, IShapeDependent
 
     public virtual SubshapeReference GetSubshapeReference(TopoDS_Shape ocSubshape)
     {
+        var reference = GetOwnSubshapeReference(ocSubshape);
+        return IsOwnIndexReference(reference) ? GetVertexReferenceByEdges(ocSubshape) ?? reference : reference;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Returns true if the reference consists only of the index in this shape, which is not stable.
+    /// </summary>
+    protected bool IsOwnIndexReference(SubshapeReference reference)
+    {
+        return reference != null && reference.ShapeId.Equals(Guid) && reference.Name.IsNullOrEmpty();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Returns the reference by the name given by this shape, or by the index if there is no name.
+    /// </summary>
+    protected SubshapeReference GetOwnSubshapeReference(TopoDS_Shape ocSubshape)
+    {
         EnsureHistory();
 
         var type = SubshapeTypeHelper.GetType(ocSubshape);
 
         // Is this a named subshape?
-        var namedSubshapeIndex = NamedSubshapes.FindIndex(ns => ns.Shape.IsSame(ocSubshape));
-        if (namedSubshapeIndex >= 0)
-        { 
-            if (NamedSubshapes[namedSubshapeIndex].Sources == null)
-            {
-                return new(type, Guid, NamedSubshapes[namedSubshapeIndex].Name, NamedSubshapes[namedSubshapeIndex].Index);
-            }
+        var namedSubshape = NamedSubshapes.FindByShape(ocSubshape);
+        if (namedSubshape is { Sources: null })
+        {
+            return new(type, Guid, namedSubshape.Name, namedSubshape.Index);
         }
 
         // Search in shape
@@ -802,18 +739,21 @@ public abstract class Shape : Entity, IShapeOperand, IShapeDependent
 
         EnsureHistory();
 
+        if (IsVertexReferenceByEdges(reference))
+        {
+            return FindVertexByEdges(reference, targetFrame);
+        }
+
         // Named subshape?
         if (!reference.Name.IsNullOrEmpty())
         {
             if (reference.Sources == null)
             {
-                var namedSubshapeIndex = NamedSubshapes.FindIndex(ns => ns.Type == reference.Type 
-                                                                         && ns.Name == reference.Name 
-                                                                         && ns.Index == reference.Index 
-                                                                         && ns.Sources == null);
-                if (namedSubshapeIndex >= 0)
+                var namedSubshape = NamedSubshapes.FindByName(reference.Type, reference.Name, reference.Index);
+                if (namedSubshape != null)
                 {
-                    return [NamedSubshapes[namedSubshapeIndex].Shape];
+                    var resultSubshape = GetResultSubshape(namedSubshape.Shape);
+                    return resultSubshape != null ? [resultSubshape] : null;
                 }
             }
             return null;
@@ -852,6 +792,140 @@ public abstract class Shape : Entity, IShapeOperand, IShapeDependent
         }
 
         return null;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    const string _VertexName = "Vertex";
+
+    //--------------------------------------------------------------------------------------------------
+
+    static Dictionary<TopoDS_Shape, HashSet<TopoDS_Shape>> _GetEdgesOfVertices(TopoDS_Shape shape)
+    {
+        var edgesOfVertices = new Dictionary<TopoDS_Shape, HashSet<TopoDS_Shape>>();
+        foreach (var edge in shape.Edges())
+        {
+            foreach (var vertex in edge.Vertices())
+            {
+                if (!edgesOfVertices.TryGetValue(vertex, out var edges))
+                {
+                    edges = new();
+                    edgesOfVertices.Add(vertex, edges);
+                }
+                edges.Add(edge);
+            }
+        }
+        return edgesOfVertices;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static bool _IsVertexAtEnd(TopoDS_Shape edge, TopoDS_Shape vertex, bool last)
+    {
+        TopoDS_Vertex firstVertex = new(), lastVertex = new();
+        TopExp.Vertices(edge.ToEdge(), firstVertex, lastVertex);
+        return (last ? lastVertex : firstVertex).IsSame(vertex);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Creates a reference for a vertex with all edges connected to it as sources. If there are two vertices with the same edges,
+    /// index 0 is the start and index 1 the end of the first edge, in the order of their references.
+    /// </summary>
+    /// <returns>Null if the subshape is not a vertex, or if one of the edges can only be referenced by its index.</returns>
+    protected SubshapeReference GetVertexReferenceByEdges(TopoDS_Shape vertex)
+    {
+        var brep = GetBRep();
+        if (brep == null || vertex.ShapeType() != TopAbs_ShapeEnum.VERTEX)
+            return null;
+
+        var edgesOfVertices = _GetEdgesOfVertices(brep);
+        if (!edgesOfVertices.TryGetValue(vertex, out var edges))
+            return null;
+
+        var sources = edges.Select(edge => (Edge: edge, Reference: GetSubshapeReference(edge)))
+                           .OrderBy(source => source.Reference?.ToString(), StringComparer.Ordinal)
+                           .ToList();
+        if (sources.Any(source => source.Reference == null || IsOwnIndexReference(source.Reference)))
+            return null;
+
+        int index = 0;
+        if (edgesOfVertices.Values.Count(edges.SetEquals) > 1 && !_IsVertexAtEnd(sources[0].Edge, vertex, false))
+        {
+            index = 1;
+        }
+
+        return new(SubshapeType.Vertex, Guid, _VertexName, index, sources.Select(source => source.Reference).ToArray());
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    protected static bool IsVertexReferenceByEdges(SubshapeReference reference)
+    {
+        return reference is { Type: SubshapeType.Vertex, Name: _VertexName, Sources.Length: > 0 };
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Finds the vertex which connects the referenced edges. If some of these edges don't exist anymore, or if other edges
+    /// have been connected to the vertex, it is still found as long as the remaining edges have exactly one vertex in common.
+    /// </summary>
+    protected List<TopoDS_Shape> FindVertexByEdges(SubshapeReference reference, Ax3? targetFrame)
+    {
+        var brep = GetBRep();
+        if (brep == null)
+            return null;
+
+        // An edge can be split into multiple ones
+        var sources = reference.Sources
+                               .OrderBy(source => source.ToString(), StringComparer.Ordinal)
+                               .Select(source => FindSubshape(source, targetFrame) ?? [])
+                               .ToList();
+        var foundSources = sources.Where(edges => edges.Count > 0).ToList();
+        if (foundSources.Count == 0)
+            return null;
+
+        var candidates = _GetEdgesOfVertices(brep).Where(kvp => foundSources.All(edges => edges.Any(kvp.Value.Contains)))
+                                                  .ToList();
+        if (foundSources.Count == sources.Count)
+        {
+            var exactMatches = candidates.Where(kvp => kvp.Value.All(edge => foundSources.Any(edges => edges.Contains(edge))))
+                                         .Select(kvp => kvp.Key)
+                                         .ToList();
+            if (exactMatches.Count > 1)
+            {
+                exactMatches = exactMatches.Where(vertex => sources[0].Any(edge => _IsVertexAtEnd(edge, vertex, reference.Index == 1)))
+                                           .ToList();
+            }
+            if (exactMatches.Count == 1)
+            {
+                return [GetResultSubshape(exactMatches[0])];
+            }
+        }
+
+        return foundSources.Count > 1 && candidates.Count == 1 ? [GetResultSubshape(candidates[0].Key)] : null;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Returns the subshape as it is contained in the resulting shape. The algorithms report subshapes with an
+    /// orientation which may differ from that. Returns null if the subshape isn't part of the result.
+    /// </summary>
+    protected TopoDS_Shape GetResultSubshape(TopoDS_Shape subshape)
+    {
+        if (BRep == null)
+            return null;
+
+        return subshape.ShapeType() switch
+        {
+            TopAbs_ShapeEnum.FACE => BRep.Faces().FirstSameOrDefault(subshape),
+            TopAbs_ShapeEnum.EDGE => BRep.Edges().FirstSameOrDefault(subshape),
+            TopAbs_ShapeEnum.VERTEX => BRep.Vertices().FirstSameOrDefault(subshape),
+            _ => null
+        };
     }
 
     //--------------------------------------------------------------------------------------------------

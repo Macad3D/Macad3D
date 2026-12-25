@@ -838,7 +838,7 @@ public sealed class Sketch : Shape2D
             freeSegmentEdges.Remove(nextSegmentEdge.Key);
 
             var makeWire = new BRepBuilderAPI_MakeWire(nextSegmentEdge.Value);
-            AddNamedSubshape("seg", makeWire.Edge(), nextSegmentEdge.Key);
+            NamedSubshapes.Add("seg", makeWire.Edge(), nextSegmentEdge.Key);
 
             if ((frontSegment.StartPoint != -1) || (frontSegment.EndPoint != -1))
             {
@@ -865,7 +865,7 @@ public sealed class Sketch : Shape2D
                     }
 
                     makeWire.Add(nextSegmentEdge.Value);
-                    AddNamedSubshape("seg", makeWire.Edge(), nextSegmentEdge.Key);
+                    NamedSubshapes.Add("seg", makeWire.Edge(), nextSegmentEdge.Key);
                     freeSegmentEdges.Remove(nextSegmentEdge.Key);
                 }
             }

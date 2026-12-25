@@ -449,21 +449,34 @@ void Macad::Occt::TopoDS_Shape::DumpJson(System::IO::TextWriter^ theOStream)
 
 bool Macad::Occt::TopoDS_Shape::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TopoDS_Shape::GetType();
     System::Type^ objType = obj->GetType();
     if (myType->Equals(objType) || objType->IsSubclassOf(myType))
     {
-        return NativeInstance->IsEqual(*((TopoDS_Shape^)obj)->NativeInstance);
+        return NativeInstance->IsSame(*((TopoDS_Shape^)obj)->NativeInstance);
     }
     return false;
+}
+
+bool Macad::Occt::TopoDS_Shape::Equals(Macad::Occt::TopoDS_Shape^ other)
+{
+    if(other == nullptr)
+    {
+        return false;
+    }
+    if(ReferenceEquals(this, other))
+    {
+        return true;
+    }
+    return NativeInstance->IsSame(*((TopoDS_Shape^)other)->NativeInstance);
 }
 
 int Macad::Occt::TopoDS_Shape::GetHashCode()

@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using Macad.Common;
@@ -244,32 +243,34 @@ public abstract class ModifierBase : Shape
             return null;
         }
         var baseFacesShape = TopoUtils.CreateFacesFromWires(sourceBrep, geomPlane.Pln(), out var history);
-        if(baseFacesShape != null && history != null)
+        if (baseFacesShape != null && baseFacesShape.Faces().Any())
         {
             History.Merge(history);
-        }
 
-        if (boundToPlane != null && baseFacesShape != null)
-        {
-            Trsf trsf;
-            if (foreignToLocal.HasValue)
+            if (boundToPlane != null)
             {
-                var targetPlane = boundToPlane.Value;
-                var sketchPlane = geomPlane.Pln().Transformed(foreignToLocal.Value);
-                if (!sketchPlane.Axis.Direction.IsParallel(targetPlane.Axis.Direction, 1e-6))
+                Trsf trsf;
+                if (foreignToLocal.HasValue)
                 {
-                    Messages.Error("The sketch must be parallel to the target plane.");
-                    return null;
+                    var targetPlane = boundToPlane.Value;
+                    var sketchPlane = geomPlane.Pln().Transformed(foreignToLocal.Value);
+                    if (!sketchPlane.Axis.Direction.IsParallel(targetPlane.Axis.Direction, 1e-6))
+                    {
+                        Messages.Error("The sketch must be parallel to the target plane.");
+                        return null;
+                    }
+                    var normal = targetPlane.Axis.Direction.ToVec();
+                    var distance = new Vec(sketchPlane.Location, targetPlane.Location).Dot(normal);
+                    trsf = new Trsf(normal.Multiplied(distance)).Multiplied(foreignToLocal.Value);
                 }
-                var normal = targetPlane.Axis.Direction.ToVec();
-                var distance = new Vec(sketchPlane.Location, targetPlane.Location).Dot(normal);
-                trsf = new Trsf(normal.Multiplied(distance)).Multiplied(foreignToLocal.Value);
+                else
+                {
+                    trsf = new Trsf(boundToPlane.Value.Rotation(), boundToPlane.Value.Location.ToVec());
+                }
+                BRepBuilderAPI_Transform transformer = new(baseFacesShape, trsf, true);
+                History.Merge(baseFacesShape, transformer);
+                baseFacesShape = transformer.Shape();
             }
-            else
-            {
-                trsf = new Trsf(boundToPlane.Value.Rotation(), boundToPlane.Value.Location.ToVec());
-            }
-            baseFacesShape = baseFacesShape.Moved(new TopLoc_Location(trsf));
         }
 
         return baseFacesShape;
@@ -417,39 +418,6 @@ public abstract class ModifierBase : Shape
 
     //--------------------------------------------------------------------------------------------------
 
-    protected void AddNamedSubshapes(string name, TopoDS_Shape sourceShape, BRepBuilderAPI_MakeShape makeShape)
-    {
-        __ProcessShapes(sourceShape.Faces());
-        __ProcessShapes(sourceShape.Edges());
-        __ProcessShapes(sourceShape.Vertices());
-
-        //----
-
-        void __ProcessShapes(IEnumerable<TopoDS_Shape> shapes)
-        {
-            var index = 0;
-            foreach (var shape in shapes)
-            {
-                var modifiedShapes = makeShape.Modified(shape).ToList();
-                if (modifiedShapes.Any())
-                {
-                    foreach (var modifiedShape in modifiedShapes)
-                    {
-                        AddNamedSubshape(name, modifiedShape, index);
-                    }
-                }
-                else if (!makeShape.IsDeleted(shape))
-                {
-                    AddNamedSubshape(name, shape, index);
-                }
-                index++;
-            }
-        }
-
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
     protected override void ClearSubshapeLists()
     {
         History.Clear();
@@ -460,39 +428,23 @@ public abstract class ModifierBase : Shape
 
     public override SubshapeReference GetSubshapeReference(TopoDS_Shape ocSubshape)
     {
-        var original = ocSubshape;
-        var type = SubshapeTypeHelper.GetType(ocSubshape);
-
-        // Try to find named subshape
-        var namedSubshapeIndex = NamedSubshapes.FindIndex(ns => ns.Shape.IsSame(ocSubshape));
-        if (namedSubshapeIndex >= 0)
-        {
-            NamedSubshape namedSubshape = NamedSubshapes[namedSubshapeIndex];
-            if (namedSubshape.Sources != null)
-            {
-                SubshapeReference[] sources = namedSubshape.Sources.Select(shape => !shape.IsSame(ocSubshape) ? GetSubshapeReference(shape) : null)
-                                                                   .WhereNotNull()
-                                                                   .ToArray();
-                if (sources.Length == namedSubshape.Sources.Length)
-                {
-                    return new(type, Guid, namedSubshape.Name, namedSubshape.Index, sources);
-                }
-            }
-        }
+        var namedRef = _FindNamedSubshape(ocSubshape);
+        if (namedRef != null)
+            return namedRef;
 
         // Get from base and take it if it is a named subshape
-        var baseRef = base.GetSubshapeReference(original);
-        if (baseRef != null && !(baseRef.ShapeId.Equals(Guid) && string.IsNullOrEmpty(baseRef.Name)))
+        var original = ocSubshape;
+        var baseRef = GetOwnSubshapeReference(original);
+        if (baseRef != null && !IsOwnIndexReference(baseRef))
             return baseRef;
 
         // Do we have modified this shape?
-        var originals = History.GetOriginals(ocSubshape).ToList();
-        
         // Only redirect if there is exactly one original and the original was not split.
+        var originals = History.GetOriginals(ocSubshape).ToList();
         if (originals.Count == 1)
         {
             var shapeType = ocSubshape.ShapeType();
-            var sameTypeModCount = History.GetModified(originals[0])?.Count(shape => shape.ShapeType() == shapeType) ?? 0;
+            var sameTypeModCount = History.GetModifiedOfSameType(originals[0])?.Count(shape => shape.ShapeType() == shapeType) ?? 0;
             if (sameTypeModCount == 1)
             {
                 ocSubshape = originals[0];
@@ -507,7 +459,69 @@ public abstract class ModifierBase : Shape
                 return res;
         }
 
-        return baseRef;
+        return GetVertexReferenceByEdges(original) ?? baseRef;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    readonly HashSet<TopoDS_Shape> _visitedSourceShapes = new();
+
+    SubshapeReference _FindNamedSubshape(TopoDS_Shape ocSubshape)
+    {
+        SubshapeReference result = null;
+        bool setWasEmpty = _visitedSourceShapes.Count == 0;
+
+        // Try to find named subshape
+        var namedSubshape = NamedSubshapes.FindByShape(ocSubshape);
+        if (namedSubshape is not { Sources: not null })
+        {
+            // Do we have modified this shape?
+            var originals = History.GetOriginals(ocSubshape).ToList();
+            if (originals.Count == 1)
+            {
+                return _FindNamedSubshape(originals[0]);
+            }
+
+            return null;
+        }
+
+        // Check sources of found reference
+        SubshapeReference[] sources =
+        [
+            .. namedSubshape.Sources.Select(shape =>
+                            {
+                                if (shape.IsSame(ocSubshape))
+                                    return null;
+
+                                if (!_visitedSourceShapes.Add(shape))
+                                {
+                                    Messages.Trace("Circular reference detected while searching for subshape names.", null, this);
+                                    return null; // Circular reference detected
+                                }
+
+                                try
+                                {
+                                    return GetSubshapeReference(shape);
+                                }
+                                finally
+                                {
+                                    _visitedSourceShapes.Remove(shape);
+                                }
+                            })
+                            .WhereNotNull()
+        ];
+
+        if (sources.Length == namedSubshape.Sources.Length)
+        {
+            var type = SubshapeTypeHelper.GetType(ocSubshape);
+            result = new(type, Guid, namedSubshape.Name, namedSubshape.Index, sources);
+        }
+
+        if (setWasEmpty)
+        {
+            _visitedSourceShapes.Clear();
+        }
+        return result;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -521,25 +535,15 @@ public abstract class ModifierBase : Shape
         {
             EnsureHistory();
 
+            if (IsVertexReferenceByEdges(reference))
+            {
+                return FindVertexByEdges(reference, targetFrame);
+            }
+
             // Named subshape?
             if (!reference.Name.IsNullOrEmpty() && reference.Sources != null)
             {
-                var shapes = reference.Sources.Select(sourceref =>
-                    Guid.Equals(sourceref.ShapeId)
-                        ? FindSubshape(sourceref, targetFrame)
-                        : Operands.Select(operand => operand?.FindSubshape(sourceref, GetCoordinateSystem()))
-                                                             .WhereNotNull()
-                                                             .FirstOrDefault()) // One operand that has the source shape is enough, as the source shape is unique
-                    .WhereNotNull()
-                    .SelectMany(list => list)
-                    .ToList();
-                var namedSubshape = NamedSubshapes.FirstOrDefault(ns => ns.Type == reference.Type
-                                                                        && ns.Name == reference.Name
-                                                                        && ns.Index == reference.Index
-                                                                        && ns.Sources != null
-                                                                        && ns.Sources.Length == shapes.Count
-                                                                        && ns.Sources.ContainsAllSame(shapes));
-                return namedSubshape != null ? [namedSubshape.Shape] : null;
+                return _GetResultSubshapes(_FindNamedShape(reference, targetFrame));
             }
 
             return base.FindSubshape(reference, targetFrame);
@@ -556,11 +560,20 @@ public abstract class ModifierBase : Shape
                 return null;
                 
             // Do we have modified this shape?
-            var mods = History.GetModified(subshapes).ToList();
-            if (mods.Count > 0)
+            List<TopoDS_Shape> mods = new();
+            foreach (var subshape in subshapes)
             {
-                subshapes = mods;
+                var subMods = History.GetModifiedOfSameType(subshape);
+                if (subMods.Count > 0)
+                {
+                    mods.AddRange(subMods);
+                }
+                else
+                {
+                    mods.Add(subshape);
+                }
             }
+            subshapes = mods;
 
             // Unmodified, find in current shape
             var currents = new List<TopoDS_Shape>();
@@ -570,7 +583,7 @@ public abstract class ModifierBase : Shape
                     var vertices = BRep.Vertices();
                     foreach (var shape in subshapes)
                     {
-                        int sameIndex = vertices.IndexOfSame(shape);
+                        int sameIndex = vertices.IndexOf(shape.ToVertex());
                         if(sameIndex >= 0)
                             currents.Add(vertices[sameIndex]);
                     }
@@ -580,7 +593,7 @@ public abstract class ModifierBase : Shape
                     var edges = BRep.Edges();
                     foreach (var shape in subshapes)
                     {
-                        int sameIndex = edges.IndexOfSame(shape);
+                        int sameIndex = edges.IndexOf(shape.ToEdge());
                         if(sameIndex >= 0)
                             currents.Add(edges[sameIndex]);
                     }
@@ -590,7 +603,7 @@ public abstract class ModifierBase : Shape
                     var faces = BRep.Faces();
                     foreach (var shape in subshapes)
                     {
-                        int sameIndex = faces.IndexOfSame(shape);
+                        int sameIndex = faces.IndexOf(shape.ToFace());
                         if (sameIndex >= 0)
                             currents.Add(faces[sameIndex]);
                     }
@@ -601,10 +614,91 @@ public abstract class ModifierBase : Shape
             {
                 return currents;
             }
-            return null;
+
+            // Not all algorithms report the modified vertices, but the edges connected to it may be known
+            return IsVertexReferenceByEdges(reference) ? FindVertexByEdges(reference, targetFrame) : null;
         }
         return null;
     }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Finds the shape with the name and sources of the given reference. This can also be an intermediate shape, which
+    /// has been modified again and is not part of the result.
+    /// </summary>
+    TopoDS_Shape _FindNamedShape(SubshapeReference reference, Ax3? targetFrame)
+    {
+        var sources = reference.Sources.Select(sourceRef => _FindSourceShapes(sourceRef, targetFrame) ?? []).ToList();
+        var shapes = sources.SelectMany(list => list).ToList();
+        if (shapes.Count == 0)
+            return null;
+
+        var namedSubshape = NamedSubshapes.FindByName(reference.Type, reference.Name, reference.Index, shapes);
+        if (namedSubshape != null)
+            return namedSubshape.Shape;
+
+        // The operand shapes may have been replaced while preparing the operation, map them through the history
+        shapes = shapes.SelectMany(shape =>
+        {
+            var mods = History.GetModifiedOfSameType(shape);
+            return mods.Count > 0 ? mods : [shape];
+        }).ToList();
+        namedSubshape = NamedSubshapes.FindByName(reference.Type, reference.Name, reference.Index, shapes);
+        if (namedSubshape != null)
+            return namedSubshape.Shape;
+
+        // The name may have been given to a state in between, before the source was modified again
+        var states = sources.Select(list => list.SelectMany(History.GetAllStates).ToHashSet()).ToList();
+        var candidates = NamedSubshapes.FindBySourceSets(reference.Type, reference.Name, reference.Index, states);
+        return candidates.Count == 1 
+                   ? candidates[0].Shape 
+                   : candidates.Find(candidate => reference.Equals(GetSubshapeReference(candidate.Shape)))?.Shape;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    List<TopoDS_Shape> _FindSourceShapes(SubshapeReference sourceRef, Ax3? targetFrame)
+    {
+        if (!Guid.Equals(sourceRef.ShapeId))
+        {
+            // One operand that has the source shape is enough, as the source shape is unique
+            return Operands.Select(operand => operand?.FindSubshape(sourceRef, GetCoordinateSystem()))
+                           .WhereNotNull()
+                           .FirstOrDefault();
+        }
+
+        if (sourceRef.Name.IsNullOrEmpty() || IsVertexReferenceByEdges(sourceRef))
+        {
+            return FindSubshape(sourceRef, targetFrame);
+        }
+
+        var shape = sourceRef.Sources != null 
+                        ? _FindNamedShape(sourceRef, targetFrame) 
+                        : NamedSubshapes.FindByName(sourceRef.Type, sourceRef.Name, sourceRef.Index)?.Shape;
+        return shape != null ? [shape] : null;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Returns the subshapes of the result for a shape which has been named. If it was modified again after that, 
+    /// these are its modifications, in the same way as for subshapes of the operands.
+    /// </summary>
+    List<TopoDS_Shape> _GetResultSubshapes(TopoDS_Shape shape)
+    {
+        if (shape == null)
+            return null;
+
+        var resultSubshape = GetResultSubshape(shape);
+        if (resultSubshape != null)
+            return [resultSubshape];
+
+        var modified = History.GetModifiedOfSameType(shape).Select(GetResultSubshape).WhereNotNull().ToList();
+        return modified.Count > 0 ? modified : null;
+    }
+
+    //--------------------------------------------------------------------------------------------------
 
     #endregion
 

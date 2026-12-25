@@ -181,7 +181,7 @@ public sealed class Sphere : Shape
         }
 
         BRep = makeSphere.Solid();
-        SubshapeReferenceUtils.CreateSubshapeNames(makeSphere.Sphere(), AddNamedSubshape);
+        NamedSubshapeUtils.CreateSubshapeNames(makeSphere.Sphere(), NamedSubshapes);
         return base.MakeInternal(flags);
     }
 

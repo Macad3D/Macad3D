@@ -6,6 +6,8 @@ using Macad.Core.Topology;
 using Macad.Occt;
 using Macad.Test.Utils;
 using NUnit.Framework;
+using Macad.Core.Geom;
+using System.Linq;
 
 namespace Macad.Test.Core.Modeling.Form;
 
@@ -476,4 +478,131 @@ public class PipeTests
         Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
         Assert.That(ModelCompare.CompareShape(pipe, Path.Combine(_BasePath, "AutoBendRadiusWithSymmetric01")), Is.True);
     }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_FromSketch()
+    {
+        var sketch = Macad.Core.Shapes.Sketch.Create();
+        sketch.Guid = TestData.CreateGuid(1);
+        var body = Body.Create(sketch);
+        var sb = new SketchBuilder(sketch);
+        sb.StartPath(0, 0);
+        sb.LineTo(10, 0);
+        sb.LineTo(15, 5);
+        sb.LineTo(25, 10);
+        
+        var profile = Macad.Core.Shapes.Sketch.Create();
+        profile.Guid = TestData.CreateGuid(2);
+        sb = new SketchBuilder(profile);
+        sb.StartPath(-0.5, -0.5);
+        sb.LineTo(0, 0.5);
+        sb.LineTo(0.5, -0.5);
+        sb.LineTo(-0.5, -0.5);
+        sb.ClosePath();
+
+        var pipe = Pipe.Create(body, profile);
+        pipe.Guid = TestData.CreateGuid(10);
+        Assert.That(pipe, Is.Not.Null);
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(pipe, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(pipe, Path.Combine(_BasePath, "SubshapeReferences_FromSketch"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_FromProfile()
+    {
+        var sketch = Macad.Core.Shapes.Sketch.Create();
+        sketch.Guid = TestData.CreateGuid(1);
+        var body = Body.Create(sketch);
+        var sb = new SketchBuilder(sketch);
+        sb.StartPath(0, 0);
+        sb.LineTo(10, 0);
+        sb.LineTo(15, 5);
+        sb.LineTo(25, 10);
+
+        var pipe = Pipe.Create(body);
+        pipe.Guid = TestData.CreateGuid(10);
+        pipe.Profile = Pipe.ProfileType.HollowRectangle;
+        Assert.That(pipe, Is.Not.Null);
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(pipe, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(pipe, Path.Combine(_BasePath, "SubshapeReferences_FromProfile"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_MultipleSegments()
+    {
+        var sketch = Macad.Core.Shapes.Sketch.Create();
+        sketch.Guid = TestData.CreateGuid(1);
+        var body = Body.Create(sketch);
+        var sb = new SketchBuilder(sketch);
+        sb.Line(0, 0, 0, 10);
+        sb.Arc(10, 0, 8, 10, 5, 3);
+        sb.Circle(20, 0, 5);
+        sb.EllipticalArc(30, 0, 25, 10, 30, 4);
+        sb.Ellipse(45, 0, 48, 8, 42, 0);
+        sb.Bezier(55, 0, 55, 10, 58, 6);
+
+        var pipe = Pipe.Create(body);
+        pipe.Guid = TestData.CreateGuid(10);
+        Assert.That(pipe, Is.Not.Null);
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(pipe, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(pipe, Path.Combine(_BasePath, "SubshapeReferences_MultipleSegments"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Description("The names must not pile up when the shape is made again, and all of them must lead to the current shape")]
+    public void SubshapeReferences_SurviveRemake()
+    {
+        var sketch = Macad.Core.Shapes.Sketch.Create();
+        var body = Body.Create(sketch);
+        var sb = new SketchBuilder(sketch);
+        sb.Circle(0, 0, 5);
+        var pipe = Pipe.Create(body);
+        Assert.That(pipe.Make(Shape.MakeFlags.None));
+        var references = pipe.GetBRep().Faces().Cast<TopoDS_Shape>().Concat(pipe.GetBRep().Edges())
+                             .Select(shape => pipe.GetSubshapeReference(pipe.GetBRep(), shape)).ToList();
+        var firstFaceRef = new SubshapeReference(SubshapeType.Face, pipe.Guid, "First", 0);
+
+        for (int i = 0; i < 3; i++)
+        {
+            pipe.SizeX *= 1.1;
+            Assert.That(pipe.Make(Shape.MakeFlags.None));
+
+            var subshapes = pipe.GetBRep().Faces().Cast<TopoDS_Shape>().Concat(pipe.GetBRep().Edges()).ToList();
+            foreach (var reference in references)
+            {
+                var found = pipe.FindSubshape(reference, null);
+                Assert.That(found, Has.Count.EqualTo(1), reference.ToString());
+                Assert.That(subshapes.Any(found[0].IsSame), reference.ToString());
+            }
+
+            // A closed pipe has no face at start
+            Assert.That(pipe.FindSubshape(firstFaceRef, null), Is.Null.Or.Empty);
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
 }

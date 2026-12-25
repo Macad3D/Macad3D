@@ -1,15 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using Macad.Common;
+﻿using Macad.Common;
 using Macad.Common.Serialization;
 using Macad.Core.Geom;
 using Macad.Core.Toolkits;
 using Macad.Core.Topology;
 using Macad.Occt;
 using Macad.Occt.Helper;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
 
 namespace Macad.Core.Shapes;
 
@@ -317,7 +317,23 @@ public class Pipe : ModifierBase
 
     //--------------------------------------------------------------------------------------------------
 
-    IEnumerable<TopoDS_Edge> _CreateProfileEdges(Pln plane, double sx, double sy)
+    TopoDS_Shape _CreateProfile(TopoDS_Edge firstSpineEdge, int profileNameStart)
+    {
+        var firstSpineCurve = firstSpineEdge.Curve(out double firstParam, out double secondParam);
+        if (firstSpineCurve == null)
+            return null;
+
+        Pnt location = default;
+        Vec edgeTangent = default;
+        firstSpineCurve.D1(firstParam, ref location, ref edgeTangent);
+        Pln plane = new Pln(location, edgeTangent.ToDir());
+
+        return _CreateProfile(plane, profileNameStart);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    TopoDS_Wire _CreateProfileWire(Pln plane, double sx, double sy, ref int profileNameIndex)
     {
         IEnumerable<Geom_Curve> curves = null;
         switch (_Profile)
@@ -333,29 +349,31 @@ public class Pipe : ModifierBase
                 break;
         }
 
-        return curves?.Select(curve => new BRepBuilderAPI_MakeEdge(curve).Edge());
+        var edges = curves?.Select(curve => new BRepBuilderAPI_MakeEdge(curve).Edge()).ToList();
+
+        BRepBuilderAPI_MakeWire wireMaker = new();
+        foreach (var edge in edges)
+        {
+            wireMaker.Add(edge);
+            // Add named subshape with in index of the original creation
+            if (profileNameIndex >= 0)
+            {
+                NamedSubshapes.Add("Profile", edge, profileNameIndex++, null);
+            }
+        }
+
+        TopoDS_Wire wire = wireMaker.Wire();
+        foreach (var (original, modified) in TopoUtils.MatchByBoundingBox(edges, wire.Edges()))
+        {
+            History.AddOrUpdate(original, modified);
+        }
+
+        return wire;
     }
 
     //--------------------------------------------------------------------------------------------------
 
-    TopoDS_Shape _CreateProfile(TopoDS_Edge firstSpineEdge)
-    {
-
-        var firstSpineCurve = firstSpineEdge.Curve(out double firstParam, out double secondParam);
-        if (firstSpineCurve == null)
-            return null;
-
-        Pnt location = default;
-        Vec edgeTangent = default;
-        firstSpineCurve.D1(firstParam, ref location, ref edgeTangent);
-        Pln plane = new Pln(location, edgeTangent.ToDir());
-
-        return _CreateProfile(plane);
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    TopoDS_Shape _CreateProfile(Pln plane)
+    TopoDS_Shape _CreateProfile(Pln plane, int profileNameStart=-1)
     {
         // Custom sketch
         if (_Profile == ProfileType.Custom)
@@ -364,50 +382,32 @@ public class Pipe : ModifierBase
         }
 
         // Presets
-        var edges = _CreateProfileEdges(plane, _SizeX * 0.5, _SizeY * 0.5);
+        int profileNameIndex = profileNameStart;
+        TopoDS_Builder builder = new();
+        TopoDS_Compound compound = new();
+        builder.MakeCompound(compound);
 
-        if (_Debug_WriteoutProfile)
-        {
-            TopoDS_Builder builder = new();
-            TopoDS_Compound compound = new();
-            builder.MakeCompound(compound);
-            foreach (var edge in edges)
-            {
-                builder.Add(compound, edge);
-            }
-            File.WriteAllBytes(@"_Debug_PipeProfile.brep", BRepExchange.WriteAscii(compound, false));
-        }
+        TopoDS_Wire wire = _CreateProfileWire(plane, _SizeX * 0.5, _SizeY * 0.5, ref profileNameIndex);
+        builder.Add(compound, wire);
 
-        BRepBuilderAPI_MakeWire wireMaker = new();
-        foreach (var edge in _CreateProfileEdges(plane, _SizeX * 0.5, _SizeY * 0.5))
-        {
-            wireMaker.Add(edge);
-        }
-        TopoDS_Shape result = wireMaker.Wire();
-            
-        if (_Profile == ProfileType.HollowCircle
-            || _Profile == ProfileType.HollowRectangle)
+        if (_Profile is ProfileType.HollowCircle or ProfileType.HollowRectangle)
         {
             var innerSizeX = _SizeX * 0.5 - _Thickness;
             var innerSizeY = _SizeY * 0.5 - _Thickness;
             if (innerSizeX > 0 && (_Flags.HasFlag(PipeFlags.SymmetricProfile) || innerSizeY > 0))
             {
-                TopoDS_Builder builder = new();
-                TopoDS_Compound compound = new();
-                builder.MakeCompound(compound);
-                builder.Add(compound, result);
-
-                wireMaker = new();
-                foreach (var edge in _CreateProfileEdges(plane, innerSizeX, innerSizeY))
-                {
-                    wireMaker.Add(edge);
-                }
-                builder.Add(compound, wireMaker.Wire());
-                result = compound;
+                TopoDS_Wire innerWire = _CreateProfileWire(plane, innerSizeX, innerSizeY, ref profileNameIndex);
+                builder.Add(compound, innerWire);
             }
         }
 
-        var face = TopoUtils.CreateFacesFromWires(result, plane, out var history);
+        if (_Debug_WriteoutProfile)
+        {
+            File.WriteAllBytes(@"_Debug_PipeProfile.brep", BRepExchange.WriteAscii(compound, false));
+        }
+
+        var face = TopoUtils.CreateFacesFromWires(compound, plane, out var history, false);
+        History.Merge(history);
         return face;
     }
 
@@ -498,7 +498,9 @@ public class Pipe : ModifierBase
         if (spine.Edges.All(e => e.CurveAdaptor.GetCurveType() == GeomAbs_CurveType.Line))
         {
             // Simple case: lines can be connected via arc
-            return new BRepBuilderAPI_MakeEdge(circle, -spine.Angle/2, spine.Angle/2).Edge();
+            var arcEdge = new BRepBuilderAPI_MakeEdge(circle, -spine.Angle/2, spine.Angle/2).Edge();
+            History.AddOrUpdate(spine.Edges.Select(e => e.Shape), arcEdge);
+            return arcEdge;
         }
 
         // Complex case: Find cut points and create spline
@@ -524,8 +526,10 @@ public class Pipe : ModifierBase
         poles.SetValue(2, spine.ArcPoints[0].Translated(spine.Edges[0].Tangent.Normalized().Multiplied(tangentScale)));
         poles.SetValue(3, spine.ArcPoints[1].Translated(spine.Edges[1].Tangent.Normalized().Multiplied(tangentScale)));
         poles.SetValue(4, spine.ArcPoints[1]);
-        Geom_BezierCurve arc = new Geom_BezierCurve(poles);
-        return new BRepBuilderAPI_MakeEdge(arc).Edge();
+        Geom_BezierCurve bezierCurve = new Geom_BezierCurve(poles);
+        var bezierEdge = new BRepBuilderAPI_MakeEdge(bezierCurve).Edge();
+        History.AddOrUpdate(spine.Edges.Select(e => e.Shape), bezierEdge);
+        return bezierEdge;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -576,6 +580,7 @@ public class Pipe : ModifierBase
                 return false;
             }
             edge.CutShape = edgeBuilder.Edge();
+            History.AddOrUpdate(edge.Shape, edge.CutShape);
         }
 
         return true;
@@ -593,6 +598,7 @@ public class Pipe : ModifierBase
         TopoDS_Builder builder = new();
         BRepBuilderAPI_Copy copyAlgo = new(sourceWire, false);
         var wire = copyAlgo.Shape().ToWire();
+        History.Merge(sourceWire, copyAlgo);
         List<TopoDS_Edge> edgesToAdd = new();
         Dictionary<TopoDS_Edge, TopoDS_Edge> edgesToReplace = new();
 
@@ -654,6 +660,7 @@ public class Pipe : ModifierBase
         {
             builder.Remove(wire, replacement.Key);
             builder.Add(wire, replacement.Value);
+            History.AddOrUpdate(replacement.Key, replacement.Value);
         }
 
         if (_Debug_NoWireCheck)
@@ -662,14 +669,27 @@ public class Pipe : ModifierBase
         }
 
         ShapeFix_Wire wireFixer = new(wire, new TopoDS_Face(), 0.0001);
+        wireFixer.ModifyTopologyMode = false;
+        wireFixer.ModifyGeometryMode = false;
         if (BRep_Tool.IsClosed(sourceWire))
         {
             wireFixer.ClosedWireMode = true;
         }
 
-        wireFixer.Perform();
-
-        return wireFixer.Wire() ?? wire;
+        if (wireFixer.Perform())
+        {
+            var fixedWire = wireFixer.Wire();
+            if (fixedWire != null)
+            {
+                var mapping = TopoUtils.MatchByBoundingBox(wire.Edges(), fixedWire.Edges());
+                foreach (var (original, modified) in mapping)
+                {
+                    History.AddOrUpdate(original, modified);
+                }
+                return fixedWire;
+            }
+        }
+        return wire;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -709,6 +729,7 @@ public class Pipe : ModifierBase
 
         // Execute
         double overallLength = 0;
+        int wireNo = 0;
         TopoDS_Builder builder = new();
         TopoDS_CompSolid compound = null;
         if (wires.Count > 1)
@@ -738,7 +759,7 @@ public class Pipe : ModifierBase
             }
 
             // Get profile
-            var profile = _CreateProfile(spineWire?.Edges()[0]);
+            var profile = _CreateProfile(spineWire.Edges()[0], wireNo << 16);
             if (profile == null)
             {
                 Messages.Error("The profile could not be created. Check the profile parameters.");
@@ -766,10 +787,27 @@ public class Pipe : ModifierBase
 
             _SpineWires.Add(spineWire);
 
+            // Bookkeeping
+            History.Merge([spineWire, profile], maker);
+            // Catch original edges if profile edges were modified
+            List<TopoDS_Edge> originalProfileEdges = [];
+            foreach (var edge in profile.Edges())
+            {
+                var original = History.GetOriginals(edge)?.FirstOrDefault()?.ToEdge();
+                originalProfileEdges.Add(original ?? edge);
+            }
+            var naming = new SubshapeNaming(NamedSubshapes);
+            naming.Add("Sweep", wireNo, History, maker.Shape())
+                  .NameCaps(maker.FirstShape(), maker.LastShape(), originalProfileEdges, matchBySweptFaces: true)
+                  .NameSweptEdges(originalProfileEdges)
+                  .RemoveBijective();
+            naming.Apply();
+
             // Measure wire
             var gprops = new GProp_GProps();
             BRepGProp.LinearProperties(spineWire, gprops);
             overallLength += gprops.Mass();
+            wireNo++;
         }
 
         MeasuredOverallLength = overallLength;

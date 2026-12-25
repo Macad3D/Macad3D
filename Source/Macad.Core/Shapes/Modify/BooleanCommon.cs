@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using Macad.Core.Topology;
 using Macad.Common.Serialization;
 using Macad.Occt;
@@ -49,14 +50,14 @@ public sealed class BooleanCommon : BooleanBase
 
     //--------------------------------------------------------------------------------------------------
 
-    protected override TopoDS_Shape MakeBoolean(List<TopoDS_Shape> shapes, out SubshapeReferenceUtils.ModificationInfo modification)
+    protected override TopoDS_Shape MakeBoolean(List<TopoDS_Shape> shapes, out List<TopoDS_Shape> sectionEdges)
     {
         if (Version < 1 || shapes.Count < 3)
         {
-            return base.MakeBoolean(shapes, out modification);
+            return base.MakeBoolean(shapes, out sectionEdges);
         }
 
-        modification = null;
+        sectionEdges = null;
 
         // Split all operands into cells in one general fuse pass, then
         // take only the cells which are inside of every operand.
@@ -88,8 +89,15 @@ public sealed class BooleanCommon : BooleanBase
             return null;
         }
 
-        History.Merge(shapes, builder.History());
-        modification = new(1, History, builder);
+        var builderHistory = builder.History();
+        History.Merge(shapes, builderHistory);
+
+        // The builder doesn't provide the section edges, but they are generated from the faces of the operands
+        sectionEdges = shapes.SelectMany(shape => shape.Faces())
+                             .SelectMany(face => builderHistory.Generated(face).ToList())
+                             .Where(shape => shape.ShapeType() == TopAbs_ShapeEnum.EDGE)
+                             .Distinct()
+                             .ToList();
         return resultShape;
     }
 

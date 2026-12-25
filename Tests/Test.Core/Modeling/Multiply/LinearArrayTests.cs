@@ -3,6 +3,7 @@ using Macad.Core.Shapes;
 using Macad.Test.Utils;
 using NUnit.Framework;
 using System.IO;
+using System.Linq;
 
 namespace Macad.Test.Core.Modeling.Multiply;
 
@@ -277,6 +278,25 @@ public class LinearArrayTests
         Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
         AssertHelper.AreSubshapeReferencesStableAfterChange(array, () => array.Distance1 = 26);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SketchVertexReferences([Values(TestSketchGenerator.SketchType.SimpleAsymmetric, TestSketchGenerator.SketchType.Rectangle, TestSketchGenerator.SketchType.Circle)] TestSketchGenerator.SketchType type)
+    {
+        var sketch = TestSketchGenerator.CreateSketch(type, true);
+        var array = LinearArray.Create(sketch.Body);
+        array.Quantity1 = 3;
+        array.Distance1 = 125;
+        array.DistanceMode1 = LinearArray.DistanceMode.Interval;
+        array.Quantity2 = 2;
+        array.Distance2 = 130;
+        array.DistanceMode2 = LinearArray.DistanceMode.Interval;
+        Assert.That(array.Make(Shape.MakeFlags.None));
+
+        var vertexCount = sketch.GetBRep().Vertices().Count;
+        AssertHelper.AreSourceVerticesFoundInCopies(array, Enumerable.Repeat(6, vertexCount).ToArray());
     }
 
     //--------------------------------------------------------------------------------------------------

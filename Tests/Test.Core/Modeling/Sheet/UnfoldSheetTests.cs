@@ -429,4 +429,95 @@ public class UnfoldSheetTests
         AssertHelper.IsWatertight(unfold);
         Assert.That(ModelCompare.CompareShape(unfold, Path.Combine(_BasePath, "NurbsBendFace")));
     }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static (UnfoldSheet Unfold, FlangeSheet Flange) _CreateForSubshapeReferences(string source)
+    {
+        var box = Box.Create(10.0, 10.0, 1.0);
+        box.Guid = TestData.CreateGuid(1);
+        var body = Body.Create(box);
+        var flange = FlangeSheet.Create(body, box.GetSubshapeReference(SubshapeType.Face, 1), 45.0, 5.0);
+        flange.Guid = TestData.CreateGuid(2);
+
+        switch (source)
+        {
+            case "Simple":
+                break;
+
+            case "GapsRelief":
+                (flange.StartGap, flange.EndGap) = (2.0, 3.0);
+                flange.Relief = FlangeSheet.ReliefFlags.Rectangular;
+                break;
+
+            case "TwoSides":
+                FlangeSheet.Create(body, box.GetSubshapeReference(SubshapeType.Face, 0), 60.0, 4.0).Guid = TestData.CreateGuid(3);
+                break;
+
+            case "Stacked":
+                Assert.That(flange.Make(Shape.MakeFlags.None));
+                var tipFace = flange.FindSubshape(new SubshapeReference(SubshapeType.Face, flange.Guid, "FlangeTip", 0), null).Single();
+                FlangeSheet.Create(body, flange.GetSubshapeReference(flange.GetBRep(), tipFace), 30.0, 4.0).Guid = TestData.CreateGuid(3);
+                break;
+
+            case "MergedSideFaces":
+                // The boolean operation merges the side faces of flat and bend sections. The second solid isn't unfold.
+                var otherBody = TestGeomGenerator.CreateBody(Box.Create(5, 5, 1), new Pnt(-20, 0, 0));
+                otherBody.Shape.Guid = TestData.CreateGuid(3);
+                BooleanFuse.Create(body, new BodyShapeOperand(otherBody)).Guid = TestData.CreateGuid(4);
+                break;
+
+            default:
+                Assert.Fail(source);
+                break;
+        }
+
+        var unfold = UnfoldSheet.Create(body, box.GetSubshapeReference(SubshapeType.Face, 4));
+        unfold.Guid = TestData.CreateGuid(10);
+        Assert.That(unfold.Make(Shape.MakeFlags.None));
+        return (unfold, flange);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences([Values("Simple", "GapsRelief", "TwoSides", "Stacked", "MergedSideFaces")] string source)
+    {
+        var (unfold, _) = _CreateForSubshapeReferences(source);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(unfold, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(unfold, Path.Combine(_BasePath, $"SubshapeReferences_{source}"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Description("If no side faces must be split, all references must be taken over from the source")]
+    public void SubshapeReferences_SameAsSource([Values("Simple", "GapsRelief", "TwoSides", "Stacked")] string source)
+    {
+        var (unfold, _) = _CreateForSubshapeReferences(source);
+
+        AssertHelper.HasSameSubshapeReferencesAsSource(unfold);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_SurviveChange([Values("Simple", "GapsRelief", "TwoSides", "Stacked", "MergedSideFaces")] string source)
+    {
+        var (unfold, flange) = _CreateForSubshapeReferences(source);
+
+        AssertHelper.AreSubshapeReferencesStableAfterChange(unfold, () =>
+        {
+            // Keep the change smaller than the bend sections, since the expected subshapes are found by their position
+            flange.Length *= 1.01;
+            flange.Radius *= 1.01;
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
 }

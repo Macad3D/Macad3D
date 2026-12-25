@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using Macad.Core.Geom;
 using Macad.Core.Topology;
@@ -173,6 +174,7 @@ public class Taper : ModifierBase
         public Pln NeutralPlane;
         public Dir Direction;
         public TopoDS_Shape Result;
+        public List<TopoDS_Face> TaperedFaces;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -193,6 +195,8 @@ public class Taper : ModifierBase
 
         if (!_DoDraft(context))
             return false;
+
+        _CreateSubshapeNames(context);
 
         BRep = context.Result;
 
@@ -352,6 +356,7 @@ public class Taper : ModifierBase
                               .ToList();
 
         // Split faces with section edge
+        BRepHistory splitHistory = new();
         TopoDS_Shape currentShape = context.Source;
         TopoDS_Face currentFace = context.Face;
         var faceOfPlane = new BRepBuilderAPI_MakeFace(new Geom_Plane(currentPlane), Precision.Confusion()).Shape();
@@ -370,7 +375,7 @@ public class Taper : ModifierBase
                 return false;
             }
 
-            History.Merge(currentShape, splitShape);
+            splitHistory.Merge(currentShape, splitShape);
             currentShape = splitShape.Shape();
 
             // Remap coming faces
@@ -420,7 +425,8 @@ public class Taper : ModifierBase
             }
         }
 
-        // Set results
+        // Set results. The history is only valid if all faces have been split.
+        History.Merge(splitHistory);
         context.Source = currentShape;
         context.Face = currentFace;
         context.NeutralPlane = currentPlane;
@@ -449,7 +455,62 @@ public class Taper : ModifierBase
         context.Result = draftAngle.Shape();
         History.Merge(context.Source, draftAngle);
 
+        // The algorithm reports modified faces only. Subshapes created by the offset have no original, leave them out.
+        var operandShape = GetOperandBRep(0);
+        var operandSubshapes = operandShape.Edges().Cast<TopoDS_Shape>().Concat(operandShape.Vertices()).ToHashSet();
+        foreach (var shape in context.Source.Edges().Cast<TopoDS_Shape>().Concat(context.Source.Vertices()))
+        {
+            if (operandSubshapes.Contains(shape) || History.GetOriginals(shape).Count > 0)
+            {
+                History.AddOrUpdate(shape, draftAngle.ModifiedShape(shape));
+            }
+        }
+
+        context.TaperedFaces = draftAngle.ConnectedFaces(context.Face)
+                                         .Select(shape => draftAngle.ModifiedShape(shape).ToFace())
+                                         .ToList();
+
         return true;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _CreateSubshapeNames(MakeContext context)
+    {
+        var naming = new SubshapeNaming(NamedSubshapes);
+        naming.Add("Taper", 1, History, context.Result)
+              .Custom(stage => _NameBaseShapes(stage, context.TaperedFaces))
+              .IdentifyByAdjacentFaces([GetOperandBRep(0)])
+              .RemoveBijective();
+        naming.Apply();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// With an offset, the faces and their side edges are split. Name the parts which are not tapered differently,
+    /// so that both parts can be distinguished.
+    /// </summary>
+    void _NameBaseShapes(SubshapeNamingStage stage, List<TopoDS_Face> taperedFaces)
+    {
+        var taperedShapes = taperedFaces.Cast<TopoDS_Shape>()
+                                        .Concat(taperedFaces.SelectMany(face => face.Edges()))
+                                        .ToHashSet();
+
+        var splitShapes = stage.Names
+                               .Where(kvp => kvp.Value.Sources.Count == 1)
+                               .GroupBy(kvp => kvp.Value.Sources.First())
+                               .Where(group => group.Count() > 1)
+                               .SelectMany(group => group)
+                               .ToList();
+
+        foreach (var (shape, shapeName) in splitShapes)
+        {
+            if (!taperedShapes.Contains(shape))
+            {
+                stage.SetName(shape, "Base", shapeName.Sources);
+            }
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

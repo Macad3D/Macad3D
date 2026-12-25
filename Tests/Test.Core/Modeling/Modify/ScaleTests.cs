@@ -78,6 +78,19 @@ public class ScaleTests
 
     //--------------------------------------------------------------------------------------------------
     
+    [Test]
+    [Description("Scaling is a 1:1 relationship, so all references must be taken over from the source without new names")]
+    public void SolidSubshapeReferences_SameAsSource([Values] bool uniform, [Values] bool useImprint)
+    {
+        Shape source = useImprint ? TestGeomGenerator.CreateImprint() : TestGeomGenerator.CreateCylinder();
+        var scale = uniform ? Scale.Create(source.Body, 5.0) : Scale.Create(source.Body, 2.0, 4.0, 6.0);
+        Assert.That(scale.Make(Shape.MakeFlags.None));
+
+        AssertHelper.HasSameSubshapeReferencesAsSource(scale);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     #endregion
 
     #region Sketch
@@ -147,6 +160,20 @@ public class ScaleTests
         var subshapes = scale.FindSubshape(new SubshapeReference(SubshapeType.Edge, sketch.Guid, "seg", 1), null);
         Assert.That(subshapes, Is.Not.Null);
         Assert.That(subshapes, Has.Count.EqualTo(1));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Description("Scaling is a 1:1 relationship, so all references must be taken over from the source without new names")]
+    public void SketchSubshapeReferences_SameAsSource([Values] bool uniform, 
+                                                      [Values(TestSketchGenerator.SketchType.Circle, TestSketchGenerator.SketchType.Rectangle, TestSketchGenerator.SketchType.SimpleAsymmetric)] TestSketchGenerator.SketchType type)
+    {
+        var body = TestSketchGenerator.CreateSketch(type, true).Body;
+        var scale = uniform ? Scale.Create(body, 5.0) : Scale.Create(body, 2.0, 4.0, 6.0);
+        Assert.That(scale.Make(Shape.MakeFlags.None));
+
+        AssertHelper.HasSameSubshapeReferencesAsSource(scale);
     }
 
     //--------------------------------------------------------------------------------------------------

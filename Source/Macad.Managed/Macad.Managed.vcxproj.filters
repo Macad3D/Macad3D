@@ -128,7 +128,6 @@
     <ClCompile Include="SketchSolve\solveimpl.cpp">
       <Filter>SketchSolve</Filter>
     </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)Macad.VersionInfo.cpp" />
     <ClCompile Include="OcctExtensions\AIS_PointEx_Managed.cpp">
       <Filter>OcctExtensions</Filter>
     </ClCompile>
@@ -193,9 +192,17 @@
     <ClCompile Include="OcctHelper\V3dHelper.cpp">
       <Filter>OcctHelper</Filter>
     </ClCompile>
+    <ClCompile Include="$(EmbeddedBinariesOutFile)" />
+    <ClCompile Include="$(VersionInfoCppFile)" />
+    <ClCompile Include="$(EmbeddedBinariesOutFile)" />
+    <ClCompile Include="$(VersionInfoCppFile)" />
+    <ClCompile Include="OcctHelper\TopoDS_Helper.cpp">
+      <Filter>OcctHelper</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="$(MSBuildThisFileDirectory)Macad.VersionInfo.rc" />
+    <ResourceCompile Include="$(VersionInfoRcFile)" />
+    <ResourceCompile Include="$(VersionInfoRcFile)" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedBinary Include="Shaders\PostProcess.vert">

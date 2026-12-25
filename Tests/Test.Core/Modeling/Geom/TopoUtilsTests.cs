@@ -6,7 +6,6 @@ using Macad.Occt;
 using Macad.Test.Utils;
 using NUnit.Framework;
 using System.Linq;
-using System.Windows.Shapes;
 
 namespace Macad.Test.Core.Modeling.Geom;
 
@@ -123,6 +122,24 @@ public class TopoUtilsTests
         Assert.That(result, Is.Not.Null);
         Assert.That(result.Wires().Count(), Is.EqualTo(2),
             "Expected face to contain both the outer wire and the inner hole wire.");
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void CreateFacesFromWires_MultipleFaces()
+    {
+        // Outer rect and a smaller inner rect (hole)
+        var wire1 = TestBRepGenerator.MakeClosedRectWire(0, 0, 10, 10);
+        var wire2 = TestBRepGenerator.MakeClosedRectWire(20, 0, 30, 10);
+        var shape = TestBRepGenerator.ShapeFromWires(wire1, wire2);
+        var result = TopoUtils.CreateFacesFromWires(shape, Pln.XOY, out var history);
+
+        Assert.That(result, Is.Not.Null);
+        Assert.That(result.Faces().Count, Is.EqualTo(2));
+        // Two rects (8), copied (16) and faced (24)
+        Assert.That(history.GetOriginals(result.Faces()[0]).Count(), Is.EqualTo(4));
+        Assert.That(history.GetOriginals(result.Faces()[1]).Count(), Is.EqualTo(4));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -307,7 +324,7 @@ public class TopoUtilsTests
         {
             foreach (var origEdge in origEdges)
             {
-                var modified = history.GetModified(origEdge);
+                var modified = history.GetModifiedOfSameType(origEdge);
                 Assert.That(modified.Count, Is.EqualTo(1),
                     "Each original edge must map to exactly one copied edge in the history.");
 
@@ -317,6 +334,250 @@ public class TopoUtilsTests
                     "The history-mapped edge must be a distinct TShape from the original.");
             }
         });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SortByBoundingBox_Faces_SortsByCenterThenVolume()
+    {
+        // Create three boxes at different positions with different sizes
+        // Box 1: at origin (0,0,0) to (1,1,1) - volume 1, center (0.5, 0.5, 0.5)
+        var box1 = new BRepPrimAPI_MakeBox(1, 1, 1).Shape();
+
+        // Box 2: at (5,0,0) to (7,1,1) - volume 2, center (6, 0.5, 0.5)
+        var box2 = new BRepPrimAPI_MakeBox(new Ax2(new Pnt(5, 0, 0), Dir.DZ), 2, 1, 1).Shape();
+
+        // Box 3: at (0,5,0) to (1,7,1) - volume 2, center (0.5, 6, 0.5)
+        var box3 = new BRepPrimAPI_MakeBox(new Ax2(new Pnt(0, 5, 0), Dir.DZ), 1, 2, 1).Shape();
+
+        var faces1 = box1.Faces();
+        var faces2 = box2.Faces();
+        var faces3 = box3.Faces();
+
+        // Combine in reverse order to test sorting
+        var unsorted = faces3.Concat(faces2).Concat(faces1).ToList();
+        var sorted = TopoUtils.SortByBoundingBox(unsorted).ToList();
+
+        Assert.That(sorted.Count, Is.EqualTo(unsorted.Count), "Sorted list should have same count as unsorted.");
+
+        // Verify sorting by checking bounding box centers are in lexicographic order
+        for (int i = 0; i < sorted.Count - 1; i++)
+        {
+            var center1 = sorted[i].BoundingBox().Center();
+            var center2 = sorted[i + 1].BoundingBox().Center();
+
+            // Primary sort: lexicographic by center (X, Y, Z)
+            double cmpX = center1.X.CompareTo(center2.X);
+            if (cmpX != 0)
+            {
+                Assert.That(center1.X, Is.LessThanOrEqualTo(center2.X),
+                    $"At index {i}, center X should be <= next center X");
+            }
+            else
+            {
+                double cmpY = center1.Y.CompareTo(center2.Y);
+                if (cmpY != 0)
+                {
+                    Assert.That(center1.Y, Is.LessThanOrEqualTo(center2.Y),
+                        $"At index {i}, center Y should be <= next center Y when X is equal");
+                }
+                else
+                {
+                    double cmpZ = center1.Z.CompareTo(center2.Z);
+                    if (cmpZ != 0)
+                    {
+                        Assert.That(center1.Z, Is.LessThanOrEqualTo(center2.Z),
+                            $"At index {i}, center Z should be <= next center Z when X and Y are equal");
+                    }
+                    else
+                    {
+                        // Secondary sort: by volume
+                        var (xMin1, yMin1, zMin1, xMax1, yMax1, zMax1) = sorted[i].BoundingBox().MinMax();
+                        var (xMin2, yMin2, zMin2, xMax2, yMax2, zMax2) = sorted[i + 1].BoundingBox().MinMax();
+                        double volume1 = (xMax1 - xMin1) * (yMax1 - yMin1) * (zMax1 - zMin1);
+                        double volume2 = (xMax2 - xMin2) * (yMax2 - yMin2) * (zMax2 - zMin2);
+                        Assert.That(volume1, Is.LessThanOrEqualTo(volume2),
+                            $"At index {i}, volume should be <= next volume when centers are equal");
+                    }
+                }
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SortByBoundingBox_Edges_SortsByCenterThenVolume()
+    {
+        // Create three boxes at different positions with different sizes
+        var box1 = new BRepPrimAPI_MakeBox(1, 1, 1).Shape();
+        var box2 = new BRepPrimAPI_MakeBox(new Ax2(new Pnt(5, 0, 0), Dir.DZ), 2, 1, 1).Shape();
+        var box3 = new BRepPrimAPI_MakeBox(new Ax2(new Pnt(0, 5, 0), Dir.DZ), 1, 2, 1).Shape();
+
+        var edges1 = box1.Edges();
+        var edges2 = box2.Edges();
+        var edges3 = box3.Edges();
+
+        // Combine in reverse order to test sorting
+        var unsorted = edges3.Concat(edges2).Concat(edges1).ToList();
+        var sorted = TopoUtils.SortByBoundingBox(unsorted).ToList();
+
+        Assert.That(sorted.Count, Is.EqualTo(unsorted.Count), "Sorted list should have same count as unsorted.");
+
+        // Verify sorting by checking bounding box centers are in lexicographic order
+        for (int i = 0; i < sorted.Count - 1; i++)
+        {
+            var center1 = sorted[i].BoundingBox().Center();
+            var center2 = sorted[i + 1].BoundingBox().Center();
+
+            // Primary sort: lexicographic by center (X, Y, Z)
+            double cmpX = center1.X.CompareTo(center2.X);
+            if (cmpX != 0)
+            {
+                Assert.That(center1.X, Is.LessThanOrEqualTo(center2.X),
+                    $"At index {i}, center X should be <= next center X");
+            }
+            else
+            {
+                double cmpY = center1.Y.CompareTo(center2.Y);
+                if (cmpY != 0)
+                {
+                    Assert.That(center1.Y, Is.LessThanOrEqualTo(center2.Y),
+                        $"At index {i}, center Y should be <= next center Y when X is equal");
+                }
+                else
+                {
+                    double cmpZ = center1.Z.CompareTo(center2.Z);
+                    if (cmpZ != 0)
+                    {
+                        Assert.That(center1.Z, Is.LessThanOrEqualTo(center2.Z),
+                            $"At index {i}, center Z should be <= next center Z when X and Y are equal");
+                    }
+                    else
+                    {
+                        // Secondary sort: by volume
+                        var (xMin1, yMin1, zMin1, xMax1, yMax1, zMax1) = sorted[i].BoundingBox().MinMax();
+                        var (xMin2, yMin2, zMin2, xMax2, yMax2, zMax2) = sorted[i + 1].BoundingBox().MinMax();
+                        double volume1 = (xMax1 - xMin1) * (yMax1 - yMin1) * (zMax1 - zMin1);
+                        double volume2 = (xMax2 - xMin2) * (yMax2 - yMin2) * (zMax2 - zMin2);
+                        Assert.That(volume1, Is.LessThanOrEqualTo(volume2),
+                            $"At index {i}, volume should be <= next volume when centers are equal");
+                    }
+                }
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SortByBoundingBox_Faces_EmptyCollection_ReturnsEmpty()
+    {
+        var emptyFaces = Enumerable.Empty<TopoDS_Face>();
+        var sorted = TopoUtils.SortByBoundingBox(emptyFaces).ToList();
+
+        Assert.That(sorted.Count, Is.EqualTo(0), "Empty input should return empty output.");
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SortByBoundingBox_Edges_EmptyCollection_ReturnsEmpty()
+    {
+        var emptyEdges = Enumerable.Empty<TopoDS_Edge>();
+        var sorted = TopoUtils.SortByBoundingBox(emptyEdges).ToList();
+
+        Assert.That(sorted.Count, Is.EqualTo(0), "Empty input should return empty output.");
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SortByBoundingBox_Faces_SingleItem_ReturnsSameItem()
+    {
+        var box = new BRepPrimAPI_MakeBox(1, 1, 1).Shape();
+        var faces = box.Faces();
+        var singleFace = faces.Take(1).ToList();
+
+        var sorted = TopoUtils.SortByBoundingBox(singleFace).ToList();
+
+        Assert.That(sorted.Count, Is.EqualTo(1), "Single item should be preserved.");
+        Assert.That(sorted[0].IsSame(singleFace[0]), Is.True, "Item should be the same.");
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SortByBoundingBox_Edges_SingleItem_ReturnsSameItem()
+    {
+        var box = new BRepPrimAPI_MakeBox(1, 1, 1).Shape();
+        var edges = box.Edges();
+        var singleEdge = edges.Take(1).ToList();
+
+        var sorted = TopoUtils.SortByBoundingBox(singleEdge).ToList();
+
+        Assert.That(sorted.Count, Is.EqualTo(1), "Single item should be preserved.");
+        Assert.That(sorted[0].IsSame(singleEdge[0]), Is.True, "Item should be the same.");
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void MatchByBoundingBox_AllFound()
+    {
+        var sketch1 = TestSketchGenerator.CreateSketch(TestSketchGenerator.SketchType.MultiCircle);
+        var edges1 = sketch1.GetTransformedBRep().Edges();
+        var sketch2 = TestSketchGenerator.CreateSketch(TestSketchGenerator.SketchType.MultiCircle);
+        var edges2 = sketch2.GetTransformedBRep().Edges();
+
+        var pairs = TopoUtils.MatchByBoundingBox(edges1, edges2);
+        Assert.That(pairs.Count(), Is.EqualTo(3));
+        for (int i = 0; i < edges1.Count; i++)
+        {
+            var pairedEdge = pairs.FirstOrDefault(pair => ReferenceEquals(pair.Left, edges1[i]) );
+            Assert.That(pairedEdge.Right, Is.Not.Null);
+            Assert.That(pairedEdge.Right.IsEqual(edges2[i]), Is.True);
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void MatchByBoundingBox_NoneFound()
+    {
+        BRepHistory history = new();
+        var sketch1 = TestSketchGenerator.CreateSketch(TestSketchGenerator.SketchType.MultiCircle, true);
+        var edges1 = sketch1.GetTransformedBRep().Edges();
+        var sketch2 = TestSketchGenerator.CreateSketch(TestSketchGenerator.SketchType.MultiCircle, true);
+        sketch2.Body.Position = new(10, 0, 0);
+        var edges2 = sketch2.GetTransformedBRep().Edges();
+
+        var pairs = TopoUtils.MatchByBoundingBox(edges1, edges2);
+        Assert.That(pairs.Count(), Is.EqualTo(0));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Description("An arc and its chord have the same bounding box")]
+    public void MatchByBoundingBox_SameBounds()
+    {
+        var arc = new BRepBuilderAPI_MakeEdge(new Geom_Circle(new Ax2(new Pnt(10, 0, 0), Dir.DZ, Dir.DX), 10), System.Math.PI * 0.5, System.Math.PI).Edge();
+        var chord = new BRepBuilderAPI_MakeEdge(new Pnt(0, 0, 0), new Pnt(10, 10, 0)).Edge();
+        var arcCopy = new BRepBuilderAPI_Copy(arc).Shape().ToEdge();
+        var chordCopy = new BRepBuilderAPI_Copy(chord).Shape().ToEdge();
+
+        foreach (TopoDS_Edge[] right in new[] { [arcCopy, chordCopy], [chordCopy, arcCopy], new[] { arc, chord } })
+        {
+            var pairs = TopoUtils.MatchByBoundingBox([chord, arc], right).ToList();
+            Assert.That(pairs, Has.Count.EqualTo(2));
+            foreach (var pair in pairs)
+            {
+                bool isArc = pair.Right.IsSame(arcCopy) || pair.Right.IsSame(arc);
+                Assert.That(pair.Left.IsSame(isArc ? arc : chord));
+            }
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

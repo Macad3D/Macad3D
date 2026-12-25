@@ -415,13 +415,13 @@ bool Macad::Occt::ShapeAnalysis_SequenceOfFreeBounds::Iterator::IsEqual(Macad::O
 
 bool Macad::Occt::ShapeAnalysis_SequenceOfFreeBounds::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::ShapeAnalysis_SequenceOfFreeBounds::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -1655,13 +1655,13 @@ bool Macad::Occt::ShapeAnalysis_HSequenceOfFreeBounds::Iterator::IsEqual(Macad::
 
 bool Macad::Occt::ShapeAnalysis_HSequenceOfFreeBounds::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::ShapeAnalysis_HSequenceOfFreeBounds::Iterator::GetType();
     System::Type^ objType = obj->GetType();

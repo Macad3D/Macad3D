@@ -1,8 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using Macad.Common;
+using Macad.Occt;
+using System.Collections;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using Macad.Common;
-using Macad.Occt;
 
 namespace Macad.Core.Geom;
 
@@ -65,20 +66,27 @@ public static class TopoUtils
     /// <param name="sourceShape">The source shape containing wires from which faces will be created.</param>
     /// <param name="plane">An optional plane to define the spatial context for the faces.</param>
     /// <returns>The resulting shape containing the created faces.</returns>
-    public static TopoDS_Shape CreateFacesFromWires(TopoDS_Shape sourceShape, Pln plane, out BRepHistory history)
+    public static TopoDS_Shape CreateFacesFromWires(TopoDS_Shape sourceShape, Pln plane, out BRepHistory history, bool copyShape=true)
     {
         // Create faces from closed wires
         var openWireCount = 0;
         var closedWireCount = 0;
-        var copiedShape = CopyWithPCurves(sourceShape, out history);
-        if (copiedShape == null)
+        history = new BRepHistory();
+        var shape = sourceShape;
+
+        if (copyShape)
         {
-            return null;
+            shape = CopyWithPCurves(sourceShape, out var copyHistory);
+            if (shape == null)
+            {
+                return null;
+            }
+
+            history.Merge(copyHistory);
         }
-        var wires = copiedShape.Wires();
 
         BRepBuilderAPI_MakeFace makeFace = new(plane);
-        foreach (var wire in wires)
+        foreach (var wire in shape.Wires())
         {
             var checkWire = new BRepCheck_Wire(wire);
             if (checkWire.Closed() != BRepCheck_Status.NoError)
@@ -95,13 +103,11 @@ public static class TopoUtils
         {
             Messages.Warning("Source shape has " + openWireCount + " unclosed wires, which will be ignored.");
         }
-
         if (closedWireCount == 0)
         {
             Messages.Warning("Source shape has no closed wires.");
             return new TopoDS_Face();
         }
-
         if (!makeFace.IsDone())
         {
             Messages.Error("Generating faces from source wires failed.");
@@ -111,7 +117,38 @@ public static class TopoUtils
         // Fix orientation of that faces
         var shapeFix = new ShapeFix_Shape(makeFace.Face());
         shapeFix.Perform();
-        return shapeFix.Shape();
+        var resultShape = shapeFix.Shape();
+
+        // Bookkeeping
+        if (history != null)
+        {
+            var originalEdges = shape.Edges();
+            if (resultShape.ShapeType() is TopAbs_ShapeEnum.FACE)
+            {
+                __UpdateHistory(resultShape, originalEdges, history);
+            }
+            else
+            {
+                foreach (var face in resultShape.Faces())
+                {
+                    __UpdateHistory(face, originalEdges, history);
+                }
+            }
+        }
+
+        return resultShape;
+
+        //--------------------------------------------------------------------------------------------------
+
+        void __UpdateHistory(TopoDS_Shape face, IList<TopoDS_Edge> originalEdges, BRepHistory history)
+        {
+            var edgeMap = TopoUtils.MatchByBoundingBox(originalEdges, face.Edges());
+            foreach (var (original, modified) in edgeMap)
+            {
+                history.AddOrUpdate(original, face);
+                history.AddOrUpdate(original, modified);
+            }
+        }
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -258,6 +295,97 @@ public static class TopoUtils
         }
 
         return copied;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public static IEnumerable<TopoDS_Face> SortByBoundingBox(IEnumerable<TopoDS_Face> faces)
+    {
+        // Cache bounding boxes to calculate them only once
+        var facesWithBounds = faces.Select(face => new
+        {
+            Face = face,
+            BoundingBox = face.BoundingBox()
+        }).ToList();
+
+        return facesWithBounds
+            .OrderBy(item =>
+            {
+                var center = item.BoundingBox.Center();
+                return (center.X, center.Y, center.Z);
+            })
+            .ThenBy(item =>
+            {
+                var (xMin, yMin, zMin, xMax, yMax, zMax) = item.BoundingBox.MinMax();
+                double volume = (xMax - xMin) * (yMax - yMin) * (zMax - zMin);
+                return volume;
+            })
+            .Select(item => item.Face);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public static IEnumerable<TopoDS_Edge> SortByBoundingBox(IEnumerable<TopoDS_Edge> edges)
+    {
+        // Cache bounding boxes to calculate them only once
+        var edgesWithBounds = edges.Select(edge => new
+        {
+            Edge = edge,
+            BoundingBox = edge.BoundingBox()
+        }).ToList();
+
+        return edgesWithBounds
+            .OrderBy(item =>
+            {
+                var center = item.BoundingBox.Center();
+                return (center.X, center.Y, center.Z);
+            })
+            .ThenBy(item =>
+            {
+                var (xMin, yMin, zMin, xMax, yMax, zMax) = item.BoundingBox.MinMax();
+                double volume = (xMax - xMin) * (yMax - yMin) * (zMax - zMin);
+                return volume;
+            })
+            .Select(item => item.Edge);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Determines which edges of the left list correspond to which edges of the right list and returns
+    /// the pairs.
+    /// </summary>
+    /// <remarks>
+    /// An edge which is contained in both lists is matched with itself. All other edges are matched heuristically by
+    /// comparing bounding boxes. If multiple left edges have the same bounds as the right edge, e.g. an arc and its chord,
+    /// the one with the nearest center of mass is taken. Each right edge is mapped to at most one left edge.
+    /// </remarks>
+    public static IEnumerable<(TopoDS_Edge Left, TopoDS_Edge Right)> MatchByBoundingBox(IList<TopoDS_Edge> leftList, IList<TopoDS_Edge> rightList)
+    {
+        List<Bnd_Box> boxes = leftList.Select(edge => edge.BoundingBox()).ToList();
+        foreach (var edge in rightList)
+        {
+            var sameIndex = leftList.IndexOf(edge);
+            if (sameIndex >= 0)
+            {
+                yield return (leftList[sameIndex], edge);
+                continue;
+            }
+
+            var bb = edge.BoundingBox();
+            var candidates = leftList.Where((_, i) => bb.IsSameBounds(boxes[i])).ToList();
+            if (candidates.Count == 0)
+                continue;
+
+            if (candidates.Count == 1)
+            {
+                yield return (candidates[0], edge);
+                continue;
+            }
+
+            var center = edge.CenterOfMass();
+            yield return (candidates.MinBy(candidate => candidate.CenterOfMass().Distance(center)), edge);
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

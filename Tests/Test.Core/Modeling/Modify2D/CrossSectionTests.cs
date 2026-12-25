@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using Macad.Common;
 using Macad.Core;
 using Macad.Core.Shapes;
@@ -93,4 +94,102 @@ public class CrossSectionTests
         AssertHelper.IsMade(section);
         AssertHelper.IsSameModel(section, Path.Combine(_BasePath, $"PlaneProposal_{rotation}_{planeZ}"));
     }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static CrossSection _CreateForSubshapeReferences(string source)
+    {
+        Body body;
+        var plane = Pln.XOY.Translated(new Vec(0, 0, 5));
+
+        switch (source)
+        {
+            case "Box":
+            case "Coplanar":
+            case "ThroughEdges":
+            case "DoubleCutFaces":
+                var box = TestGeomGenerator.CreateBox();
+                box.Guid = TestData.CreateGuid(1);
+                body = box.Body;
+                if (source == "Coplanar")
+                {
+                    plane = Pln.XOY.Translated(new Vec(0, 0, 10));
+                }
+                else if (source == "ThroughEdges")
+                {
+                    plane = new Pln(new Pnt(5, 5, 5), new Dir(1, -1, 0));
+                }
+                else if (source == "DoubleCutFaces")
+                {
+                    // The notch leaves two U-shaped faces, each of them generates two edges
+                    var notch = TestGeomGenerator.CreateBody(Box.Create(2, 20, 20), new Pnt(3, -5, 3));
+                    notch.Shape.Guid = TestData.CreateGuid(2);
+                    BooleanCut.Create(body, new BodyShapeOperand(notch)).Guid = TestData.CreateGuid(3);
+                }
+                break;
+
+            case "HollowCylinder":
+                var cut = TestGeomGenerator.CreateHollowCylinder();
+                cut.Guid = TestData.CreateGuid(3);
+                ((Shape)cut.Operands[0]).Guid = TestData.CreateGuid(1);
+                ((Shape)cut.Operands[1]).Guid = TestData.CreateGuid(2);
+                body = cut.Body;
+                break;
+
+            case "Imprint":
+                body = TestGeomGenerator.CreateImprint(startGuid: 1).Body;
+                plane = Pln.XOY.Translated(new Vec(0, 0, 5.5));
+                break;
+
+            default:
+                throw new ArgumentException(source);
+        }
+
+        var section = CrossSection.Create(body, plane);
+        section.Guid = TestData.CreateGuid(10);
+        Assert.That(section.Make(Shape.MakeFlags.None));
+        return section;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences([Values("Box", "Coplanar", "ThroughEdges", "HollowCylinder", "DoubleCutFaces", "Imprint")] string source)
+    {
+        var section = _CreateForSubshapeReferences(source);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(section, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(section, Path.Combine(_BasePath, $"SubshapeReferences_{source}"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_SurvivePlaneChange([Values("Box", "DoubleCutFaces", "Imprint")] string source)
+    {
+        var section = _CreateForSubshapeReferences(source);
+
+        AssertHelper.AreSubshapeReferencesStableAfterChange(section, () => section.Plane = section.Plane.Translated(new Vec(0, 0, 0.2)));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Description("The names of the section edges must be usable by the following modifiers")]
+    public void SubshapeReferences_Extruded()
+    {
+        var section = _CreateForSubshapeReferences("Box");
+        var extrude = Extrude.Create(section.Body);
+        extrude.Guid = TestData.CreateGuid(11);
+        Assert.That(extrude.Make(Shape.MakeFlags.None));
+
+        AssertHelper.HasValidSubshapeReferences(extrude, allowedIndexBased: 0);
+        AssertHelper.AreSubshapeReferencesStableAfterChange(extrude, () => section.Plane = section.Plane.Translated(new Vec(0, 0, 0.2)));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
 }

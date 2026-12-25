@@ -83,6 +83,11 @@ public static class FaceAlgo
 
         foreach (var edge in face.Edges())
         {
+            if (!faceMap.Contains(edge))
+            {
+                continue;
+            }
+
             var faceList = faceMap.FindFromKey(edge).ToList();
             foreach (var connectedFace in faceList)
             {
@@ -111,7 +116,11 @@ public static class FaceAlgo
         {
             if (edge.IsSame(sharedEdge))
             {
-                var faceList = faceMap.FindFromKey(edge).ToList();
+                var faceIndex = faceMap.FindIndex(edge);
+                if(faceIndex == 0)
+                    continue;
+
+                var faceList = faceMap.FindFromIndex(faceIndex).ToList();
                 foreach (var connectedFace in faceList)
                 {
                     if (connectedFace.IsSame(face))

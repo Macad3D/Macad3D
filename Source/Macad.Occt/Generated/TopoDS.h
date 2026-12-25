@@ -110,6 +110,7 @@ public:
 /// </summary>
 public ref class TopoDS_Shape
     : public Macad::Occt::BaseClass<::TopoDS_Shape>
+    , public System::IEquatable<TopoDS_Shape^>
 {
 
 #ifdef Include_TopoDS_Shape_h
@@ -424,6 +425,7 @@ public:
     /// </summary>
     void DumpJson(System::IO::TextWriter^ theOStream);
     bool Equals(System::Object^ obj) override;
+    virtual bool Equals(Macad::Occt::TopoDS_Shape^ other);
     int GetHashCode() override;
 }; // class TopoDS_Shape
 

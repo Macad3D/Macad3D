@@ -1742,6 +1742,38 @@ bool Macad::Occt::Standard_GUID::CheckGUIDFormat(System::String^ aGuid)
     return _result;
 }
 
+bool Macad::Occt::Standard_GUID::Equals(System::Object^ obj)
+{
+    if(obj == nullptr)
+    {
+        return false;
+    }
+    if(ReferenceEquals(this, obj))
+    {
+        return true;
+    }
+    System::Type^ myType = Macad::Occt::Standard_GUID::GetType();
+    System::Type^ objType = obj->GetType();
+    if (myType->Equals(objType) || objType->IsSubclassOf(myType))
+    {
+        return NativeInstance->IsSame(*((Standard_GUID^)obj)->NativeInstance);
+    }
+    return false;
+}
+
+bool Macad::Occt::Standard_GUID::Equals(Macad::Occt::Standard_GUID^ other)
+{
+    if(other == nullptr)
+    {
+        return false;
+    }
+    if(ReferenceEquals(this, other))
+    {
+        return true;
+    }
+    return NativeInstance->IsSame(*((Standard_GUID^)other)->NativeInstance);
+}
+
 int Macad::Occt::Standard_GUID::GetHashCode()
 {
     return std::hash<::Standard_GUID>{}(*NativeInstance);

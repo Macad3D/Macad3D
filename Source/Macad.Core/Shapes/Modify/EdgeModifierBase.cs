@@ -103,8 +103,7 @@ public abstract class EdgeModifierBase : ModifierBase
     {
         EnsureHistory();
 
-        return History.GetModified(face).Where(shape => shape.ShapeType() == TopAbs_ShapeEnum.FACE)
-                                                 .Select(shape => shape.ToFace());
+        return History.GetModifiedOfSameType(face).Select(shape => shape.ToFace());
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -220,8 +219,8 @@ public abstract class EdgeModifierBase : ModifierBase
 
             if (valid)
             {
-                yield return History.GetModified(edge)
-                                    ?.FirstOrDefault(shp => shp.ShapeType() == TopAbs_ShapeEnum.EDGE)
+                yield return History.GetModifiedOfSameType(edge)
+                                    ?.FirstOrDefault()
                                     ?.ToEdge() 
                              ?? edge;
             }
@@ -321,7 +320,7 @@ public abstract class EdgeModifierBase : ModifierBase
     {
         List<TopoDS_Edge> edgeList = new(edges);
         _ContourEdges.ForEach(kvp => edgeList.AddRange(kvp.Value));
-        foreach (var edge in edgeList.Distinct(new TopoDSShapeComparer(TopoDSShapeComparer.CompareMode.Same)))
+        foreach (var edge in edgeList.Distinct(new TopoDSShapeSameComparer()))
         {
             var faces = filletOp.Generated(edge)
                                 .Where(gf => gf.ShapeType() == TopAbs_ShapeEnum.FACE)
@@ -338,6 +337,21 @@ public abstract class EdgeModifierBase : ModifierBase
         _UpdateContourEdges(filletOp, edges);
         _UpdateCreatedFaces(filletOp, edges);
         History.Merge(sourceShape, filletOp);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Names the subshapes of the result. Faces along an edge are referencing this edge, faces at corners and
+    /// all new edges are identified by their adjacent faces.
+    /// </summary>
+    protected void CreateSubshapeNames(string name, TopoDS_Shape sourceShape, TopoDS_Shape resultShape)
+    {
+        var naming = new SubshapeNaming(NamedSubshapes);
+        naming.Add(name, 1, History, resultShape)
+              .IdentifyByAdjacentFaces([sourceShape])
+              .RemoveBijective();
+        naming.Apply();
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -1574,13 +1574,13 @@ bool Macad::Occt::Extrema_SequenceOfPOnCurv::Iterator::IsEqual(Macad::Occt::Extr
 
 bool Macad::Occt::Extrema_SequenceOfPOnCurv::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Extrema_SequenceOfPOnCurv::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -1798,13 +1798,13 @@ bool Macad::Occt::Extrema_SequenceOfPOnCurv2d::Iterator::IsEqual(Macad::Occt::Ex
 
 bool Macad::Occt::Extrema_SequenceOfPOnCurv2d::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Extrema_SequenceOfPOnCurv2d::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -2022,13 +2022,13 @@ bool Macad::Occt::Extrema_SequenceOfPOnSurf::Iterator::IsEqual(Macad::Occt::Extr
 
 bool Macad::Occt::Extrema_SequenceOfPOnSurf::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Extrema_SequenceOfPOnSurf::Iterator::GetType();
     System::Type^ objType = obj->GetType();

@@ -1,10 +1,11 @@
-﻿using System.Diagnostics;
-using System.Linq;
+﻿using Macad.Common;
+using Macad.Common.Serialization;
 using Macad.Core.Geom;
 using Macad.Core.Topology;
-using Macad.Common;
-using Macad.Common.Serialization;
 using Macad.Occt;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
 
 namespace Macad.Core.Shapes;
 
@@ -158,7 +159,7 @@ public sealed class Imprint : ModifierBase
 
     public static Imprint Create(Body body, SubshapeReference faceRef)
     {
-        var face = body?.Shape.FindSubshape(faceRef, null).FirstOrDefault()?.ToFace();
+        var face = body?.Shape.FindSubshape(faceRef, null)?.FirstOrDefault()?.ToFace();
         if (face == null)
             return null;
 
@@ -206,11 +207,13 @@ public sealed class Imprint : ModifierBase
             return false;
         }
 
+        var baseFaces = baseFacesShape.Faces();
+
         // Check if we have inner wires (holes), the algo will not work with them when using BRepFeat_MakeDPrism
         bool useDraft = DraftAngle != 0;
         if (useDraft)
         {
-            foreach (var face in baseFacesShape.Faces())
+            foreach (var face in baseFaces)
             {
                 if (face.Wires().Count > 1)
                 {
@@ -224,7 +227,7 @@ public sealed class Imprint : ModifierBase
         ExtrusionAxis = facePlane.Axis;
 
         // If extrusion vector has zero length, or the shape is empty, just copy the source shape
-        if (Depth == 0 || !baseFacesShape.Faces().Any())
+        if (Depth == 0 || !baseFaces.Any())
         {
             return Skip();
         }
@@ -236,19 +239,53 @@ public sealed class Imprint : ModifierBase
             var sign = _Mode == ImprintMode.Raise ? 1 : -1;
 
             // Make with draft 
-            var singleBaseFaces = baseFacesShape.Faces();
-            foreach (var singleBaseFace in singleBaseFaces)
+            var sourceShape = targetShape;
+            HashSet<TopoDS_Shape> originals = [.. History.GetOriginals(), 
+                                               .. sourceShape.Faces(), .. sourceShape.Edges(), .. sourceShape.Vertices(),
+                                               .. baseFacesShape.Faces(), .. baseFacesShape.Edges(), .. baseFacesShape.Vertices()];
+            List<TopoDS_Shape> firstFaces = new();
+            List<TopoDS_Shape> lastFaces = new();
+            foreach (var singleBaseFace in baseFaces)
             {
-                var makePrism = new BRepFeat_MakeDPrism(targetShape, singleBaseFace, faceShape, _DraftAngle.ToRad()*sign, _Mode == ImprintMode.Raise ? 1 : 0, false);
+                BRepFeat_MakeDPrism makePrism = new();
+                makePrism.Init(targetShape, singleBaseFace, faceShape, _DraftAngle.ToRad()*sign, _Mode == ImprintMode.Raise ? 1 : 0, false);
                 if (_Mode == ImprintMode.Cutout)
+                {
                     makePrism.PerformThruAll();
+                }
                 else
-                    makePrism.Perform(Depth*sign);
+                {
+                    makePrism.Perform(Depth * sign);
+                }
 
-                History.Merge(targetShape, makePrism);
+                if (!makePrism.IsDone())
+                {
+                    Messages.Warning($"Operation failed with status {ConstructionMessages.Explain(makePrism.CurrentStatusError())}");
+                }
+
                 History.Merge(singleBaseFace, makePrism);
+                History.Merge(targetShape, makePrism);
+                firstFaces.AddRange(makePrism.FirstShape().ToList().Where(shape => shape.ShapeType() == TopAbs_ShapeEnum.FACE));
+                lastFaces.AddRange(makePrism.LastShape().ToList().Where(shape => shape.ShapeType() == TopAbs_ShapeEnum.FACE));
+
                 targetShape = makePrism.Shape();
             }
+
+            // The faces may have been modified by the prisms made after them
+            firstFaces = firstFaces.SelectMany(__GetFinalFaces).Distinct().ToList();
+            lastFaces = lastFaces.SelectMany(__GetFinalFaces).Distinct().ToList();
+            // Subshapes created by one prism are not the origin of those created by the next one
+            History.RestrictOriginals(originals);
+
+            var profileEdges = baseFacesShape.Edges();
+            var naming = new SubshapeNaming(NamedSubshapes);
+            naming.Add("Form", 1, History, targetShape)
+                  .NameCaps(firstFaces, lastFaces, profileEdges)
+                  .Custom(stage => _AddSourcesToDraftedCaps(stage, firstFaces.Concat(lastFaces), profileEdges))
+                  .IdentifyByAdjacentFaces([sourceShape], preferredEdges: profileEdges)
+                  .RemoveBijective();
+            naming.Apply();
+
             BRep = targetShape;
         }
         else
@@ -257,18 +294,71 @@ public sealed class Imprint : ModifierBase
             var direction = _Mode == ImprintMode.Raise ? facePlane.Axis.Direction : facePlane.Axis.Direction.Reversed();
 
             // Make w/o draft
-            var makePrism = new BRepFeat_MakePrism(targetShape, baseFacesShape, faceShape, direction, _Mode == ImprintMode.Raise ? 1 : 0, false);
+            BRepFeat_MakePrism makePrism = new();
+            makePrism.Init(targetShape, baseFacesShape, faceShape, direction, _Mode == ImprintMode.Raise ? 1 : 0, false);
             if (_Mode == ImprintMode.Cutout)
+            {
                 makePrism.PerformThruAll();
+            }
             else
+            {
                 makePrism.Perform(Depth);
+            }
 
-            History.Merge(targetShape, makePrism);
+            if (!makePrism.IsDone())
+            {
+                Messages.Warning($"Operation failed with status {ConstructionMessages.Explain(makePrism.CurrentStatusError())}");
+            }
+
             History.Merge(baseFacesShape, makePrism);
+            History.Merge(faceShape, makePrism);
+            History.Merge(targetShape, makePrism);
+            var profileEdges = baseFacesShape.Edges();
+            var naming = new SubshapeNaming(NamedSubshapes);
+            naming.Add("Form", 1, History, makePrism.Shape())
+                  .NameCaps(makePrism.FirstShape(), makePrism.LastShape(), profileEdges)
+                  .IdentifyByAdjacentFaces([targetShape], preferredEdges: profileEdges)
+                  .RemoveBijective();
+            naming.Apply();
+
             BRep = makePrism.Shape();
         }
 
         return base.MakeInternal(flags);
+
+        //--------------------------------------------------------------------------------------------------
+
+        IEnumerable<TopoDS_Shape> __GetFinalFaces(TopoDS_Shape face)
+        {
+            var modified = History.GetModifiedOfSameType(face);
+            return modified.Count > 0 ? modified : [face];
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// With a draft angle, the edges of the start and end faces do not share their geometry with the profile edges. The faces
+    /// are identified by the profile edges whose swept faces are connected to them.
+    /// </summary>
+    static void _AddSourcesToDraftedCaps(SubshapeNamingStage stage, IEnumerable<TopoDS_Shape> capFaces, List<TopoDS_Edge> profileEdges)
+    {
+        var sweptEdges = profileEdges.Select(profileEdge => (ProfileEdge: profileEdge,
+                                                             Edges: stage.History.GetModified(profileEdge)
+                                                                         .Where(shape => shape.ShapeType() == TopAbs_ShapeEnum.FACE)
+                                                                         .SelectMany(face => face.Edges())
+                                                                         .ToHashSet()))
+                                     .ToList();
+
+        foreach (var face in capFaces)
+        {
+            if (!stage.Names.TryGetValue(face, out var faceName) || faceName.Sources.Count > 0)
+                continue;
+
+            var edges = face.Edges();
+            faceName.Sources.UnionWith(sweptEdges.Where(swept => edges.Any(swept.Edges.Contains))
+                                                 .Select(swept => swept.ProfileEdge));
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

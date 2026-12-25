@@ -576,6 +576,7 @@ public:
 //---------------------------------------------------------------------
 public ref class Adaptor3d_HVertex sealed
     : public Macad::Occt::Standard_Transient
+    , public System::IEquatable<Adaptor3d_HVertex^>
 {
 
 #ifdef Include_Adaptor3d_HVertex_h
@@ -612,6 +613,8 @@ public:
     Macad::Occt::TopAbs_Orientation Orientation();
     bool IsSame(Macad::Occt::Adaptor3d_HVertex^ Other);
     static Macad::Occt::Adaptor3d_HVertex^ CreateDowncasted(::Adaptor3d_HVertex* instance);
+    bool Equals(System::Object^ obj) override;
+    virtual bool Equals(Macad::Occt::Adaptor3d_HVertex^ other);
 }; // class Adaptor3d_HVertex
 
 //---------------------------------------------------------------------

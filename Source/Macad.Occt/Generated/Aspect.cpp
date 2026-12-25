@@ -678,13 +678,13 @@ bool Macad::Occt::Aspect_SequenceOfColor::Iterator::IsEqual(Macad::Occt::Aspect_
 
 bool Macad::Occt::Aspect_SequenceOfColor::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Aspect_SequenceOfColor::Iterator::GetType();
     System::Type^ objType = obj->GetType();

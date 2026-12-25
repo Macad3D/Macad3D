@@ -208,13 +208,13 @@ bool Macad::Occt::Convert_SequenceOfArray1OfPoles2d::Iterator::IsEqual(Macad::Oc
 
 bool Macad::Occt::Convert_SequenceOfArray1OfPoles2d::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Convert_SequenceOfArray1OfPoles2d::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -424,13 +424,13 @@ bool Macad::Occt::Convert_SequenceOfArray1OfPoles::Iterator::IsEqual(Macad::Occt
 
 bool Macad::Occt::Convert_SequenceOfArray1OfPoles::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Convert_SequenceOfArray1OfPoles::Iterator::GetType();
     System::Type^ objType = obj->GetType();

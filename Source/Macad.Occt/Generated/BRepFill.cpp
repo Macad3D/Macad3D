@@ -1157,13 +1157,13 @@ bool Macad::Occt::BRepFill_SequenceOfEdgeFaceAndOrder::Iterator::IsEqual(Macad::
 
 bool Macad::Occt::BRepFill_SequenceOfEdgeFaceAndOrder::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::BRepFill_SequenceOfEdgeFaceAndOrder::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -1381,13 +1381,13 @@ bool Macad::Occt::BRepFill_SequenceOfFaceAndOrder::Iterator::IsEqual(Macad::Occt
 
 bool Macad::Occt::BRepFill_SequenceOfFaceAndOrder::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::BRepFill_SequenceOfFaceAndOrder::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -1903,13 +1903,13 @@ bool Macad::Occt::BRepFill_SequenceOfSection::Iterator::IsEqual(Macad::Occt::BRe
 
 bool Macad::Occt::BRepFill_SequenceOfSection::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::BRepFill_SequenceOfSection::Iterator::GetType();
     System::Type^ objType = obj->GetType();

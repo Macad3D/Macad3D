@@ -214,13 +214,13 @@ bool Macad::Occt::ProjLib_SequenceOfHSequenceOfPnt::Iterator::IsEqual(Macad::Occ
 
 bool Macad::Occt::ProjLib_SequenceOfHSequenceOfPnt::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::ProjLib_SequenceOfHSequenceOfPnt::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -862,13 +862,13 @@ bool Macad::Occt::ProjLib_HSequenceOfHSequenceOfPnt::Iterator::IsEqual(Macad::Oc
 
 bool Macad::Occt::ProjLib_HSequenceOfHSequenceOfPnt::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::ProjLib_HSequenceOfHSequenceOfPnt::Iterator::GetType();
     System::Type^ objType = obj->GetType();

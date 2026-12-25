@@ -67,14 +67,23 @@
 
 #include <TopExp_Explorer.hxx>
 
+#include <TopTools_ListOfShape.hxx>
+
 #include <BRep_Builder.hxx>
 
 #include <BRepTools.hxx>
+#include <BRepTools_History.hxx>
+
+#include <BRepFeat_Form.hxx>
+#include <BRepFeat_MakePrism.hxx>
+#include <BRepFeat_MakeDPrism.hxx>
 
 #include <BRepBuilderAPI_MakeEdge.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
 #include <BRepBuilderAPI_MakeWire.hxx>
 #include <BRepBuilderAPI_MakeShapeOnMesh.hxx>
+
+#include <BRepAlgoAPI_BooleanOperation.hxx>
 
 #include <BRepMesh_ShapeTool.hxx>
 #include <BRepMesh_IncrementalMesh.hxx>

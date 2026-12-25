@@ -1,56 +1,70 @@
 ﻿using System.Collections.Generic;
 using Macad.Occt;
+using Macad.Occt.Helper;
 
 namespace Macad.Core;
 
-public class TopoDSShapeComparer : IEqualityComparer<TopoDS_Shape>
+public class TopoDSShapeEqualComparer : IEqualityComparer<TopoDS_Shape>
 {
-    public enum CompareMode
+    public bool Equals(TopoDS_Shape shape1, TopoDS_Shape shape2)
     {
-        Equal,
-        Same,
-        Partner
+        if (shape1 == null)
+            return shape2 == null;
+        if (shape2 == null)
+            return false;
+
+        return shape1.IsEqual(shape2);
     }
 
     //--------------------------------------------------------------------------------------------------
 
-    CompareMode _Mode = CompareMode.Equal;
-
-    //--------------------------------------------------------------------------------------------------
-
-    public TopoDSShapeComparer(CompareMode mode)
+    public int GetHashCode(TopoDS_Shape shape)
     {
-        _Mode = mode;
+        return TopoDSHelper.GetEqualHashCode(shape);
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+public class TopoDSShapeSameComparer : IEqualityComparer<TopoDS_Shape>
+{
+    public bool Equals(TopoDS_Shape shape1, TopoDS_Shape shape2)
+    {
+        if (shape1 == null)
+            return shape2 == null;
+        if (shape2 == null)
+            return false;
+
+        return shape1.IsSame(shape2);
     }
 
     //--------------------------------------------------------------------------------------------------
 
-    public bool Equals(TopoDS_Shape x, TopoDS_Shape y)
+    public int GetHashCode(TopoDS_Shape shape)
     {
-        if (x == null)
-            return y == null;
+        return TopoDSHelper.GetSameHashCode(shape);
+    }
+}
 
-        return _Mode switch
-        {
-            CompareMode.Equal => x.Equals(y),
-            CompareMode.Same => x.IsSame(y),
-            CompareMode.Partner => x.IsPartner(y),
-            _ => false
-        };
+//--------------------------------------------------------------------------------------------------
+
+public class TopoDSShapePartnerComparer : IEqualityComparer<TopoDS_Shape>
+{
+    public bool Equals(TopoDS_Shape shape1, TopoDS_Shape shape2)
+    {
+        if (shape1 == null)
+            return shape2 == null;
+        if (shape2 == null)
+            return false;
+
+        return shape1.IsPartner(shape2);
     }
 
     //--------------------------------------------------------------------------------------------------
 
-    public int GetHashCode(TopoDS_Shape obj)
+    public int GetHashCode(TopoDS_Shape shape)
     {
-        return _Mode switch
-        {
-            CompareMode.Equal => obj.GetHashCode(),
-            // The native hash uses TShape and Location only, but not the orientation
-            CompareMode.Same => obj.GetHashCode(),
-            CompareMode.Partner => obj.TShape().GetHashCode(),
-            _ => 0
-        };
+        return TopoDSHelper.GetPartnerHashCode(shape);
     }
 }
 

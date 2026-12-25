@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -6,7 +7,7 @@ namespace Macad.Common;
 
 public static class LinqExtensions
 {
-    public static bool ContainsAll<TSource>(this IEnumerable<TSource> source, IEnumerable<TSource> other)
+    public static bool ContainsAll<TSource>(this IEnumerable<TSource> source, IEnumerable<TSource> other, IEqualityComparer<TSource> comparer=null)
     {
         if (source == null) throw new ArgumentNullException(nameof(source));
         if (other == null) throw new ArgumentNullException(nameof(other));
@@ -18,7 +19,7 @@ public static class LinqExtensions
             while (otherIterator.MoveNext())
             {
                 var candidate = otherIterator.Current;
-                if (!sources.Contains(candidate))
+                if (!sources.Contains(candidate, comparer))
                 {
                     return false;
                 }
@@ -29,7 +30,7 @@ public static class LinqExtensions
 
     //--------------------------------------------------------------------------------------------------
 
-    public static bool ContainsAny<TSource>(this IEnumerable<TSource> source, IEnumerable<TSource> other)
+    public static bool ContainsAny<TSource>(this IEnumerable<TSource> source, IEnumerable<TSource> other, IEqualityComparer<TSource> comparer = null)
     {
         if (source == null) throw new ArgumentNullException(nameof(source));
         if (other == null) throw new ArgumentNullException(nameof(other));
@@ -41,7 +42,7 @@ public static class LinqExtensions
             while (otherIterator.MoveNext())
             {
                 var candidate = otherIterator.Current;
-                if (sources.Contains(candidate))
+                if (sources.Contains(candidate, comparer))
                 {
                     return true;
                 }

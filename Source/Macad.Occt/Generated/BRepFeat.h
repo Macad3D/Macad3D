@@ -705,7 +705,7 @@ public:
 /// it out and move it to a different height which will define the
 /// limiting face of a protrusion or depression.
 /// </summary>
-public ref class BRepFeat_MakeDPrism sealed
+public ref class BRepFeat_MakeDPrism
     : public Macad::Occt::BRepFeat_Form
 {
 
@@ -713,6 +713,11 @@ public ref class BRepFeat_MakeDPrism sealed
 public:
     Include_BRepFeat_MakeDPrism_h
 #endif
+
+protected:
+    BRepFeat_MakeDPrism(InitMode init)
+        : Macad::Occt::BRepFeat_Form( init )
+    {}
 
 public:
     BRepFeat_MakeDPrism(::BRepFeat_MakeDPrism* nativeInstance)
@@ -1122,7 +1127,7 @@ public:
 /// different height which will define the limiting
 /// face of a protrusion or depression.
 /// </summary>
-public ref class BRepFeat_MakePrism sealed
+public ref class BRepFeat_MakePrism
     : public Macad::Occt::BRepFeat_Form
 {
 
@@ -1130,6 +1135,11 @@ public ref class BRepFeat_MakePrism sealed
 public:
     Include_BRepFeat_MakePrism_h
 #endif
+
+protected:
+    BRepFeat_MakePrism(InitMode init)
+        : Macad::Occt::BRepFeat_Form( init )
+    {}
 
 public:
     BRepFeat_MakePrism(::BRepFeat_MakePrism* nativeInstance)

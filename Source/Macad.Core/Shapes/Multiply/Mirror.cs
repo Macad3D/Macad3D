@@ -335,8 +335,8 @@ public sealed class Mirror : ModifierBase
             return false;
         }
         var inplaceShape = makeTransform.Shape();
-        BRepHistory inplaceHistory = new(sourceBRep, makeTransform);
-        History.Merge(inplaceHistory);
+        BRepHistory originalHistory = new(sourceBRep, makeTransform);
+        History.Merge(originalHistory);
 
         // Merge inplace and mirrored copy
         var shapeListArgs = new TopTools_ListOfShape();
@@ -361,7 +361,12 @@ public sealed class Mirror : ModifierBase
         fuseHistory.Merge(transformedShape, fuse.History());
         History.Merge(fuseHistory);
 
-        SubshapeReferenceUtils.CreateSubshapeNames("Mirror", [sourceBRep], [new(1, transformHistory), new(2, inplaceHistory), new(8, fuseHistory, fuse)], AddNamedSubshape);
+        var naming = new SubshapeNaming(NamedSubshapes);
+        naming.Add("Mirror", 1, transformHistory);
+        naming.Add("Original", 2, originalHistory);
+        naming.Add("Boolean", 8, fuseHistory, fuse.Shape())
+              .RemoveBijective();
+        naming.Apply();
 
         BRep = fuse.Shape();
         return true;
@@ -453,7 +458,10 @@ public sealed class Mirror : ModifierBase
         if (_KeepOriginal)
         {
             History.Merge(histories[1]);
-            SubshapeReferenceUtils.CreateSubshapeNames("Mirror", [sourceBRep], [new(1, histories[0]), new(2, histories[1])], AddNamedSubshape);
+            var naming = new SubshapeNaming(NamedSubshapes);
+            naming.Add("Original", 1, histories[0]);
+            naming.Add("Mirror", 2, histories[1]);
+            naming.Apply();
         }
 
         // Finalize

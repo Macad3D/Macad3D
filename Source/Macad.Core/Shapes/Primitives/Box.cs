@@ -118,7 +118,7 @@ public sealed class Box : Shape
         var makeBox = new BRepPrimAPI_MakeBox(dimX, dimY, dimZ);
 
         BRep = makeBox.Solid();
-        SubshapeReferenceUtils.CreateSubshapeNames(makeBox.Wedge(), AddNamedSubshape);
+        NamedSubshapeUtils.CreateSubshapeNames(makeBox.Wedge(), NamedSubshapes);
         return base.MakeInternal(flags);
     }
 

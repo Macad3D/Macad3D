@@ -34,14 +34,22 @@ public static class SubshapeReferenceStabilityCheck
     /// Checks that all subshape references that resolve to a subshape before a parameter change.
     /// The check is only valid if the parameter change is small enough to not alter the topology of the shape
     /// or to transform it significantly.
+    /// Vertices are referenced by index only. Disable their check if the algorithm does not create them in a stable order.
     /// </summary>
-    public static bool CheckReferencesAfterChange(Shape shape, Action applyChange, out string summary)
+    public static bool CheckReferencesAfterChange(Shape shape, Action applyChange, out string summary, bool checkVertices = true)
     {
         // --- capture the state before the change ---
         var brepBefore = shape.GetBRep();
         Assert.That(brepBefore, Is.Not.Null, "Shape has no BRep before the change");
 
         var facesBefore = brepBefore.Faces();
+        var edgesBefore = brepBefore.Edges();
+        var verticesBefore = checkVertices ? brepBefore.Vertices() : [];
+
+        // The references must be taken before the change, the shape does not know the old subshapes after the rebuild.
+        var faceBaseline = _CaptureBaseline(shape, facesBefore, _GetFacePosition, _GetFaceDirection, "face", out int faceNotSelfResolving);
+        var edgeBaseline = _CaptureBaseline(shape, edgesBefore, edge => edge.CenterOfMass(), edge => null, "edge", out int edgeNotSelfResolving);
+        var vertexBaseline = _CaptureBaseline(shape, verticesBefore, vertex => vertex.Pnt(), vertex => null, "vertex", out int vertexNotSelfResolving);
 
         // --- change a parameter and rebuild ---
         applyChange();
@@ -53,7 +61,7 @@ public static class SubshapeReferenceStabilityCheck
 
         var facesAfter = brepAfter.Faces();
         var edgesAfter = brepAfter.Edges();
-        var verticesAfter = brepAfter.Vertices();
+        var verticesAfter = checkVertices ? brepAfter.Vertices() : [];
 
         // The change must not alter the topology, otherwise the geometric matching below
         // has no well-defined answer and the test would be measuring the wrong thing.
@@ -64,7 +72,6 @@ public static class SubshapeReferenceStabilityCheck
             return false;
         }
 
-        var edgesBefore = brepBefore.Edges();
         if (edgesAfter.Count != edgesBefore.Count)
         {
             summary = $"topology changed by the parameter change ({edgesBefore.Count} -> {edgesAfter.Count} edges) "
@@ -72,7 +79,6 @@ public static class SubshapeReferenceStabilityCheck
             return false;
         }
 
-        var verticesBefore = brepBefore.Vertices();
         if (verticesAfter.Count != verticesBefore.Count)
         {
             summary = $"topology changed by the parameter change ({verticesBefore.Count} -> {verticesAfter.Count} vertices) "
@@ -81,15 +87,16 @@ public static class SubshapeReferenceStabilityCheck
         }
 
         // Check face references using the generic helper
-        bool result = _CheckSubshapesAfterChange(
+        // References which already failed before the change are always an error
+        bool result = faceNotSelfResolving + edgeNotSelfResolving + vertexNotSelfResolving == 0;
+        result &= _CheckSubshapesAfterChange(
             shape,
-            facesBefore,
+            faceBaseline,
             facesAfter,
-            face => FaceAlgo.GetFaceCenterNormal(face).Location,
-            face => FaceAlgo.GetFaceCenterNormal(face).Direction,
+            _GetFacePosition,
+            _GetFaceDirection,
             "face",
             out int faceChecked,
-            out int faceNotSelfResolving,
             out int faceAmbiguous,
             out int faceUnresolved,
             out int faceSlid);
@@ -97,13 +104,12 @@ public static class SubshapeReferenceStabilityCheck
         // Check edge references using the generic helper
         result &= _CheckSubshapesAfterChange(
             shape,
-            edgesBefore,
+            edgeBaseline,
             edgesAfter,
             edge => edge.CenterOfMass(),
             edge => (Dir?)null,
             "edge",
             out int edgeChecked,
-            out int edgeNotSelfResolving,
             out int edgeAmbiguous,
             out int edgeUnresolved,
             out int edgeSlid);
@@ -111,45 +117,51 @@ public static class SubshapeReferenceStabilityCheck
         // Check vertex references using the generic helper
         result &= _CheckSubshapesAfterChange(
             shape,
-            verticesBefore,
+            vertexBaseline,
             verticesAfter,
             vertex => vertex.Pnt(),
             vertex => (Dir?)null,
             "vertex",
             out int vertexChecked,
-            out int vertexNotSelfResolving,
             out int vertexAmbiguous,
             out int vertexUnresolved,
             out int vertexSlid);
 
-        summary = $"Faces: {faceChecked} refs checked, {faceNotSelfResolving} excluded, {faceAmbiguous} ambiguous, "
+        summary = $"Faces: {faceChecked} refs checked, {faceNotSelfResolving} not self-resolving, {faceAmbiguous} ambiguous, "
                   + $"{faceUnresolved} unresolved, {faceSlid} slid; "
-                  + $"Edges: {edgeChecked} refs checked, {edgeNotSelfResolving} excluded, {edgeAmbiguous} ambiguous, "
+                  + $"Edges: {edgeChecked} refs checked, {edgeNotSelfResolving} not self-resolving, {edgeAmbiguous} ambiguous, "
                   + $"{edgeUnresolved} unresolved, {edgeSlid} slid; "
-                  + $"Vertices: {vertexChecked} refs checked, {vertexNotSelfResolving} excluded, {vertexAmbiguous} ambiguous, "
+                  + $"Vertices: {vertexChecked} refs checked, {vertexNotSelfResolving} not self-resolving, {vertexAmbiguous} ambiguous, "
                   + $"{vertexUnresolved} unresolved, {vertexSlid} slid";
+
+        if (faceChecked + edgeChecked + vertexChecked == 0)
+        {
+            summary = "no references were checked - " + summary;
+            return false;
+        }
+
         return result;
     }
 
     //--------------------------------------------------------------------------------------------------
 
+    static Pnt _GetFacePosition(TopoDS_Face face) => FaceAlgo.GetFaceCenterNormal(face).Location;
+
+    static Dir? _GetFaceDirection(TopoDS_Face face) => FaceAlgo.GetFaceCenterNormal(face).Direction;
+
+    //--------------------------------------------------------------------------------------------------
+
     /// <summary>
-    /// Generic helper that verifies subshape references remain stable after a parameter change.
-    /// Filters baseline to only include self-resolving references, establishes geometric ground truth,
-    /// then checks each reference resolves to the correct transformed subshape.
+    /// Takes the references of all given subshapes, together with their position and direction.
+    /// Only includes references which resolve to the subshape they are taken from.
     /// </summary>
-    static bool _CheckSubshapesAfterChange<TShape>(
+    static List<(SubshapeReference Reference, Pnt Position, Dir? Direction)> _CaptureBaseline<TShape>(
         Shape shape,
-        IEnumerable<TShape> subshapesBefore,
-        List<TShape> subshapesAfter,
+        IEnumerable<TShape> subshapes,
         Func<TShape, Pnt> getPosition,
         Func<TShape, Dir?> getDirection,
         string typeName,
-        out int checkedCount,
-        out int notSelfResolving,
-        out int ambiguous,
-        out int unresolved,
-        out int slid)
+        out int notSelfResolving)
         where TShape : TopoDS_Shape
     {
         // Control: a reference is only eligible if it already resolves back to the very subshape
@@ -157,7 +169,7 @@ public static class SubshapeReferenceStabilityCheck
         var before = new List<(SubshapeReference Reference, Pnt Position, Dir? Direction)>();
         notSelfResolving = 0;
 
-        foreach (var subshape in subshapesBefore)
+        foreach (var subshape in subshapes)
         {
             var reference = shape.GetSubshapeReference(subshape);
             if (reference == null)
@@ -180,6 +192,28 @@ public static class SubshapeReferenceStabilityCheck
             before.Add((reference, getPosition(subshape), getDirection(subshape)));
         }
 
+        return before;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Generic helper that verifies subshape references remain stable after a parameter change.
+    /// Establishes geometric ground truth, then checks each baseline reference resolves to the correct transformed subshape.
+    /// </summary>
+    static bool _CheckSubshapesAfterChange<TShape>(
+        Shape shape,
+        List<(SubshapeReference Reference, Pnt Position, Dir? Direction)> before,
+        List<TShape> subshapesAfter,
+        Func<TShape, Pnt> getPosition,
+        Func<TShape, Dir?> getDirection,
+        string typeName,
+        out int checkedCount,
+        out int ambiguous,
+        out int unresolved,
+        out int slid)
+        where TShape : TopoDS_Shape
+    {
         checkedCount = before.Count;
 
         // Build geometric ground truth for the subshapes after rebuild

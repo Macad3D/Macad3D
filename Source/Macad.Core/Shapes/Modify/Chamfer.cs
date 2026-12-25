@@ -231,6 +231,7 @@ public sealed class Chamfer : EdgeModifierBase
         // Get final shape
         BRep = makeChamfer.Shape();
         UpdateHistory(sourceShape, makeChamfer, edges);
+        CreateSubshapeNames("Chamfer", sourceShape, BRep);
 
         return base.MakeInternal(flags);
     }

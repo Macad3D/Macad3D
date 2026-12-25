@@ -13,7 +13,8 @@ public static class TestSketchGenerator
         MultiCircle,
         Ellipse,
         Rectangle,
-        SimpleAsymmetric
+        SimpleAsymmetric,
+        RectAndCircle
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -79,7 +80,7 @@ public static class TestSketchGenerator
             sketch.Points.Add(2, new Pnt2d(2.5, 2.5));
             sketch.Segments.Add(0, new SketchSegmentEllipse(0, 1, 2));
         }
-        else if (sketchType == SketchType.Rectangle)
+        else if (sketchType is SketchType.Rectangle or SketchType.RectAndCircle)
         {
             sketch.Points.Add(0, new Pnt2d(5, 5));
             sketch.Points.Add(1, new Pnt2d(-5, 5));
@@ -93,6 +94,13 @@ public static class TestSketchGenerator
             sketch.Constraints.Add(new SketchConstraintPerpendicular(1, 2));
             sketch.Constraints.Add(new SketchConstraintPerpendicular(2, 3));
             sketch.Constraints.Add(new SketchConstraintPerpendicular(3, 0));
+            
+            if (sketchType is SketchType.RectAndCircle)
+            {
+                sketch.Points.Add(4, new Pnt2d(11, 0));
+                sketch.Points.Add(5, new Pnt2d(16, 0));
+                sketch.Segments.Add(4, new SketchSegmentCircle(4, 5));
+            }
         }
         else if (sketchType == SketchType.SimpleAsymmetric)
         {

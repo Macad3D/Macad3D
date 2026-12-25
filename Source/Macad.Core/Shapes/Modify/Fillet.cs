@@ -101,6 +101,7 @@ public sealed class Fillet : EdgeModifierBase
         // Get final shape
         BRep = makeFillet.Shape();
         UpdateHistory(sourceShape, makeFillet, edges);
+        CreateSubshapeNames("Fillet", sourceShape, BRep);
 
         return base.MakeInternal(flags);
     }

@@ -442,4 +442,275 @@ public class ImprintTests
     //--------------------------------------------------------------------------------------------------
 
     #endregion
+
+    //--------------------------------------------------------------------------------------------------
+    
+    [Test]
+    public void SubshapeReferences_Raise()
+    {
+        var shape = TestGeomGenerator.CreateImprint(startGuid: 1);
+        Assert.That(shape, Is.Not.Null);
+        shape.Depth = 2.5;
+        shape.Mode = Imprint.ImprintMode.Raise;
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            // One index based allowed for the seam edge of the cylindrical face
+            AssertHelper.HasValidSubshapeReferences(shape);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences_Raise"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_MultiFace()
+    {
+        var shape = TestGeomGenerator.CreateImprint(startGuid: 1, sketchType: TestSketchGenerator.SketchType.MultiCircle);
+        Assert.That(shape, Is.Not.Null);
+        shape.Depth = 2.5;
+        shape.Mode = Imprint.ImprintMode.Raise;
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(shape, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences_MultiFace"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_Lower()
+    {
+        var shape = TestGeomGenerator.CreateImprint(startGuid: 1);
+        Assert.That(shape, Is.Not.Null);
+        shape.Depth = 2.5;
+        shape.Mode = Imprint.ImprintMode.Lower;
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            // One index based allowed for the seam edge of the cylindrical face
+            AssertHelper.HasValidSubshapeReferences(shape);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences_Lower"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_Cutout()
+    {
+        var shape = TestGeomGenerator.CreateImprint(startGuid: 1);
+        Assert.That(shape, Is.Not.Null);
+        shape.Depth = 2.5;
+        shape.Mode = Imprint.ImprintMode.Cutout;
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            // One index based allowed for the seam edge of the cylindrical face
+            AssertHelper.HasValidSubshapeReferences(shape);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences_Cutout"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_RaiseDraft()
+    {
+        var shape = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.SimpleAsymmetric, 1);
+        ((Box)shape.Predecessor).DimensionX += 2;
+        ((Box)shape.Predecessor).DimensionY += 2;
+        Assert.That(shape, Is.Not.Null);
+        shape.Depth = 2.5;
+        shape.DraftAngle = 10;
+        shape.Mode = Imprint.ImprintMode.Raise;
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(shape);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences_RaiseDraft"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_LowerDraft()
+    {
+        var shape = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.SimpleAsymmetric, 1);
+        ((Box)shape.Predecessor).DimensionX += 2;
+        ((Box)shape.Predecessor).DimensionY += 2;
+        Assert.That(shape, Is.Not.Null);
+        shape.Depth = 2.5;
+        shape.DraftAngle = 10;
+        shape.Mode = Imprint.ImprintMode.Lower;
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(shape);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences_LowerDraft"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_CutoutDraft()
+    {
+        var shape = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.SimpleAsymmetric, 1);
+        ((Box)shape.Predecessor).DimensionX += 2;
+        ((Box)shape.Predecessor).DimensionY += 2;
+        Assert.That(shape, Is.Not.Null);
+        shape.Depth = 2.5;
+        shape.DraftAngle = 10;
+        shape.Mode = Imprint.ImprintMode.Lower;
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(shape);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences_CutoutDraft"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_RaiseDraft_Multiple()
+    {
+        var shape = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.MultiCircle, 1);
+        ((Box)shape.Predecessor).DimensionX += 2;
+        ((Box)shape.Predecessor).DimensionY += 2;
+        Assert.That(shape, Is.Not.Null);
+        shape.Depth = 2.5;
+        shape.DraftAngle = 10;
+        shape.Mode = Imprint.ImprintMode.Raise;
+        // It should just not crash when finding a shared edge
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(shape);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences_RaiseDraft_Multiple"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_RaiseDraft_SharedEdge()
+    {
+        var shape = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.RectAndCircle, 1);
+        Assert.That(shape, Is.Not.Null);
+        shape.Depth = 2.5;
+        shape.DraftAngle = 10;
+        shape.Mode = Imprint.ImprintMode.Raise;
+        // It should just not crash when finding a shared edge
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(shape);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences_RaiseDraft_SharedEdge"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_Raise_SharedEdge()
+    {
+        var shape = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.RectAndCircle, 1);
+        Assert.That(shape, Is.Not.Null);
+        shape.Depth = 2.5;
+        shape.Mode = Imprint.ImprintMode.Raise;
+        // It should just not crash when finding a shared edge
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(shape);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences_Raise_SharedEdge"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Description("The edges of the profile are split where they cross the border of the target face")]
+    public void SubshapeReferences_Raise_Overhang([Values] bool useDraft)
+    {
+        var shape = TestGeomGenerator.CreateImprint(TestSketchGenerator.SketchType.Rectangle, 1);
+        var sketch = (Macad.Core.Shapes.Sketch)shape.Operands[1];
+        foreach (var key in sketch.Points.Keys.ToArray())
+        {
+            sketch.Points[key] = sketch.Points[key].Translated(new Vec2d(8, 0));
+        }
+        shape.Depth = 2.5;
+        shape.DraftAngle = useDraft ? 10 : 0;
+        shape.Mode = Imprint.ImprintMode.Raise;
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+        AssertHelper.HasValidSubshapeReferences(shape);
+
+        // The top face must be usable by the next modifier
+        var topFace = shape.GetBRep().Faces().MaxBy(face => face.CenterOfMass().Z);
+        var extrude = Extrude.Create(shape.Body, shape.GetSubshapeReference(shape.GetBRep(), topFace));
+        extrude.Depth = 1;
+        Assert.That(extrude.Make(Shape.MakeFlags.None), Is.True);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_RemovedProfile([Values] bool useDraft)
+    {
+        var box = new Box { DimensionX = 60, DimensionY = 60, DimensionZ = 5 };
+        var body = TestGeomGenerator.CreateBody(box, new Pnt(-30, -30, 0));
+        var imprint = Imprint.Create(body, new SubshapeReference(SubshapeType.Face, box.Guid, "ZMax", 0));
+        var sketch = (Macad.Core.Shapes.Sketch)imprint.Operands[1];
+        for (int i = 0; i < 3; i++)
+        {
+            sketch.Points.Add(i * 2, new Pnt2d(i * 15 - 15, 0));
+            sketch.Points.Add(i * 2 + 1, new Pnt2d(i * 15 - 12, 0));
+            sketch.Segments.Add(i, new SketchSegmentCircle(i * 2, i * 2 + 1));
+        }
+        imprint.Depth = 2;
+        imprint.DraftAngle = useDraft ? 10 : 0;
+        imprint.Mode = Imprint.ImprintMode.Raise;
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
+        AssertHelper.HasValidSubshapeReferences(imprint);
+
+        var before = imprint.GetBRep().Faces()
+                            .Where(face => face.CenterOfMass().Z > 5.1)
+                            .Select(face => (Reference: imprint.GetSubshapeReference(face), Center: face.CenterOfMass()))
+                            .ToList();
+
+        // The first circle is centered at X=15 in the coordinates of the body
+        sketch.Segments.Remove(0);
+        sketch.Invalidate();
+        Assert.That(imprint.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            foreach (var (reference, center) in before)
+            {
+                var found = imprint.FindSubshape(reference, null);
+                if (center.X < 20)
+                {
+                    Assert.That(found, Is.Null, reference.ToString());
+                    continue;
+                }
+                Assert.That(found, Has.Count.EqualTo(1), reference.ToString());
+                Assert.That(found?[0].CenterOfMass().Distance(center), Is.LessThan(0.001), reference.ToString());
+            }
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
 }

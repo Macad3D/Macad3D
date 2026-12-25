@@ -107,6 +107,7 @@ public sealed class HalvedJoint : AssociatedModifier<HalvedJoint>
         internal TopoDS_Shape OwnBrep;
         internal TopoDS_Shape OtherBrep;
         internal readonly List<CommonPart> CommonParts = new();
+        internal readonly ToolFaceTracker FaceTracker = new();
         internal TopoDS_Shape Result;
     }
 
@@ -137,6 +138,8 @@ public sealed class HalvedJoint : AssociatedModifier<HalvedJoint>
         // Cut box pieces out of the shape
         if (!_DoCutout(context))
             return false;
+
+        context.FaceTracker.CreateSubshapeNames("Joint", NamedSubshapes, History, context.OwnBrep, context.Result);
 
         BRep = context.Result;
 
@@ -442,6 +445,10 @@ public sealed class HalvedJoint : AssociatedModifier<HalvedJoint>
                 firstCutout = !firstCutout;
             }
             var cutout = cutouts[firstCutout ? 0 : 1];
+            var middleFaces = splitter.Modified(cutPlaneFace).ToList();
+            var cutoutFaces = cutout.Faces();
+            context.FaceTracker.Add(cutoutFaces.Where(face => middleFaces.ContainsSame(face)), "Middle", 0);
+            context.FaceTracker.Add(cutoutFaces, "Side", 0);
 
             // Cut from original shape
             listOfArguments = new TopTools_ListOfShape();
@@ -460,6 +467,7 @@ public sealed class HalvedJoint : AssociatedModifier<HalvedJoint>
             }
 
             History.Merge(currentShape, cutter);
+            context.FaceTracker.Update(cutter);
             currentShape = cutter.Shape();
         }
 

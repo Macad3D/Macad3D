@@ -92,34 +92,37 @@ public class TestGeomGenerator
             body.Guid = TestData.CreateGuid(startGuid++);
         }
 
-        var imprint = Imprint.Create(body, baseShape.GetSubshapeReference(SubshapeType.Face, 5));
-        if (startGuid > 0)
-        {
-            imprint.Guid = TestData.CreateGuid(startGuid++);
-        }
-
+        var imprint = Imprint.Create(body, new SubshapeReference(SubshapeType.Face, baseShape.Guid, "ZMax", 0));
         var sketch = imprint.Operands[1] as Sketch;
         Assert.That(sketch, Is.Not.Null);
+        TestSketchGenerator.FillSketch(sketch, sketchType);
+
         if (startGuid > 0)
         {
             sketch.Guid = TestData.CreateGuid(startGuid++);
+            imprint.Guid = TestData.CreateGuid(startGuid++);
         }
-
-        TestSketchGenerator.FillSketch(sketch, sketchType);
 
         return imprint;
     }
 
     //--------------------------------------------------------------------------------------------------
 
-    public static Extrude CreateExtrude(TestSketchGenerator.SketchType sketchType = TestSketchGenerator.SketchType.Circle)
+    public static Extrude CreateExtrude(TestSketchGenerator.SketchType sketchType = TestSketchGenerator.SketchType.Circle, int startGuid = 0)
     {
         var sketch = new Sketch();
         var body = CreateBody(sketch);
-
         TestSketchGenerator.FillSketch(sketch, sketchType);
+        var extrude = Extrude.Create(body);
 
-        return Extrude.Create(body);
+        if (startGuid > 0)
+        {
+            sketch.Guid = TestData.CreateGuid(startGuid++);
+            extrude.Guid = TestData.CreateGuid(startGuid++);
+            body.Guid = TestData.CreateGuid(startGuid++);
+        }
+
+        return extrude;
     }
 
     //--------------------------------------------------------------------------------------------------

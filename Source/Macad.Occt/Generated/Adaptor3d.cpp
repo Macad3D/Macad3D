@@ -1162,6 +1162,38 @@ Macad::Occt::Adaptor3d_HVertex^ Macad::Occt::Adaptor3d_HVertex::CreateDowncasted
     return gcnew Macad::Occt::Adaptor3d_HVertex( instance );
 }
 
+bool Macad::Occt::Adaptor3d_HVertex::Equals(System::Object^ obj)
+{
+    if(obj == nullptr)
+    {
+        return false;
+    }
+    if(ReferenceEquals(this, obj))
+    {
+        return true;
+    }
+    System::Type^ myType = Macad::Occt::Adaptor3d_HVertex::GetType();
+    System::Type^ objType = obj->GetType();
+    if (myType->Equals(objType) || objType->IsSubclassOf(myType))
+    {
+        return NativeInstance->IsSame(((Adaptor3d_HVertex^)obj)->NativeInstance);
+    }
+    return false;
+}
+
+bool Macad::Occt::Adaptor3d_HVertex::Equals(Macad::Occt::Adaptor3d_HVertex^ other)
+{
+    if(other == nullptr)
+    {
+        return false;
+    }
+    if(ReferenceEquals(this, other))
+    {
+        return true;
+    }
+    return NativeInstance->IsSame(((Adaptor3d_HVertex^)other)->NativeInstance);
+}
+
 
 
 //---------------------------------------------------------------------

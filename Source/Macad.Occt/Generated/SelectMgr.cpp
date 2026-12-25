@@ -443,13 +443,13 @@ Macad::Occt::SelectMgr_Vec3^ Macad::Occt::SelectMgr_Vec3::DZ()
 
 bool Macad::Occt::SelectMgr_Vec3::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::SelectMgr_Vec3::GetType();
     System::Type^ objType = obj->GetType();
@@ -924,13 +924,13 @@ double Macad::Occt::SelectMgr_Vec4::Dot(Macad::Occt::SelectMgr_Vec4^ theOther)
 
 bool Macad::Occt::SelectMgr_Vec4::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::SelectMgr_Vec4::GetType();
     System::Type^ objType = obj->GetType();
@@ -1174,13 +1174,13 @@ Macad::Occt::SelectMgr_Mat4^ Macad::Occt::SelectMgr_Mat4::Map(double% theData)
 
 bool Macad::Occt::SelectMgr_Mat4::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::SelectMgr_Mat4::GetType();
     System::Type^ objType = obj->GetType();
@@ -1390,13 +1390,13 @@ bool Macad::Occt::SelectMgr_SequenceOfSelection::Iterator::IsEqual(Macad::Occt::
 
 bool Macad::Occt::SelectMgr_SequenceOfSelection::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::SelectMgr_SequenceOfSelection::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -1606,13 +1606,13 @@ bool Macad::Occt::SelectMgr_SequenceOfOwner::Iterator::IsEqual(Macad::Occt::Sele
 
 bool Macad::Occt::SelectMgr_SequenceOfOwner::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::SelectMgr_SequenceOfOwner::Iterator::GetType();
     System::Type^ objType = obj->GetType();

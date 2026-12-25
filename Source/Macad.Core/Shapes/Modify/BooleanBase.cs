@@ -1,7 +1,6 @@
 ﻿using Macad.Occt;
 using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Shapes;
 
 namespace Macad.Core.Shapes;
 
@@ -45,13 +44,17 @@ public abstract class BooleanBase : ModifierBase
             shapeList.Add(shapeB);
         }
 
-        var resultShape = MakeBoolean(shapeList, out var modification);
+        var resultShape = MakeBoolean(shapeList, out var sectionEdges);
         if (resultShape == null)
         {
             return false;
         }
 
-        SubshapeReferenceUtils.CreateSubshapeNames("Boolean", shapeList, [modification], AddNamedSubshape);
+        var naming = new SubshapeNaming(NamedSubshapes);
+        naming.Add("Boolean", 1, History, resultShape)
+              .IdentifyByAdjacentFaces(shapeList, preferredEdges: sectionEdges)
+              .RemoveBijective();
+        naming.Apply();
         BRep = resultShape;
 
         return base.MakeInternal(flags);
@@ -65,11 +68,11 @@ public abstract class BooleanBase : ModifierBase
     /// which treats all tool shapes as one group.
     /// </summary>
     /// <param name="shapes">All input shapes, the arguments followed by the tools.</param>
-    /// <param name="modification">Receives the modification info used to create the subshape names.</param>
+    /// <param name="sectionEdges">Receives the edges created by intersecting the faces of the input shapes.</param>
     /// <returns>The result shape, or null if the operation failed.</returns>
-    protected virtual TopoDS_Shape MakeBoolean(List<TopoDS_Shape> shapes, out SubshapeReferenceUtils.ModificationInfo modification)
+    protected virtual TopoDS_Shape MakeBoolean(List<TopoDS_Shape> shapes, out List<TopoDS_Shape> sectionEdges)
     {
-        modification = null;
+        sectionEdges = null;
 
         var shapeListArgs = new TopTools_ListOfShape();
         shapeListArgs.Append(shapes[0]);
@@ -102,7 +105,7 @@ public abstract class BooleanBase : ModifierBase
         }
 
         History.Merge(shapes, algo.History());
-        modification = new(1, History, algo);
+        sectionEdges = algo.SectionEdges().ToList();
         return resultShape;
     }
 

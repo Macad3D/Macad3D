@@ -5186,13 +5186,13 @@ bool Macad::Occt::AIS_ManipulatorObjectSequence::Iterator::IsEqual(Macad::Occt::
 
 bool Macad::Occt::AIS_ManipulatorObjectSequence::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::AIS_ManipulatorObjectSequence::Iterator::GetType();
     System::Type^ objType = obj->GetType();

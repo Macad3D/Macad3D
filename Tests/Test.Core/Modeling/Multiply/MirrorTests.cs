@@ -191,6 +191,20 @@ public class MirrorTests
 
     //--------------------------------------------------------------------------------------------------
 
+    [Test]
+    public void SketchVertexReferences([Values] bool keepOriginal)
+    {
+        var sketch = TestSketchGenerator.CreateSketch(TestSketchGenerator.SketchType.SimpleAsymmetric, true);
+        var mirror = Mirror.Create(sketch.Body, sketch.GetSubshapeReference(SubshapeType.Edge, 0));
+        mirror.KeepOriginal = keepOriginal;
+        Assert.That(mirror.Make(Shape.MakeFlags.None));
+
+        // The two vertices on the mirror axis are shared between the original and the mirrored part
+        AssertHelper.AreSourceVerticesFoundInCopies(mirror, keepOriginal ? [1, 1, 2] : [1, 1, 1]);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     #endregion
 
     #region Solid
@@ -375,8 +389,8 @@ public class MirrorTests
         mirror.MergeFaces = false;
         Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
-        AssertHelper.HasValidSubshapeReferences(mirror, allowSelfReferencing: true);
         AssertHelper.IsSameSubshapeReferences(mirror, Path.Combine(_BasePath, "SolidSubshapeReferencesTouching"));
+        AssertHelper.HasValidSubshapeReferences(mirror, allowSelfReferencing: true);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -415,8 +429,8 @@ public class MirrorTests
         mirror.Offset = -1;
         Assert.That(mirror.Make(Shape.MakeFlags.None), Is.True);
 
-        AssertHelper.HasValidSubshapeReferences(mirror, allowSelfReferencing: true);
         AssertHelper.IsSameSubshapeReferences(mirror, Path.Combine(_BasePath, "SolidSubshapeReferencesIntersecting"));
+        AssertHelper.HasValidSubshapeReferences(mirror, allowSelfReferencing: true);
     }
 
     //--------------------------------------------------------------------------------------------------

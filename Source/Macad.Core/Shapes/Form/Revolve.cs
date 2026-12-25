@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using System.Collections.Generic;
+using System.Diagnostics;
 using Macad.Core.Topology;
 using Macad.Common;
 using Macad.Common.Serialization;
@@ -198,18 +199,27 @@ public sealed class Revolve : ModifierBase
         }
 
         // Do it!
-        var makePrism = ((_SegmentAngle <= -360) || (_SegmentAngle >= 360))
+        var makeRevol = ((_SegmentAngle <= -360) || (_SegmentAngle >= 360))
                             ? new BRepPrimAPI_MakeRevol(faceShape, axis.Value, true)
                             : new BRepPrimAPI_MakeRevol(faceShape, axis.Value, SegmentAngle.Clamp(-360.0, 360.0).ToRad(), true);
 
-        if(!makePrism.IsDone())
+        if(!makeRevol.IsDone())
         {
             Messages.Error("The revolving cannot be computed without errors around this axis with the given parameters.");
             return false;
         }
 
+        History.Merge(faceShape, makeRevol);
+        var profileEdges = faceShape.Edges();
+        var naming = new SubshapeNaming(NamedSubshapes);
+        naming.Add("Sweep", 1, History, makeRevol.Shape())
+              .NameCaps(makeRevol.FirstShape(), makeRevol.LastShape(), profileEdges)
+              .NameSweptEdges(profileEdges)
+              .Custom(stage => _NameCapEdges(stage, makeRevol, profileEdges));
+        naming.Apply();
+
         // Get final shape
-        BRep = makePrism.Shape();
+        BRep = makeRevol.Shape();
 
         // Check it
         var analyzer = new BRepCheck_Analyzer(BRep);
@@ -219,6 +229,31 @@ public sealed class Revolve : ModifierBase
         }
 
         return base.MakeInternal(flags);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Names the edges derived from the original sketch. Their mapping is not part of the history,
+    /// but we can get it from the algorithm.
+    /// </summary>
+    static void _NameCapEdges(SubshapeNamingStage stage, BRepPrimAPI_MakeRevol makeRevol, IEnumerable<TopoDS_Edge> profileEdges)
+    {
+        foreach (var edge in profileEdges)
+        {
+            var originals = stage.History.GetOriginals(edge);
+            var first = makeRevol.FirstShape(edge);
+            if (first != null)
+            {
+                stage.SetName(first, "First", originals);
+            }
+
+            var last = makeRevol.LastShape(edge);
+            if (last != null && !last.Equals(first))
+            {
+                stage.SetName(last, "Last", originals);
+            }
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

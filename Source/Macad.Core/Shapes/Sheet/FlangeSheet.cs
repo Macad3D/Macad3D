@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using Macad.Core.Geom;
 using Macad.Core.Topology;
 using Macad.Common;
@@ -189,6 +191,28 @@ public sealed class FlangeSheet : ModifierBase
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Version of the modifier. This is used to keep the subshape names used in older files.
+    /// 1 => v4.5
+    /// </summary>
+    [SerializeMember]
+    public int Version
+    {
+        get;
+        set
+        {
+            if (field != value)
+            {
+                SaveUndo();
+                field = value;
+                Invalidate();
+                RaisePropertyChanged();
+            }
+        }
+    } = 1;
+
+    //--------------------------------------------------------------------------------------------------
+
     public override ShapeType ShapeType
     {
         get { return ShapeType.Solid; }
@@ -296,6 +320,7 @@ public sealed class FlangeSheet : ModifierBase
         internal TopoDS_Shape ResultShape;
 
         internal ToolSupportData ToolSupport = new();
+        internal readonly ToolFaceTracker FaceTracker = new();
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -535,6 +560,7 @@ public sealed class FlangeSheet : ModifierBase
         }
 
         context.BendSectionShape = makeRevol.Shape();
+        _TrackSectionFaces(context, "Bend", bendFace, makeRevol, makeRevol.FirstShape(), makeRevol.LastShape(), new TopLoc_Location());
         return true;
     }
 
@@ -617,15 +643,18 @@ public sealed class FlangeSheet : ModifierBase
             return false;
         }
         var flangeShape = makePrism.Shape();
+        var location = new TopLoc_Location();
 
         // Rotate if bended
         if (_Angle > 0)
         {
             var trsf = new Trsf(context.BendAxis, _Angle.Clamp(0.0, 180.0).ToRad());
-            flangeShape.Location(new TopLoc_Location(trsf));
+            location = new TopLoc_Location(trsf);
+            flangeShape.Location(location);
         }
 
         context.FlangeShape = flangeShape;
+        _TrackSectionFaces(context, "Flange", context.FlangeFace, makePrism, makePrism.FirstShape(), makePrism.LastShape(), location);
 
         return true;
     }
@@ -659,27 +688,145 @@ public sealed class FlangeSheet : ModifierBase
         // Fix Continuities
         BRepLib.EncodeRegularity(context.ResultShape, fuseOp.SectionEdges(), 1.0E-6);
 
-        // Add to history
+        History.Merge(context.ModifiedTargetShape ?? context.TargetShape, fuseOp);
+
+        if (Version >= 1)
+        {
+            _CreateSubshapeNames(context, fuseOp);
+        }
+        else
+        {
+            _CreateSubshapeNamesV0(context, fuseOp);
+        }
+
+        return true;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Registers the faces of a section by their position relative to the bend axis. The edges of the profile can't be
+    /// used as reference, since they are created from scratch if the flange has gaps or a relief.
+    /// </summary>
+    void _TrackSectionFaces(MakeContext context, string section, TopoDS_Face profile, BRepBuilderAPI_MakeShape algo, 
+                            TopoDS_Shape firstShape, TopoDS_Shape lastShape, TopLoc_Location location)
+    {
+        var center = profile.CenterOfMass();
+        var edges = profile.Edges().Select(edge =>
+        {
+            var offset = new Vec(center, edge.CenterOfMass());
+            return (Edge: edge, Along: offset.Dot(context.BendAxis.Direction.ToVec()), Up: offset.Dot(context.TopDirection.ToVec()));
+        }).ToList();
+        var maxAlong = edges.Max(e => Math.Abs(e.Along));
+        var maxUp = edges.Max(e => Math.Abs(e.Up));
+
+        foreach (var (edge, along, up) in edges)
+        {
+            var role = Math.Abs(along) * maxUp > Math.Abs(up) * maxAlong
+                           ? along < 0 ? "Start" : "End"
+                           : up > 0 ? "Inner" : "Outer";
+            __Add(algo.Generated(edge), role);
+        }
+
+        // Without gaps, the first face is the target face itself
+        if (!firstShape.IsSame(context.TargetFace))
+        {
+            __Add([firstShape], "Base");
+        }
+        __Add([lastShape], "Tip");
+
+        //--------------------------------------------------------------------------------------------------
+
+        void __Add(IEnumerable<TopoDS_Shape> faces, string role)
+        {
+            context.FaceTracker.Add(faces.Select(face => face.Moved(location)), string.Intern(section + role), 0);
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _CreateSubshapeNames(MakeContext context, BRepAlgoAPI_Fuse fuseOp)
+    {
+        var startGapFace = __GetResultFace(context.StartGapFace);
+        var endGapFace = __GetResultFace(context.EndGapFace);
+
+        context.FaceTracker.Update(fuseOp);
+        context.FaceTracker.CreateSubshapeNames("Sheet", NamedSubshapes, History, context.TargetShape, context.ResultShape, stage =>
+        {
+            __NameGap(stage, "StartGap", startGapFace);
+            __NameGap(stage, "EndGap", endGapFace);
+        });
+
+        // If there is only one gap, its face can be found by both names. This keeps references alive if a gap is removed.
+        if (startGapFace == null && endGapFace != null)
+        {
+            NamedSubshapes.Add("StartGap", endGapFace, 1, [context.TargetFace]);
+        }
+        else if (endGapFace == null && startGapFace != null)
+        {
+            NamedSubshapes.Add("EndGap", startGapFace, 1, [context.TargetFace]);
+        }
+
+        //--------------------------------------------------------------------------------------------------
+
+        TopoDS_Shape __GetResultFace(TopoDS_Shape face)
+        {
+            return face == null ? null : fuseOp.Modified(face).FirstOrDefault() ?? face;
+        }
+
+        void __NameGap(SubshapeNamingStage stage, string name, TopoDS_Shape face)
+        {
+            if (face == null)
+                return;
+
+            stage.SetName(face, name, [context.TargetFace]);
+
+            // Edges of the target face are split by the gap, name these parts accordingly
+            foreach (var edge in face.Edges())
+            {
+                if (stage.Names.TryGetValue(edge, out var edgeName)
+                    && edgeName.Name == stage.Name
+                    && edgeName.Sources.Count == 1
+                    && edgeName.Sources.First().ShapeType() == TopAbs_ShapeEnum.EDGE
+                    && stage.Names.Values.Count(other => other.Sources.Count == 1 && other.Sources.Contains(edgeName.Sources.First())) > 1)
+                {
+                    stage.SetName(edge, name, edgeName.Sources);
+                }
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Creates the names used before v4.5, which are numbered in the order of the algorithm.
+    /// </summary>
+    void _CreateSubshapeNamesV0(MakeContext context, BRepAlgoAPI_Fuse fuseOp)
+    {
         if (context.BendSectionShape != null)
-            AddNamedSubshapes("Bend", context.BendSectionShape, fuseOp);
+        {
+            NamedSubshapes.AddFromMakeShape("Bend", context.BendSectionShape, fuseOp);
+        }
         if (context.FlangeShape != null)
-            AddNamedSubshapes("Flange", context.FlangeShape, fuseOp);
+        {
+            NamedSubshapes.AddFromMakeShape("Flange", context.FlangeShape, fuseOp);
+        }
         if (context.StartGapFace != null)
         {
-            AddNamedSubshapes("StartGap", context.StartGapFace, fuseOp);
+            NamedSubshapes.AddFromMakeShape("StartGap", context.StartGapFace, fuseOp);
             if (context.EndGapFace == null)
-                AddNamedSubshapes("EndGap", context.StartGapFace, fuseOp);
+            {
+                NamedSubshapes.AddFromMakeShape("EndGap", context.StartGapFace, fuseOp);
+            }
         }
         if (context.EndGapFace != null)
         {
-            AddNamedSubshapes("EndGap", context.EndGapFace, fuseOp);
+            NamedSubshapes.AddFromMakeShape("EndGap", context.EndGapFace, fuseOp);
             if (context.StartGapFace == null)
-                AddNamedSubshapes("StartGap", context.EndGapFace, fuseOp);
+            {
+                NamedSubshapes.AddFromMakeShape("StartGap", context.EndGapFace, fuseOp);
+            }
         }
-
-        History.Merge(context.ModifiedTargetShape ?? context.TargetShape, fuseOp);
-
-        return true;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -694,12 +841,47 @@ public sealed class FlangeSheet : ModifierBase
             var targetFace = GetOperandFace(0, Face);
             if (targetFace != null)
             {
-                AddNamedSubshapes("StartGap", targetFace);
-                AddNamedSubshapes("EndGap", targetFace);
+                if (Version >= 1)
+                {
+                    NamedSubshapes.Add("StartGap", targetFace, 1, [targetFace]);
+                    NamedSubshapes.Add("EndGap", targetFace, 1, [targetFace]);
+                }
+                else
+                {
+                    NamedSubshapes.AddFromShape("StartGap", targetFace);
+                    NamedSubshapes.AddFromShape("EndGap", targetFace);
+                }
             }
         }
 
         return res;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    #endregion
+
+    #region Serialization
+
+    public override void OnBeginDeserializing(SerializationContext context)
+    {
+        base.OnBeginDeserializing(context);
+
+        // If the file doesn't contain a version, the flange has been created before the version was introduced
+        Version = 0;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public override void OnDeserialized(SerializationContext context)
+    {
+        // Undo, duplicate and copy/paste have no file version, the serialized version is kept then.
+        if (context.Version != null && context.Version < new Version(4, 5))
+        {
+            Version = 0;
+        }
+
+        base.OnDeserialized(context);
     }
 
     //--------------------------------------------------------------------------------------------------

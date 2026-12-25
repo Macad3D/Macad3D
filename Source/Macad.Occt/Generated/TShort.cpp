@@ -533,13 +533,13 @@ bool Macad::Occt::TShort_SequenceOfShortReal::Iterator::IsEqual(Macad::Occt::TSh
 
 bool Macad::Occt::TShort_SequenceOfShortReal::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TShort_SequenceOfShortReal::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -1135,13 +1135,13 @@ bool Macad::Occt::TShort_HSequenceOfShortReal::Iterator::IsEqual(Macad::Occt::TS
 
 bool Macad::Occt::TShort_HSequenceOfShortReal::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TShort_HSequenceOfShortReal::Iterator::GetType();
     System::Type^ objType = obj->GetType();

@@ -1637,6 +1637,7 @@ public:
 //---------------------------------------------------------------------
 public ref class Standard_GUID sealed
     : public Macad::Occt::BaseClass<::Standard_GUID>
+    , public System::IEquatable<Standard_GUID^>
 {
 
 #ifdef Include_Standard_GUID_h
@@ -1697,6 +1698,8 @@ public:
     /// It checks the size, the position of the '-' and the correct size of fields.
     /// </summary>
     static bool CheckGUIDFormat(System::String^ aGuid);
+    bool Equals(System::Object^ obj) override;
+    virtual bool Equals(Macad::Occt::Standard_GUID^ other);
     int GetHashCode() override;
 }; // class Standard_GUID
 

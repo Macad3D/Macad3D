@@ -1,9 +1,13 @@
-﻿using System.IO;
-using Macad.Test.Utils;
-using Macad.Common;
+﻿using Macad.Common;
+using Macad.Core;
+using Macad.Core.Geom;
+using Macad.Occt;
 using Macad.Core.Shapes;
 using Macad.Core.Topology;
+using Macad.Test.Utils;
 using NUnit.Framework;
+using System.IO;
+using System.Linq;
 
 namespace Macad.Test.Core.Modeling.Form;
 
@@ -427,6 +431,207 @@ public class LoftTests
         loft.ThickenDirection = Loft.Direction.Outwards;
         Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
         AssertHelper.IsSameModel(loft, Path.Combine(_BasePath, "CappingModeNoneWithConcaveSectionOut"));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences()
+    {
+        var body1 = TestSketchGenerator.CreateRectangle(5.0, 5.0).Body;
+
+        var body2 = TestSketchGenerator.CreateCircleWithArcs(3.0, 4).Body;
+        body2.Position = body2.Position.Translated(new(0, 0, 10.0));
+        body2.Rotation = new(20.0.ToRad(), 20.0.ToRad(), 0.0);
+
+        var body3 = TestSketchGenerator.CreateRectangle(5.0, 5.0).Body;
+        body3.Position = body3.Position.Translated(new(0, 5.0, 20.0));
+        body3.Rotation = new(40.0.ToRad(), 40.0.ToRad(), 0.0);
+
+        body1.Shape.Guid = TestData.CreateGuid(1);
+        body2.Shape.Guid = TestData.CreateGuid(2);
+        body3.Shape.Guid = TestData.CreateGuid(3);
+        var loft = Loft.Create(body1, [new BodyShapeOperand(body2), new BodyShapeOperand(body3)]);
+        loft.Guid = TestData.CreateGuid(4);
+        loft.StartCapping = Loft.CappingMode.Flat;
+        loft.EndCapping = Loft.CappingMode.Flat;
+
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            // One index based allowed for the seam edge of the cylindrical face
+            AssertHelper.HasValidSubshapeReferences(loft, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(loft, Path.Combine(_BasePath, $"SubshapeReferences"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [TestCase(Loft.Direction.Inwards, Loft.CornerType.Angular)]
+    [TestCase(Loft.Direction.Inwards, Loft.CornerType.Round)]
+    [TestCase(Loft.Direction.Outwards, Loft.CornerType.Angular)]
+    [TestCase(Loft.Direction.Outwards, Loft.CornerType.Round)]
+    public void SubshapeReferences_Thicken(Loft.Direction direction, Loft.CornerType cornerType)
+    {
+        var body1 = TestSketchGenerator.CreateRectangle(5.0, 5.0).Body;
+
+        var body3 = TestSketchGenerator.CreateRectangle(5.0, 5.0).Body;
+        body3.Position = body3.Position.Translated(new(0, 5.0, 20.0));
+        body3.Rotation = new(40.0.ToRad(), 40.0.ToRad(), 0.0);
+
+        body1.Shape.Guid = TestData.CreateGuid(1);
+        body3.Shape.Guid = TestData.CreateGuid(2);
+        var loft = Loft.Create(body1, [new BodyShapeOperand(body3)]);
+        loft.Guid = TestData.CreateGuid(3);
+        loft.EndCapping = Loft.CappingMode.None;
+        loft.ThickenDirection = direction;
+        loft.ThickenCornerType = cornerType;
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            // One index based allowed for the seam edge of the cylindrical face
+            AssertHelper.HasValidSubshapeReferences(loft, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(loft, Path.Combine(_BasePath, $"SubshapeReferences_Thicken_{direction}_{cornerType}"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [TestCase(Loft.Direction.Inwards, Loft.CornerType.Angular)]
+    [TestCase(Loft.Direction.Inwards, Loft.CornerType.Round, Explicit = true, Description = "OCCT-bug")]
+    [TestCase(Loft.Direction.Outwards, Loft.CornerType.Angular, Description = "OCCT_30054, fixed with 7.6.0")]
+    [TestCase(Loft.Direction.Outwards, Loft.CornerType.Round)]
+    public void SubshapeReferences_OpenWires(Loft.Direction direction, Loft.CornerType cornerType)
+    {
+        // Remove first segment to create open wires
+        var sketch1 = TestSketchGenerator.CreateRectangle(5.0, 5.0);
+        sketch1.DeleteSegment(sketch1.Segments[0]);
+        var body1 = sketch1.Body;
+
+        var sketch2 = TestSketchGenerator.CreateRectangle(4.0, 4.0);
+        sketch2.DeleteSegment(sketch2.Segments[0]);
+        var body2 = sketch2.Body;
+        body2.Position = body2.Position.Translated(new(0, 0, 10.0));
+        body2.Rotation = new(20.0.ToRad(), 20.0.ToRad(), 0.0);
+
+        var sketch3 = TestSketchGenerator.CreateRectangle(5.0, 5.0);
+        sketch3.DeleteSegment(sketch3.Segments[0]);
+        var body3 = sketch3.Body;
+        body3.Position = body3.Position.Translated(new(0, 5.0, 20.0));
+        body3.Rotation = new(40.0.ToRad(), 40.0.ToRad(), 0.0);
+
+        body1.Shape.Guid = TestData.CreateGuid(1);
+        body2.Shape.Guid = TestData.CreateGuid(2);
+        body3.Shape.Guid = TestData.CreateGuid(3);
+        var loft = Loft.Create(body1, [new BodyShapeOperand(body2), new BodyShapeOperand(body3)]);
+        loft.Guid = TestData.CreateGuid(4);
+        loft.ThickenDirection = direction;
+        loft.ThickenCornerType = cornerType;
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            // One index based allowed for the seam edge of the cylindrical face
+            AssertHelper.HasValidSubshapeReferences(loft, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(loft, Path.Combine(_BasePath, $"SubshapeReferences_OpenWires_{direction}_{cornerType}"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static (Loft Loft, Body[] Sections) _CreateLoft(int sectionCount, bool open)
+    {
+        var bodies = new Body[sectionCount];
+        for (int i = 0; i < sectionCount; i++)
+        {
+            var sketch = TestSketchGenerator.CreateRectangle(5.0 - i, 5.0);
+            if (open)
+            {
+                sketch.DeleteSegment(sketch.Segments[0]);
+            }
+            bodies[i] = sketch.Body;
+            bodies[i].Position = bodies[i].Position.Translated(new(0, i, 10.0 * i));
+        }
+
+        return (Loft.Create(bodies[0], bodies.Skip(1).Select(body => new BodyShapeOperand(body))), bodies);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_DifferentEdgeCount()
+    {
+        var body1 = TestSketchGenerator.CreateRectangle(5.0, 5.0).Body;
+        var body2 = TestSketchGenerator.CreateCircleWithArcs(3.0, 5).Body;
+        body2.Position = body2.Position.Translated(new(0, 0, 10.0));
+        body2.Rotation = new(20.0.ToRad(), 20.0.ToRad(), 0.0);
+
+        body1.Shape.Guid = TestData.CreateGuid(1);
+        body2.Shape.Guid = TestData.CreateGuid(2);
+        var loft = Loft.Create(body1, [new BodyShapeOperand(body2)]);
+        loft.Guid = TestData.CreateGuid(3);
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(loft, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(loft, Path.Combine(_BasePath, "SubshapeReferences_DifferentEdgeCount"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_SurvivesSectionChange([Values(2, 3)] int sectionCount)
+    {
+        var (loft, sections) = _CreateLoft(sectionCount, false);
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
+
+        AssertHelper.AreSubshapeReferencesStableAfterChange(loft, () => sections[^1].Position = sections[^1].Position.Translated(new(0.1, 0, 0.1)));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_SurvivesThicknessChange([Values] bool open, [Values] Loft.Direction direction, [Values] Loft.CornerType cornerType)
+    {
+        if (open && direction == Loft.Direction.Inwards && cornerType == Loft.CornerType.Round)
+            Assert.Ignore("OCCT-bug");
+
+        var (loft, _) = _CreateLoft(2, open);
+        loft.EndCapping = Loft.CappingMode.None;
+        loft.ThickenDirection = direction;
+        loft.ThickenCornerType = cornerType;
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
+
+        AssertHelper.AreSubshapeReferencesStableAfterChange(loft, () => loft.Thickness *= 1.02);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_SectionEdgesSurvive([Values(2, 3)] int sectionCount, [Values] bool thicken)
+    {
+        var (loft, sections) = _CreateLoft(sectionCount, false);
+        loft.EndCapping = thicken ? Loft.CappingMode.None : Loft.CappingMode.Flat;
+        Assert.That(loft.Make(Shape.MakeFlags.None), Is.True);
+
+        // The edges of the outer sections must be found at their original position, not at the offset shape.
+        foreach (var section in new[] {sections[0], sections[^1]})
+        {
+            var edges = section.GetTransformedBRep().Edges();
+            for (int i = 0; i < edges.Count; i++)
+            {
+                var reference = section.Shape.GetSubshapeReference(SubshapeType.Edge, i);
+                var found = loft.FindSubshape(reference, null);
+                Assert.That(found, Has.Count.EqualTo(1));
+                Assert.That(EdgeAlgo.GetCenter(found[0].ToEdge()).Distance(EdgeAlgo.GetCenter(edges[i])), Is.LessThan(0.001));
+            }
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

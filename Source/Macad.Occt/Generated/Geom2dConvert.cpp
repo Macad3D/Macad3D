@@ -219,13 +219,13 @@ bool Macad::Occt::Geom2dConvert_SequenceOfPPoint::Iterator::IsEqual(Macad::Occt:
 
 bool Macad::Occt::Geom2dConvert_SequenceOfPPoint::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Geom2dConvert_SequenceOfPPoint::Iterator::GetType();
     System::Type^ objType = obj->GetType();

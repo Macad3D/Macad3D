@@ -157,6 +157,7 @@ public sealed class BoxJoint : AssociatedModifier<BoxJoint>
         internal TopoDS_Shape OtherBrep;
         internal List<TopoDS_Solid> Common;
         internal List<List<TopoDS_Solid>> Boxes = new();
+        internal readonly ToolFaceTracker FaceTracker = new();
         internal TopoDS_Shape Result;
     }
 
@@ -194,6 +195,8 @@ public sealed class BoxJoint : AssociatedModifier<BoxJoint>
         // Cut box pieces out of the shape
         if (!_DoCutoutBoxes(context))
             return false;
+
+        context.FaceTracker.CreateSubshapeNames("Joint", NamedSubshapes, History, GetOperandBRep(0), context.Result);
 
         BRep = context.Result;
 
@@ -327,10 +330,50 @@ public sealed class BoxJoint : AssociatedModifier<BoxJoint>
                 return false;
             }
 
-            context.Boxes.Add(splitter.Shape().Solids());
+            var boxes = splitter.Shape().Solids();
+            context.Boxes.Add(boxes);
+            _TrackBoxFaces(context, boxes, listOfTools.Select(cutFace => splitter.Modified(cutFace).ToList()).ToList(), startPlane.Value.Axis.Direction);
         }
 
         return true;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Registers the faces of the boxes with their role and number. The side where the boxes start is interchangeable
+    /// if both sides have the same size, so the numbers are always assigned along a fixed direction.
+    /// </summary>
+    void _TrackBoxFaces(MakeContext context, List<TopoDS_Solid> boxes, List<List<TopoDS_Shape>> cutFaces, Dir direction)
+    {
+        double[] components = [direction.X, direction.Y, direction.Z];
+        if (components.First(c => Math.Abs(c) > 0.001) < 0)
+        {
+            direction.Reverse();
+        }
+
+        var orderedCutFaces = cutFaces.Where(faces => faces.Count > 0)
+                                      .OrderBy(faces => __GetPosition(faces[0]))
+                                      .ToList();
+        for (int cutIndex = 0; cutIndex < orderedCutFaces.Count; cutIndex++)
+        {
+            context.FaceTracker.Add(orderedCutFaces[cutIndex], "Wall", cutIndex);
+        }
+
+        // A plane can cut more than one box, if the common shape is concave
+        foreach (var box in boxes)
+        {
+            var boxPosition = __GetPosition(box);
+            var boxIndex = orderedCutFaces.Count(faces => __GetPosition(faces[0]) < boxPosition);
+            context.FaceTracker.Add(box.Faces(), "Bottom", boxIndex);
+        }
+
+        //--------------------------------------------------------------------------------------------------
+
+        double __GetPosition(TopoDS_Shape shape)
+        {
+            return shape.CenterOfMass().ToVec().Dot(direction.ToVec());
+        }
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -361,6 +404,7 @@ public sealed class BoxJoint : AssociatedModifier<BoxJoint>
 
         context.Result = cutter.Shape();
         History.Merge(context.OwnBrep, cutter);
+        context.FaceTracker.Update(cutter);
 
         return true;
     }
@@ -402,6 +446,7 @@ public sealed class BoxJoint : AssociatedModifier<BoxJoint>
         foreach (var solid in orderedSolids)
         {
             listOfTools.Append(solid);
+            context.FaceTracker.Add(solid.Faces(), "End", 0);
         }
 
         cutter = new BRepAlgoAPI_Cut();
@@ -415,6 +460,7 @@ public sealed class BoxJoint : AssociatedModifier<BoxJoint>
         }
 
         History.Merge(context.OwnBrep, cutter);
+        context.FaceTracker.Update(cutter);
         context.OwnBrep = cutter.Shape();
         return true;
     }

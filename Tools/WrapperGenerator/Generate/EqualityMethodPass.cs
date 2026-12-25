@@ -9,8 +9,11 @@ public class EqualityMethodPass : Pass
     protected override bool ProcessClass(ClassDecl cd)
     {
         var isEqualMethod = cd.Methods.FirstOrDefault(md => md.Name == "IsEqual" && md.Parameters.Count == 1);
-        if (isEqualMethod != default
-            && isEqualMethod.Parameters.FirstOrDefault()?.Type.Name == cd.Name)
+        bool hasEqualMethod = isEqualMethod?.Parameters.FirstOrDefault()?.Type.Name == cd.Name;
+        var isSameMethod = cd.Methods.FirstOrDefault(md => md.Name == "IsSame" && md.Parameters.Count == 1);
+        bool hasSameMethod = isSameMethod?.Parameters.FirstOrDefault()?.Type.Name == cd.Name;
+
+        if (hasEqualMethod || hasSameMethod)
         {
             var equalsMethod = new MethodDecl
             {
@@ -39,7 +42,38 @@ public class EqualityMethodPass : Pass
             cd.Methods.Add(equalsMethod);
         }
 
-        if(cd.HasHashStruct)
+        if (hasSameMethod)
+        {
+            cd.Interfaces.Add($"System::IEquatable<{cd.Name}^>");
+            var equalsGenericMethod = new MethodDecl
+            {
+                Name = "Equals",
+                Class = cd,
+                IsVirtual = true,
+                BodyGenerate = _EqualsGenericBodyGenerate,
+                Type = new TypeDecl
+                {
+                    Name = "bool",
+                    Wrapper = FundamentalTypeWrapper.Instance
+                },
+                Parameters = new()
+                {
+                    new ParameterDecl
+                    {
+                        Name = "other",
+                        Type = new TypeDecl()
+                        {
+                            Name = cd.FullName,
+                            Element = cd,
+                            Wrapper = ClassWrapper.Instance
+                        }
+                    }
+                }
+            };
+            cd.Methods.Add(equalsGenericMethod);
+        }
+
+        if (cd.HasHashStruct)
         {
             var getHashCodeMethod = new MethodDecl
             {
@@ -62,18 +96,18 @@ public class EqualityMethodPass : Pass
 
     void _EqualsBodyGenerate(MethodDecl method, SourceWriter w)
     {
-        var isEqualMethod = method.Class.Methods.FirstOrDefault(md => md.Name == "IsEqual");
-        if (isEqualMethod.Parameters.Count is < 1 or > 2)
+        var comparer = _GetComparerMethod(method);
+        if (comparer == null)
             return;
+
+        w.WriteLine("if(obj == nullptr)");
+        w.WriteLine("{");
+        w.WriteLine("return false;", 1);
+        w.WriteLine("}");
 
         w.WriteLine("if(ReferenceEquals(this, obj))");
         w.WriteLine("{");
         w.WriteLine("return true;", 1);
-        w.WriteLine("}");
-
-        w.WriteLine("if(ReferenceEquals(nullptr, obj))");
-        w.WriteLine("{");
-        w.WriteLine("return false;", 1);
         w.WriteLine("}");
 
         w.WriteLine($"System::Type^ myType = Macad::Occt::{method.Class.FullName}::GetType();");
@@ -82,19 +116,61 @@ public class EqualityMethodPass : Pass
         w.WriteLine("{");
         w.Indent();
 
-        w.Write(isEqualMethod.IsStatic 
-            ? $"return ::{method.Class.Name}::IsEqual("
-            : "return NativeInstance->IsEqual(");
-
-        var pd = isEqualMethod.Parameters[0];
+        w.Write(comparer.IsStatic 
+            ? $"return ::{method.Class.Name}::{comparer.NativeName}("
+            : $"return NativeInstance->{comparer.NativeName}(");
+        var pd = comparer.Parameters[0];
         w.Write(pd.Type.IsPointer || pd.Type.IsHandle ? $"(({method.Class.Name}^)obj)->NativeInstance" 
                                                       : $"*(({method.Class.Name}^)obj)->NativeInstance");
-
         w.WriteLine(");");
 
         w.Outdent();
-        w.WriteLine( "}");
-        w.WriteLine($"return false;");
+        w.WriteLine("}");
+        w.WriteLine("return false;");
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _EqualsGenericBodyGenerate(MethodDecl method, SourceWriter w)
+    {
+        var comparer = _GetComparerMethod(method);
+        if (comparer == null)
+            return;
+
+        w.WriteLine("if(other == nullptr)");
+        w.WriteLine("{");
+        w.WriteLine("return false;", 1);
+        w.WriteLine("}");
+
+        w.WriteLine("if(ReferenceEquals(this, other))");
+        w.WriteLine("{");
+        w.WriteLine("return true;", 1);
+        w.WriteLine("}");
+
+        w.Write(comparer.IsStatic
+            ? $"return ::{method.Class.Name}::{comparer.NativeName}("
+            : $"return NativeInstance->{comparer.NativeName}(");
+        var pd = comparer.Parameters[0];
+        w.Write(pd.Type.IsPointer || pd.Type.IsHandle ? $"(({method.Class.Name}^)other)->NativeInstance"
+            : $"*(({method.Class.Name}^)other)->NativeInstance");
+        w.WriteLine(");");
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static MethodDecl _GetComparerMethod(MethodDecl method)
+    {
+        var candidate = method.Class.Methods.FirstOrDefault(md => md.Name == "IsSame");
+        if (candidate?.Parameters.Count == 1)
+        {
+            return candidate;
+        }
+        candidate = method.Class.Methods.FirstOrDefault(md => md.Name == "IsEqual");
+        if (candidate?.Parameters.Count == 1)
+        {
+            return candidate;
+        }
+        return null;
     }
 
     //--------------------------------------------------------------------------------------------------

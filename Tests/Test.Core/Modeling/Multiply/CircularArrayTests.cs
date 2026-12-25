@@ -3,6 +3,7 @@ using Macad.Core.Shapes;
 using Macad.Test.Utils;
 using NUnit.Framework;
 using System.IO;
+using System.Linq;
 
 namespace Macad.Test.Core.Modeling.Multiply;
 
@@ -198,6 +199,22 @@ public class CircularArrayTests
 
     //--------------------------------------------------------------------------------------------------
 
+    [Test]
+    public void SketchVertexReferences([Values(TestSketchGenerator.SketchType.SimpleAsymmetric, TestSketchGenerator.SketchType.Rectangle, TestSketchGenerator.SketchType.Circle)] TestSketchGenerator.SketchType type, [Values] bool keepOrientation)
+    {
+        var sketch = TestSketchGenerator.CreateSketch(type, true);
+        var array = CircularArray.Create(sketch.Body);
+        array.Quantity = 4;
+        array.Radius = 150;
+        array.KeepOrientation = keepOrientation;
+        Assert.That(array.Make(Shape.MakeFlags.None));
+
+        var vertexCount = sketch.GetBRep().Vertices().Count;
+        AssertHelper.AreSourceVerticesFoundInCopies(array, Enumerable.Repeat(4, vertexCount).ToArray());
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     #endregion
 
     #region Solid
@@ -368,8 +385,11 @@ public class CircularArrayTests
         array.Guid = TestData.CreateGuid(10);
         Assert.That(array.Make(Shape.MakeFlags.None), Is.True);
 
-        AssertHelper.HasValidSubshapeReferences(array);
-        AssertHelper.IsSameSubshapeReferences(array, Path.Combine(_BasePath, "SolidSubshapeReferences"));
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(array);
+            AssertHelper.IsSameSubshapeReferences(array, Path.Combine(_BasePath, "SolidSubshapeReferences"));
+        });
     }
 
     //--------------------------------------------------------------------------------------------------

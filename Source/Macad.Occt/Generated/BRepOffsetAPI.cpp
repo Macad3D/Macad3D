@@ -223,13 +223,13 @@ bool Macad::Occt::BRepOffsetAPI_SequenceOfSequenceOfShape::Iterator::IsEqual(Mac
 
 bool Macad::Occt::BRepOffsetAPI_SequenceOfSequenceOfShape::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::BRepOffsetAPI_SequenceOfSequenceOfShape::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -447,13 +447,13 @@ bool Macad::Occt::BRepOffsetAPI_SequenceOfSequenceOfReal::Iterator::IsEqual(Maca
 
 bool Macad::Occt::BRepOffsetAPI_SequenceOfSequenceOfReal::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::BRepOffsetAPI_SequenceOfSequenceOfReal::Iterator::GetType();
     System::Type^ objType = obj->GetType();

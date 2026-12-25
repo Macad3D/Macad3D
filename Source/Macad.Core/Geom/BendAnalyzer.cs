@@ -61,7 +61,7 @@ public class BendAnalyzer
     /// Gets the history of operations performed on the BRep model. This currently is only valid when
     /// the source shape was modified in the preparation step.
     /// </summary>
-    public BRepTools_History History { get; private set; }
+    public BRepHistory History { get; private set; }
 
     /// <summary>
     /// Gets the root section of the identified bend hierarchy. Valid after successful analyse.
@@ -121,7 +121,7 @@ public class BendAnalyzer
     Flags _Flags;
 
     // Shapes are compared by IsSame, the default equality of the shapes also compares the orientation
-    static readonly TopoDSShapeComparer _SameShapeComparer = new(TopoDSShapeComparer.CompareMode.Same);
+    static readonly TopoDSShapeSameComparer _SameShapeComparer = new();
 
     // Caches, valid for one analysis run
     readonly Dictionary<TopoDS_Face, FaceClassification> _FaceTypeCache = new(_SameShapeComparer);
@@ -161,6 +161,7 @@ public class BendAnalyzer
     {
         TopoDS_Shape shape = _SourceShape;
         BRepTools_ReShape reshaper = null;
+        List<(TopoDS_Face Face, TopoDS_Shape Parts)> splitFaces = new();
         List<TopoDS_Face> faces = shape.Faces();
 
         for (var index = 0; index < faces.Count; index++)
@@ -277,6 +278,7 @@ public class BendAnalyzer
 
             // Request replacement of face with newly created faces
             var splittedShape = splitter.Shape();
+            splitFaces.Add((face, splittedShape));
             reshaper ??= new BRepTools_ReShape();
             reshaper.Replace(face, splittedShape);
         }
@@ -285,7 +287,12 @@ public class BendAnalyzer
         if (reshaper != null)
         {
             shape = reshaper.Apply(shape);
-            History = reshaper.History();
+            History = new BRepHistory(_SourceShape, reshaper.History());
+            // The replacement of a face with multiple faces is not reported by the reshaper
+            foreach (var (face, parts) in splitFaces)
+            {
+                History.AddOrUpdate(face, parts.Faces().Select(part => reshaper.Apply(part)));
+            }
             _SourceShape = shape;
         }
     }

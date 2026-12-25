@@ -152,13 +152,13 @@ Macad::Occt::Graphic3d_Vec2^ Macad::Occt::Graphic3d_Vec2::DY()
 
 bool Macad::Occt::Graphic3d_Vec2::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec2::GetType();
     System::Type^ objType = obj->GetType();
@@ -325,13 +325,13 @@ Macad::Occt::Graphic3d_Vec2d^ Macad::Occt::Graphic3d_Vec2d::DY()
 
 bool Macad::Occt::Graphic3d_Vec2d::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec2d::GetType();
     System::Type^ objType = obj->GetType();
@@ -498,13 +498,13 @@ Macad::Occt::Graphic3d_Vec2i^ Macad::Occt::Graphic3d_Vec2i::DY()
 
 bool Macad::Occt::Graphic3d_Vec2i::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec2i::GetType();
     System::Type^ objType = obj->GetType();
@@ -649,13 +649,13 @@ Macad::Occt::Graphic3d_Vec2u^ Macad::Occt::Graphic3d_Vec2u::DY()
 
 bool Macad::Occt::Graphic3d_Vec2u::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec2u::GetType();
     System::Type^ objType = obj->GetType();
@@ -800,13 +800,13 @@ Macad::Occt::Graphic3d_Vec2ub^ Macad::Occt::Graphic3d_Vec2ub::DY()
 
 bool Macad::Occt::Graphic3d_Vec2ub::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec2ub::GetType();
     System::Type^ objType = obj->GetType();
@@ -951,13 +951,13 @@ Macad::Occt::Graphic3d_Vec2b^ Macad::Occt::Graphic3d_Vec2b::DY()
 
 bool Macad::Occt::Graphic3d_Vec2b::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec2b::GetType();
     System::Type^ objType = obj->GetType();
@@ -1251,13 +1251,13 @@ Macad::Occt::Graphic3d_Vec3^ Macad::Occt::Graphic3d_Vec3::DZ()
 
 bool Macad::Occt::Graphic3d_Vec3::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec3::GetType();
     System::Type^ objType = obj->GetType();
@@ -1563,13 +1563,13 @@ Macad::Occt::Graphic3d_Vec3d^ Macad::Occt::Graphic3d_Vec3d::DZ()
 
 bool Macad::Occt::Graphic3d_Vec3d::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec3d::GetType();
     System::Type^ objType = obj->GetType();
@@ -1881,13 +1881,13 @@ Macad::Occt::Graphic3d_Vec3i^ Macad::Occt::Graphic3d_Vec3i::DZ()
 
 bool Macad::Occt::Graphic3d_Vec3i::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec3i::GetType();
     System::Type^ objType = obj->GetType();
@@ -2338,13 +2338,13 @@ float Macad::Occt::Graphic3d_Vec4::Dot(Macad::Occt::Graphic3d_Vec4^ theOther)
 
 bool Macad::Occt::Graphic3d_Vec4::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec4::GetType();
     System::Type^ objType = obj->GetType();
@@ -2819,13 +2819,13 @@ double Macad::Occt::Graphic3d_Vec4d::Dot(Macad::Occt::Graphic3d_Vec4d^ theOther)
 
 bool Macad::Occt::Graphic3d_Vec4d::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec4d::GetType();
     System::Type^ objType = obj->GetType();
@@ -3306,13 +3306,13 @@ int Macad::Occt::Graphic3d_Vec4i::Dot(Macad::Occt::Graphic3d_Vec4i^ theOther)
 
 bool Macad::Occt::Graphic3d_Vec4i::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec4i::GetType();
     System::Type^ objType = obj->GetType();
@@ -3541,13 +3541,13 @@ unsigned char Macad::Occt::Graphic3d_Vec4ub::Dot(Macad::Occt::Graphic3d_Vec4ub^ 
 
 bool Macad::Occt::Graphic3d_Vec4ub::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Vec4ub::GetType();
     System::Type^ objType = obj->GetType();
@@ -3791,13 +3791,13 @@ Macad::Occt::Graphic3d_Mat4^ Macad::Occt::Graphic3d_Mat4::Map(float% theData)
 
 bool Macad::Occt::Graphic3d_Mat4::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Mat4::GetType();
     System::Type^ objType = obj->GetType();
@@ -4041,13 +4041,13 @@ Macad::Occt::Graphic3d_Mat4d^ Macad::Occt::Graphic3d_Mat4d::Map(double% theData)
 
 bool Macad::Occt::Graphic3d_Mat4d::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Mat4d::GetType();
     System::Type^ objType = obj->GetType();
@@ -4420,13 +4420,13 @@ bool Macad::Occt::Graphic3d_ShaderObjectList::Iterator::IsEqual(Macad::Occt::Gra
 
 bool Macad::Occt::Graphic3d_ShaderObjectList::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_ShaderObjectList::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4636,13 +4636,13 @@ bool Macad::Occt::Graphic3d_ShaderVariableList::Iterator::IsEqual(Macad::Occt::G
 
 bool Macad::Occt::Graphic3d_ShaderVariableList::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_ShaderVariableList::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4852,13 +4852,13 @@ bool Macad::Occt::Graphic3d_ShaderAttributeList::Iterator::IsEqual(Macad::Occt::
 
 bool Macad::Occt::Graphic3d_ShaderAttributeList::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_ShaderAttributeList::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -5097,13 +5097,13 @@ bool Macad::Occt::Graphic3d_SequenceOfGroup::Iterator::IsEqual(Macad::Occt::Grap
 
 bool Macad::Occt::Graphic3d_SequenceOfGroup::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_SequenceOfGroup::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -5253,13 +5253,13 @@ bool Macad::Occt::Graphic3d_MapOfStructure::Differ(Macad::Occt::Graphic3d_MapOfS
 
 bool Macad::Occt::Graphic3d_MapOfStructure::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_MapOfStructure::GetType();
     System::Type^ objType = obj->GetType();
@@ -5504,13 +5504,13 @@ bool Macad::Occt::Graphic3d_SequenceOfStructure::Iterator::IsEqual(Macad::Occt::
 
 bool Macad::Occt::Graphic3d_SequenceOfStructure::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_SequenceOfStructure::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -5784,13 +5784,13 @@ bool Macad::Occt::Graphic3d_IndexedMapOfStructure::Iterator::IsEqual(Macad::Occt
 
 bool Macad::Occt::Graphic3d_IndexedMapOfStructure::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_IndexedMapOfStructure::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -8027,13 +8027,13 @@ void Macad::Occt::Graphic3d_MaterialAspect::SetReflectionModeOff(Macad::Occt::Gr
 
 bool Macad::Occt::Graphic3d_MaterialAspect::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_MaterialAspect::GetType();
     System::Type^ objType = obj->GetType();
@@ -9610,13 +9610,13 @@ Macad::Occt::Graphic3d_Aspects^ Macad::Occt::Graphic3d_Aspects::CreateDowncasted
 
 bool Macad::Occt::Graphic3d_Aspects::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Graphic3d_Aspects::GetType();
     System::Type^ objType = obj->GetType();

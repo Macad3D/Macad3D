@@ -224,13 +224,13 @@ bool Macad::Occt::ShapeFix_SequenceOfWireSegment::Iterator::IsEqual(Macad::Occt:
 
 bool Macad::Occt::ShapeFix_SequenceOfWireSegment::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::ShapeFix_SequenceOfWireSegment::Iterator::GetType();
     System::Type^ objType = obj->GetType();

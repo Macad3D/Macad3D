@@ -3871,13 +3871,13 @@ bool Macad::Occt::TColgp_SequenceOfDir::Iterator::IsEqual(Macad::Occt::TColgp_Se
 
 bool Macad::Occt::TColgp_SequenceOfDir::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_SequenceOfDir::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4092,13 +4092,13 @@ bool Macad::Occt::TColgp_SequenceOfDir2d::Iterator::IsEqual(Macad::Occt::TColgp_
 
 bool Macad::Occt::TColgp_SequenceOfDir2d::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_SequenceOfDir2d::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4313,13 +4313,13 @@ bool Macad::Occt::TColgp_SequenceOfPnt::Iterator::IsEqual(Macad::Occt::TColgp_Se
 
 bool Macad::Occt::TColgp_SequenceOfPnt::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_SequenceOfPnt::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4534,13 +4534,13 @@ bool Macad::Occt::TColgp_SequenceOfPnt2d::Iterator::IsEqual(Macad::Occt::TColgp_
 
 bool Macad::Occt::TColgp_SequenceOfPnt2d::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_SequenceOfPnt2d::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4755,13 +4755,13 @@ bool Macad::Occt::TColgp_SequenceOfVec::Iterator::IsEqual(Macad::Occt::TColgp_Se
 
 bool Macad::Occt::TColgp_SequenceOfVec::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_SequenceOfVec::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4976,13 +4976,13 @@ bool Macad::Occt::TColgp_SequenceOfVec2d::Iterator::IsEqual(Macad::Occt::TColgp_
 
 bool Macad::Occt::TColgp_SequenceOfVec2d::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_SequenceOfVec2d::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -5197,13 +5197,13 @@ bool Macad::Occt::TColgp_SequenceOfXY::Iterator::IsEqual(Macad::Occt::TColgp_Seq
 
 bool Macad::Occt::TColgp_SequenceOfXY::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_SequenceOfXY::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -5418,13 +5418,13 @@ bool Macad::Occt::TColgp_SequenceOfXYZ::Iterator::IsEqual(Macad::Occt::TColgp_Se
 
 bool Macad::Occt::TColgp_SequenceOfXYZ::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_SequenceOfXYZ::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -5634,13 +5634,13 @@ bool Macad::Occt::TColgp_SequenceOfArray1OfPnt2d::Iterator::IsEqual(Macad::Occt:
 
 bool Macad::Occt::TColgp_SequenceOfArray1OfPnt2d::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_SequenceOfArray1OfPnt2d::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -5855,13 +5855,13 @@ bool Macad::Occt::TColgp_SequenceOfAx1::Iterator::IsEqual(Macad::Occt::TColgp_Se
 
 bool Macad::Occt::TColgp_SequenceOfAx1::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_SequenceOfAx1::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -10118,13 +10118,13 @@ bool Macad::Occt::TColgp_HSequenceOfDir::Iterator::IsEqual(Macad::Occt::TColgp_H
 
 bool Macad::Occt::TColgp_HSequenceOfDir::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_HSequenceOfDir::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -10361,13 +10361,13 @@ bool Macad::Occt::TColgp_HSequenceOfDir2d::Iterator::IsEqual(Macad::Occt::TColgp
 
 bool Macad::Occt::TColgp_HSequenceOfDir2d::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_HSequenceOfDir2d::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -10604,13 +10604,13 @@ bool Macad::Occt::TColgp_HSequenceOfPnt::Iterator::IsEqual(Macad::Occt::TColgp_H
 
 bool Macad::Occt::TColgp_HSequenceOfPnt::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_HSequenceOfPnt::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -10847,13 +10847,13 @@ bool Macad::Occt::TColgp_HSequenceOfPnt2d::Iterator::IsEqual(Macad::Occt::TColgp
 
 bool Macad::Occt::TColgp_HSequenceOfPnt2d::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_HSequenceOfPnt2d::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -11090,13 +11090,13 @@ bool Macad::Occt::TColgp_HSequenceOfVec::Iterator::IsEqual(Macad::Occt::TColgp_H
 
 bool Macad::Occt::TColgp_HSequenceOfVec::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_HSequenceOfVec::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -11333,13 +11333,13 @@ bool Macad::Occt::TColgp_HSequenceOfVec2d::Iterator::IsEqual(Macad::Occt::TColgp
 
 bool Macad::Occt::TColgp_HSequenceOfVec2d::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_HSequenceOfVec2d::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -11576,13 +11576,13 @@ bool Macad::Occt::TColgp_HSequenceOfXY::Iterator::IsEqual(Macad::Occt::TColgp_HS
 
 bool Macad::Occt::TColgp_HSequenceOfXY::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_HSequenceOfXY::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -11819,13 +11819,13 @@ bool Macad::Occt::TColgp_HSequenceOfXYZ::Iterator::IsEqual(Macad::Occt::TColgp_H
 
 bool Macad::Occt::TColgp_HSequenceOfXYZ::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColgp_HSequenceOfXYZ::Iterator::GetType();
     System::Type^ objType = obj->GetType();

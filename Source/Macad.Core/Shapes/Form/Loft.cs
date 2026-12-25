@@ -216,6 +216,8 @@ public class Loft : ModifierBase
 
         public TopoDS_Face StartFace;
         public TopoDS_Face EndFace;
+
+        public SubshapeNaming Naming;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -223,7 +225,10 @@ public class Loft : ModifierBase
     protected override bool MakeInternal(MakeFlags flags)
     {
         ClearSubshapeLists();
-        var context = new MakeContext();
+        var context = new MakeContext
+        {
+            Naming = new SubshapeNaming(NamedSubshapes)
+        };
 
         if (!_DoInitContext(context))
             return false;
@@ -238,6 +243,7 @@ public class Loft : ModifierBase
             return false;
 
         BRep = context.Result;
+        context.Naming.Apply();
 
         return base.MakeInternal(flags);
     }
@@ -294,6 +300,7 @@ public class Loft : ModifierBase
             shapeFix.Perform();
             shapeFix.FixWireTool().Perform();
             var wire = shapeFix.Shape().ToWire();
+            History.Merge(wires[0], shapeFix.Context().History());
 
             if (!wire.Closed())
             {
@@ -372,7 +379,51 @@ public class Loft : ModifierBase
         context.StartFace = maker.FirstShape().ToFace();
         context.EndFace = maker.LastShape().ToFace();
 
+        // Bookkeeping
+        var sections = context.Wires.Select(wireInfo => wireInfo.Wire).ToList();
+        History.Merge(sections, maker);
+        _AddSectionEdgesToHistory(context.Result, sections[0]);
+        _AddSectionEdgesToHistory(context.Result, sections[^1]);
+
+        context.Naming.Add("Loft", 1, History, context.Result)
+               .NameCaps(context.StartFace, context.EndFace, [.. sections[0].Edges(), .. sections[^1].Edges()])
+               .IdentifyByAdjacentFaces(sections)
+               .RemoveBijective();
+
         return true;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The edges of the first and last section can be replaced by new edges, which is not reported by the algorithm.
+    /// Each face has one edge at each of these sections, which is the one lying on the source edge of the face.
+    /// </summary>
+    void _AddSectionEdgesToHistory(TopoDS_Shape result, TopoDS_Wire section)
+    {
+        var resultEdges = result.Edges();
+        foreach (var sectionEdge in section.Edges())
+        {
+            if (resultEdges.ContainsSame(sectionEdge))
+                continue;
+
+            foreach (var face in History.GetModified(sectionEdge).Where(shape => shape.ShapeType() == TopAbs_ShapeEnum.FACE).ToList())
+            {
+                var edge = face.Edges()
+                               .Where(candidate => !BRep_Tool.Degenerated(candidate))
+                               .MinBy(candidate => __GetDistance(candidate, sectionEdge));
+                History.AddOrUpdate(sectionEdge, edge);
+            }
+        }
+
+        //--------------------------------------------------------------------------------------------------
+
+        static double __GetDistance(TopoDS_Edge edge, TopoDS_Edge sectionEdge)
+        {
+            var center = new BRepBuilderAPI_MakeVertex(EdgeAlgo.GetCenter(edge)).Vertex();
+            var extrema = new BRepExtrema_DistShapeShape(center, sectionEdge);
+            return extrema.IsDone() ? extrema.Value() : double.MaxValue;
+        }
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -390,6 +441,11 @@ public class Loft : ModifierBase
         // Get tolerance
         var anaTolerance = new ShapeAnalysis_ShapeTolerance();
         var tolerance = 1.5 * anaTolerance.Tolerance(context.Result, 1, TopAbs_ShapeEnum.SHAPE); // Get max of all
+
+        // The source faces and edges are still part of the result, so the thicken history is only used for naming.
+        // Adding it to the shape history would redirect references from the source to the offset shapes.
+        var source = context.Result;
+        var thickenHistory = new BRepHistory();
 
         var joinType = _ThickenCornerType == CornerType.Round ? GeomAbs_JoinType.Arc : GeomAbs_JoinType.Intersection;
 
@@ -420,6 +476,7 @@ public class Loft : ModifierBase
             }
 
             context.Result = makeThick.Shape();
+            thickenHistory.Merge(source, makeThick);
         }
         else
         {
@@ -444,10 +501,43 @@ public class Loft : ModifierBase
             }
 
             context.Result = makeThick.Shape();
+            thickenHistory.Merge(shell, makeThick);
             TopoUtils.UpdateSolidOrientation(context.Result);
         }
 
+        context.Naming.Add("Thicken", 2, thickenHistory, context.Result)
+               .MapIntersectionEdges(source)
+               .Custom(stage => _NameWalls(stage, source))
+               .IdentifyByAdjacentFaces([source]);
+
         return true;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Names the faces which connect the source shell with the offset shell by the boundary edge of the source shell.
+    /// </summary>
+    static void _NameWalls(SubshapeNamingStage stage, TopoDS_Shape source)
+    {
+        var sourceFaces = source.Faces();
+        var boundaryEdges = source.Edges()
+                                  .Where(edge => sourceFaces.Count(face => face.Edges().ContainsSame(edge)) == 1
+                                                 && !sourceFaces.Any(face => BRep_Tool.IsClosed(edge, face)))
+                                  .ToList();
+
+        foreach (var face in stage.ResultShape.Faces())
+        {
+            if (stage.Names.ContainsKey(face) || sourceFaces.ContainsSame(face))
+                continue;
+
+            var edges = face.Edges();
+            var sources = boundaryEdges.Where(edge => edges.ContainsSame(edge)).ToList();
+            if (sources.Count > 0)
+            {
+                stage.SetName(face, "Wall", sources);
+            }
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

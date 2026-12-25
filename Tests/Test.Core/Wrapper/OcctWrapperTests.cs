@@ -34,11 +34,37 @@ public class OcctWrapperTests
         var faces2 = ocShape.Faces();
         Assert.That(faces2[0], Is.Not.EqualTo(faces1[1]));
         Assert.That(faces2[0], Is.EqualTo(faces1[0]));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void TopoDSEquality_LocationDifferent()
+    {
+        var ocShape = TestGeomGenerator.CreateBox().GetBRep();
+        var edges1 = ocShape.Edges();
+        var edges2 = ocShape.Edges();
+        Assert.That(edges2[0], Is.Not.EqualTo(edges1[1]));
+        Assert.That(edges2[0], Is.EqualTo(edges1[0]));
 
         var trsf = new Trsf(new Vec(1, 0, 0));
         var ocShape2 = ocShape.Moved(new TopLoc_Location(trsf));
+        edges2 = ocShape2.Edges();
         Assert.That(ocShape2.Location(), Is.Not.EqualTo(ocShape.Location()));
-        Assert.That(edges2[0].Location(), Is.EqualTo(edges1[0].Location()));
+        Assert.That(edges2[0].Location(), Is.Not.EqualTo(edges1[0].Location()));
+        Assert.That(edges2[0], Is.Not.EqualTo(edges1[0]));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void TopoDSEquality_OrientationDifferent()
+    {
+        var ocShape = TestGeomGenerator.CreateBox().GetBRep();
+        var edge1 = ocShape.Edges()[0];
+        var edge2 = ocShape.Edges()[0];
+        Assert.That(edge2, Is.EqualTo(edge1));
+        Assert.That(edge2.Reversed(), Is.EqualTo(edge1));
     }
 
     //--------------------------------------------------------------------------------------------------

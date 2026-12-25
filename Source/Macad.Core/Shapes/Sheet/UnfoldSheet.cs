@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using Macad.Core.Geom;
@@ -99,6 +100,11 @@ public sealed class UnfoldSheet : ModifierBase
         internal BendAnalyzer Analyzer;
         internal BRepBuilderAPI_Sewing Sewer;
 
+        /// <summary>
+        /// Shapes of the bent sheet with their unbent counterparts, as they are passed to the sewer
+        /// </summary>
+        internal readonly List<(TopoDS_Shape Original, TopoDS_Shape Unbent)> UnbentShapes = new();
+
         internal bool DebugOutput;
     }
 
@@ -137,8 +143,16 @@ public sealed class UnfoldSheet : ModifierBase
         BRep = context.ResultShape;
         if (context.Analyzer.History != null)
         {
-            History.Merge(context.SourceShape, context.Analyzer.History);
+            History.Merge(context.Analyzer.History);
         }
+        _AddUnbentShapesToHistory(context);
+
+        var naming = new SubshapeNaming(NamedSubshapes);
+        naming.Add("Unfold", 1, History, context.ResultShape)
+              .RemoveBijective() // Must be first, since the unsplit faces are used to identify the parts of the split ones
+              .Custom(_NameSplitFaces)
+              .IdentifyByAdjacentFaces([context.SourceShape]);
+        naming.Apply();
 
         return base.MakeInternal(flags);
     }
@@ -249,6 +263,59 @@ public sealed class UnfoldSheet : ModifierBase
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Side faces which are shared between flat and bend sections are split. Name the parts by the split face together
+    /// with the adjacent faces of their section.
+    /// </summary>
+    void _NameSplitFaces(SubshapeNamingStage stage)
+    {
+        var splitParts = stage.Names
+                              .Where(kvp => kvp.Key.ShapeType() == TopAbs_ShapeEnum.FACE && kvp.Value.Sources.Count == 1)
+                              .GroupBy(kvp => kvp.Value.Sources.First())
+                              .Where(group => group.Count() > 1)
+                              .SelectMany(group => group.Select(kvp => (Part: kvp.Key.ToFace(), Source: group.Key)))
+                              .ToList();
+
+        foreach (var (part, source) in splitParts)
+        {
+            var adjacentSources = part.Edges()
+                                      .Select(edge => FaceAlgo.FindConnectedFace(stage.ResultShape, part, edge))
+                                      .Where(face => face != null && !splitParts.Any(split => split.Part.IsSame(face)))
+                                      .SelectMany(face => stage.History.GetOriginals(face))
+                                      .Where(original => original.ShapeType() == TopAbs_ShapeEnum.FACE);
+            stage.SetName(part, stage.Name, adjacentSources.Prepend(source));
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Adds the relation between the subshapes of the bent and the unbent sheet, as they are contained in the result.
+    /// </summary>
+    void _AddUnbentShapesToHistory(MakeContext context)
+    {
+        foreach (var (original, unbent) in context.UnbentShapes)
+        {
+            if (original.ShapeType() == TopAbs_ShapeEnum.FACE)
+            {
+                History.AddOrUpdate(original, context.Sewer.Modified(unbent).Faces());
+            }
+            else
+            {
+                // Edges can be replaced by multiple ones, which are returned as wire or compound
+                var sewed = context.Sewer.ModifiedSubShape(unbent);
+                History.AddOrUpdate(original, original.ShapeType() == TopAbs_ShapeEnum.EDGE 
+                                                  ? sewed.Edges().Cast<TopoDS_Shape>() 
+                                                  : sewed.Vertices());
+            }
+        }
+
+        // Edges created by splitting side faces have no original
+        History.RestrictOriginals(context.SourceShape);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     bool _AddSectionToResult(MakeContext context, BendAnalyzer.Section section, Trsf transform)
     {
         if (section.IsBendSection)
@@ -293,7 +360,8 @@ public sealed class UnfoldSheet : ModifierBase
                     {
                         return false;
                     }
-                    var bendVtcs = bendArcs.Current.EndVertices.Select(vtx => vtx.Pnt()).ToArray();
+                    var firstArc = bendArcs.Current;
+                    var bendVtcs = firstArc.EndVertices.Select(vtx => vtx.Pnt()).ToArray();
                     if (inVtcs.Contains(bendVtcs[0]))
                     {
                         faceVtcs[0] = bendVtcs[0];
@@ -329,6 +397,7 @@ public sealed class UnfoldSheet : ModifierBase
                     if (face != null)
                     {
                         context.Sewer.Add(face);
+                        __TrackBendFace(bendFace, face, faceVtcs, firstArc, bendArcs.Current, inVtcs);
                     }
                 }
 
@@ -340,8 +409,15 @@ public sealed class UnfoldSheet : ModifierBase
             // Copy all faces to the result
             foreach (var face in section.Faces)
             {
-                var transformedFace = face.Moved(new(transform));
+                var location = new TopLoc_Location(transform);
+                var transformedFace = face.Moved(location);
                 context.Sewer.Add(transformedFace);
+
+                context.UnbentShapes.Add((face, transformedFace));
+                foreach (var subshape in face.Edges().Cast<TopoDS_Shape>().Concat(face.Vertices()))
+                {
+                    context.UnbentShapes.Add((subshape, subshape.Moved(location)));
+                }
             }
         }
 
@@ -355,6 +431,46 @@ public sealed class UnfoldSheet : ModifierBase
         }
 
         return true;
+
+        //--------------------------------------------------------------------------------------------------
+
+        void __TrackBendFace(TopoDS_Face bendFace, TopoDS_Face unbentFace, Pnt[] corners, BendAnalyzer.BendArc arc1, BendAnalyzer.BendArc arc2, Pnt[] inVtcs)
+        {
+            context.UnbentShapes.Add((bendFace, unbentFace));
+
+            // The corners are in the order: start of arc 1, end of arc 1, end of arc 2, start of arc 2
+            foreach (var edge in bendFace.Edges())
+            {
+                // An arc can consist of multiple edges, which are replaced by a single one
+                if (arc1.Contains(edge))
+                {
+                    __TrackEdge(edge, corners[0], corners[1]);
+                    continue;
+                }
+                if (arc2.Contains(edge))
+                {
+                    __TrackEdge(edge, corners[2], corners[3]);
+                    continue;
+                }
+
+                bool isInEdge = edge.Vertices().All(vtx => inVtcs.Contains(vtx.Pnt()));
+                __TrackEdge(edge, corners[isInEdge ? 3 : 1], corners[isInEdge ? 0 : 2]);
+            }
+
+            void __TrackEdge(TopoDS_Edge original, Pnt pnt1, Pnt pnt2)
+            {
+                var unbentEdge = unbentFace.Edges().Find(edge =>
+                {
+                    var vertices = edge.Vertices();
+                    return vertices.Any(vtx => vtx.Pnt().IsEqual(pnt1, Precision.Confusion()))
+                           && vertices.Any(vtx => vtx.Pnt().IsEqual(pnt2, Precision.Confusion()));
+                });
+                if (unbentEdge != null)
+                {
+                    context.UnbentShapes.Add((original, unbentEdge));
+                }
+            }
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

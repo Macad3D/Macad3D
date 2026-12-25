@@ -9,7 +9,7 @@ namespace Macad.Test.Core.Wrapper;
 [TestFixture]
 public class TopoDSShapeComparerTests
 {
-    readonly TopoDSShapeComparer _SameComparer = new(TopoDSShapeComparer.CompareMode.Same);
+    readonly TopoDSShapeSameComparer _SameComparer = new();
 
     //--------------------------------------------------------------------------------------------------
 

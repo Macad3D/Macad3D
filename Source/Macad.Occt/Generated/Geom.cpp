@@ -209,13 +209,13 @@ bool Macad::Occt::Geom_SequenceOfBSplineSurface::Iterator::IsEqual(Macad::Occt::
 
 bool Macad::Occt::Geom_SequenceOfBSplineSurface::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Geom_SequenceOfBSplineSurface::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4607,13 +4607,13 @@ bool Macad::Occt::Geom_HSequenceOfBSplineSurface::Iterator::IsEqual(Macad::Occt:
 
 bool Macad::Occt::Geom_HSequenceOfBSplineSurface::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Geom_HSequenceOfBSplineSurface::Iterator::GetType();
     System::Type^ objType = obj->GetType();

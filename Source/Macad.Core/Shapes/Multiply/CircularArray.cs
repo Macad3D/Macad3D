@@ -293,7 +293,9 @@ public sealed class CircularArray : ModifierBase
         for (var index = 0; index < histories.Count; index++)
         {
             var history = histories[index];
-            SubshapeReferenceUtils.CreateSubshapeNames("Copy", [sourceBRep], [new(index, history)], AddNamedSubshape);
+            var naming = new SubshapeNaming(NamedSubshapes);
+            naming.Add("Copy", index, history);
+            naming.Apply();
             History.Merge(history);
         }
 
@@ -344,8 +346,11 @@ public sealed class CircularArray : ModifierBase
             var transformedShape = makeTransform.Shape();
             builder.Add(resultShape, transformedShape);
 
+            var currentHistory = new BRepHistory(sourceBRep, makeTransform);
+            var naming = new SubshapeNaming(NamedSubshapes);
+            naming.Add("Copy", index, currentHistory);
+            naming.Apply();
             History.Merge(sourceBRep, makeTransform);
-            SubshapeReferenceUtils.CreateSubshapeNames("Copy", [sourceBRep], [new(index, History)], AddNamedSubshape);
         }
 
         // Finalize

@@ -470,13 +470,13 @@ bool Macad::Occt::PrsMgr_Presentations::Iterator::IsEqual(Macad::Occt::PrsMgr_Pr
 
 bool Macad::Occt::PrsMgr_Presentations::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::PrsMgr_Presentations::Iterator::GetType();
     System::Type^ objType = obj->GetType();

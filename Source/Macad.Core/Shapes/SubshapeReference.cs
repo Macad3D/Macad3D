@@ -10,6 +10,7 @@ using Macad.Common.Serialization;
 namespace Macad.Core.Shapes;
 
 [SerializeType]
+[DebuggerDisplay("{ToShortString(),nq}")]
 public class SubshapeReference : ISerializeValue, IEquatable<SubshapeReference>
 {
     public SubshapeType Type { get; private set; }
@@ -77,7 +78,11 @@ public class SubshapeReference : ISerializeValue, IEquatable<SubshapeReference>
             return other.Sources == null || other.Sources.Length == 0;
         }
 
-        return other.Sources != null && Sources.SequenceEqual(other.Sources);
+        // The order of the sources depends on the order of subshapes in OCCT, which is not stable between runs
+        return other.Sources != null
+               && Sources.Length == other.Sources.Length
+               && Sources.All(source => other.Sources.Contains(source))
+               && other.Sources.All(source => Sources.Contains(source));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -109,7 +114,28 @@ public class SubshapeReference : ISerializeValue, IEquatable<SubshapeReference>
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Returns the complete reference. This is also the serialized form.
+    /// </summary>
     public override string ToString()
+    {
+        return _ToString(false);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Returns the reference with all shape ids reduced to their last four digits, for debugging and messages only.
+    /// It is not guaranteed to be unique and can't be parsed.
+    /// </summary>
+    public string ToShortString()
+    {
+        return _ToString(true);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    string _ToString(bool shortIds)
     {
         var sb = new StringBuilder();
         switch (Type)
@@ -130,7 +156,8 @@ public class SubshapeReference : ISerializeValue, IEquatable<SubshapeReference>
                 return "Invalid";
         }
         sb.Append('-');
-        sb.Append(ShapeId.ToString("N"));
+        var shapeId = ShapeId.ToString("N");
+        sb.Append(shortIds ? shapeId[^4..] : shapeId);
         sb.Append('-');
         if (!Name.IsNullOrEmpty())
         {
@@ -148,7 +175,7 @@ public class SubshapeReference : ISerializeValue, IEquatable<SubshapeReference>
                 {
                     sb.Append('|');
                 }
-                sb.Append(Sources[i]);
+                sb.Append(Sources[i]._ToString(shortIds));
             }
             sb.Append(')');
         }

@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using Macad.Test.Utils;
 using Macad.Core;
 using Macad.Core.Shapes;
@@ -329,4 +330,114 @@ public class TaperTests
     }
 
     //--------------------------------------------------------------------------------------------------
+
+    static Taper _CreateForSubshapeReferences(string source)
+    {
+        Shape shape;
+        int face, baseIndex;
+        double offset = source.EndsWith("Offset") ? 2.0 : 0.0;
+        var baseType = SubshapeType.Edge;
+
+        var box = TestGeomGenerator.CreateBox();
+        box.Guid = TestData.CreateGuid(1);
+
+        switch (source)
+        {
+            case "Box":
+            case "BoxOffset":
+                (shape, face, baseIndex) = (box, 1, 4);
+                break;
+
+            case "BoxVertexOffset":
+                (shape, face, baseIndex) = (box, 1, 5);
+                baseType = SubshapeType.Vertex;
+                break;
+
+            case "Cylinder":
+            case "CylinderOffset":
+                var cylinder = Cylinder.Create(10, 10);
+                cylinder.Guid = TestData.CreateGuid(1);
+                Body.Create(cylinder);
+                (shape, face, baseIndex) = (cylinder, 0, 2);
+                break;
+
+            case "PropagateOffset":
+                var extrude = Extrude.Create(box.Body, box.GetSubshapeReference(SubshapeType.Face, 1));
+                extrude.Guid = TestData.CreateGuid(2);
+                extrude.MergeFaces = false;
+                (shape, face, baseIndex) = (extrude, 1, 4);
+                break;
+
+            case "PropagateComplexOffset":
+                var tool = TestGeomGenerator.CreateCylinder();
+                tool.Guid = TestData.CreateGuid(3);
+                tool.Radius = 5.0;
+                tool.Body.Position = new Pnt(5.0, 0, 0);
+                var fuse = BooleanFuse.Create(box.Body, tool);
+                fuse.Guid = TestData.CreateGuid(2);
+                (shape, face, baseIndex) = (fuse, 2, 7);
+                break;
+
+            default:
+                throw new ArgumentException(source);
+        }
+
+        var taper = Taper.Create(shape.Body, shape.GetSubshapeReference(SubshapeType.Face, face), shape.GetSubshapeReference(baseType, baseIndex), 10.0);
+        taper.Guid = TestData.CreateGuid(10);
+        taper.Offset = offset;
+        Assert.That(taper.Make(Shape.MakeFlags.None));
+        return taper;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences([Values("Box", "BoxOffset", "BoxVertexOffset", "Cylinder", "CylinderOffset", "PropagateOffset", "PropagateComplexOffset")] string source)
+    {
+        var taper = _CreateForSubshapeReferences(source);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(taper, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(taper, Path.Combine(_BasePath, $"SubshapeReferences_{source}"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_SurviveChange([Values("Box", "BoxOffset", "BoxVertexOffset", "Cylinder", "CylinderOffset", "PropagateOffset", "PropagateComplexOffset")] string source)
+    {
+        var taper = _CreateForSubshapeReferences(source);
+
+        AssertHelper.AreSubshapeReferencesStableAfterChange(taper, () =>
+        {
+            taper.Angle *= 1.02;
+            taper.Offset *= 1.05;
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Description("Without offset, nothing is split and all subshapes of the source must be found in the result")]
+    public void SubshapeReferences_SourceSurvives([Values("Box", "Cylinder")] string source)
+    {
+        var taper = _CreateForSubshapeReferences(source);
+        AssertHelper.HasSameSubshapeReferencesAsSource(taper);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Description("The tapered faces keep their direction, so that they are included in the check")]
+    public void SubshapeReferences_SurviveOffsetChange([Values("BoxOffset", "BoxVertexOffset", "CylinderOffset", "PropagateOffset", "PropagateComplexOffset")] string source)
+    {
+        var taper = _CreateForSubshapeReferences(source);
+
+        AssertHelper.AreSubshapeReferencesStableAfterChange(taper, () => taper.Offset *= 1.1);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
 }

@@ -480,11 +480,96 @@ public static class AssertHelper
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Checks that there is a complete 1:1 relationship between the subshapes of the modifier and its predecessor:
+    /// all references are taken over from the source, and each source reference leads to exactly one subshape.
+    /// </summary>
+    public static void HasSameSubshapeReferencesAsSource(ModifierBase shape)
+    {
+        var source = (Shape)shape.Predecessor;
+        var sourceReferences = __GetReferences(source);
+        Assert.That(sourceReferences, Is.Not.Empty);
+        Assert.That(__GetReferences(shape), Is.EquivalentTo(sourceReferences));
+
+        var found = new HashSet<TopoDS_Shape>();
+        foreach (var reference in sourceReferences)
+        {
+            var subshapes = shape.FindSubshape(reference, null);
+            Assert.That(subshapes, Is.Not.Null, reference.ToString());
+            Assert.That(subshapes, Has.Count.EqualTo(1), reference.ToString());
+            Assert.That(shape.GetSubshapeReference(subshapes[0]), Is.EqualTo(reference));
+            Assert.That(found.Add(subshapes[0]), Is.True, $"Subshape found by more than one reference: {reference}");
+        }
+
+        //--------------------------------------------------------------------------------------------------
+
+        static List<SubshapeReference> __GetReferences(Shape shape)
+        {
+            var brep = shape.GetBRep();
+            return brep.Faces().Cast<TopoDS_Shape>()
+                       .Concat(brep.Edges())
+                       .Concat(brep.Vertices())
+                       .Select(subshape => shape.GetSubshapeReference(brep, subshape))
+                       .ToList();
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Checks that each vertex of the source sketch leads to the corresponding vertices of all copies. The expected vertices
+    /// are the start and end vertices of the copied edges.
+    /// </summary>
+    /// <param name="expectedCounts">Expected count of copies for each vertex of the source, in ascending order.</param>
+    public static void AreSourceVerticesFoundInCopies(ModifierBase shape, int[] expectedCounts)
+    {
+        var source = (Shape)shape.Predecessor;
+        var sourceBRep = source.GetBRep();
+        var resultVertices = shape.GetBRep().Vertices();
+
+        // Collect the vertices of the copied edges
+        var expected = sourceBRep.Vertices().ToDictionary(vertex => (TopoDS_Shape)vertex, _ => new HashSet<TopoDS_Shape>());
+        foreach (var edge in sourceBRep.Edges())
+        {
+            var (first, last) = __GetVertices(edge);
+            foreach (var copy in shape.FindSubshape(source.GetSubshapeReference(sourceBRep, edge), null) ?? [])
+            {
+                var (copyFirst, copyLast) = __GetVertices(copy.ToEdge());
+                expected[first].Add(copyFirst);
+                expected[last].Add(copyLast);
+            }
+        }
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(expected.Values.Select(vertices => vertices.Count).Order(), Is.EqualTo(expectedCounts), "Unexpected count of copies.");
+
+            foreach (var (vertex, expectedVertices) in expected)
+            {
+                var reference = source.GetSubshapeReference(sourceBRep, vertex);
+                var found = shape.FindSubshape(reference, null) ?? [];
+                Assert.That(found, Is.EquivalentTo(expectedVertices), reference.ToString());
+                Assert.That(found.All(resultVertices.ContainsSame), reference.ToString());
+            }
+        });
+
+        //--------------------------------------------------------------------------------------------------
+
+        static (TopoDS_Vertex, TopoDS_Vertex) __GetVertices(TopoDS_Edge edge)
+        {
+            TopoDS_Vertex first = new(), last = new();
+            TopExp.Vertices(edge, first, last);
+            return (first, last);
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public static void HasValidSubshapeReferences(Shape shape, bool allowSelfReferencing=false, bool allowNonInterned=false, int allowedIndexBased=0)
     {
         bool isValid = SubshapeReferenceCompare.CheckReferences(shape, allowSelfReferencing, allowNonInterned, out int indexBasedReferences);
         Assert.That(isValid, Is.True, "Subshape contains invalid references.");
-        Assert.That(indexBasedReferences, Is.LessThanOrEqualTo(allowedIndexBased), "Subshape contains potential unstable references.");
+        Assert.That(indexBasedReferences, Is.EqualTo(allowedIndexBased), "Subshape contains more or less index based references.");
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -496,9 +581,9 @@ public static class AssertHelper
 
     //--------------------------------------------------------------------------------------------------
 
-    public static void AreSubshapeReferencesStableAfterChange(Shape shape, Action applyChange)
+    public static void AreSubshapeReferencesStableAfterChange(Shape shape, Action applyChange, bool checkVertices = true)
     {
-        bool stable = SubshapeReferenceStabilityCheck.CheckReferencesAfterChange(shape, applyChange, out string summary);
+        bool stable = SubshapeReferenceStabilityCheck.CheckReferencesAfterChange(shape, applyChange, out string summary, checkVertices);
         TestContext.Out.WriteLine(summary);
         Assert.That(stable, Is.True, "Subshape references did not survive the distance change.");
     }

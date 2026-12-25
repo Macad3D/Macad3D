@@ -130,7 +130,7 @@ public class BooleanTests
         boolOp.Guid = TestData.CreateGuid(10);
         Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
 
-        AssertHelper.HasValidSubshapeReferences(boolOp, allowedIndexBased: 1);
+        AssertHelper.HasValidSubshapeReferences(boolOp, allowedIndexBased: 0);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -190,8 +190,11 @@ public class BooleanTests
         boolOp.Guid = TestData.CreateGuid(10);
         Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
 
-        AssertHelper.HasValidSubshapeReferences(boolOp);
-        AssertHelper.IsSameSubshapeReferences(boolOp, Path.Combine(_BasePath, "SubshapeReferencesFuse"));
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(boolOp);
+            AssertHelper.IsSameSubshapeReferences(boolOp, Path.Combine(_BasePath, "SubshapeReferencesFuse"));
+        });
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -254,7 +257,7 @@ public class BooleanTests
         boolOp.Guid = TestData.CreateGuid(10);
         Assert.That(boolOp.Make(Shape.MakeFlags.None), Is.True);
 
-        AssertHelper.HasValidSubshapeReferences(boolOp, allowedIndexBased: 14);
+        AssertHelper.HasValidSubshapeReferences(boolOp);
     }
 
     //--------------------------------------------------------------------------------------------------

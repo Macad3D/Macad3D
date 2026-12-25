@@ -144,6 +144,43 @@ public static class EdgeAlgo
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Groups all edges which connect exactly two different faces by these faces.
+    /// Seam edges, free edges and edges with more than two faces are left out.
+    /// </summary>
+    public static List<(TopoDS_Face Face1, TopoDS_Face Face2, List<TopoDS_Edge> Edges)> GetEdgesByFacePair(TopoDS_Shape shape)
+    {
+        List<(TopoDS_Face Face1, TopoDS_Face Face2, List<TopoDS_Edge> Edges)> pairs = new();
+
+        var mapOfEdgesToFaces = new TopTools_IndexedDataMapOfShapeListOfShape(1);
+        TopExp.MapShapesAndAncestors(shape, TopAbs_ShapeEnum.EDGE, TopAbs_ShapeEnum.FACE, mapOfEdgesToFaces);
+
+        foreach (var edge in shape.Edges())
+        {
+            if (!mapOfEdgesToFaces.Contains(edge))
+                continue;
+
+            var faces = mapOfEdgesToFaces.FindFromKey(edge).ToList();
+            if (faces.Count != 2 || faces[0].IsSame(faces[1]))
+                continue;
+
+            var known = pairs.Find(pair => pair.Face1.IsSame(faces[0]) && pair.Face2.IsSame(faces[1])
+                                           || pair.Face1.IsSame(faces[1]) && pair.Face2.IsSame(faces[0]));
+            if (known.Edges != null)
+            {
+                known.Edges.Add(edge);
+            }
+            else
+            {
+                pairs.Add((faces[0].ToFace(), faces[1].ToFace(), [edge]));
+            }
+        }
+
+        return pairs;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public static TopoDS_Vertex FindSharedVertex(TopoDS_Edge edge1, TopoDS_Edge edge2)
     {
         var vertices1 = edge1.Vertices();

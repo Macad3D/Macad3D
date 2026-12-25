@@ -122,6 +122,7 @@
     <ClCompile Include="OcctExtensions\AIS_PointEx.cpp" />
     <ClCompile Include="OcctExtensions\AIS_PointEx_Managed.cpp" />
     <ClCompile Include="OcctHelper\MessageRouter.cpp" />
+    <ClCompile Include="OcctHelper\TopoDS_Helper.cpp" />
     <ClCompile Include="OcctHelper\V3dHelper.cpp" />
     <ClCompile Include="SketchSolve\solveimpl.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>

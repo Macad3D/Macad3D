@@ -1,4 +1,7 @@
-﻿using System.IO;
+﻿using Macad.Core;
+using System.Linq;
+using System;
+using System.IO;
 using Macad.Test.Utils;
 using Macad.Core.Shapes;
 using Macad.Core.Topology;
@@ -249,6 +252,88 @@ public class RevolveTests
 
     //--------------------------------------------------------------------------------------------------
 
+    [Test]
+    public void SubshapeReferences()
+    {
+        var shape = CreateRevolve(SketchType.Curve, startGuid: 1);
+        Assert.That(shape, Is.Not.Null);
+
+        shape.Axis = Revolve.RevolveAxis.LocalY;
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(shape, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_Offset()
+    {
+        var shape = CreateRevolve(SketchType.Curve, startGuid: 1);
+        Assert.That(shape, Is.Not.Null);
+
+        shape.Axis = Revolve.RevolveAxis.LocalY;
+        shape.Offset = new Vec(-10, 0, 0);
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(shape, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences_Offset"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_Segment()
+    {
+        var shape = CreateRevolve(SketchType.Curve, startGuid: 1);
+        Assert.That(shape, Is.Not.Null);
+
+        shape.Axis = Revolve.RevolveAxis.LocalY;
+        shape.Offset = new Vec(-10, 0, 0);
+        shape.SegmentAngle = 270;
+        Assert.That(shape.Make(Shape.MakeFlags.None), Is.True);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(shape, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(shape, Path.Combine(_BasePath, "SubshapeReferences_Segment"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Description("The faces at start and end do not exist in a full revolve and must not be found by their old name")]
+    public void SubshapeReferences_RemovedFaces()
+    {
+        var shape = CreateRevolve(SketchType.Curve, startGuid: 1);
+        shape.Axis = Revolve.RevolveAxis.LocalY;
+        shape.Offset = new Vec(-10, 0, 0);
+        shape.SegmentAngle = 270;
+        Assert.That(shape.Make(Shape.MakeFlags.None));
+
+        var brep = shape.GetBRep();
+        var references = brep.Faces().Select(face => shape.GetSubshapeReference(brep, face))
+                             .Where(reference => reference.Name is "First" or "Last").ToList();
+        Assert.That(references, Has.Count.EqualTo(2));
+
+        shape.SegmentAngle = 360;
+        Assert.That(shape.Make(Shape.MakeFlags.None));
+        foreach (var reference in references)
+        {
+            Assert.That(shape.FindSubshape(reference, null), Is.Null.Or.Empty, reference.ToString());
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     #region Support Functions
 
     enum SketchType
@@ -257,7 +342,7 @@ public class RevolveTests
         MultiCurve,
     }
 
-    Revolve CreateRevolve(SketchType sketchType)
+    Revolve CreateRevolve(SketchType sketchType, int startGuid=0)
     {
         var sketch = new Macad.Core.Shapes.Sketch();
         var body = TestGeomGenerator.CreateBody(sketch, new Pnt(10, 0, 0), new XYZ(45, 0, 0));
@@ -291,7 +376,16 @@ public class RevolveTests
             AssertHelper.IsSameModel2D(sketch, Path.Combine(_BasePath, "Sketch"));
         }
 
-        return Revolve.Create(body);
+        var revolve = Revolve.Create(body);
+
+        if (startGuid > 0)
+        {
+            sketch.Guid = TestData.CreateGuid(startGuid++);
+            revolve.Guid = TestData.CreateGuid(startGuid++);
+            body.Guid = TestData.CreateGuid(startGuid++);
+        }
+
+        return revolve;
     }
 
     #endregion

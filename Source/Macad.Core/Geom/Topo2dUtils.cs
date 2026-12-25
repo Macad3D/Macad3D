@@ -140,6 +140,12 @@ public static class Topo2dUtils
 
                     builder.Add(newWire, newEdge);
                     history?.AddOrUpdate(edge, newEdge);
+
+                    // The vertices are created in the order of the curve parameters
+                    TopoDS_Vertex originalV1 = new(), originalV2 = new();
+                    TopExp.Vertices(edge, originalV1, originalV2);
+                    history?.AddOrUpdate(originalV1, v1);
+                    history?.AddOrUpdate(originalV2, v2);
                     edgeCreated = true;
                 }
 

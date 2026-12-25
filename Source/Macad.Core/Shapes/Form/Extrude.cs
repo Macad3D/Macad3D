@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Linq;
 using Macad.Core.Geom;
 using Macad.Core.Topology;
 using Macad.Common.Serialization;
@@ -219,6 +220,7 @@ public sealed class Extrude : ModifierBase
         {
             var offset = vector.Reversed().Multiplied(0.5);
             var transform = new BRepBuilderAPI_Transform(faceShape, new Trsf(Pnt.Origin, offset.ToPnt()));
+            History.Merge(faceShape, transform);
             faceShape = transform.Shape();
         }
 
@@ -229,6 +231,15 @@ public sealed class Extrude : ModifierBase
             Messages.Error("Extrusion failed.");
             return false;
         }
+        History.Merge(faceShape, makePrism);
+
+        var profileEdges = faceShape.Edges();
+        var naming = new SubshapeNaming(NamedSubshapes);
+        naming.Add("Sweep", 1, History, makePrism.Shape())
+              .NameCaps(makePrism.FirstShape(), makePrism.LastShape(), profileEdges, matchBySweptFaces: true)
+              .NameSweptEdges(profileEdges)
+              .RemoveBijective();
+        naming.Apply();
 
         // Get final shape
         BRep = makePrism.Shape();
@@ -282,13 +293,30 @@ public sealed class Extrude : ModifierBase
 
         History.Merge(solid, makePrism);
 
+        // The lists also contain unrelated shapes if there is no such face
+        var firstFaces = makePrism.FirstShape().ToList().Where(s => s.ShapeType() == TopAbs_ShapeEnum.FACE);
+        var lastFaces = makePrism.LastShape().ToList().Where(s => s.ShapeType() == TopAbs_ShapeEnum.FACE);
+
+        var profileEdges = face.Edges();
+        var naming = new SubshapeNaming(NamedSubshapes);
+        naming.Add("Form", 1, History, shape)
+              .NameCaps(firstFaces, lastFaces, profileEdges)
+              .IdentifyByAdjacentFaces([solid], preferredEdges: profileEdges)
+              .RemoveBijective();
+
         if (_MergeFaces)
         {
             ShapeUpgrade_UnifySameDomain unify = new(shape, true, true);
             unify.Build();
-            History.Merge(shape, unify.History());
+            var unifyHistory = new BRepHistory(shape, unify.History());
+            History.Merge(unifyHistory);
             shape = unify.Shape() ?? shape;
+
+            naming.Add("Merge", 2, unifyHistory, shape)
+                  .KeepNamesOfReplaced()
+                  .RemoveBijective();
         }
+        naming.Apply();
 
         // Get final shape
         BRep = shape;

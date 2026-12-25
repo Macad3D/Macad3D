@@ -1,3 +1,4 @@
+﻿using System;
 using System.IO;
 using Macad.Test.Utils;
 using Macad.Common.Serialization;
@@ -515,4 +516,85 @@ public class BoxJointTests
         
     //--------------------------------------------------------------------------------------------------
     
+
+    //--------------------------------------------------------------------------------------------------
+
+    static BoxJoint _CreateForSubshapeReferences(string source, bool isFirst)
+    {
+        var body1 = TestGeomGenerator.CreateBody(Box.Create(10, 2, 10), new Pnt(-5, -5, -5));
+        var body2 = TestGeomGenerator.CreateBody(Box.Create(2, 10, 10), source switch
+        {
+            "Edge" or "ManyBoxes" => new Pnt(-5, -5, -5),
+            "Middle" or "MultipleSolids" => new Pnt(0, -5, -5),
+            "Excess" => new Pnt(0, -6, -5),
+            _ => throw new ArgumentException(source)
+        });
+        body1.Shape.Guid = TestData.CreateGuid(1);
+        body2.Shape.Guid = TestData.CreateGuid(2);
+
+        if (source == "MultipleSolids")
+        {
+            var carveBody = TestGeomGenerator.CreateBody(Box.Create(2, 5, 4), new Pnt(0, -5, -2));
+            carveBody.Shape.Guid = TestData.CreateGuid(3);
+            BooleanCut.Create(body2, new BodyShapeOperand(carveBody)).Guid = TestData.CreateGuid(4);
+        }
+
+        var (first, second) = BoxJoint.Create(body1, body2);
+        first.Guid = TestData.CreateGuid(10);
+        second.Guid = TestData.CreateGuid(11);
+        first.BoxCount = source == "ManyBoxes" ? 5 : 3;
+        first.RemoveExcess = second.RemoveExcess = source == "Excess";
+
+        var joint = isFirst ? first : second;
+        Assert.That(joint.Make(Shape.MakeFlags.None));
+        return joint;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences([Values("Edge", "ManyBoxes", "Middle", "MultipleSolids", "Excess")] string source, [Values] bool isFirst)
+    {
+        var joint = _CreateForSubshapeReferences(source, isFirst);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(joint, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(joint, Path.Combine(_BasePath, $"SubshapeReferences_{source}{(isFirst ? 1 : 2)}"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_SurviveChange([Values("Edge", "ManyBoxes", "Middle", "MultipleSolids", "Excess")] string source, [Values] bool isFirst)
+    {
+        var joint = _CreateForSubshapeReferences(source, isFirst);
+
+        AssertHelper.AreSubshapeReferencesStableAfterChange(joint, () => joint.Ratio *= 1.05);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_SurviveReload([Values] bool isFirst)
+    {
+        var joint = _CreateForSubshapeReferences("Edge", isFirst);
+        var brep = joint.GetBRep();
+        var references = brep.Faces().Cast<TopoDS_Shape>()
+                             .Concat(brep.Edges())
+                             .Select(shape => joint.GetSubshapeReference(brep, shape));
+
+        // Named references without sources must be found again, too
+        foreach (var reference in references)
+        {
+            var text = Serializer.Serialize(reference, new SerializationContext());
+            var restored = Serializer.Deserialize<SubshapeReference>(text, new SerializationContext());
+            Assert.That(restored, Is.EqualTo(reference));
+            Assert.That(joint.FindSubshape(restored, null), Has.Count.EqualTo(1), reference.ToString());
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
 }

@@ -2011,13 +2011,13 @@ bool Macad::Occt::TopTools_SequenceOfShape::Iterator::IsEqual(Macad::Occt::TopTo
 
 bool Macad::Occt::TopTools_SequenceOfShape::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TopTools_SequenceOfShape::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -2615,13 +2615,13 @@ bool Macad::Occt::TopTools_IndexedDataMapOfShapeAddress::Iterator::IsEqual(Macad
 
 bool Macad::Occt::TopTools_IndexedDataMapOfShapeAddress::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TopTools_IndexedDataMapOfShapeAddress::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -2831,13 +2831,13 @@ bool Macad::Occt::TopTools_IndexedDataMapOfShapeListOfShape::Iterator::IsEqual(M
 
 bool Macad::Occt::TopTools_IndexedDataMapOfShapeListOfShape::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TopTools_IndexedDataMapOfShapeListOfShape::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -3035,13 +3035,13 @@ bool Macad::Occt::TopTools_IndexedDataMapOfShapeReal::Iterator::IsEqual(Macad::O
 
 bool Macad::Occt::TopTools_IndexedDataMapOfShapeReal::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TopTools_IndexedDataMapOfShapeReal::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -3251,13 +3251,13 @@ bool Macad::Occt::TopTools_IndexedDataMapOfShapeShape::Iterator::IsEqual(Macad::
 
 bool Macad::Occt::TopTools_IndexedDataMapOfShapeShape::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TopTools_IndexedDataMapOfShapeShape::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -3414,13 +3414,13 @@ bool Macad::Occt::TopTools_IndexedMapOfShape::Iterator::IsEqual(Macad::Occt::Top
 
 bool Macad::Occt::TopTools_IndexedMapOfShape::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TopTools_IndexedMapOfShape::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -3716,13 +3716,13 @@ bool Macad::Occt::TopTools_MapOfOrientedShape::Differ(Macad::Occt::TopTools_MapO
 
 bool Macad::Occt::TopTools_MapOfOrientedShape::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TopTools_MapOfOrientedShape::GetType();
     System::Type^ objType = obj->GetType();
@@ -3920,13 +3920,13 @@ bool Macad::Occt::TopTools_MapOfShape::Differ(Macad::Occt::TopTools_MapOfShape^ 
 
 bool Macad::Occt::TopTools_MapOfShape::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TopTools_MapOfShape::GetType();
     System::Type^ objType = obj->GetType();
@@ -4755,13 +4755,13 @@ bool Macad::Occt::TopTools_HSequenceOfShape::Iterator::IsEqual(Macad::Occt::TopT
 
 bool Macad::Occt::TopTools_HSequenceOfShape::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TopTools_HSequenceOfShape::Iterator::GetType();
     System::Type^ objType = obj->GetType();

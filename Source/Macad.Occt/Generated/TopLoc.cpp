@@ -147,13 +147,13 @@ bool Macad::Occt::TopLoc_MapOfLocation::Differ(Macad::Occt::TopLoc_MapOfLocation
 
 bool Macad::Occt::TopLoc_MapOfLocation::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TopLoc_MapOfLocation::GetType();
     System::Type^ objType = obj->GetType();
@@ -548,13 +548,13 @@ double Macad::Occt::TopLoc_Location::ScalePrec()
 
 bool Macad::Occt::TopLoc_Location::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TopLoc_Location::GetType();
     System::Type^ objType = obj->GetType();

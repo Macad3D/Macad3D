@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using Macad.Common;
 using Macad.Common.Serialization;
+using Macad.Core.Geom;
 using Macad.Core.Topology;
 using Macad.Occt;
 
@@ -202,20 +204,42 @@ public class Offset : ModifierBase
             return false;
         }
 
+        // The offset itself always works on the operand wires
+        var offsetHistory = new BRepHistory(brep, offsetAlgo);
+        History.Merge(offsetHistory);
+
+        var naming = new SubshapeNaming(NamedSubshapes);
+        naming.Add("Offset", 1, offsetHistory, offsetAlgo.Shape())
+              .IdentifyByAdjacentEdges();
+
         if (_KeepOriginal)
         {
+            // Keep a copy of the original, so it gets names of its own and is not confused
+            // with the operand shapes, which references resolve to all derived shapes.
+            List<BRepHistory> copyHistories = new(1);
+            var copyShape = Topo2dUtils.TransformSketchShape(brep, [Trsf2d.Identity], histories: copyHistories);
+            if (copyShape == null)
+            {
+                Messages.Error("Failed copying the original shape.");
+                return false;
+            }
+            var copyHistory = copyHistories[0];
+            History.Merge(copyHistory);
+
             TopoDS_Compound compound = new();
             TopoDS_Builder builder = new();
             builder.MakeCompound(compound);
-            builder.Add(compound, brep);
+            builder.Add(compound, copyShape);
             builder.Add(compound, offsetAlgo.Shape());
             BRep = compound;
+
+            naming.Add("Original", 2, copyHistory);
         }
         else
         {
             BRep = offsetAlgo.Shape();
-            History.Merge(brep, offsetAlgo);
         }
+        naming.Apply();
 
         return true;
     }
@@ -267,7 +291,7 @@ public class Offset : ModifierBase
         {
             return false;
         }
-        else if (resultShapes.Count == 1)
+        if (resultShapes.Count == 1)
         {
             BRep = resultShapes[0];
         }
@@ -283,6 +307,14 @@ public class Offset : ModifierBase
 
             BRep = compound;
         }
+
+        // With round corners, edges created by intersecting the offset faces are not part of the history
+        var naming = new SubshapeNaming(NamedSubshapes);
+        naming.Add("Offset", 1, History, BRep)
+              .MapIntersectionEdges(brep)
+              .IdentifyByAdjacentFaces([brep])
+              .RemoveBijective();
+        naming.Apply();
 
         return true;
     }

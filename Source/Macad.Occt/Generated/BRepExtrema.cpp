@@ -219,13 +219,13 @@ bool Macad::Occt::BRepExtrema_SeqOfSolution::Iterator::IsEqual(Macad::Occt::BRep
 
 bool Macad::Occt::BRepExtrema_SeqOfSolution::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::BRepExtrema_SeqOfSolution::Iterator::GetType();
     System::Type^ objType = obj->GetType();

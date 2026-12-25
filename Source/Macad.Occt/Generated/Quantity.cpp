@@ -575,13 +575,13 @@ void Macad::Occt::Quantity_Color::DumpJson(System::IO::TextWriter^ theOStream)
 
 bool Macad::Occt::Quantity_Color::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Quantity_Color::GetType();
     System::Type^ objType = obj->GetType();
@@ -746,13 +746,13 @@ void Macad::Occt::Quantity_ColorRGBA::DumpJson(System::IO::TextWriter^ theOStrea
 
 bool Macad::Occt::Quantity_ColorRGBA::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Quantity_ColorRGBA::GetType();
     System::Type^ objType = obj->GetType();
@@ -907,13 +907,13 @@ bool Macad::Occt::Quantity_Period::IsValid(int ss)
 
 bool Macad::Occt::Quantity_Period::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Quantity_Period::GetType();
     System::Type^ objType = obj->GetType();
@@ -1093,13 +1093,13 @@ bool Macad::Occt::Quantity_Date::IsLeap(int yy)
 
 bool Macad::Occt::Quantity_Date::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::Quantity_Date::GetType();
     System::Type^ objType = obj->GetType();

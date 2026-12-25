@@ -191,7 +191,7 @@ public class XYZTests
         Assert.That(p2, Is.EqualTo(new XYZ(42, 51, 60)));
         p2.SetLinearForm(2, new XYZ(1, 2, 3), 3, new XYZ(4, 5, 6), 4, new XYZ(7, 8, 9), new XYZ(10, 11, 12));
         Assert.That(p2, Is.EqualTo(new XYZ(52, 62, 72)));
-        //TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2}", gp2.x, gp2.y, gp2.z));            
+        //TestContext.Out.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2}", gp2.x, gp2.y, gp2.z));            
     }
 
     //--------------------------------------------------------------------------------------------------

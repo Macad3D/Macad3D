@@ -1,5 +1,7 @@
-﻿using Macad.Occt;
+using System;
+using Macad.Occt;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using Macad.Common;
@@ -8,10 +10,12 @@ namespace Macad.Core.Geom;
 
 /// <summary>
 /// Keeps track of the modified subshapes of a shape. It allows to query the modified subshapes for a given original shape and vice versa.
+/// The history stores the direct relations only. Chains of modifications are resolved when queried.
 /// </summary>
 public class BRepHistory
 {
     readonly Dictionary<TopoDS_Shape, List<TopoDS_Shape>> _ModifiedShapes = new();
+    public static readonly List<TopoDS_Shape> EmptyList = new();
 
     //--------------------------------------------------------------------------------------------------
 
@@ -54,93 +58,137 @@ public class BRepHistory
 
     //--------------------------------------------------------------------------------------------------
 
+    static bool _IsSubshapeType(TopoDS_Shape shape)
+    {
+        return shape.ShapeType() is TopAbs_ShapeEnum.FACE or TopAbs_ShapeEnum.EDGE or TopAbs_ShapeEnum.VERTEX;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _Add(TopoDS_Shape original, TopoDS_Shape modified)
+    {
+        if (original.Equals(modified))
+        {
+            return;
+        }
+
+        if (!_ModifiedShapes.TryGetValue(original, out var mods))
+        {
+            _ModifiedShapes.Add(original, [modified]);
+        }
+        else if (!mods.Contains(modified))
+        {
+            mods.Add(modified);
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     /// <summary>
-    /// Adds a modified subshape to the history. If the original shape was already modified, it will be replaced with the new shapes.
+    /// Adds a modified subshape to the history. Chains of modifications are resolved when querying.
     /// </summary>
     public void AddOrUpdate(TopoDS_Shape original, TopoDS_Shape modified)
     {
         if (modified == null)
             return;
 
-        // Was the original already modified?
-        var kvpModif = _ModifiedShapes.FirstOrDefault(kvp => kvp.Value.Any(s => s.IsSame(original)));
-        if (kvpModif.Key != null)
+        if (!_IsSubshapeType(original))
         {
-            kvpModif.Value.RemoveAt(kvpModif.Value.IndexOfSame(original));
-            if (!kvpModif.Value.ContainsSame(modified))
-            {
-                kvpModif.Value.Add(modified);
-            }
+            AddOrUpdate(original.Faces(), modified);
+            AddOrUpdate(original.Edges(), modified);
+            AddOrUpdate(original.Vertices(), modified);
             return;
         }
 
-        // Now add
-        var realKey = _ModifiedShapes.Keys.FirstOrDefault(s => s.IsSame(original));
-        if (realKey != null)
-        {
-            if (!_ModifiedShapes[realKey].ContainsSame(modified))
-            {
-                _ModifiedShapes[realKey].Add(modified);
-            }
-        }
-        else
-        {
-            _ModifiedShapes.Add(original, [modified]);
-        }
+        _Add(original, modified);
     }
 
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Adds a modified subshape to the history. If the original shape was already modified, it will be replaced with the new shapes.
+    /// Adds a modified subshape to the history. Chains of modifications are resolved when querying.
     /// </summary>
-    public void AddOrUpdate(TopoDS_Shape original, List<TopoDS_Shape> shapes)
+    public void AddOrUpdate(IEnumerable<TopoDS_Shape> original, TopoDS_Shape modified)
     {
-        if (shapes == null || shapes.Count == 0)
-            return;
-
-        // Was the original already modified?
-        var kvpModif = _ModifiedShapes.FirstOrDefault(kvp => kvp.Value.Any(s => s.IsSame(original)));
-        if (kvpModif.Key != null)
+        foreach (var shape in original)
         {
-            kvpModif.Value.RemoveAt(kvpModif.Value.IndexOfSame(original));
-            kvpModif.Value.AddRange(shapes.Where(s => !kvpModif.Value.ContainsSame(s)));
-            return;
-        }
-
-        // Now add
-        var realKey = _ModifiedShapes.Keys.FirstOrDefault(s => s.IsSame(original));
-        if (realKey != null)
-        {
-            _ModifiedShapes[realKey].AddRange(shapes.Where(s => !_ModifiedShapes[realKey].ContainsSame(s)));
-        }
-        else
-        {
-            _ModifiedShapes.Add(original, shapes);
+            AddOrUpdate(shape, modified);
         }
     }
 
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Removes a modified subshape from the history. If the original shape was already modified, it will be removed from the list of modified shapes.
+    /// Adds modified subshapes to the history. Chains of modifications are resolved when querying.
+    /// </summary>
+    public void AddOrUpdate(TopoDS_Shape original, IEnumerable<TopoDS_Shape> modified)
+    {
+        if (modified == null)
+            return;
+
+        var modList = modified.Where(s => s != null && _IsSubshapeType(s)).ToList();
+
+        if (!_IsSubshapeType(original))
+        {
+            AddOrUpdate(original.Faces(), modList);
+            AddOrUpdate(original.Edges(), modList);
+            AddOrUpdate(original.Vertices(), modList);
+            return;
+        }
+
+        foreach (var shape in modList)
+        {
+            _Add(original, shape);
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Adds modified subshapes to the history. Chains of modifications are resolved when querying.
+    /// </summary>
+    public void AddOrUpdate(IEnumerable<TopoDS_Shape> original, IEnumerable<TopoDS_Shape> modified)
+    {
+        var modList = modified?.ToList();
+        foreach (var shape in original)
+        {
+            AddOrUpdate(shape, modList);
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Removes a shape from the history. It will be removed from the list of modified shapes of all originals.
     /// </summary>
     public void Remove(TopoDS_Shape original)
     {
         if (original == null)
             return;
 
-        var mods = _ModifiedShapes.Where(kvp => kvp.Value.Any(s => s.IsSame(original)));
-        foreach (var(key, shapes) in mods)
+        foreach (var key in _ModifiedShapes.Where(kvp => kvp.Value.Contains(original)).Select(kvp => kvp.Key).ToList())
         {
-            if (shapes.Count == 1)
+            var shapes = _ModifiedShapes[key];
+            shapes.Remove(original);
+            if (shapes.Count == 0)
             {
                 _ModifiedShapes.Remove(key);
             }
-            else
-            {
-                shapes.RemoveAt(shapes.IndexOfSame(original));
-            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Updates the modified subshapes.
+    /// It processes the faces, edges, and vertices of the original shapes and updates the modified
+    /// subshapes accordingly.
+    /// </summary>
+    public void Merge(IEnumerable<TopoDS_Shape> originals, BRepBuilderAPI_MakeShape makeShape)
+    {
+        foreach (var original in originals)
+        {
+            Merge(original, makeShape);
         }
     }
 
@@ -153,6 +201,25 @@ public class BRepHistory
     /// </summary>
     public void Merge(TopoDS_Shape original, BRepBuilderAPI_MakeShape makeShape)
     {
+        _Merge(original, makeShape.Modified, makeShape.Generated, makeShape.IsDeleted);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Updates the modified subshapes.
+    /// It processes the faces, edges, and vertices of the original shape and updates the modified
+    /// subshapes accordingly.
+    /// </summary>
+    public void Merge(TopoDS_Shape original, BRepOffset_MakeOffset makeOffset)
+    {
+        _Merge(original, makeOffset.Modified, makeOffset.Generated, makeOffset.IsDeleted);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _Merge(TopoDS_Shape original, Func<TopoDS_Shape, TopTools_ListOfShape> getModified, Func<TopoDS_Shape, TopTools_ListOfShape> getGenerated, Func<TopoDS_Shape, bool> isDeleted)
+    {
         __Process(original.Faces());
         __Process(original.Edges());
         __Process(original.Vertices());
@@ -163,27 +230,32 @@ public class BRepHistory
         {
             foreach (var shape in shapes)
             {
-                var modList = makeShape.Modified(shape);
-                if (modList.Size() == 0)
+                var modList = getModified(shape);
+                var genList = getGenerated(shape);
+                if (modList.Size() == 0 && genList.Size() == 0)
                 {
                     // Delete check can result in exception
                     try
                     {
-                        if (makeShape.IsDeleted(shape))
+                        if (isDeleted(shape))
                         {
                             Remove(shape);
                         }
                     }
                     catch (SEHException)
                     {
-                        // That means that the makeShape has this shape not in list,
+                        // That means that the algorithm has this shape not in list,
                         // so it is NOT deleted and NOT modified
                     }
+                    continue;
                 }
-                else
+                if (modList.Size() > 0)
                 {
-                    AddOrUpdate(shape, modList.ToList());
-                    AddOrUpdate(shape, makeShape.Generated(shape).ToList());
+                    AddOrUpdate(shape, modList);
+                }
+                if (genList.Size() > 0)
+                {
+                    AddOrUpdate(shape, genList);
                 }
             }
         }
@@ -217,13 +289,17 @@ public class BRepHistory
                     var modList = history.Modified(shape);
                     if (modList.Size() != 0)
                     {
-                        AddOrUpdate(shape, modList.ToList());
+                        AddOrUpdate(shape, modList);
                     }
                 }
 
                 if (hasGenerated)
                 {
-                    AddOrUpdate(shape, history.Generated(shape).ToList());
+                    var genList = history.Generated(shape);
+                    if (genList.Size() != 0)
+                    {
+                        AddOrUpdate(shape, genList);
+                    }
                 }
 
                 if (hasRemoved)
@@ -247,6 +323,51 @@ public class BRepHistory
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
+    /// Merges the modified subshapes from another BRepHistory instance into this instance.
+    /// </summary>
+    public void Merge(BRepHistory other)
+    {
+        foreach (var (original, mods) in other._ModifiedShapes)
+        {
+            foreach (var modified in mods)
+            {
+                _Add(original, modified);
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Removes all modifications which do not start at a subshape of the given shape. If operations are chained, the
+    /// subshapes created by one operation are otherwise treated as originals of the next one.
+    /// </summary>
+    public void RestrictOriginals(TopoDS_Shape shape)
+    {
+        RestrictOriginals(new HashSet<TopoDS_Shape>([.. shape.Faces(), .. shape.Edges(), .. shape.Vertices()]));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Removes all modifications which do not start at one of the given subshapes.
+    /// </summary>
+    public void RestrictOriginals(IReadOnlySet<TopoDS_Shape> subshapes)
+    {
+        while (true)
+        {
+            // Removing an original can turn its modifications into originals
+            var unrelated = GetOriginals().Where(original => !subshapes.Contains(original)).ToList();
+            if (unrelated.Count == 0)
+                return;
+
+            unrelated.ForEach(original => _ModifiedShapes.Remove(original));
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
     /// Clears the modified subshapes history.
     /// </summary>
     public void Clear()
@@ -257,18 +378,102 @@ public class BRepHistory
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Gets the direct original shapes for a given modified subshape.
+    /// Gets all original shapes, which are the shapes that are not a modification of another shape.
+    /// </summary>
+    /// <returns>The original shapes.</returns>
+    public IEnumerable<TopoDS_Shape> GetOriginals()
+    {
+        var listed = new HashSet<TopoDS_Shape>();
+        foreach (var (original, mods) in _ModifiedShapes)
+        {
+            foreach (var mod in mods)
+            {
+                if (!mod.Equals(original))
+                {
+                    listed.Add(mod);
+                }
+            }
+        }
+
+        return _ModifiedShapes.Keys.Where(key => !listed.Contains(key)).ToList();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Gets the original shapes for a given modified subshape.
     /// </summary>
     /// <param name="modified">The modified subshape.</param>
     /// <returns>The original shapes.</returns>
-    public IEnumerable<TopoDS_Shape> GetOriginals(TopoDS_Shape modified)
+    public ISet<TopoDS_Shape> GetOriginals(TopoDS_Shape modified)
+    {
+        ISet<TopoDS_Shape> originals = new HashSet<TopoDS_Shape>();
+        _GetOriginals(modified, originals, new HashSet<TopoDS_Shape> { modified });
+        return originals;
+    }
+
+    void _GetOriginals(TopoDS_Shape modified, ISet<TopoDS_Shape> originals, ISet<TopoDS_Shape> visited)
     {
         foreach (var (original, mods) in _ModifiedShapes)
         {
-            if(mods.Any(s => s.IsSame(modified)))
+            if (original.Equals(modified) || !mods.Contains(modified))
+                continue;
+
+            if (!visited.Add(original))
+                continue;
+
+            var before = originals.Count;
+            _GetOriginals(original, originals, visited);
+            if (originals.Count == before && !_HasPredecessor(original))
             {
-                yield return original;
+                originals.Add(original);
             }
+            visited.Remove(original);
+        }
+    }
+
+    bool _HasPredecessor(TopoDS_Shape shape)
+    {
+        return _ModifiedShapes.Any(kvp => !kvp.Key.Equals(shape) && kvp.Value.Contains(shape));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    List<TopoDS_Shape> _Resolve(TopoDS_Shape original, HashSet<TopoDS_Shape> visiting)
+    {
+        var result = new List<TopoDS_Shape>();
+        if (!_ModifiedShapes.TryGetValue(original, out var mods))
+            return result;
+
+
+
+        foreach (var mod in mods)
+        {
+            if (mod.Equals(original) || !_ModifiedShapes.ContainsKey(mod) || !visiting.Add(mod))
+            {
+                __Add(mod);
+                continue;
+            }
+
+            var sub = _Resolve(mod, visiting);
+            visiting.Remove(mod);
+
+            // Same type shapes are replaced by their modifications
+            var type = mod.ShapeType();
+            if (sub.Count == 0 || sub.All(s => s.ShapeType() != type))
+            {
+                __Add(mod);
+            }
+            sub.ForEach(__Add);
+        }
+        return result;
+
+        //--------------------------------------------------------------------------------------------------
+
+        void __Add(TopoDS_Shape shape)
+        {
+            if (!result.Contains(shape))
+                result.Add(shape);
         }
     }
 
@@ -279,12 +484,44 @@ public class BRepHistory
     /// </summary>
     public IList<TopoDS_Shape> GetModified(TopoDS_Shape original)
     {
-        var kvpModif = _ModifiedShapes.FirstOrDefault(kvp => kvp.Key.IsSame(original));
-        if (kvpModif.Key != null)
+        var mods = _Resolve(original, [original]);
+        return mods.Count > 0 ? mods : EmptyList;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Gets the modified subshapes for a given original shape which are of the same type.
+    /// </summary>
+    public IList<TopoDS_Shape> GetModifiedOfSameType(TopoDS_Shape original)
+    {
+        var type = original.ShapeType();
+        var modsOfSameType = _Resolve(original, [original]).Where(s => s.ShapeType() == type).ToList();
+        return modsOfSameType.Count > 0 ? modsOfSameType : EmptyList;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Gets the given shape together with all its modifications of the same type, including the intermediate ones
+    /// which have been modified again.
+    /// </summary>
+    public HashSet<TopoDS_Shape> GetAllStates(TopoDS_Shape original)
+    {
+        var type = original.ShapeType();
+        HashSet<TopoDS_Shape> states = [original];
+        Queue<TopoDS_Shape> pending = new([original]);
+        while (pending.TryDequeue(out var shape))
         {
-            return kvpModif.Value;
+            if (!_ModifiedShapes.TryGetValue(shape, out var mods))
+                continue;
+
+            foreach (var mod in mods.Where(mod => mod.ShapeType() == type && states.Add(mod)))
+            {
+                pending.Enqueue(mod);
+            }
         }
-        return null;
+        return states;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -292,31 +529,14 @@ public class BRepHistory
     /// <summary>
     /// Gets the modified subshapes for a given list of original subshapes.
     /// </summary>
-    public IEnumerable<TopoDS_Shape> GetModified(IEnumerable<TopoDS_Shape> originals)
+    public IList<TopoDS_Shape> GetModified(IEnumerable<TopoDS_Shape> originals)
     {
-        var mods = _ModifiedShapes.Where(kvp => originals.ContainsSame(kvp.Key))
-                                  .SelectMany(kvp => kvp.Value).ToList();
-        if (mods.Count > 0)
+        var mods = new List<TopoDS_Shape>();
+        foreach (var original in originals)
         {
-            return mods;
+            mods.AddRange(GetModified(original).Where(s => !mods.Contains(s)));
         }
 
-        return Enumerable.Empty<TopoDS_Shape>();
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    /// <summary>
-    /// Merges the modified subshapes from another BRepHistory instance into this instance.
-    /// </summary>
-    public void Merge(BRepHistory other)
-    {
-        foreach (var (original, mods) in other._ModifiedShapes)
-        {
-            foreach (var modified in mods)
-            {
-                AddOrUpdate(original, modified);
-            }
-        }
+        return mods.Count > 0 ? mods : EmptyList;
     }
 }

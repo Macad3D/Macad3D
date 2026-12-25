@@ -1,5 +1,4 @@
-﻿using System;
-using Macad.Occt;
+﻿using Macad.Occt;
 
 namespace Macad.Core;
 
@@ -27,6 +26,17 @@ public static class ConstructionMessages
                 return "The offset or thickening operation failed because the input shape contains adjacent faces that do not maintain consistent geometric continuity along every point of their shared edge.";
         }
         return null;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    public static string Explain(BRepFeat_StatusError currentStatusError)
+    {
+        switch (currentStatusError)
+        {
+            default:
+                return currentStatusError.ToString();
+        }
     }
 
     //--------------------------------------------------------------------------------------------------

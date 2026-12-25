@@ -3649,13 +3649,13 @@ bool Macad::Occt::TColStd_SequenceOfAsciiString::Iterator::IsEqual(Macad::Occt::
 
 bool Macad::Occt::TColStd_SequenceOfAsciiString::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_SequenceOfAsciiString::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -3873,13 +3873,13 @@ bool Macad::Occt::TColStd_SequenceOfExtendedString::Iterator::IsEqual(Macad::Occ
 
 bool Macad::Occt::TColStd_SequenceOfExtendedString::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_SequenceOfExtendedString::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4089,13 +4089,13 @@ bool Macad::Occt::TColStd_SequenceOfHAsciiString::Iterator::IsEqual(Macad::Occt:
 
 bool Macad::Occt::TColStd_SequenceOfHAsciiString::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_SequenceOfHAsciiString::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4305,13 +4305,13 @@ bool Macad::Occt::TColStd_SequenceOfHExtendedString::Iterator::IsEqual(Macad::Oc
 
 bool Macad::Occt::TColStd_SequenceOfHExtendedString::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_SequenceOfHExtendedString::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4508,13 +4508,13 @@ bool Macad::Occt::TColStd_SequenceOfInteger::Iterator::IsEqual(Macad::Occt::TCol
 
 bool Macad::Occt::TColStd_SequenceOfInteger::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_SequenceOfInteger::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4711,13 +4711,13 @@ bool Macad::Occt::TColStd_SequenceOfReal::Iterator::IsEqual(Macad::Occt::TColStd
 
 bool Macad::Occt::TColStd_SequenceOfReal::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_SequenceOfReal::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -4927,13 +4927,13 @@ bool Macad::Occt::TColStd_SequenceOfTransient::Iterator::IsEqual(Macad::Occt::TC
 
 bool Macad::Occt::TColStd_SequenceOfTransient::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_SequenceOfTransient::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -5491,13 +5491,13 @@ bool Macad::Occt::TColStd_MapOfAsciiString::Differ(Macad::Occt::TColStd_MapOfAsc
 
 bool Macad::Occt::TColStd_MapOfAsciiString::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_MapOfAsciiString::GetType();
     System::Type^ objType = obj->GetType();
@@ -5698,13 +5698,13 @@ bool Macad::Occt::TColStd_MapOfInteger::Differ(Macad::Occt::TColStd_MapOfInteger
 
 bool Macad::Occt::TColStd_MapOfInteger::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_MapOfInteger::GetType();
     System::Type^ objType = obj->GetType();
@@ -5903,13 +5903,13 @@ bool Macad::Occt::TColStd_MapOfReal::Differ(Macad::Occt::TColStd_MapOfReal^ theO
 
 bool Macad::Occt::TColStd_MapOfReal::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_MapOfReal::GetType();
     System::Type^ objType = obj->GetType();
@@ -6104,13 +6104,13 @@ bool Macad::Occt::TColStd_MapOfTransient::Differ(Macad::Occt::TColStd_MapOfTrans
 
 bool Macad::Occt::TColStd_MapOfTransient::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_MapOfTransient::GetType();
     System::Type^ objType = obj->GetType();
@@ -6272,13 +6272,13 @@ bool Macad::Occt::TColStd_SequenceOfAddress::Iterator::IsEqual(Macad::Occt::TCol
 
 bool Macad::Occt::TColStd_SequenceOfAddress::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_SequenceOfAddress::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -6475,13 +6475,13 @@ bool Macad::Occt::TColStd_SequenceOfBoolean::Iterator::IsEqual(Macad::Occt::TCol
 
 bool Macad::Occt::TColStd_SequenceOfBoolean::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_SequenceOfBoolean::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -9196,13 +9196,13 @@ bool Macad::Occt::TColStd_PackedMapOfInteger::HasIntersection(Macad::Occt::TColS
 
 bool Macad::Occt::TColStd_PackedMapOfInteger::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_PackedMapOfInteger::GetType();
     System::Type^ objType = obj->GetType();
@@ -9530,13 +9530,13 @@ bool Macad::Occt::TColStd_HSequenceOfAsciiString::Iterator::IsEqual(Macad::Occt:
 
 bool Macad::Occt::TColStd_HSequenceOfAsciiString::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_HSequenceOfAsciiString::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -9776,13 +9776,13 @@ bool Macad::Occt::TColStd_HSequenceOfExtendedString::Iterator::IsEqual(Macad::Oc
 
 bool Macad::Occt::TColStd_HSequenceOfExtendedString::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_HSequenceOfExtendedString::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -10014,13 +10014,13 @@ bool Macad::Occt::TColStd_HSequenceOfHAsciiString::Iterator::IsEqual(Macad::Occt
 
 bool Macad::Occt::TColStd_HSequenceOfHAsciiString::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_HSequenceOfHAsciiString::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -10252,13 +10252,13 @@ bool Macad::Occt::TColStd_HSequenceOfHExtendedString::Iterator::IsEqual(Macad::O
 
 bool Macad::Occt::TColStd_HSequenceOfHExtendedString::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_HSequenceOfHExtendedString::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -10477,13 +10477,13 @@ bool Macad::Occt::TColStd_HSequenceOfInteger::Iterator::IsEqual(Macad::Occt::TCo
 
 bool Macad::Occt::TColStd_HSequenceOfInteger::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_HSequenceOfInteger::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -10702,13 +10702,13 @@ bool Macad::Occt::TColStd_HSequenceOfReal::Iterator::IsEqual(Macad::Occt::TColSt
 
 bool Macad::Occt::TColStd_HSequenceOfReal::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_HSequenceOfReal::Iterator::GetType();
     System::Type^ objType = obj->GetType();
@@ -10940,13 +10940,13 @@ bool Macad::Occt::TColStd_HSequenceOfTransient::Iterator::IsEqual(Macad::Occt::T
 
 bool Macad::Occt::TColStd_HSequenceOfTransient::Iterator::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::TColStd_HSequenceOfTransient::Iterator::GetType();
     System::Type^ objType = obj->GetType();

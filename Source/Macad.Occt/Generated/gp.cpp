@@ -173,13 +173,13 @@ Macad::Occt::gp_Vec2f^ Macad::Occt::gp_Vec2f::DY()
 
 bool Macad::Occt::gp_Vec2f::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::gp_Vec2f::GetType();
     System::Type^ objType = obj->GetType();
@@ -473,13 +473,13 @@ Macad::Occt::gp_Vec3f^ Macad::Occt::gp_Vec3f::DZ()
 
 bool Macad::Occt::gp_Vec3f::Equals(System::Object^ obj)
 {
+    if(obj == nullptr)
+    {
+        return false;
+    }
     if(ReferenceEquals(this, obj))
     {
         return true;
-    }
-    if(ReferenceEquals(nullptr, obj))
-    {
-        return false;
     }
     System::Type^ myType = Macad::Occt::gp_Vec3f::GetType();
     System::Type^ objType = obj->GetType();

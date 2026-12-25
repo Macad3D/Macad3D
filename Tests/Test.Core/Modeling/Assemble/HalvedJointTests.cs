@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Linq;
 using Macad.Common;
 using Macad.Common.Serialization;
@@ -383,4 +384,87 @@ public class HalvedJointTests
         
     //--------------------------------------------------------------------------------------------------
     
+
+    //--------------------------------------------------------------------------------------------------
+
+    static HalvedJoint _CreateForSubshapeReferences(string source, bool isFirst)
+    {
+        var (size1, position1, size2, position2) = source switch
+        {
+            "Cross" => (new Pnt(10, 2, 2), new Pnt(-5, -1, 0), new Pnt(2, 10, 2), new Pnt(-1, -5, 0)),
+            "CrossDiffPosition" => (new Pnt(10, 2, 6), new Pnt(-5, -1, 0), new Pnt(2, 10, 6), new Pnt(-1, -5, -2)),
+            "Corner" => (new Pnt(10, 2, 2), new Pnt(-1, -1, 0), new Pnt(2, 10, 2), new Pnt(-1, -1, 0)),
+            "Tee" => (new Pnt(10, 2, 2), new Pnt(-5, -1, 0), new Pnt(2, 10, 2), new Pnt(-1, -1, 0)),
+            "MultipleParts" => (new Pnt(10, 2, 2), new Pnt(-5, -1, 0), new Pnt(6, 10, 2), new Pnt(-3, -5, 0)),
+            _ => throw new ArgumentException(source)
+        };
+        var body1 = TestGeomGenerator.CreateBody(Box.Create(size1.X, size1.Y, size1.Z), position1);
+        var body2 = TestGeomGenerator.CreateBody(Box.Create(size2.X, size2.Y, size2.Z), position2);
+        body1.Shape.Guid = TestData.CreateGuid(1);
+        body2.Shape.Guid = TestData.CreateGuid(2);
+
+        if (source == "MultipleParts")
+        {
+            // Leaves two bars, both crossing the first body
+            var carveBody = TestGeomGenerator.CreateBody(Box.Create(2, 12, 2), new Pnt(-1, -6, 0));
+            carveBody.Shape.Guid = TestData.CreateGuid(3);
+            BooleanCut.Create(body2, new BodyShapeOperand(carveBody)).Guid = TestData.CreateGuid(4);
+        }
+
+        var (first, second) = HalvedJoint.Create(body1, body2);
+        first.Guid = TestData.CreateGuid(10);
+        second.Guid = TestData.CreateGuid(11);
+
+        var joint = isFirst ? first : second;
+        Assert.That(joint.Make(Shape.MakeFlags.None));
+        return joint;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences([Values("Cross", "CrossDiffPosition", "Corner", "Tee", "MultipleParts")] string source, [Values] bool isFirst)
+    {
+        var joint = _CreateForSubshapeReferences(source, isFirst);
+
+        Assert.Multiple(() =>
+        {
+            AssertHelper.HasValidSubshapeReferences(joint, allowedIndexBased: 0);
+            AssertHelper.IsSameSubshapeReferences(joint, Path.Combine(_BasePath, $"SubshapeReferences_{source}{(isFirst ? 1 : 2)}"));
+        });
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_SurviveChange([Values("Cross", "CrossDiffPosition", "Corner", "Tee", "MultipleParts")] string source, [Values] bool isFirst)
+    {
+        var joint = _CreateForSubshapeReferences(source, isFirst);
+
+        AssertHelper.AreSubshapeReferencesStableAfterChange(joint, () => joint.Ratio *= 1.05);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SubshapeReferences_SurviveReload([Values] bool isFirst)
+    {
+        var joint = _CreateForSubshapeReferences("Cross", isFirst);
+        var brep = joint.GetBRep();
+        var references = brep.Faces().Cast<TopoDS_Shape>()
+                             .Concat(brep.Edges())
+                             .Select(shape => joint.GetSubshapeReference(brep, shape));
+
+        // Named references without sources must be found again, too
+        foreach (var reference in references)
+        {
+            var text = Serializer.Serialize(reference, new SerializationContext());
+            var restored = Serializer.Deserialize<SubshapeReference>(text, new SerializationContext());
+            Assert.That(restored, Is.EqualTo(reference));
+            Assert.That(joint.FindSubshape(restored, null), Has.Count.EqualTo(1), reference.ToString());
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
 }

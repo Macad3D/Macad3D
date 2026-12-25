@@ -426,7 +426,9 @@ public sealed class LinearArray : ModifierBase
         {
             var history = histories[index];
             var (index1, index2) = indices[index];
-            SubshapeReferenceUtils.CreateSubshapeNames("Copy", [sourceBRep], [new(index2 << 12 | index1, history)], AddNamedSubshape);
+            var naming = new SubshapeNaming(NamedSubshapes);
+            naming.Add("Copy", index2 << 12 | index1, history);
+            naming.Apply();
             History.Merge(history);
         }
 
@@ -514,7 +516,9 @@ public sealed class LinearArray : ModifierBase
                 builder.Add(resultShape, makeTransform.Shape());
 
                 BRepHistory history = new(sourceBRep, makeTransform);
-                SubshapeReferenceUtils.CreateSubshapeNames("Copy", [sourceBRep], [new(index2 << 12 | index1, history)], AddNamedSubshape);
+                var naming = new SubshapeNaming(NamedSubshapes);
+                naming.Add("Copy", index2 << 12 | index1, history);
+                naming.Apply();
                 History.Merge(history);
             }
         }

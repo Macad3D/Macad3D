@@ -129,7 +129,7 @@ public sealed class Cylinder : Shape
         }
 
         BRep = brep;
-        SubshapeReferenceUtils.CreateSubshapeNames(makeCylinder.Cylinder(), AddNamedSubshape);
+        NamedSubshapeUtils.CreateSubshapeNames(makeCylinder.Cylinder(), NamedSubshapes);
         return base.MakeInternal(flags);
     }
     

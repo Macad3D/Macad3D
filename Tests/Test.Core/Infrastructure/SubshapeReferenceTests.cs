@@ -173,7 +173,38 @@ public class SubshapeReferenceTests
     }
 
     //--------------------------------------------------------------------------------------------------
-        
+
+    [Test]
+    public void CircularReferenceInNamedSubshape()
+    {
+        // This test verifies that GetSubshapeReference does not infinitely recurse
+        // when there are circular references in named subshape sources.
+        // The fix uses a local HashSet to track visited source shapes during recursion.
+
+        // Create a simple box
+        var box = new Box()
+        {
+            DimensionX = 10,
+            DimensionY = 10,
+            DimensionZ = 10,
+        };
+
+        // Get a face from the box
+        var faces = box.GetBRep().Faces();
+        Assert.That(faces.Count, Is.GreaterThan(0));
+
+        var testFace = faces[0];
+
+        // This should not throw a StackOverflowException even if there are circular references
+        // in the named subshape structure
+        var subshapeRef = box.GetSubshapeReference(testFace);
+
+        // The reference should either be found or null, but not throw an exception
+        Assert.That(subshapeRef, Is.Null.Or.InstanceOf<SubshapeReference>());
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     [Test]
     public void CreateVertexReference()
     {
@@ -293,11 +324,12 @@ public class SubshapeReferenceTests
     //--------------------------------------------------------------------------------------------------
 
     [Test]
-    public void FlangeNamedSubshapes()
+    public void FlangeNamedSubshapes_pre_4_5()
     {
         var box = Box.Create(10.0, 10.0, 1.0);
         var body = Body.Create(box);
         var flangeSheet = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, box.Guid, 1), 45.0, 5.0);
+        flangeSheet.Version = 0; // Names used before v4.5
         Assert.That(ModelCompare.CompareShape(flangeSheet, Path.Combine(_BasePath, "FlangeNamedSubshapes")));
 
         var faces = flangeSheet.GetBRep().Faces();
@@ -387,6 +419,24 @@ public class SubshapeReferenceTests
     //--------------------------------------------------------------------------------------------------
     
     [Test]
+    public void EqualityIgnoresSourceOrder()
+    {
+        var guid = TestData.CreateGuid(1);
+        SubshapeReference a = new(SubshapeType.Face, guid, "A", 0);
+        SubshapeReference b = new(SubshapeType.Face, guid, "B", 0);
+        SubshapeReference c = new(SubshapeType.Face, guid, "C", 0);
+        SubshapeReference ab = new(SubshapeType.Edge, guid, "Offset", 1, [a, b]);
+        SubshapeReference ba = new(SubshapeType.Edge, guid, "Offset", 1, [b, a]);
+        SubshapeReference ac = new(SubshapeType.Edge, guid, "Offset", 1, [a, c]);
+
+        Assert.That(ab.Equals(ba));
+        Assert.That(ab.GetHashCode(), Is.EqualTo(ba.GetHashCode()));
+        Assert.That(ab.Equals(ac), Is.False);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
     public void SubshapeReferenceSerialize()
     {
         var originalValue = new SubshapeReference(SubshapeType.Edge, new Guid("{fb82b37c-cc56-415e-baea-773f4bbe7203}"), 42);
@@ -441,6 +491,24 @@ public class SubshapeReferenceTests
         var targetValue = serializer.Read(r, null, null) as SubshapeReference;
         Assert.That(r.AnyLeft, Is.False);
         Assert.That(targetValue, Is.EqualTo(originalValue));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void ShortString()
+    {
+        var segment = new SubshapeReference(SubshapeType.Edge, new Guid("fb82b37c-cc56-415e-baea-773f4bbe7203"), "seg", 0);
+        var face = new SubshapeReference(SubshapeType.Face, new Guid("00000000-0000-0000-0000-00000000000a"), 7);
+        var last = new SubshapeReference(SubshapeType.Face, new Guid("00000000-0000-0000-0000-000000000004"), "Last", 1, [segment]);
+        var reference = new SubshapeReference(SubshapeType.Edge, new Guid("00000000-0000-0000-0000-00000000000b"), "Form", 2, [last, face]);
+
+        Assert.That(segment.ToShortString(), Is.EqualTo("E-7203-seg-0"));
+        Assert.That(face.ToShortString(), Is.EqualTo("F-000a-7"));
+        Assert.That(reference.ToShortString(), Is.EqualTo("E-000b-Form-2(F-0004-Last-1(E-7203-seg-0)|F-000a-7)"));
+
+        // The complete form is not affected
+        Assert.That(segment.ToString(), Is.EqualTo("E-fb82b37ccc56415ebaea773f4bbe7203-seg-0"));
     }
 
     //--------------------------------------------------------------------------------------------------

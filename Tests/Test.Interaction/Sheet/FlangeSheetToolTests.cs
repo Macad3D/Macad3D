@@ -92,7 +92,7 @@ public class FlangeSheetToolTests
         var body = TestGeomGenerator.CreateBody(box);
         var flangeSheet1 = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, box.Guid, 3), 20.0, 5.0, 1.0);
         flangeSheet1.Reverse = true;
-        var flangeSheet2 = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, flangeSheet1.Guid, "Flange", 5), 70.0, 10.0, 1.0);
+        var flangeSheet2 = FlangeSheet.Create(body, new SubshapeReference(SubshapeType.Face, flangeSheet1.Guid, "FlangeTip", 0), 70.0, 10.0, 1.0);
         flangeSheet2.StartGap = 8.0;
         flangeSheet2.EndGap = 8.0;
         ctx.UndoHandler.Commit();
