@@ -533,6 +533,158 @@ public class DxfExportDrawingTests
 
     //--------------------------------------------------------------------------------------------------
 
+    [TestCase(DxfVersion.AC1009)]
+    [TestCase(DxfVersion.AC1015)]
+    public void Annotations(DxfVersion version)
+    {
+        var drawing = TestAnnotationGenerator.Create();
+
+        AssertHelper.IsSameTextFile(Path.Combine(_BasePath, $"Annotations_{version}.dxf"), DxfDrawingExporter.Export(drawing, version), AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+
+        // Only plain entities on the layer of the set, outside of blocks. The only block is the one of the measurement.
+        var lines = Encoding.UTF8.GetString(DxfDrawingExporter.Export(drawing, version).ToArray()).Split('\n').Select(line => line.Trim()).ToArray();
+        var types = lines.Where((_, index) => index % 2 == 1 && lines[index - 1] == "0").ToHashSet();
+        Assert.That(types.Intersect(["MTEXT", "LEADER", "POINT", "INSERT", "HATCH"]), Is.Empty);
+        Assert.That(types.IsSupersetOf(["LINE", "ARC", "CIRCLE", "TEXT"]));
+
+        var entities = _ReadEntities(DxfDrawingExporter.Export(drawing, version)).Where(entity => entity.Block == null && entity.Layer == "Build steps").ToList();
+        Assert.That(entities.Select(entity => entity.Type).Distinct(), Is.EquivalentTo(new[] { "LINE", "ARC", "CIRCLE", "TEXT", "DIMENSION" }));
+        Assert.That(entities.Count(entity => entity.Type == "DIMENSION"), Is.EqualTo(1));
+        Assert.That(entities.Count(entity => entity.Type == "TEXT"), Is.EqualTo(20), "16 Numbers and one per line of a Note");
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void CharactersOutsideOfTheEncodingAreEscaped()
+    {
+        Drawing drawing = new();
+        drawing.Add(new NoteElement(new Pnt2d(20, 20), ["\u00fc \u2013 5 \u20ac"], true));
+
+        var dxf = Encoding.Latin1.GetString(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015).ToArray());
+        Assert.That(dxf, Does.Contain("\u00fc \\U+2013 5 \\U+20AC"));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    // The caret starts a control character, and two percent signs a control code. Three are the code for one of them.
+    [TestCase("x^2", "x^ 2")]
+    [TestCase("^ ^", "^  ^ ")]
+    [TestCase("100% 5%d", "100% 5%d")]
+    [TestCase("100%%d", "100%%%%%%d")]
+    [TestCase("%%%", "%%%%%%%%%")]
+    public void ControlCodesAreEscaped(string text, string expected)
+    {
+        Drawing drawing = new();
+        drawing.Add(new NoteElement(new Pnt2d(20, 20), [text], true));
+
+        foreach (var version in new[] { DxfVersion.AC1009, DxfVersion.AC1015 })
+        {
+            var lines = Encoding.Latin1.GetString(DxfDrawingExporter.Export(drawing, version).ToArray()).Split('\n').Select(line => line.TrimEnd('\r'));
+            Assert.That(lines, Has.One.EqualTo(expected));
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    // The part of the font size that the letter A is high, from the outlines of the fonts
+    [TestCase("Arial", 0.716)]
+    [TestCase("Courier New", 0.571)]
+    [TestCase("Times New Roman", 0.677)]
+    public void TextHeightIsTheHeightOfACapitalLetter(string family, double factor)
+    {
+        Drawing drawing = new();
+        drawing.Add(new _TextElement("Text", new FontStyle(family, 5.0f)));
+
+        var text = _ReadEntities(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015)).Single(entity => entity.Type == "TEXT");
+        Assert.That(text.Codes.Single(code => code.Code == 40).Value, Is.EqualTo(5.0 * factor).Within(0.01));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void EachFontHasATextStyle([Values(DxfVersion.AC1009, DxfVersion.AC1012, DxfVersion.AC1015)] DxfVersion version)
+    {
+        Drawing drawing = new();
+        drawing.Add(new _TextElement("Other", new FontStyle("Courier New", 3.0f)));
+        drawing.Add(new _TextElement("Default", new FontStyle("Arial", 3.0f)));
+        drawing.Add(new _TextElement("Same", new FontStyle("Courier New", 5.0f)));
+
+        var pairs = _ReadPairs(DxfDrawingExporter.Export(drawing, version));
+        var styles = _ReadRecords(pairs, "STYLE");
+        Assert.That(styles.Select(style => (_Value(style, 2), _Value(style, 3))),
+                    Is.EqualTo(new[] { ("Standard", "arial.ttf"), ("Courier_New", "cour.ttf") }));
+        // AC1009 has no extended data in tables; it and AC1012 allow no spaces in names
+        Assert.That(styles.Select(style => _Value(style, 1000)),
+                    Is.EqualTo(version == DxfVersion.AC1009 ? new string[] { null, null } : ["Arial", "Courier New"]));
+        // No style is the standard one
+        Assert.That(_ReadRecords(pairs, "TEXT").Select(text => (_Value(text, 1), _Value(text, 7))),
+                    Is.EqualTo(new[] { ("Other", "Courier_New"), ("Default", null), ("Same", "Courier_New") }));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Description("AC1009 and AC1012 allow no more than 31 characters in names")]
+    public void TextStylesOfFontsWithLongNamesAreUnique()
+    {
+        Drawing drawing = new();
+        drawing.Add(new _TextElement("1", new FontStyle("A font with a name longer than allowed 1", 3.0f)));
+        drawing.Add(new _TextElement("2", new FontStyle("A font with a name longer than allowed 2", 3.0f)));
+        drawing.Add(new _TextElement("3", new FontStyle("A font with a name longer than allowed 1", 3.0f)));
+
+        var pairs = _ReadPairs(DxfDrawingExporter.Export(drawing, DxfVersion.AC1012));
+        var names = _ReadRecords(pairs, "STYLE").Select(style => _Value(style, 2)).ToArray();
+        Assert.That(names, Has.Length.EqualTo(3).And.Unique);
+        Assert.That(names, Has.All.Length.LessThanOrEqualTo(31));
+        Assert.That(_ReadRecords(pairs, "TEXT").Select(text => _Value(text, 7)), Is.EqualTo(new[] { names[1], names[2], names[1] }));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Description("A reader which draws the dimension itself makes the same text as the one in the block")]
+    public void DimensionStyleMatchesTheTextInTheBlock()
+    {
+        var parameters = CoreContext.Current.Parameters.Get<DrawingParameterSet>();
+        parameters.DefaultFontFamily = "Courier New";
+        parameters.DefaultFontSize = 4.0f;
+
+        Drawing drawing = new();
+        drawing.Add(new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(0, 0),
+            SecondPoint = new Pnt2d(20, 0),
+            Position = new Pnt2d(10, 5),
+        });
+
+        var pairs = _ReadPairs(DxfDrawingExporter.Export(drawing, DxfVersion.AC1015));
+        var text = _ReadRecords(pairs, "TEXT").Single();
+        var dimensionStyle = _ReadRecords(pairs, "DIMSTYLE").Single();
+        Assert.That(_Value(dimensionStyle, 140), Is.EqualTo(_Value(text, 40)).And.EqualTo("2.284"));
+        Assert.That(_Value(text, 7), Is.Null, "Standard");
+        Assert.That(_Value(_ReadRecords(pairs, "STYLE").Single(), 3), Is.EqualTo("cour.ttf"));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void AnnotationsAreTheSameInAllVersions()
+    {
+        var drawing = TestAnnotationGenerator.Create();
+        string[] __Export(DxfVersion version)
+        {
+            return _ReadEntities(DxfDrawingExporter.Export(drawing, version))
+                   .Where(entity => entity.Block == null && entity.Layer == "Build steps" && entity.Type != "DIMENSION")
+                   .Select(entity => $"{entity.Type} {string.Join(" ", entity.Codes.Where(code => code.Code != 5))}") // Without the handle
+                   .ToArray();
+        }
+
+        Assert.That(__Export(DxfVersion.AC1009), Is.EqualTo(__Export(DxfVersion.AC1015)));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     [Test]
     public void TopLevelDimensionIsOnDimensionLayer()
     {
@@ -620,6 +772,27 @@ public class DxfExportDrawingTests
         // Square: an aligned dimension
         Assert.That(__Code(1, 70), Is.EqualTo(33), "Aligned");
         Assert.That(dimensions[1].Codes.Any(pair => pair.Code is 50 or 52), Is.False);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    [Description("Autodesk rejects the file if the oblique angle is in the subclass of the aligned or rotated dimension")]
+    public void ObliqueAngleIsInTheCommonPartOfTheDimension([Values(DxfVersion.AC1012, DxfVersion.AC1015)] DxfVersion version)
+    {
+        Drawing drawing = new();
+        drawing.Add(new LengthDimension()
+        {
+            FirstPoint = new Pnt2d(0, 0),
+            SecondPoint = new Pnt2d(20, 0),
+            Position = new Pnt2d(10, 5),
+            ExtensionDirection = new Dir2d(-1, 1),
+        });
+
+        var pairs = _ReadPairs(DxfDrawingExporter.Export(drawing, version));
+        var obliqueAngle = pairs.FindIndex(pairs.IndexOf((0, "DIMENSION")), pair => pair.Code == 52);
+        var subclass = pairs.FindLastIndex(obliqueAngle, pair => pair.Code == 100);
+        Assert.That(pairs[subclass].Value, Is.EqualTo("AcDbDimension"));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -823,7 +996,7 @@ public class DxfExportDrawingTests
     #region Helper
 
     /// <summary>
-    /// Renders its child inside a group, like the group of a measurement set.
+    /// Renders its child inside a group, like the group of an annotation set.
     /// </summary>
     sealed class _GroupElement(string groupName, DrawingElement child) : DrawingElement
     {
@@ -846,6 +1019,52 @@ public class DxfExportDrawingTests
     /// <param name="Block">The name of the block the entity is in, or null in the ENTITIES section.</param>
     /// <param name="BlockName">The name of the block a DIMENSION draws, or null.</param>
     sealed record _DxfEntity(string Type, string Layer, List<(int Code, double Value)> Codes, string Block = null, string BlockName = null);
+
+    sealed class _TextElement(string text, FontStyle font) : DrawingElement
+    {
+        public override bool Render(IDrawingRenderer renderer)
+        {
+            renderer.SetStyle(null, new FillStyle(Color.Black), font);
+            renderer.Text(text, Pnt2d.Origin, 0);
+            return true;
+        }
+
+        protected override void CalculateExtents()
+        {
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// All entities or table entries of a type, without the tables themselves.
+    /// </summary>
+    static List<List<(int Code, string Value)>> _ReadRecords(List<(int Code, string Value)> pairs, string type)
+    {
+        return pairs.Select((pair, index) => (pair, index))
+                    .Where(item => item.pair == (0, type))
+                    .Select(item => pairs.Skip(item.index + 1).TakeWhile(pair => pair.Code != 0).ToList())
+                    .ToList();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static string _Value(List<(int Code, string Value)> record, int code)
+    {
+        return record.Where(pair => pair.Code == code).Select(pair => pair.Value).FirstOrDefault();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static List<(int Code, string Value)> _ReadPairs(MemoryStream dxf)
+    {
+        var lines = Encoding.Latin1.GetString(dxf.ToArray()).Split('\n').Select(line => line.Trim()).ToArray();
+        return Enumerable.Range(0, lines.Length / 2)
+                         .Select(index => (int.Parse(lines[index * 2], CultureInfo.InvariantCulture), lines[index * 2 + 1]))
+                         .ToList();
+    }
+
+    //--------------------------------------------------------------------------------------------------
 
     /// <summary>
     /// The entities of the ENTITIES section and of all blocks, with their layer and numeric group codes.

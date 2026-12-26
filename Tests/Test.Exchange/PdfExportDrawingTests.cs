@@ -434,6 +434,49 @@ public class PdfExportDrawingTests
 
     //--------------------------------------------------------------------------------------------------
 
+    [Test]
+    public void Annotations()
+    {
+        Context.InitWithDefault();
+        var drawing = TestAnnotationGenerator.Create();
+        var pdf = PdfDrawingExporter.Export(drawing).ToArray();
+
+        // Only the content of the page is compared: the embedded font differs between machines
+        const string path = _BasePath + @"\Annotations.pdf";
+        var reference = TestData.GetTestData(path);
+        var message = "Reference file not found: " + path;
+        if (reference == null
+            || !AssertHelper._IsSameText(_GetPageContent(reference), _GetPageContent(pdf), AssertHelper.TextCompareFlags.IgnoreFloatPrecision, out message))
+        {
+            TestData.WriteTestResult(pdf, _BasePath + @"\Annotations_TestResult.pdf");
+            Assert.Fail(message);
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static string[] _GetPageContent(byte[] pdf)
+    {
+        // The first stream of the file
+        return Encoding.Latin1.GetString(pdf).Split('\n').SkipWhile(line => line != "stream").TakeWhile(line => line != "endstream").ToArray();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void TypographicCharactersHaveAGlyph()
+    {
+        // In WinAnsiEncoding, these are not at the place they have in Unicode
+        Drawing drawing = new();
+        drawing.Add(new NoteElement(new Pnt2d(20, 20), ["\u20ac"], true));
+
+        var text = Encoding.Latin1.GetString(PdfDrawingExporter.Export(drawing).ToArray());
+        Assert.That(text, Does.Contain("/FirstChar 128\n"));
+        Assert.That(Regex.Match(text, @"/Widths \[(\d+)\]").Groups[1].Value, Is.Not.EqualTo("0").And.Not.Empty);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     #region Helper
 
     MemoryStream RunExporter(bool useTriangulation, Ax3 projection, params Body[] bodies)

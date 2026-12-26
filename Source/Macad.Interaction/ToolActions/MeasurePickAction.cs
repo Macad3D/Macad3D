@@ -3,7 +3,7 @@ using System.Linq;
 using Macad.Common;
 using Macad.Core;
 using Macad.Core.Geom;
-using Macad.Core.Measurements;
+using Macad.Core.Annotations;
 using Macad.Core.Shapes;
 using Macad.Core.Topology;
 using Macad.Interaction.Visual;
@@ -119,7 +119,7 @@ public sealed class MeasurePickAction : ToolAction
         {
             selectionContext.SetSelectionFilter(filter);
         }
-        foreach (var visual in WorkspaceController.VisualObjects.GetAll().OfType<VisualMeasurementSet>())
+        foreach (var visual in WorkspaceController.VisualObjects.GetAll().OfType<VisualAnnotationSet>())
         {
             selectionContext.Exclude(visual);
         }

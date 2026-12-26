@@ -8,6 +8,7 @@
              xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
              xmlns:mmi="clr-namespace:Macad.Interaction;assembly=Macad.Interaction"
              xmlns:panels="clr-namespace:Macad.Interaction.Panels;assembly=Macad.Interaction"
+             xmlns:annotations="clr-namespace:Macad.Interaction.Editors.Annotations;assembly=Macad.Interaction"
              xmlns:mmc="clr-namespace:Macad.Common;assembly=Macad.Common"
              mc:Ignorable="d" 
              d:DesignWidth="1280" KeyDown="_KeyDown">
@@ -633,43 +634,69 @@
         </Fluent:RibbonTabItem>
         <!--endregion-->
 
-        <!--region Measure -->
-        <Fluent:RibbonTabItem Header="MEASURE"
-                              AutomationProperties.AutomationId="Measure">
+        <!--region Annotate -->
+        <Fluent:RibbonTabItem Header="ANNOTATE"
+                              AutomationProperties.AutomationId="Annotate">
 
             <Fluent:RibbonGroupBox Header="Measure"
                                    Name="Measurement">
 
-                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.MeasureAuto}"
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:AnnotationCommands.MeasureAuto}"
                                      AutomationProperties.AutomationId="MeasureAuto"
                                      SizeDefinition="Large,Large,Large"/>
 
-                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.MeasureDistance}"
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:AnnotationCommands.MeasureDistance}"
                                      AutomationProperties.AutomationId="MeasureDistance"/>
 
-                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.MeasureEdgeLength}"
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:AnnotationCommands.MeasureEdgeLength}"
                                      AutomationProperties.AutomationId="MeasureEdgeLength"/>
 
-                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.MeasureRadius}"
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:AnnotationCommands.MeasureRadius}"
                                      AutomationProperties.AutomationId="MeasureRadius"/>
 
-                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.MeasurePointAngle}"
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:AnnotationCommands.MeasurePointAngle}"
                                      AutomationProperties.AutomationId="MeasurePointAngle"/>
 
-                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.MeasureEdgeAngle}"
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:AnnotationCommands.MeasureEdgeAngle}"
                                      AutomationProperties.AutomationId="MeasureEdgeAngle"/>
+            </Fluent:RibbonGroupBox>
+
+            <Fluent:RibbonGroupBox Header="Annotate"
+                                   Name="Annotation">
+
+                <!-- Shows the symbol it places. The icon must be set after the action, which sets one too. -->
+                <Fluent:SplitButton mmp:Command.Action="{x:Static mmi:AnnotationCommands.AnnotateSymbol}"
+                                    Icon="{Binding Context.EditorState.LastSymbol, Converter={x:Static annotations:SymbolToImageConverter.Instance}}"
+                                    LargeIcon="{Binding Context.EditorState.LastSymbol, Converter={x:Static annotations:SymbolToImageConverter.Instance}}"
+                                    AutomationProperties.AutomationId="AnnotateSymbol"
+                                    SizeDefinition="Large,Large,Large">
+                    <annotations:SymbolTileMenu Command="{x:Static mmi:AnnotationCommands.AnnotateSymbol}"
+                                                ButtonBase.Click="_CloseMenuOnClick" />
+                </Fluent:SplitButton>
+
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:AnnotationCommands.AnnotateNumber}"
+                                     AutomationProperties.AutomationId="AnnotateNumber"
+                                     SizeDefinition="Large,Large,Large"/>
+
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:AnnotationCommands.AnnotateNote}"
+                                     AutomationProperties.AutomationId="AnnotateNote"
+                                     SizeDefinition="Large,Large,Large"/>
+
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:AnnotationCommands.AnnotatePointReference}"
+                                     AutomationProperties.AutomationId="AnnotatePointReference"
+                                     SizeDefinition="Large,Large,Large"/>
             </Fluent:RibbonGroupBox>
 
             <Fluent:RibbonGroupBox Header="Scratch"
                                    Name="Scratch">
 
-                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:MeasurementCommands.ToggleScratchSetVisibility}"
-                                     AutomationProperties.AutomationId="ToggleScratchMeasurementSetVisibility"/>
+                <Fluent:ToggleButton mmp:Command.Action="{x:Static mmi:AnnotationCommands.ToggleScratchSetVisibility}"
+                                     AutomationProperties.AutomationId="ToggleScratchAnnotationSetVisibility"/>
 
-                <Fluent:Button mmp:Command.Action="{x:Static mmi:MeasurementCommands.ClearScratchMeasurementSet}"
-                               AutomationProperties.AutomationId="ClearScratchMeasurementSet"/>
+                <Fluent:Button mmp:Command.Action="{x:Static mmi:AnnotationCommands.ClearScratchAnnotationSet}"
+                               AutomationProperties.AutomationId="ClearScratchAnnotationSet"/>
 
-                <Fluent:Button mmp:Command.Action="{x:Static mmi:MeasurementCommands.CreateSetFromScratchSet}"
+                <Fluent:Button mmp:Command.Action="{x:Static mmi:AnnotationCommands.CreateSetFromScratchSet}"
                                AutomationProperties.AutomationId="CreateSetFromScratchSet"/>
             </Fluent:RibbonGroupBox>
         </Fluent:RibbonTabItem>

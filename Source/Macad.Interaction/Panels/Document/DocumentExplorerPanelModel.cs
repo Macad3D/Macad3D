@@ -12,7 +12,7 @@ using System.Windows.Threading;
 using Macad.Common;
 using Macad.Common.Serialization;
 using Macad.Core;
-using Macad.Core.Measurements;
+using Macad.Core.Annotations;
 using Macad.Core.Shapes;
 using Macad.Core.Topology;
 using Macad.Presentation;
@@ -207,15 +207,15 @@ public class DocumentExplorerPanelModel : BaseObject
                     break;
                 }
 
-                case MeasurementSet measurementSet:
+                case AnnotationSet annotationSet:
                 {
-                    var box = measurementSet.GetBoundingBox();
+                    var box = annotationSet.GetBoundingBox();
                     if (!box.IsVoid())
                     {
                         // The visual must be up to date to fit its labels
                         var visualObjects = InteractiveContext.Current.WorkspaceController?.VisualObjects;
                         visualObjects?.UpdateInvalidatedEntities();
-                        InteractiveContext.Current.ViewportController.ZoomFit(box, visualObjects?.Get(measurementSet));
+                        InteractiveContext.Current.ViewportController.ZoomFit(box, visualObjects?.Get(annotationSet));
                     }
                     break;
                 }

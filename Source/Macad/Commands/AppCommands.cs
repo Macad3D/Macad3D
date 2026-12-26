@@ -76,6 +76,7 @@ public static class AppCommands
     public static RelayCommand<CancelEventArgs> PrepareWindowClose { get; } = new(
         (e) =>
         {
+            PresentationHelper.CommitFocusedTextBoxes();
             if (DocumentCommands.SaveAll.CanExecute())
             {
                 var result = AppContext.Current.Dialogs.AskForSavingChanges();

@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Linq;
 using Macad.Common;
 using Macad.Core;
-using Macad.Core.Measurements;
+using Macad.Core.Annotations;
 using Macad.Core.Topology;
 using Macad.Occt;
 using Macad.Occt.Extensions;
@@ -148,19 +148,19 @@ public sealed class VisualObjectManager : BaseObject, IDisposable
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Whether layers and isolation let a measurement set be shown: its layer is visible, and it passes
+    /// Whether layers and isolation let an annotation set be shown: its layer is visible, and it passes
     /// Isolate. Isolation does not hide the Scratch set, and layers do not apply to it. The set's own
     /// visibility is not checked.
     /// </summary>
-    /// <param name="measurementSet">The set.</param>
-    internal bool AllowsMeasurementSet(MeasurementSet measurementSet)
+    /// <param name="annotationSet">The set.</param>
+    internal bool AllowsAnnotationSet(AnnotationSet annotationSet)
     {
-        if (measurementSet.Layer != null && !measurementSet.Layer.IsVisible)
+        if (annotationSet.Layer != null && !annotationSet.Layer.IsVisible)
             return false;
 
-        if (!measurementSet.IsScratch
+        if (!annotationSet.IsScratch
             && EntityIsolationEnabled
-            && !_IsolatedEntities.Contains(measurementSet))
+            && !_IsolatedEntities.Contains(annotationSet))
             return false;
 
         return true;
@@ -169,16 +169,16 @@ public sealed class VisualObjectManager : BaseObject, IDisposable
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// The measurement sets shown in the viewport: visible themselves, on a visible layer and passing
-    /// Isolate; the Scratch set when it is shown. Sets showing measurements being created are not included.
+    /// The annotation sets shown in the viewport: visible themselves, on a visible layer and passing
+    /// Isolate; the Scratch set when it is shown. Sets showing annotations being created are not included.
     /// </summary>
-    public IEnumerable<MeasurementSet> GetVisibleMeasurementSets()
+    public IEnumerable<AnnotationSet> GetVisibleAnnotationSets()
     {
         return _InteractiveToVisualDictionary.Keys
-                                             .OfType<MeasurementSet>()
-                                             .Where(measurementSet => measurementSet.IsVisible
-                                                                      && !measurementSet.IsPreview
-                                                                      && AllowsMeasurementSet(measurementSet))
+                                             .OfType<AnnotationSet>()
+                                             .Where(annotationSet => annotationSet.IsVisible
+                                                                     && !annotationSet.IsPreview
+                                                                     && AllowsAnnotationSet(annotationSet))
                                              .ToList();
     }
 

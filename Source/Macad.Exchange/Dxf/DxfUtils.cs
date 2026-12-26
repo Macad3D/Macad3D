@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
 using Macad.Common.Serialization;
 
 namespace Macad.Exchange.Dxf;
@@ -76,7 +78,7 @@ internal static class DxfUtils
         if (groupCode <= 469) return Types.Double;
         if (groupCode <= 489) return Types.String;
         if (groupCode <= 998) return Types.Unknown;
-        if (groupCode <= 1003) return Types.Unknown;
+        if (groupCode <= 1003) return Types.String;
         if (groupCode <= 1004) return Types.ByteChunk;
         if (groupCode <= 1009) return Types.String;
         if (groupCode <= 1059) return Types.String;
@@ -98,6 +100,33 @@ internal static class DxfUtils
             case Types.Bool:   return 1;
             default:           return 0;
         }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Escapes the characters a DXF file cannot contain, since it is written in ISO-8859-1, and the caret, which
+    /// starts the notation of a control character.
+    /// </summary>
+    public static string EscapeString(string text)
+    {
+        return string.Concat(text.Select(character => character switch
+        {
+            '^' => "^ ",
+            > '\u00ff' => $"\\U+{(int)character:X4}",
+            _ => character.ToString()
+        }));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Escapes the content of a TEXT entity. There, two percent signs start a control code, like %%d for the degree
+    /// sign, and a third one makes the code for the percent sign itself. A single percent sign has no meaning.
+    /// </summary>
+    public static string EscapeText(string text)
+    {
+        return Regex.Replace(EscapeString(text), "%{2,}", match => string.Concat(Enumerable.Repeat("%%%", match.Length)));
     }
 
     //--------------------------------------------------------------------------------------------------

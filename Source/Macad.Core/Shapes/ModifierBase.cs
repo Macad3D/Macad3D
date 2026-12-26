@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using Macad.Common;
@@ -415,6 +416,43 @@ public abstract class ModifierBase : Shape
     #region Subshapes
 
     protected readonly BRepHistory History = new();
+
+    //--------------------------------------------------------------------------------------------------
+
+    // The shapes visited by the running EnsureHistory. Shapes can share operands, and the bodies of a joint refer to each other.
+    [ThreadStatic]
+    static HashSet<ModifierBase> _EnsuredShapes;
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The operands come first: an operand loaded from the cache is made again as soon as one of its subshapes is
+    /// looked up. This would invalidate this shape, and its history and names, while they are being used.
+    /// </summary>
+    public override bool EnsureHistory()
+    {
+        bool isOutermost = _EnsuredShapes == null;
+        _EnsuredShapes ??= new();
+        try
+        {
+            if (_EnsuredShapes.Add(this))
+            {
+                foreach (var operand in Operands)
+                {
+                    var shape = operand as Shape ?? (operand as BodyShapeOperand)?.Shape;
+                    shape?.EnsureHistory();
+                }
+            }
+            return base.EnsureHistory();
+        }
+        finally
+        {
+            if (isOutermost)
+            {
+                _EnsuredShapes = null;
+            }
+        }
+    }
 
     //--------------------------------------------------------------------------------------------------
 

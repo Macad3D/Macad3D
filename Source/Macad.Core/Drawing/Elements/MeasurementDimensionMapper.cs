@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Macad.Common;
-using Macad.Core.Measurements;
+using Macad.Core.Annotations;
 using Macad.Occt;
 
 namespace Macad.Core.Drawing;
@@ -54,7 +54,7 @@ internal static class MeasurementDimensionMapper
     public static IReadOnlyList<DrawingElement> Map(Measurement measurement, Ax3 projection, DimensionTextFormat drawingFormat)
     {
         var result = measurement.Evaluate();
-        if (result.State == MeasurementState.Undefined)
+        if (result.State == AnnotationState.Undefined)
             return [];
 
         var value = measurement.ValueOverride ?? result.Value;

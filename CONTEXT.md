@@ -44,31 +44,57 @@ _Avoid_: Unscaled length, paper length
 The step a displayed value is rounded to, such as 0.01, 0.25 or 1/16 in. It also determines how many decimals are shown.
 _Avoid_: Precision, decimals
 
-### Measuring
+### Annotating
 
-**Measurement**:
-A value measured on the model's geometry, such as a distance, an edge length, a radius or an angle. It follows the geometry it was taken from when that geometry changes. Measured lengths are **Scalable lengths**.
-_Avoid_: Dimension (that is a drawing element), annotation
+**Annotation**:
+Something added to the model to describe it to the person who builds it, without being part of its geometry: a **Measurement**, **Symbol**, **Number**, **Note** or **Point reference**. It follows the geometry it refers to when that geometry changes.
+_Avoid_: Markup, label
 
-**Measurement set**:
-A named group of **Measurements** that is part of the document. It can be shown or hidden as a whole and belongs to a layer like the geometry it describes.
-_Avoid_: Measurement group, dimension set
+**Symbol**:
+An **Annotation** that shows a built-in pictogram for a work step or property, such as cut or glue, with or without a **Border shape**.
+_Avoid_: Icon, stamp
+
+**Number**:
+An **Annotation** that shows a short label in a **Border shape**, such as 1 or 12a, to identify a part or a step. The same number can appear more than once.
+_Avoid_: Balloon, counter, position
+
+**Border shape**:
+The outline around a **Symbol**, **Number** or **Note**: a circle, square, triangle, diamond or hexagon. The shape has no meaning of its own. A **Note** only takes a rectangular box.
+_Avoid_: Frame, badge
+
+**Note**:
+An **Annotation** with free text written by the user.
+_Avoid_: Comment, text annotation
+
+**Point reference**:
+An **Annotation** that marks a point with two crossing lines and has no value. On a face, the lines lie in the face.
+_Avoid_: Cross mark, datum point
+
+**Annotation set**:
+A named group of **Annotations** that is part of the document. It can be shown or hidden as a whole and belongs to a layer like the geometry it describes.
+_Avoid_: Measurement set, measurement group, dimension set
 
 **Scratch set**:
-The **Measurement set** of a workspace that collects measurements while no **Measurement set** is selected. It is not part of the document and can be kept as a normal set.
+The **Annotation set** of a workspace that collects annotations while no **Annotation set** is selected. It is not part of the document and can be kept as a normal set.
 _Avoid_: Temp group, temporary set
 
 **Active set**:
-The selected **Measurement set**, which new **Measurements** go into. Without one, they go into the **Scratch set**.
+The selected **Annotation set**, which new **Annotations** go into. Without one, they go into the **Scratch set**.
 _Avoid_: Current set, target set
 
 **Measure point**:
-A point a **Measurement** refers to: on a vertex, an edge or a face of a body, or a free point in space.
+A point an **Annotation** refers to: on a vertex, an edge or a face of a body, or a free point in space.
 _Avoid_: Anchor, pick point
 
 **Broken**:
-The state of a **Measurement** whose geometry can no longer be found. It keeps its last value and shows a warning until the geometry is found again or the reference is re-picked.
+The state of an **Annotation** whose geometry can no longer be found. It keeps its last position, and a **Measurement** its last value, and shows a warning until the geometry is found again or the reference is re-picked.
 _Avoid_: Invalid, orphaned
+
+### Measuring
+
+**Measurement**:
+An **Annotation** that shows a value measured on the model's geometry, such as a distance, an edge length, a radius or an angle. It follows the geometry it was taken from when that geometry changes. Measured lengths are **Scalable lengths**.
+_Avoid_: Dimension (that is a drawing element)
 
 ### Drawings
 

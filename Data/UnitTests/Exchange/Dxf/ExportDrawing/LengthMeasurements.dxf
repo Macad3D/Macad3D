@@ -283,9 +283,15 @@ Standard
 42
 2.5
 3
-TXT.SHX
+arial.ttf
 4
 
+1001
+ACAD
+1000
+Arial
+1071
+0
 0
 ENDTAB
 0
@@ -363,7 +369,7 @@ Standard
 40
 1
 140
-2
+2.148
 45
 0.1
 41
@@ -751,7 +757,7 @@ AcDbText
 30
 0
 40
-2.3076923076923
+2.148
 1
 20.00 mm
 50
@@ -1005,7 +1011,7 @@ AcDbText
 30
 0
 40
-2.3076923076923
+2.148
 1
 10.00 mm
 50
@@ -1259,7 +1265,7 @@ AcDbText
 30
 0
 40
-2.3076923076923
+2.148
 1
 20.00 mm
 50
@@ -1574,6 +1580,8 @@ AcDbDimension
 32
 53
 -330
+52
+120
 3
 Standard
 71
@@ -1594,8 +1602,6 @@ AcDbAlignedDimension
 0
 50
 210
-52
-120
 100
 AcDbRotatedDimension
 0
@@ -1626,6 +1632,8 @@ AcDbDimension
 32
 53
 -270
+52
+120
 3
 Standard
 71
@@ -1646,8 +1654,6 @@ AcDbAlignedDimension
 0
 50
 90
-52
-120
 100
 AcDbRotatedDimension
 0
@@ -1678,6 +1684,8 @@ AcDbDimension
 32
 53
 -330
+52
+60
 3
 Standard
 71
@@ -1698,8 +1706,6 @@ AcDbAlignedDimension
 0
 50
 210
-52
-60
 100
 AcDbRotatedDimension
 0

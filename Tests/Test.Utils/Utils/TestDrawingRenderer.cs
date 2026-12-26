@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Macad.Common;
 using Macad.Core.Drawing;
 using Macad.Occt;
 
@@ -44,6 +45,11 @@ public sealed class TestDrawingRenderer : IDrawingRenderer
     /// The font sizes of the texts drawn, in the order they were drawn.
     /// </summary>
     public List<float> TextSizes { get; } = new();
+
+    /// <summary>
+    /// The colours of the fills set, in the order they were set.
+    /// </summary>
+    public List<Color> Fills { get; } = new();
 
     /// <summary>
     /// "Begin &lt;name&gt;" and "End" for each group, in the order they were opened and closed.
@@ -139,6 +145,10 @@ public sealed class TestDrawingRenderer : IDrawingRenderer
         if (font != null)
         {
             _Font = font;
+        }
+        if (fill?.Color is { } color)
+        {
+            Fills.Add(color);
         }
     }
 

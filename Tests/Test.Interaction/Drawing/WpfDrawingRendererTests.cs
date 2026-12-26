@@ -1,4 +1,5 @@
 ﻿using Macad.Core;
+using Macad.Core.Annotations;
 using Macad.Core.Drawing;
 using Macad.Core.Shapes;
 using Macad.Core.Toolkits;
@@ -8,10 +9,15 @@ using Macad.Occt;
 using Macad.Occt.Helper;
 using Macad.Test.Utils;
 using NUnit.Framework;
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Windows;
+using System.Windows.Media;
 using System.Xml;
+using Macad.Common;
 
 namespace Macad.Test.Interaction.Drawing;
 
@@ -367,6 +373,103 @@ public class WpfDrawingRendererTests
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// The arc is followed by lines that do not start at its end, to the arrows and below the text.
+    /// </summary>
+    [TestCase(38, 8, null)] // Arrows outside
+    [TestCase(38, 40, "A long text that does not fit into the arc")]
+    [TestCase(5, 10, null)] // Both
+    [TestCase(90, 40, null)] // Neither
+    public void AngleDimensionHasNoExtraLines(double angle, double radius, string text)
+    {
+        var dim = new AngleDimension()
+        {
+            CenterPoint = Pnt2d.Origin,
+            FirstPoint = new Pnt2d(3, 0),
+            SecondPoint = new Pnt2d(3 * Math.Cos(angle.ToRad()), 3 * Math.Sin(angle.ToRad())),
+            Position = new Pnt2d(radius * Math.Cos(angle.ToRad() / 2), radius * Math.Sin(angle.ToRad() / 2)),
+            AutoText = text == null,
+            Text = text
+        };
+        var hasOutsideLines = _AssertNoExtraLines(dim) > 2; // Besides the extension lines
+        Assert.That(hasOutsideLines, Is.EqualTo(angle < 90));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [TestCase(20, 5)] // Arrows and text outside
+    [TestCase(60, 60)] // Neither
+    public void ArcLengthDimensionHasNoExtraLines(double angle, double radius)
+    {
+        var dim = new ArcLengthDimension
+        {
+            CenterPoint = Pnt2d.Origin,
+            FirstPoint = new Pnt2d(radius, 0),
+            SecondPoint = new Pnt2d(radius * Math.Cos(angle.ToRad()), radius * Math.Sin(angle.ToRad())),
+            Position = new Pnt2d((radius + 3) * Math.Cos(angle.ToRad() / 2), (radius + 3) * Math.Sin(angle.ToRad() / 2))
+        };
+        _AssertNoExtraLines(dim);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The border hides what is behind it, but does not stand out from what the drawing is shown on.
+    /// </summary>
+    [Test]
+    public void BordersAreFilledWithThePaper()
+    {
+        foreach (var element in new DrawingElement[]
+                 {
+                     new NumberElement(new Pnt2d(10, 10), "1", BorderShape.Circle),
+                     new SymbolElement(new Pnt2d(10, 10), AnnotationSymbol.Glue, BorderShape.Square),
+                     new NoteElement(new Pnt2d(10, 10), ["Note"], true)
+                 })
+        {
+            var drawing = new Macad.Core.Drawing.Drawing();
+            drawing.Add(element);
+
+            var byDefault = __Fills(WpfDrawingRenderer.CreateDrawingGroup(drawing)).ToList();
+            Assert.That(((SolidColorBrush)byDefault.First()).Color, Is.EqualTo(System.Windows.Media.Colors.White), element.GetType().Name);
+
+            var onGrey = __Fills(WpfDrawingRenderer.CreateDrawingGroup(drawing, Brushes.Gray)).ToList();
+            Assert.That(onGrey.First(), Is.SameAs(Brushes.Gray), element.GetType().Name);
+            Assert.That(onGrey.Skip(1).Select(brush => ((SolidColorBrush)brush).Color), Is.All.EqualTo(System.Windows.Media.Colors.Black), "The text");
+            Assert.That(onGrey.Count, Is.EqualTo(byDefault.Count));
+        }
+
+        //----
+
+        static IEnumerable<Brush> __Fills(System.Windows.Media.Drawing drawing)
+        {
+            return drawing switch
+            {
+                DrawingGroup group => group.Children.SelectMany(__Fills),
+                GeometryDrawing { Brush: { } brush } => [brush],
+                _ => []
+            };
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void PipeDrawingWithASmallBendHasNoExtraLines()
+    {
+        var sketch = Macad.Core.Shapes.Sketch.Create();
+        var body = Body.Create(sketch);
+        var sb = new SketchBuilder(sketch);
+        sb.StartPath(0, 0);
+        sb.LineTo(30, 0);
+        sb.LineTo(53.6, 18.5); // 38 degrees
+        var pipe = Pipe.Create(body);
+        Assert.That(pipe.Make(Shape.MakeFlags.None), Is.True);
+
+        _AssertNoExtraLines(Core.Drawing.PipeDrawing.Create(pipe.Body));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     [Test]
     public void PipeDrawing()
     {
@@ -426,6 +529,71 @@ public class WpfDrawingRendererTests
     //--------------------------------------------------------------------------------------------------
 
     #region Helper Methods
+
+    /// <summary>
+    /// Compares the straight lines of the preview with the lines the element draws, without the arrows.
+    /// </summary>
+    /// <returns>The number of lines.</returns>
+    static int _AssertNoExtraLines(DrawingElement element)
+    {
+        var drawing = new Macad.Core.Drawing.Drawing();
+        drawing.Add(element);
+        var recorder = new TestDrawingRenderer();
+        drawing.Render(recorder);
+
+        var lines = new List<(Point Start, Point End)>();
+        __Collect(WpfDrawingRenderer.CreateDrawingGroup(drawing));
+        Assert.That(lines.Select(line => __Format(line.Start, line.End)),
+                    Is.EquivalentTo(recorder.Lines.Select(line => __Format(new Point(line.Start.X, -line.Start.Y), new Point(line.End.X, -line.End.Y)))));
+        return lines.Count;
+
+        //----
+
+        string __Format(Point start, Point end)
+        {
+            return FormattableString.Invariant($"{start.X + 0.0:F3},{start.Y + 0.0:F3} to {end.X + 0.0:F3},{end.Y + 0.0:F3}").Replace("-0.000", "0.000");
+        }
+
+        void __Collect(System.Windows.Media.Drawing node)
+        {
+            switch (node)
+            {
+                case DrawingGroup group:
+                    foreach (var child in group.Children)
+                    {
+                        __Collect(child);
+                    }
+                    break;
+
+                case GeometryDrawing { Geometry: LineGeometry line }:
+                    lines.Add((line.StartPoint, line.EndPoint));
+                    break;
+
+                case GeometryDrawing { Geometry: PathGeometry path }:
+                    foreach (var figure in path.Figures.Where(figure => !figure.IsClosed))
+                    {
+                        var position = figure.StartPoint;
+                        foreach (var segment in figure.Segments)
+                        {
+                            if (segment is LineSegment lineSegment)
+                            {
+                                lines.Add((position, lineSegment.Point));
+                            }
+                            position = segment switch
+                            {
+                                LineSegment s => s.Point,
+                                ArcSegment s => s.Point,
+                                BezierSegment s => s.Point3,
+                                _ => throw new NotSupportedException()
+                            };
+                        }
+                    }
+                    break;
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
 
     MemoryStream RenderHlrToXaml(bool useTriangulation, Ax3 projection, HlrEdgeTypes? hlrEdgeTypes, params Body[] bodies)
     {

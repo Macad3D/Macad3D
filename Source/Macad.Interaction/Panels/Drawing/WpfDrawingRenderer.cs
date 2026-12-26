@@ -29,16 +29,17 @@ public sealed class WpfDrawingRenderer : IDrawingRenderer, IRendererCapabilities
     /// Creates a WPF DrawingGroup from the given drawing.
     /// </summary>
     /// <param name="drawing">The drawing to convert.</param>
+    /// <param name="paperBrush">What the drawing is shown on, for fills in the colour of the paper; white if <c>null</c>.</param>
     /// <returns>A WPF DrawingGroup representing the drawing.</returns>
     /// <exception cref="ArgumentNullException">Thrown if the drawing is null.</exception>
-    public static DrawingGroup CreateDrawingGroup(Core.Drawing.Drawing drawing)
+    public static DrawingGroup CreateDrawingGroup(Core.Drawing.Drawing drawing, Brush paperBrush = null)
     {
         if (drawing == null)
         {
             throw new ArgumentNullException(nameof(drawing));
         }
 
-        var renderer = new WpfDrawingRenderer();
+        var renderer = new WpfDrawingRenderer(paperBrush);
         var rootDrawing = renderer.RootDrawingGroup;
 
         drawing.Render(renderer);
@@ -68,6 +69,7 @@ public sealed class WpfDrawingRenderer : IDrawingRenderer, IRendererCapabilities
     #region Members and c'tor
 
     readonly Stack<DrawingGroup> _GroupStack = new();
+    readonly Brush _PaperBrush;
     DrawingElement _CurrentElement;
     StrokeStyle _Stroke;
     FillStyle _Fill;
@@ -79,8 +81,9 @@ public sealed class WpfDrawingRenderer : IDrawingRenderer, IRendererCapabilities
 
     //--------------------------------------------------------------------------------------------------
 
-    WpfDrawingRenderer()
+    WpfDrawingRenderer(Brush paperBrush)
     {
+        _PaperBrush = paperBrush;
         RootDrawingGroup = new()
         {
             ClipGeometry = null,
@@ -163,16 +166,8 @@ public sealed class WpfDrawingRenderer : IDrawingRenderer, IRendererCapabilities
 
     void IDrawingRenderer.EndPathSegment()
     {
-        if (_PathFigure?.Segments.Count > 0)
-        {
-            if (!double.IsNaN(_PathPosition.X) && _AreEqual(_PathPosition, _PathFigure.StartPoint))
-            {
-                _PathFigure.IsClosed = true;
-            }
-        }
-        _PathFigure = null;
+        _FinalizePathFigure();
     }
-
 
     //--------------------------------------------------------------------------------------------------
 
@@ -307,7 +302,7 @@ public sealed class WpfDrawingRenderer : IDrawingRenderer, IRendererCapabilities
 
     void _AddGeometryDrawing(Geometry geometry)
     {
-        var fillBrush = _CreateBrush(_Fill?.Color);
+        var fillBrush = _Fill?.IsPaper == true && _PaperBrush != null ? _PaperBrush : _CreateBrush(_Fill?.Color);
         var pen = _CreatePen(_Stroke);
 
         if (fillBrush != null || pen != null)
@@ -322,6 +317,12 @@ public sealed class WpfDrawingRenderer : IDrawingRenderer, IRendererCapabilities
 
     void _AddPathSegment(Point startPoint, Point endPoint, PathSegment segment)
     {
+        if (_PathFigure?.Segments.Count > 0 && !_AreEqual(_PathPosition, startPoint))
+        {
+            // Not connected, a figure would draw a line to it
+            _FinalizePathFigure();
+        }
+
         _EnsurePathFigure(startPoint);
         _PathFigure.Segments.Add(segment);
         _PathPosition = endPoint;
@@ -349,6 +350,20 @@ public sealed class WpfDrawingRenderer : IDrawingRenderer, IRendererCapabilities
         {
             _PathFigure.StartPoint = startPoint;
         }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _FinalizePathFigure()
+    {
+        if (_PathFigure?.Segments.Count > 0)
+        {
+            if (!double.IsNaN(_PathPosition.X) && _AreEqual(_PathPosition, _PathFigure.StartPoint))
+            {
+                _PathFigure.IsClosed = true;
+            }
+        }
+        _PathFigure = null;
     }
 
     //--------------------------------------------------------------------------------------------------

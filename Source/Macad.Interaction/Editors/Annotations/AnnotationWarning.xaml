@@ -1,0 +1,16 @@
+﻿<UserControl x:Class="Macad.Interaction.Editors.Annotations.AnnotationWarning"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
+             Visibility="{Binding Item.HasWarning, Converter={mmp:BoolToVisibleCollapsedConverter}}">
+
+    <DockPanel Margin="0,4">
+        <Image DockPanel.Dock="Left" Width="16" Height="16" Margin="0,0,6,0"
+               VerticalAlignment="Top"
+               Source="{mmp:IconResource Generic-Error}" />
+        <TextBlock Text="{Binding Item.WarningText}"
+                   TextWrapping="Wrap"
+                   AutomationProperties.AutomationId="AnnotationWarning" />
+    </DockPanel>
+
+</UserControl>

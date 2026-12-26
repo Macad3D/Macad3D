@@ -108,7 +108,7 @@ public sealed class InteractiveDialogs : IDialogs
 
     //--------------------------------------------------------------------------------------------------
 
-    public ReferringMeasurementsAnswer AskDeleteReferringMeasurements(int count)
+    public ReferringAnnotationsAnswer AskDeleteReferringAnnotations(int count)
     {
         var plural = count == 1 ? "" : "s";
         var options = new TaskDialogOptions()
@@ -117,10 +117,10 @@ public sealed class InteractiveDialogs : IDialogs
             MainIcon = TaskDialogIcon.Question,
             AllowDialogCancellation = true,
             Title = "Delete Bodies",
-            MainInstruction = $"{count} measurement{plural} refer{(count == 1 ? "s" : "")} to the bodies being deleted.",
+            MainInstruction = $"{count} annotation{plural} refer{(count == 1 ? "s" : "")} to the bodies being deleted.",
             CommandButtons = new[]
             {
-                $"Delete {count} measurement{plural} too\nThey can be restored with undo.",
+                $"Delete {count} annotation{plural} too\nThey can be restored with undo.",
                 $"Keep {(count == 1 ? "it" : "them")} (broken)\nShown with a warning until the bodies are back."
             },
             CommonButtons = TaskDialogCommonButtons.Cancel
@@ -129,9 +129,9 @@ public sealed class InteractiveDialogs : IDialogs
         var result = TaskDialog.Show(options);
         if (result.Result == TaskDialogResults.Command)
         {
-            return result.CommandButtonResult == 0 ? ReferringMeasurementsAnswer.Delete : ReferringMeasurementsAnswer.Keep;
+            return result.CommandButtonResult == 0 ? ReferringAnnotationsAnswer.Delete : ReferringAnnotationsAnswer.Keep;
         }
-        return ReferringMeasurementsAnswer.Cancel;
+        return ReferringAnnotationsAnswer.Cancel;
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -1,0 +1,14 @@
+﻿<annotations:AnnotationPropertyPanel x:Class="Macad.Interaction.Editors.Annotations.PointReferencePropertyPanel"
+                                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                     xmlns:annotations="clr-namespace:Macad.Interaction.Editors.Annotations"
+                                     DataContext="{Binding RelativeSource={RelativeSource Self}}"
+                                     Style="{DynamicResource Macad.Styles.PropertyPanel}"
+                                     Header="{Binding Item.TypeName}">
+
+    <StackPanel>
+        <annotations:AnnotationWarning />
+        <annotations:AnnotationReferenceList References="{Binding References}" />
+    </StackPanel>
+
+</annotations:AnnotationPropertyPanel>

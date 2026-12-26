@@ -2,7 +2,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using Macad.Core;
-using Macad.Core.Measurements;
+using Macad.Core.Annotations;
 using Macad.Core.Shapes;
 using Macad.Core.Topology;
 using Macad.Mcp;
@@ -244,20 +244,20 @@ public class DocumentToolsTests
         var vertices = body.Shape.GetBRep().Vertices();
         var distance = new PointDistanceMeasurement(MeasurePoint.CreateAtVertex(body, body.Shape.GetSubshapeReference(vertices[0])),
                                                     MeasurePoint.CreateFree(new Pnt(50, 0, 0)));
-        var measurementSet = MeasurementSet.Create();
-        CoreContext.Current.Document.Add(measurementSet);
-        measurementSet.Add(distance);
+        var annotationSet = AnnotationSet.Create();
+        CoreContext.Current.Document.Add(annotationSet);
+        annotationSet.Add(distance);
         CoreContext.Current.UndoHandler.Commit();
 
         await _Tools.DeleteBody("A");
 
         // There is no user to ask: the measurement is kept
-        Assert.That(Context.Current.Dialogs.WasShown(nameof(Macad.Interaction.Dialogs.IDialogs.AskDeleteReferringMeasurements)), Is.False);
-        Assert.That(measurementSet.Measurements, Is.EqualTo(new[] { distance }));
-        Assert.That(distance.Evaluate().State, Is.EqualTo(MeasurementState.Broken));
+        Assert.That(Context.Current.Dialogs.WasShown(nameof(Macad.Interaction.Dialogs.IDialogs.AskDeleteReferringAnnotations)), Is.False);
+        Assert.That(annotationSet.Measurements(), Is.EqualTo(new[] { distance }));
+        Assert.That(distance.Evaluate().State, Is.EqualTo(AnnotationState.Broken));
 
         CoreContext.Current.UndoHandler.DoUndo(1);
-        Assert.That(measurementSet.Measurements.Single().Evaluate().State, Is.EqualTo(MeasurementState.Ok));
+        Assert.That(annotationSet.Measurements().Single().Evaluate().State, Is.EqualTo(AnnotationState.Ok));
     }
 
     #endregion

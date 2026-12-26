@@ -1,6 +1,6 @@
 # The Scratch set belongs to the workspace, not the document
 
-The **Scratch set** is a `MeasurementSet` owned by the `WorkspaceController`, one per workspace. It is never added to the model's entity list. It is created on first use and lives as long as the workspace; Clear empties it.
+The **Scratch set** is an `AnnotationSet` owned by the `WorkspaceController`, one per workspace. It is never added to the model's entity list. It is created on first use and lives as long as the workspace; Clear empties it.
 
 It is interaction state, like the selection, not part of the data model: the Core `Workspace` holds only view state that is saved with the document. Its visibility toggle lives in `EditorState`, the state of the editing UI.
 

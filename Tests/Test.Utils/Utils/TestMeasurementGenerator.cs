@@ -3,7 +3,7 @@ using System.Linq;
 using Macad.Common;
 using Macad.Core;
 using Macad.Core.Drawing;
-using Macad.Core.Measurements;
+using Macad.Core.Annotations;
 using Macad.Core.Shapes;
 using Macad.Core.Topology;
 using Macad.Occt;
@@ -12,7 +12,7 @@ using Macad.Occt.Helper;
 namespace Macad.Test.Utils;
 
 /// <summary>
-/// Small models with measurements, drawn with their measurement set in an oblique view.
+/// Small models with measurements, drawn with their annotation set in an oblique view.
 /// </summary>
 public static class TestMeasurementGenerator
 {
@@ -48,7 +48,7 @@ public static class TestMeasurementGenerator
             return new MeasureReference(body, box.GetSubshapeReference(edge));
         }
 
-        var set = MeasurementSet.Create();
+        var set = AnnotationSet.Create();
         set.Name = "Box sizes";
         set.Add(new PointDistanceMeasurement(__Vertex(new Pnt(0, 0, 0)), __Vertex(new Pnt(20, 0, 0)))
         {
@@ -71,7 +71,7 @@ public static class TestMeasurementGenerator
         var drawing = new Drawing();
         drawing.Add(HlrDrawing.Create(projection, HlrEdgeTypes.VisibleSharp | HlrEdgeTypes.VisibleOutline | HlrEdgeTypes.HiddenSharp,
                                       new BodyBrepSource(body)));
-        drawing.Add(MeasurementSetDrawing.Create(set, projection));
+        drawing.Add(AnnotationSetDrawing.Create(set, projection));
         return drawing;
     }
 
@@ -104,7 +104,7 @@ public static class TestMeasurementGenerator
             return new MeasureReference(body, box.GetSubshapeReference(edge));
         }
 
-        var set = MeasurementSet.Create();
+        var set = AnnotationSet.Create();
         set.Name = "Angles";
 
         // The top front edge and the top left edge of the first plate meet at its corner
@@ -133,7 +133,7 @@ public static class TestMeasurementGenerator
         var drawing = new Drawing();
         drawing.Add(HlrDrawing.Create(projection, HlrEdgeTypes.VisibleSharp | HlrEdgeTypes.VisibleOutline | HlrEdgeTypes.HiddenSharp,
                                       new BodyBrepSource(body1), new BodyBrepSource(body2)));
-        drawing.Add(MeasurementSetDrawing.Create(set, projection));
+        drawing.Add(AnnotationSetDrawing.Create(set, projection));
         return drawing;
     }
 
@@ -152,7 +152,7 @@ public static class TestMeasurementGenerator
         var body = TestGeomGenerator.CreateBody(cylinder, new Pnt(30, 30, 0));
         model.Add(body);
 
-        var set = MeasurementSet.Create();
+        var set = AnnotationSet.Create();
         set.Name = "Radii";
         set.Add(new RadiusMeasurement(GetCircularEdge(body, cylinder, 20), RadiusMode.Radius)
         {
@@ -170,7 +170,7 @@ public static class TestMeasurementGenerator
         var drawing = new Drawing();
         drawing.Add(HlrDrawing.Create(projection, HlrEdgeTypes.VisibleSharp | HlrEdgeTypes.VisibleOutline | HlrEdgeTypes.HiddenSharp,
                                       new BodyBrepSource(body)));
-        drawing.Add(MeasurementSetDrawing.Create(set, projection));
+        drawing.Add(AnnotationSetDrawing.Create(set, projection));
         return drawing;
     }
 
@@ -194,7 +194,7 @@ public static class TestMeasurementGenerator
         segmentBody.Position = new Pnt(70, 20, 0);
         model.Add(segmentBody);
 
-        var set = MeasurementSet.Create();
+        var set = AnnotationSet.Create();
         set.Name = "Curved lengths";
         set.Add(new EdgeLengthMeasurement(GetCircularEdge(cylinderBody, cylinder, 15))
         {
@@ -212,7 +212,7 @@ public static class TestMeasurementGenerator
         var drawing = new Drawing();
         drawing.Add(HlrDrawing.Create(view, HlrEdgeTypes.VisibleSharp | HlrEdgeTypes.VisibleOutline | HlrEdgeTypes.HiddenSharp,
                                       new BodyBrepSource(cylinderBody), new BodyBrepSource(segmentBody)));
-        drawing.Add(MeasurementSetDrawing.Create(set, view));
+        drawing.Add(AnnotationSetDrawing.Create(set, view));
         return drawing;
     }
 

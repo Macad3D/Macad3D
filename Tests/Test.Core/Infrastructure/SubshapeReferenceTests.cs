@@ -19,6 +19,54 @@ public class SubshapeReferenceTests
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// The operands are loaded from the cache, and made again as soon as one of their subshapes is looked up.
+    /// The first lookup must already work, whichever subshape it is for.
+    /// </summary>
+    [Test]
+    public void BooleanCutAfterLoading()
+    {
+        Context.InitWithDefault();
+        var model = CoreContext.Current.Document;
+        var body = TestGeomGenerator.CreateBody(Box.Create(20, 12, 10));
+        var toolBody = TestGeomGenerator.CreateBody(Box.Create(6, 5, 5), new Pnt(7, -1, 6));
+        model.Add(body);
+        model.Add(toolBody);
+        BooleanCut.Create(body, new BodyShapeOperand(toolBody));
+        var references = __Subshapes(body.Shape).Select(subshape => body.Shape.GetSubshapeReference(subshape)).ToList();
+        var fileName = TestData.GetTempFilePath("SubshapeReference_BooleanCutAfterLoading.model");
+        Assert.That(model.SaveToFile(fileName), Is.True);
+
+        for (var i = 0; i < references.Count; i++)
+        {
+            var found = __Load().FindSubshape(references[i], null);
+            Assert.That(found, Has.Count.EqualTo(1), references[i].ToShortString());
+
+            var shape = __Load();
+            var brep = shape.GetBRep();
+            Assert.That(shape.GetSubshapeReference(brep, __Subshapes(shape)[i]), Is.EqualTo(references[i]));
+        }
+
+        File.Delete(fileName);
+
+        //----
+
+        Shape __Load()
+        {
+            var shape = ((Body)Model.CreateFromFile(fileName, new SerializationContext()).FindInstance(body.Guid)).Shape;
+            Assert.That(shape.IsLoadedFromCache, Is.True);
+            return shape;
+        }
+
+        List<TopoDS_Shape> __Subshapes(Shape shape)
+        {
+            var brep = shape.GetBRep();
+            return [..brep.Vertices(), ..brep.Edges(), ..brep.Faces()];
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     [Test]
     public void BooleanCutModifications()
     {

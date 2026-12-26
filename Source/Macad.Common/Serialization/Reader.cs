@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Macad.Common.Serialization;
 
@@ -59,6 +60,7 @@ public class Reader
     readonly Dictionary<Guid, object> _ReadInstances = new();
     readonly Stack<State> _StateStack = new();
     readonly Dictionary<Guid, Guid> _RecreatedGuids = new();
+    readonly List<(int Start, int End)> _SkippedUnknownValues = new();
 
     readonly string _Source;
     readonly int _Length;
@@ -335,6 +337,19 @@ public class Reader
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Skips the value of an unknown type. Instances first written inside of it can still be read when a
+    /// later reference needs them, see <see cref="TryBeginSkippedInstance"/>.
+    /// </summary>
+    public void SkipUnknownTypeValue()
+    {
+        int start = _State.Position;
+        SkipListOrMapValue();
+        _SkippedUnknownValues.Add((start, _State.Position));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     #endregion
 
     #region List
@@ -409,7 +424,21 @@ public class Reader
 
     public bool TryGetInstance(out object instance)
     {
+        return TryGetInstance(out instance, out _);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Reads a reference to an instance, if there is one at the current position.
+    /// </summary>
+    /// <param name="instance">The instance, or <c>null</c> for a null reference or if it was not read before.</param>
+    /// <param name="guid">The referenced guid, empty for a null reference.</param>
+    /// <returns>True if there was a reference.</returns>
+    public bool TryGetInstance(out object instance, out Guid guid)
+    {
         instance = null;
+        guid = Guid.Empty;
 
         // Check for reference
         if (PeekChar() != '?')
@@ -425,7 +454,7 @@ public class Reader
             return true;
         }
 
-        var guid = new Guid(valuestr);
+        guid = new Guid(valuestr);
 
         EatWhiteSpaces();
 
@@ -442,6 +471,34 @@ public class Reader
     public bool TryGetInstance(in Guid guid, out object instance)
     {
         return _ReadInstances.TryGetValue(guid, out instance);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Goes to an instance which was written inside of a skipped value of an unknown type. After reading
+    /// it, <see cref="PopState"/> must be called to return to the current position.
+    /// </summary>
+    /// <param name="guid">The guid of the instance.</param>
+    /// <returns>True if the instance was found; otherwise the position is unchanged.</returns>
+    public bool TryBeginSkippedInstance(in Guid guid)
+    {
+        if (guid == Guid.Empty || _SkippedUnknownValues.Count == 0)
+            return false;
+
+        // The reference id is always written as the first member
+        var regex = new Regex(@"![^\s!{}]+\s*\{\s*\w+\s*:\s*" + guid.ToString("N"));
+        foreach (var (start, end) in _SkippedUnknownValues)
+        {
+            var match = regex.Match(_Source, start, end - start);
+            if (match.Success)
+            {
+                PushState();
+                _State.Position = match.Index;
+                return true;
+            }
+        }
+        return false;
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -62,6 +62,33 @@ public static class DrawingRenderHelper
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Renders a filled dot. Formats without fills show a circle.
+    /// </summary>
+    public static void RenderDot(IDrawingRenderer renderer, Pnt2d point, double diameter)
+    {
+        renderer.SetStyle(null, new FillStyle(Color.Black), null);
+        renderer.BeginPath();
+        renderer.BeginPathSegment();
+        BrepRenderHelper.RenderCircle(renderer, new Geom2d_Circle(new Ax2d(point, Dir2d.DX), diameter / 2), 0, Maths.DoublePI, false);
+        renderer.EndPathSegment();
+        renderer.EndPath();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Adds the dot RenderDot draws to a box.
+    /// </summary>
+    public static void AddDotToBox(Bnd_Box2d box, Pnt2d point, double diameter)
+    {
+        var radius = diameter / 2;
+        box.Add(point.Translated(new Vec2d(-radius, -radius)));
+        box.Add(point.Translated(new Vec2d(radius, radius)));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public static void RenderCross(IDrawingRenderer renderer, Pnt2d point)
     {
         renderer.Line(point.Translated(new Vec2d(-1, -1)), point.Translated(new Vec2d(1, 1)));
@@ -313,6 +340,30 @@ public static class DrawingRenderHelper
 
         var size = g.MeasureString(text, font, new SizeF(), StringFormat.GenericTypographic);
         return new XY(size.Width, size.Height);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    // The height of a capital letter as part of the font size, for fonts without a letter A. It is the one of Arial.
+    const double _DefaultCapitalHeightFactor = 0.716;
+
+    /// <summary>
+    /// The height of a capital letter: how far the letter A reaches above the baseline.
+    /// </summary>
+    public static double GetCapitalHeight(FontStyle style)
+    {
+        const double unitsPerEm = 1000.0;
+
+        var typeface = new System.Windows.Media.Typeface(style.Family);
+        if (typeface.TryGetGlyphTypeface(out var glyphTypeface)
+            && glyphTypeface.CharacterToGlyphMap.TryGetValue('A', out var glyph))
+        {
+            // The outline, since the height that fonts declare for capitals is not always the one of their letters
+            var bounds = glyphTypeface.GetGlyphOutline(glyph, unitsPerEm, unitsPerEm).Bounds;
+            if (!bounds.IsEmpty)
+                return Math.Round(-bounds.Top) / unitsPerEm * style.Size;
+        }
+        return _DefaultCapitalHeightFactor * style.Size;
     }
 
 }

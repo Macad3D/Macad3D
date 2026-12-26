@@ -2,7 +2,7 @@
 using System.Threading;
 using Macad.Core;
 using Macad.Core.Drawing;
-using Macad.Core.Measurements;
+using Macad.Core.Annotations;
 using Macad.Core.Shapes;
 using Macad.Core.Topology;
 using Macad.Interaction.Dialogs;
@@ -64,9 +64,9 @@ public class ViewportHlrDrawingPanelTests
 
     //--------------------------------------------------------------------------------------------------
 
-    MeasurementSet _CreateSet(string name)
+    AnnotationSet _CreateSet(string name)
     {
-        var set = MeasurementSet.Create();
+        var set = AnnotationSet.Create();
         set.Name = name;
         set.Add(_Distance(new Pnt(0, 0, 0), new Pnt(20, 0, 0)));
         Context.Current.Document.Add(set);
@@ -76,10 +76,10 @@ public class ViewportHlrDrawingPanelTests
 
     //--------------------------------------------------------------------------------------------------
 
-    MeasurementSet _CreateScratchSet()
+    AnnotationSet _CreateScratchSet()
     {
         var ctx = Context.Current;
-        var scratch = ctx.WorkspaceController.ScratchMeasurementSet;
+        var scratch = ctx.WorkspaceController.ScratchAnnotationSet;
         scratch.Add(_Distance(new Pnt(0, 0, 10), new Pnt(20, 0, 10)));
         ctx.WorkspaceController.VisualObjects.UpdateInvalidatedEntities();
         return scratch;
@@ -94,9 +94,9 @@ public class ViewportHlrDrawingPanelTests
 
     //--------------------------------------------------------------------------------------------------
 
-    static MeasurementSet[] _DrawnSets(ViewportHlrDrawingPanel panel)
+    static AnnotationSet[] _DrawnSets(ViewportHlrDrawingPanel panel)
     {
-        return panel.Drawing.OfType<MeasurementSetDrawing>().Select(element => element.MeasurementSet).ToArray();
+        return panel.Drawing.OfType<AnnotationSetDrawing>().Select(element => element.AnnotationSet).ToArray();
     }
 
     #endregion
@@ -119,7 +119,7 @@ public class ViewportHlrDrawingPanelTests
         layer.IsVisible = false;
         ctx.WorkspaceController.VisualObjects.UpdateInvalidatedEntities();
 
-        Assert.That(ctx.WorkspaceController.VisualObjects.GetVisibleMeasurementSets(), Is.EquivalentTo(new[] { visibleSet }));
+        Assert.That(ctx.WorkspaceController.VisualObjects.GetVisibleAnnotationSets(), Is.EquivalentTo(new[] { visibleSet }));
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -131,14 +131,14 @@ public class ViewportHlrDrawingPanelTests
         var set = _CreateSet("Set");
         var scratch = _CreateScratchSet();
         var visualObjects = ctx.WorkspaceController.VisualObjects;
-        Assert.That(visualObjects.GetVisibleMeasurementSets(), Is.EquivalentTo(new[] { set, scratch }));
+        Assert.That(visualObjects.GetVisibleAnnotationSets(), Is.EquivalentTo(new[] { set, scratch }));
 
         // Isolation hides a set, but not the Scratch set
         visualObjects.SetIsolatedEntities(new InteractiveEntity[] { _BoxBody });
-        Assert.That(visualObjects.GetVisibleMeasurementSets(), Is.EquivalentTo(new[] { scratch }));
+        Assert.That(visualObjects.GetVisibleAnnotationSets(), Is.EquivalentTo(new[] { scratch }));
 
         visualObjects.SetIsolatedEntities(new InteractiveEntity[] { _BoxBody, set });
-        Assert.That(visualObjects.GetVisibleMeasurementSets(), Is.EquivalentTo(new[] { set, scratch }));
+        Assert.That(visualObjects.GetVisibleAnnotationSets(), Is.EquivalentTo(new[] { set, scratch }));
         visualObjects.SetIsolatedEntities(null);
     }
 
@@ -149,13 +149,13 @@ public class ViewportHlrDrawingPanelTests
     {
         var ctx = Context.Current;
         var scratch = _CreateScratchSet();
-        Assert.That(ctx.WorkspaceController.VisualObjects.GetVisibleMeasurementSets(), Is.EquivalentTo(new[] { scratch }));
+        Assert.That(ctx.WorkspaceController.VisualObjects.GetVisibleAnnotationSets(), Is.EquivalentTo(new[] { scratch }));
 
-        Macad.Interaction.MeasurementCommands.ToggleScratchSetVisibility.Execute();
+        Macad.Interaction.AnnotationCommands.ToggleScratchSetVisibility.Execute();
         ctx.WorkspaceController.VisualObjects.UpdateInvalidatedEntities();
-        Assert.That(ctx.WorkspaceController.VisualObjects.GetVisibleMeasurementSets(), Is.Empty);
+        Assert.That(ctx.WorkspaceController.VisualObjects.GetVisibleAnnotationSets(), Is.Empty);
 
-        Macad.Interaction.MeasurementCommands.ToggleScratchSetVisibility.Execute();
+        Macad.Interaction.AnnotationCommands.ToggleScratchSetVisibility.Execute();
         ctx.WorkspaceController.VisualObjects.UpdateInvalidatedEntities();
     }
 
@@ -175,12 +175,12 @@ public class ViewportHlrDrawingPanelTests
         ctx.WorkspaceController.VisualObjects.UpdateInvalidatedEntities();
 
         var panel = _CreatePanel();
-        Assert.That(panel.MeasurementsOptionAvailable, Is.True);
+        Assert.That(panel.AnnotationsOptionAvailable, Is.True);
         Assert.That(_DrawnSets(panel), Is.EqualTo(new[] { first }));
 
         // In the projection of the HLR drawing
         var hlr = panel.Drawing.OfType<HlrDrawing>().Single();
-        var element = panel.Drawing.OfType<MeasurementSetDrawing>().Single();
+        var element = panel.Drawing.OfType<AnnotationSetDrawing>().Single();
         Assert.That(element.Projection, Is.EqualTo(hlr.Projection));
         Assert.That(element.Elements.Count, Is.EqualTo(1));
     }
@@ -211,17 +211,36 @@ public class ViewportHlrDrawingPanelTests
         _CreateSet("Set");
 
         var panel = _CreatePanel();
-        Assert.That(panel.Settings.IncludeMeasurements, Is.True, "On by default");
+        Assert.That(panel.Settings.IncludeAnnotations, Is.True, "On by default");
         Assert.That(_DrawnSets(panel).Length, Is.EqualTo(1));
 
-        panel.Settings.IncludeMeasurements = false;
+        panel.Settings.IncludeAnnotations = false;
         Assert.That(_DrawnSets(panel), Is.Empty);
-        Assert.That(panel.MeasurementsOptionAvailable, Is.True);
+        Assert.That(panel.AnnotationsOptionAvailable, Is.True);
         panel.CommitSettings();
 
         var next = _CreatePanel();
-        Assert.That(next.Settings.IncludeMeasurements, Is.False);
+        Assert.That(next.Settings.IncludeAnnotations, Is.False);
         Assert.That(_DrawnSets(next), Is.Empty);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void SettingIsAvailableForAnyKindOfAnnotation()
+    {
+        var ctx = Context.Current;
+        var set = AnnotationSet.Create();
+        set.Add(new NumberAnnotation(MeasurePoint.CreateFree(new Pnt(5, 5, 20)), "1"));
+        ctx.Document.Add(set);
+        ctx.WorkspaceController.VisualObjects.UpdateInvalidatedEntities();
+
+        var panel = _CreatePanel();
+        Assert.That(panel.AnnotationsOptionAvailable, Is.True, "Also without measurements");
+        Assert.That(panel.Drawing.OfType<AnnotationSetDrawing>().Single().Elements.Single(), Is.InstanceOf<NumberElement>());
+
+        panel.Settings.IncludeAnnotations = false;
+        Assert.That(_DrawnSets(panel), Is.Empty);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -231,22 +250,22 @@ public class ViewportHlrDrawingPanelTests
     {
         var ctx = Context.Current;
         var panel = _CreatePanel();
-        Assert.That(panel.MeasurementsOptionAvailable, Is.False);
+        Assert.That(panel.AnnotationsOptionAvailable, Is.False);
         Assert.That(_DrawnSets(panel), Is.Empty);
 
         // An empty set has nothing to include either
-        var emptySet = MeasurementSet.Create();
+        var emptySet = AnnotationSet.Create();
         ctx.Document.Add(emptySet);
         ctx.WorkspaceController.VisualObjects.UpdateInvalidatedEntities();
-        Assert.That(_CreatePanel().MeasurementsOptionAvailable, Is.False);
+        Assert.That(_CreatePanel().AnnotationsOptionAvailable, Is.False);
 
         // Only the selected body: no set to include
         _CreateSet("Set");
         ctx.WorkspaceController.Selection.SelectEntity(_BoxBody);
         panel = _CreatePanel();
-        Assert.That(panel.MeasurementsOptionAvailable, Is.False);
+        Assert.That(panel.AnnotationsOptionAvailable, Is.False);
         panel.IncludeSelectedElementsOnly = false;
-        Assert.That(panel.MeasurementsOptionAvailable, Is.True);
+        Assert.That(panel.AnnotationsOptionAvailable, Is.True);
     }
 
     #endregion

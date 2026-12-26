@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using Macad.Core;
 using Macad.Exchange;
@@ -208,6 +209,22 @@ public static class TestData
         var fullPath = Path.Combine(TempDirectory, fileName);
         File.Delete(fullPath);
         return fullPath;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Changes the text of a saved model, to test files this version would not write.
+    /// </summary>
+    public static void ReplaceInModelFile(string fileName, string text, string replacement)
+    {
+        using var archive = ZipFile.Open(fileName, ZipArchiveMode.Update);
+        using var stream = archive.GetEntry("Model")!.Open();
+        var content = new StreamReader(stream).ReadToEnd();
+        Assert.That(content, Does.Contain(text));
+
+        stream.SetLength(0);
+        stream.Write(Encoding.UTF8.GetBytes(content.Replace(text, replacement)));
     }
 
     //--------------------------------------------------------------------------------------------------

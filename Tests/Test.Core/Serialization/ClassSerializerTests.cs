@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Macad.Common;
 using Macad.Common.Serialization;
 using NUnit.Framework;
@@ -285,6 +286,28 @@ public class ClassSerializerTests
         Assert.That(anticipated.Instance, Is.Null);
 
         Assert.That(r.ReadType<PropertyClassGuid>(null, null), Is.Not.Null);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void InstanceInsideOfUnknownType()
+    {
+        const string guid = "fb82b37ccc56415ebaea773f4bbe7203";
+        var r = new Reader("[!Test.UnknownClass{Inner:!Test.PropertyClassGuid{MyGuid:" + guid + ",MyStringProperty:\"Hello\"},Text:\"}\"},"
+                           + "?" + guid + ",?" + guid + ",?null,?00000000000000000000000000000001]");
+        var context = new SerializationContext();
+        var result = Serializer.Deserialize<List<PropertyClass>>(r, context);
+
+        Assert.That(context.HasErrors, Is.True, "The unknown type is reported");
+        Assert.That(result.Count, Is.EqualTo(5));
+        Assert.That(result[0], Is.Null, "The unknown type");
+        Assert.That(result[1], Is.InstanceOf<PropertyClassGuid>());
+        Assert.That(result[1].MyStringProperty, Is.EqualTo("Hello"));
+        Assert.That(result[2], Is.SameAs(result[1]));
+        Assert.That(result[3], Is.Null);
+        Assert.That(result[4], Is.Null, "Not in the file");
+        Assert.That(r.AnyLeft, Is.False, "Any characters left.");
     }
 
     //--------------------------------------------------------------------------------------------------

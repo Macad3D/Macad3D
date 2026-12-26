@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Windows;
 using System.Windows.Input;
 using Macad.Common;
 using Macad.Core;
-using Macad.Core.Measurements;
+using Macad.Core.Annotations;
 using Macad.Interaction.Visual;
 using Macad.Occt;
 
@@ -17,7 +16,7 @@ namespace Macad.Interaction;
 /// these snap targets. An angle changes the radius and the sector of its arc, a leader its direction and
 /// length. Each drag, and each Tab, is one undo step.
 /// </summary>
-public sealed class MeasurementPlacementLiveAction : LiveAction
+public sealed class MeasurementPlacementLiveAction : AnnotationPlacementLiveAction
 {
     #region Members
 
@@ -27,16 +26,8 @@ public sealed class MeasurementPlacementLiveAction : LiveAction
     /// <summary>The distance on screen within which the value snaps to the middle of its line, in pixels.</summary>
     const double _MiddleSnapPixels = 8.0;
 
-    /// <summary>How far the mouse moves before a press becomes a drag, in pixels.</summary>
-    const double _DragThreshold = 3.0;
-
     readonly Measurement _Measurement;
-    bool _IsPressed;
-    bool _IsDragging;
-    Point _PressPoint;
-    Point _LastPoint;
     Dir _RawDirection;
-    SelectionContext _SelectionContext;
     Circle _Ring;
     readonly List<Marker> _SnapMarkers = new();
 
@@ -52,15 +43,6 @@ public sealed class MeasurementPlacementLiveAction : LiveAction
         get { return _Measurement; }
     }
 
-
-    /// <summary>
-    /// Whether the measurement is being dragged.
-    /// </summary>
-    public bool IsDragging
-    {
-        get { return _IsDragging; }
-    }
-
     #endregion
 
     #region Creation
@@ -70,15 +52,9 @@ public sealed class MeasurementPlacementLiveAction : LiveAction
     /// </summary>
     /// <param name="measurement">The measurement.</param>
     public MeasurementPlacementLiveAction(Measurement measurement)
+        : base(measurement)
     {
         _Measurement = measurement;
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    protected override void OnStop()
-    {
-        _EndDrag(commit: true);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -91,102 +67,24 @@ public sealed class MeasurementPlacementLiveAction : LiveAction
 
     #endregion
 
-    #region Mouse
-
-    bool _IsOwnMeasurement(MouseEventData data)
-    {
-        var set = _Measurement.Set;
-        if (set == null || data.DetectedOwner == null)
-            return false;
-
-        return (WorkspaceController.VisualObjects.Get(set) as VisualMeasurementSet)?.GetMeasurement(data.DetectedOwner) == _Measurement;
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    public override bool OnMouseDown(MouseEventData data)
-    {
-        if (!_IsOwnMeasurement(data))
-            return base.OnMouseDown(data);
-
-        _IsPressed = true;
-        _PressPoint = data.ScreenPoint;
-        _LastPoint = data.ScreenPoint;
-        _RawDirection = _Measurement.OffsetDirection;
-        _SelectionContext = OpenSelectionContext();
-        return true;
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    public override bool OnMouseMove(MouseEventData data)
-    {
-        if (!_IsPressed)
-        {
-            SetCursor(_IsOwnMeasurement(data) ? Cursors.Move : null);
-            return base.OnMouseMove(data);
-        }
-
-        if (!_IsDragging && (data.ScreenPoint - _PressPoint).Length >= _DragThreshold)
-        {
-            _IsDragging = true;
-        }
-
-        if (_IsDragging)
-        {
-            _Drag(data);
-            data.Return.RemoveHighlighting = true;
-        }
-        _LastPoint = data.ScreenPoint;
-        return true;
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    public override bool OnMouseUp(MouseEventData data)
-    {
-        if (!_IsPressed)
-            return base.OnMouseUp(data);
-
-        _EndDrag(commit: true);
-        data.Return.ForceReDetection = true;
-        return true;
-    }
-
-    //--------------------------------------------------------------------------------------------------
-
-    void _EndDrag(bool commit)
-    {
-        if (!_IsPressed)
-            return;
-
-        _IsPressed = false;
-        _RemoveRing();
-        if (_SelectionContext != null)
-        {
-            CloseSelectionContext(_SelectionContext);
-            _SelectionContext = null;
-        }
-
-        if (_IsDragging)
-        {
-            _IsDragging = false;
-            if (commit)
-            {
-                CommitChanges();
-            }
-        }
-    }
-
-    #endregion
-
     #region Dragging
 
-    void _Drag(MouseEventData data)
+    protected override void OnPressed(MouseEventData data)
     {
-        if (data.ViewportController == null)
-            return;
+        _RawDirection = _Measurement.OffsetDirection;
+    }
 
+    //--------------------------------------------------------------------------------------------------
+
+    protected override void OnReleased()
+    {
+        _RemoveRing();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    protected override void OnDrag(MouseEventData data)
+    {
         if (_Measurement.GetSpan() is { } span)
         {
             if (data.ModifierKeys.HasFlag(ModifierKeys.Shift))
@@ -293,7 +191,7 @@ public sealed class MeasurementPlacementLiveAction : LiveAction
         }
         else
         {
-            double angle = (data.ScreenPoint.X - _LastPoint.X).ToRad() * 0.5;
+            double angle = (data.ScreenPoint.X - LastPoint.X).ToRad() * 0.5;
             _RawDirection = _RawDirection.Rotated(new Ax1(middle, spanDirection), angle);
         }
 
@@ -427,7 +325,7 @@ public sealed class MeasurementPlacementLiveAction : LiveAction
 
         _Measurement.OffsetDirection = targets[(index + 1) % targets.Count];
         _RawDirection = _Measurement.OffsetDirection;
-        if (!_IsDragging)
+        if (!IsDragging)
         {
             CommitChanges();
         }

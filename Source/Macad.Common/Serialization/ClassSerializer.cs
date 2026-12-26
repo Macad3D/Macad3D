@@ -192,8 +192,15 @@ public sealed class ClassSerializer : ISerializer
 
     public object Read(Reader reader, object obj, SerializationContext context)
     {
-        if (reader.TryGetInstance(out var instance))
+        if (reader.TryGetInstance(out var instance, out var instanceGuid))
         {
+            if (instance == null && reader.TryBeginSkippedInstance(instanceGuid))
+            {
+                // The instance is only written inside of a value of unknown type
+                instance = Read(reader, obj, context);
+                reader.PopState();
+            }
+
             // Found instance
             return instance;
         }
@@ -222,7 +229,7 @@ public sealed class ClassSerializer : ISerializer
                 if (serializer == null)
                 {
                     context?.AddErrors($"No serializer for type \"{typestr}\" found as derived class of {_ClassAlias}.");
-                    reader.SkipListOrMapValue();
+                    reader.SkipUnknownTypeValue();
                     return null;
                 }
 

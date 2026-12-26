@@ -74,11 +74,11 @@
                   AutomationProperties.AutomationId="IncludeSelectedElementsOnly"/>
 
         <CheckBox Margin="10,10,0,0"
-                  Content="Include measurements"
-                  IsChecked="{Binding Settings.IncludeMeasurements}"
-                  IsEnabled="{Binding MeasurementsOptionAvailable}"
-                  ToolTip="Draws the shown measurement sets, or the selected ones, as dimensions with their true values."
-                  AutomationProperties.AutomationId="IncludeMeasurements"/>
+                  Content="Include annotations"
+                  IsChecked="{Binding Settings.IncludeAnnotations}"
+                  IsEnabled="{Binding AnnotationsOptionAvailable}"
+                  ToolTip="Draws the shown annotation sets, or the selected ones. Measurements become dimensions with their true values."
+                  AutomationProperties.AutomationId="IncludeAnnotations"/>
 
     </StackPanel>
 </dialogs:DrawingExportPanelBase>

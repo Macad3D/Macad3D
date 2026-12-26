@@ -1,0 +1,55 @@
+﻿<annotations:AnnotationPropertyPanel x:Class="Macad.Interaction.Editors.Annotations.NotePropertyPanel"
+                                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                     xmlns:annotations="clr-namespace:Macad.Interaction.Editors.Annotations"
+                                     xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
+                                     DataContext="{Binding RelativeSource={RelativeSource Self}}"
+                                     Style="{DynamicResource Macad.Styles.PropertyPanel}"
+                                     Header="{Binding Item.TypeName}">
+
+    <StackPanel>
+        <annotations:AnnotationWarning />
+
+        <Grid Margin="0,4,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="90" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Long lines are not wrapped, as in the viewport -->
+            <TextBox x:Name="NoteTextBox"
+                     Grid.Row="0" Grid.ColumnSpan="2" Margin="0,4,0,2"
+                     Text="{Binding Text}"
+                     AcceptsReturn="True"
+                     MinHeight="60" MaxHeight="200"
+                     HorizontalScrollBarVisibility="Auto"
+                     VerticalScrollBarVisibility="Auto"
+                     AutomationProperties.AutomationId="NoteText"
+                     AutomationProperties.Name="Text">
+                <mmp:Behaviors.Behavior>
+                    <mmp:MultilineSubmitOnEnterBehaviour />
+                </mmp:Behaviors.Behavior>
+            </TextBox>
+
+            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,6" Padding="2,0"
+                       Text="Shift+Enter for a new line"
+                       FontSize="11"
+                       Style="{StaticResource Macad.Styles.TextBlock.HintText}" />
+
+            <TextBlock Grid.Row="2" Text="Box"
+                       Style="{StaticResource Macad.Styles.TextBlock.Property}" />
+            <CheckBox Grid.Row="2" Grid.Column="1" Margin="0,4"
+                      IsChecked="{Binding HasBox}"
+                      ToolTip="Draws a filled box around the text."
+                      AutomationProperties.AutomationId="NoteHasBox" />
+        </Grid>
+
+        <annotations:AnnotationReferenceList References="{Binding References}" />
+    </StackPanel>
+
+</annotations:AnnotationPropertyPanel>

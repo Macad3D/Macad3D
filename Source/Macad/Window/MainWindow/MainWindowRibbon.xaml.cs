@@ -42,7 +42,21 @@ public partial class MainWindowRibbon : UserControl
 
     void _CloseMenuOnSourceUpdated(object sender, DataTransferEventArgs e)
     {
-        var element = PresentationHelper.FindLogicalParent<DropDownButton>(sender as FrameworkElement);
+        _CloseMenu(sender);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _CloseMenuOnClick(object sender, RoutedEventArgs e)
+    {
+        _CloseMenu(sender);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _CloseMenu(object itemInMenu)
+    {
+        var element = PresentationHelper.FindLogicalParent<DropDownButton>(itemInMenu as FrameworkElement);
         if (element != null)
         {
             element.IsDropDownOpen = false;

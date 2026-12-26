@@ -40,13 +40,13 @@ public enum ReferencedBodiesAnswer
 //--------------------------------------------------------------------------------------------------
 
 /// <summary>
-/// Answer to the question what happens to the measurements referring to bodies that are deleted.
+/// Answer to the question what happens to the annotations referring to bodies that are deleted.
 /// </summary>
-public enum ReferringMeasurementsAnswer
+public enum ReferringAnnotationsAnswer
 {
-    /// <summary>The measurements are deleted with the bodies.</summary>
+    /// <summary>The annotations are deleted with the bodies.</summary>
     Delete,
-    /// <summary>The measurements are kept; they are Broken until the bodies are back.</summary>
+    /// <summary>The annotations are kept; they are Broken until the bodies are back.</summary>
     Keep,
     /// <summary>Nothing is deleted.</summary>
     Cancel
@@ -105,10 +105,10 @@ public interface IDialogs
     ImportTarget AskDropImportBehaviour();
     ReferencedBodiesAnswer AskBodyCloneBehaviour();
     /// <summary>
-    /// Asks whether the measurements referring to bodies about to be deleted are deleted too.
+    /// Asks whether the annotations referring to bodies about to be deleted are deleted too.
     /// </summary>
-    /// <param name="count">The number of measurements referring to the bodies.</param>
-    ReferringMeasurementsAnswer AskDeleteReferringMeasurements(int count);
+    /// <param name="count">The number of annotations referring to the bodies.</param>
+    ReferringAnnotationsAnswer AskDeleteReferringAnnotations(int count);
     bool AssureComponentDeletion(string componentName);
     bool AssureAssetDeletion(bool multiple);
     bool AssureLayerDeletion(IReadOnlyCollection<string> names);

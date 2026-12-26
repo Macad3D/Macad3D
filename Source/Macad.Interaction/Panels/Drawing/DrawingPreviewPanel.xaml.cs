@@ -48,7 +48,7 @@ public partial class DrawingPreviewPanel : UserControl
         {
             using (new ProcessingScope(null, "Exporting Drawing"))
             {
-                var drawingGroup = WpfDrawingRenderer.CreateDrawingGroup(Drawing);
+                var drawingGroup = WpfDrawingRenderer.CreateDrawingGroup(Drawing, Background);
                 Image.Source = new DrawingImage(drawingGroup);
             }
         }

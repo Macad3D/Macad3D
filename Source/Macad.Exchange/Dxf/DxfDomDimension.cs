@@ -138,7 +138,14 @@ internal sealed class DxfDomDimension : DxfDomEntity
 
         writer.Write(70, (int)DimensionType + 32);
         writer.Write(53, Rotation);
-            
+
+        if (DimensionType is Type.Linear && ObliqueAngle is { } obliqueAngle)
+        {
+            // It belongs to the common part of all dimensions, although the DXF reference lists it for the
+            // linear ones. Autodesk rejects the file if it follows in their subclass.
+            writer.Write(52, obliqueAngle);
+        }
+
         if(!Text.IsNullOrEmpty())
             writer.Write(1, Text);
 
@@ -164,11 +171,6 @@ internal sealed class DxfDomDimension : DxfDomEntity
             if (DimensionType is Type.Linear)
             {
                 writer.Write(50, DimensionLineAngle);
-                if (ObliqueAngle is { } obliqueAngle)
-                {
-                    writer.Write(52, obliqueAngle);
-                }
-
                 writer.WriteSubclass("AcDbRotatedDimension");
             }
         }

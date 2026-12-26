@@ -9,7 +9,8 @@ internal sealed class DxfDomText : DxfDomEntity
     public double TextHeight;
     public double TextRotation;
     public string Text;
-        
+    public string StyleName = DxfDomTextStyle.StandardName;
+
     //--------------------------------------------------------------------------------------------------
 
     public DxfDomText()
@@ -41,11 +42,16 @@ internal sealed class DxfDomText : DxfDomEntity
         writer.Write(30, 0.0);
 
         writer.Write(40, TextHeight);
-        writer.Write(1, Text);
+        writer.Write(1, DxfUtils.EscapeText(Text));
 
         if (TextRotation != 0.0)
         {
             writer.Write(50, Maths.NormalizeAngleRad(TextRotation).ToDeg());
+        }
+
+        if (StyleName != DxfDomTextStyle.StandardName)
+        {
+            writer.Write(7, StyleName);
         }
 
         writer.WriteSubclass("AcDbText");

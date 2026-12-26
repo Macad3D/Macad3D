@@ -32,6 +32,12 @@ internal sealed class SvgDomText : SvgDomElement
 
         base.Write(writer, conv);
 
+        if (Text != null && (Text.StartsWith(' ') || Text.Contains("  ")))
+        {
+            // Viewers would remove an indentation and join several spaces
+            writer.WriteAttributeString("xml", "space", null, "preserve");
+        }
+
         writer.WriteValue(Text);
 
         writer.WriteEndElement();

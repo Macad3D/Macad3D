@@ -73,9 +73,7 @@ public sealed class IntersectionMarks : DrawingElement
             box.Add(end);
         }
 
-        var radius = DotDiameter / 2;
-        box.Add(Point.Translated(new Vec2d(-radius, -radius)));
-        box.Add(Point.Translated(new Vec2d(radius, radius)));
+        DrawingRenderHelper.AddDotToBox(box, Point, DotDiameter);
         Extents = box;
     }
 
@@ -92,12 +90,7 @@ public sealed class IntersectionMarks : DrawingElement
             renderer.Line(start, end);
         }
 
-        renderer.SetStyle(null, new FillStyle(Color.Black), null);
-        renderer.BeginPath();
-        renderer.BeginPathSegment();
-        BrepRenderHelper.RenderCircle(renderer, new Geom2d_Circle(new Ax2d(Point, Dir2d.DX), DotDiameter / 2), 0, Maths.DoublePI, false);
-        renderer.EndPathSegment();
-        renderer.EndPath();
+        DrawingRenderHelper.RenderDot(renderer, Point, DotDiameter);
         return true;
     }
 

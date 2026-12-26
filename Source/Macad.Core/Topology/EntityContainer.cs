@@ -80,6 +80,15 @@ public class EntityContainer<T> : Entity, IEnumerable<T>, INotifyCollectionChang
         base.Remove();
     }
 
+    //--------------------------------------------------------------------------------------------------
+
+    public override void OnDeserialized(SerializationContext context)
+    {
+        // Entities of unknown types are read as null
+        EntityList.RemoveAll(entity => entity == null);
+        base.OnDeserialized(context);
+    }
+
     #endregion
         
     #region IEnumerable

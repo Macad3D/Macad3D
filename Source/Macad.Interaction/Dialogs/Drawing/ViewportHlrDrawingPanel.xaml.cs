@@ -2,7 +2,7 @@ using Macad.Common;
 using Macad.Common.Serialization;
 using Macad.Core;
 using Macad.Core.Drawing;
-using Macad.Core.Measurements;
+using Macad.Core.Annotations;
 using Macad.Core.Topology;
 using Macad.Occt;
 using Macad.Occt.Helper;
@@ -109,11 +109,11 @@ public class ViewportHlrDrawingSettings : BaseObject
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Whether the measurement sets are drawn: the shown ones, or the selected ones if only the selected
+    /// Whether the annotation sets are drawn: the shown ones, or the selected ones if only the selected
     /// elements are included.
     /// </summary>
     [SerializeMember]
-    public bool IncludeMeasurements
+    public bool IncludeAnnotations
     {
         get;
         set
@@ -161,9 +161,9 @@ public partial class ViewportHlrDrawingPanel : DrawingExportPanelBase
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Whether there are measurements to include, see <see cref="ViewportHlrDrawingSettings.IncludeMeasurements"/>.
+    /// Whether there are annotations of any kind to include, see <see cref="ViewportHlrDrawingSettings.IncludeAnnotations"/>.
     /// </summary>
-    public bool MeasurementsOptionAvailable
+    public bool AnnotationsOptionAvailable
     {
         get;
         private set
@@ -209,7 +209,7 @@ public partial class ViewportHlrDrawingPanel : DrawingExportPanelBase
 
     void _Settings_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        if(e.PropertyName is nameof(Settings.UseTriangulation) or nameof(Settings.IncludeMeasurements))
+        if(e.PropertyName is nameof(Settings.UseTriangulation) or nameof(Settings.IncludeAnnotations))
         {
             _RecreateDrawing();
         }
@@ -248,18 +248,18 @@ public partial class ViewportHlrDrawingPanel : DrawingExportPanelBase
         var drawing = new Drawing();
         drawing.Add(HlrBrepDrawing);
 
-        // One element per measurement set, in the same projection
-        var measurementSets = (selectedOnly
-                                   ? workspaceController.Selection.SelectedEntities.OfType<MeasurementSet>()
-                                   : workspaceController.VisualObjects.GetVisibleMeasurementSets())
-                              .Where(measurementSet => measurementSet.Measurements.Count > 0)
-                              .ToList();
-        MeasurementsOptionAvailable = measurementSets.Count > 0;
-        if (Settings.IncludeMeasurements)
+        // One element per annotation set, in the same projection
+        var annotationSets = (selectedOnly
+                                  ? workspaceController.Selection.SelectedEntities.OfType<AnnotationSet>()
+                                  : workspaceController.VisualObjects.GetVisibleAnnotationSets())
+                             .Where(annotationSet => annotationSet.Annotations.Count > 0)
+                             .ToList();
+        AnnotationsOptionAvailable = annotationSets.Count > 0;
+        if (Settings.IncludeAnnotations)
         {
-            foreach (var measurementSet in measurementSets)
+            foreach (var annotationSet in annotationSets)
             {
-                drawing.Add(MeasurementSetDrawing.Create(measurementSet, projection));
+                drawing.Add(AnnotationSetDrawing.Create(annotationSet, projection));
             }
         }
 

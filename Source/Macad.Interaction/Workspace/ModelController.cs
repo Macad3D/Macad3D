@@ -10,7 +10,7 @@ using System.Windows.Shell;
 using Macad.Interaction.Dialogs;
 using Macad.Common;
 using Macad.Core;
-using Macad.Core.Measurements;
+using Macad.Core.Annotations;
 using Macad.Common.Serialization;
 using Macad.Core.Topology;
 using Macad.Presentation;
@@ -231,6 +231,7 @@ public sealed class ModelController : BaseObject, IDisposable
         if (InteractiveContext.Current.Document == null)
             return true;
 
+        PresentationHelper.CommitFocusedTextBoxes();
         if (InteractiveContext.Current.Document.HasUnsavedChanges)
         {
             switch (InteractiveContext.Current.Dialogs.AskForSavingModelChanges())
@@ -405,8 +406,8 @@ public sealed class ModelController : BaseObject, IDisposable
     //--------------------------------------------------------------------------------------------------
         
     /// <summary>
-    /// Deletes entities from the model. If saved measurements refer to deleted bodies, the user is asked
-    /// whether to delete them too, keep them (Broken), or cancel. Measurements of the Scratch set referring
+    /// Deletes entities from the model. If saved annotations refer to deleted bodies, the user is asked
+    /// whether to delete them too, keep them (Broken), or cancel. Annotations of the Scratch set referring
     /// to deleted bodies are deleted without asking. Everything is recorded for undo, to be committed by the caller.
     /// </summary>
     internal void Delete(List<InteractiveEntity> entities)
@@ -419,38 +420,38 @@ public sealed class ModelController : BaseObject, IDisposable
         var model = InteractiveContext.Current.Document;
 
         var bodies = entitiesToDelete.OfType<Body>().ToArray();
-        IReadOnlyList<Measurement> referringMeasurements = [];
+        IReadOnlyList<Annotation> referringAnnotations = [];
         if (bodies.Length > 0)
         {
-            // Measurements of sets deleted along with the bodies need no question
-            referringMeasurements = model.OfType<MeasurementSet>()
-                                         .Except(entitiesToDelete.OfType<MeasurementSet>())
-                                         .SelectMany(measurementSet => measurementSet.GetMeasurementsReferringTo(bodies))
+            // Annotations of sets deleted along with the bodies need no question
+            referringAnnotations = model.OfType<AnnotationSet>()
+                                         .Except(entitiesToDelete.OfType<AnnotationSet>())
+                                         .SelectMany(annotationSet => annotationSet.GetAnnotationsReferringTo(bodies))
                                          .ToList();
-            if (referringMeasurements.Count > 0)
+            if (referringAnnotations.Count > 0)
             {
-                var answer = InteractiveContext.Current.Dialogs.AskDeleteReferringMeasurements(referringMeasurements.Count);
-                if (answer == ReferringMeasurementsAnswer.Cancel)
+                var answer = InteractiveContext.Current.Dialogs.AskDeleteReferringAnnotations(referringAnnotations.Count);
+                if (answer == ReferringAnnotationsAnswer.Cancel)
                     return;
-                if (answer == ReferringMeasurementsAnswer.Keep)
+                if (answer == ReferringAnnotationsAnswer.Keep)
                 {
-                    referringMeasurements = [];
+                    referringAnnotations = [];
                 }
             }
 
             // Not undoable, like every change to the Scratch set
-            var scratch = InteractiveContext.Current.WorkspaceController?.ScratchMeasurementSet;
+            var scratch = InteractiveContext.Current.WorkspaceController?.ScratchAnnotationSet;
             if (scratch != null)
             {
-                referringMeasurements = referringMeasurements.Concat(scratch.GetMeasurementsReferringTo(bodies)).ToList();
+                referringAnnotations = referringAnnotations.Concat(scratch.GetAnnotationsReferringTo(bodies)).ToList();
             }
         }
 
         InteractiveContext.Current.WorkspaceController.Selection.ChangeEntitySelection(new InteractiveEntity[0], entitiesToDelete);
-        foreach (var measurement in referringMeasurements)
+        foreach (var annotation in referringAnnotations)
         {
-            // A measurement referring to several bodies goes as a whole
-            measurement.Set?.Remove(measurement);
+            // An annotation referring to several bodies goes as a whole
+            annotation.Set?.Remove(annotation);
         }
         model.SafeDelete(entitiesToDelete);
     }

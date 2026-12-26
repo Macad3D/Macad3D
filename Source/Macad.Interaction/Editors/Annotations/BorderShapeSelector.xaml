@@ -1,0 +1,40 @@
+﻿<UserControl x:Class="Macad.Interaction.Editors.Annotations.BorderShapeSelector"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:annotations="clr-namespace:Macad.Interaction.Editors.Annotations">
+
+    <ListBox x:Name="ShapeList"
+             SelectionMode="Single"
+             SelectionChanged="_ShapeList_SelectionChanged"
+             HorizontalAlignment="Left">
+        <!-- The template of the common style only stacks vertically -->
+        <ListBox.Template>
+            <ControlTemplate TargetType="{x:Type ListBox}">
+                <Border BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="2">
+                    <WrapPanel Margin="1" IsItemsHost="True" />
+                </Border>
+            </ControlTemplate>
+        </ListBox.Template>
+        <ListBox.ItemContainerStyle>
+            <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                <Setter Property="ToolTip" Value="{Binding Title}" />
+                <Setter Property="AutomationProperties.AutomationId" Value="{Binding Title}" />
+                <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+            </Style>
+        </ListBox.ItemContainerStyle>
+        <ListBox.ItemTemplate>
+            <DataTemplate>
+                <Path Data="{Binding Shape, Converter={x:Static annotations:BorderShapeToGeometryConverter.Instance}}"
+                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}"
+                      StrokeThickness="1.3"
+                      StrokeLineJoin="Round"
+                      Width="18" Height="18"
+                      Margin="-1,3" />
+            </DataTemplate>
+        </ListBox.ItemTemplate>
+    </ListBox>
+
+</UserControl>

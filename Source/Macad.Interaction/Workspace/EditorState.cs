@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using Macad.Interaction.Editors.Shapes;
 using Macad.Common;
 using Macad.Common.Serialization;
+using Macad.Core.Annotations;
 using Macad.Interaction.Panels;
 using System.Runtime.CompilerServices;
 
@@ -188,13 +190,13 @@ public sealed class EditorState : BaseObject, IDisposable
 
     #endregion
 
-    #region Measurements
+    #region Annotations
 
     /// <summary>
     /// Whether the Scratch set of a workspace is shown. Kept in the local settings for the next session.
     /// </summary>
     [SerializeMember]
-    public bool IsScratchMeasurementSetVisible
+    public bool IsScratchAnnotationSetVisible
     {
         get;
         set
@@ -226,6 +228,68 @@ public sealed class EditorState : BaseObject, IDisposable
             }
         }
     }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The name of the border shape the next Number takes: the last one chosen for a Number. Not saved, a new
+    /// session starts with a circle.
+    /// </summary>
+    public string LastNumberBorderShape { get; set; } = BorderShape.Circle.Name;
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Whether the next Note is in a box: the last choice for a Note. Not saved, a new session starts with a box.
+    /// </summary>
+    public bool LastNoteHasBox { get; set; } = true;
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The symbol the tool for Symbols was started with last. Not saved, like the border shapes.
+    /// </summary>
+    public AnnotationSymbol LastSymbol
+    {
+        get;
+        set
+        {
+            if (field != value)
+            {
+                field = value;
+                RaisePropertyChanged();
+            }
+        }
+    } = AnnotationSymbol.Glue;
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The name of the border shape the next Symbol of a kind takes: the last one chosen for this symbol, or
+    /// the one it starts with. An empty string is no border. Not saved.
+    /// </summary>
+    /// <param name="symbol">The symbol.</param>
+    public string GetSymbolBorderShape(AnnotationSymbol symbol)
+    {
+        return _SymbolBorderShapes.GetValueOrDefault(symbol) ?? symbol.DefaultBorder.Name;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Remembers the border shape for the next Symbol of a kind.
+    /// </summary>
+    /// <param name="symbol">The symbol. One this version does not know, null, cannot be placed and is ignored.</param>
+    /// <param name="borderShapeName">The name of the border shape, or an empty string for no border.</param>
+    public void SetSymbolBorderShape(AnnotationSymbol symbol, string borderShapeName)
+    {
+        if (symbol != null)
+        {
+            _SymbolBorderShapes[symbol] = borderShapeName;
+        }
+    }
+
+    readonly Dictionary<AnnotationSymbol, string> _SymbolBorderShapes = new();
 
     //--------------------------------------------------------------------------------------------------
 

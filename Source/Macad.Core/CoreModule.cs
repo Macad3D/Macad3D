@@ -23,7 +23,7 @@ public static class CoreModule
         Serializer.RegisterNamespaceAlias("Auxiliary", "Macad.Core.Auxiliary");
         Serializer.RegisterNamespaceAlias("Components", "Macad.Core.Components");
         Serializer.RegisterNamespaceAlias("Toolkits", "Macad.Core.Toolkits");
-        Serializer.RegisterNamespaceAlias("Measurements", "Macad.Core.Measurements");
+        Serializer.RegisterNamespaceAlias("Annotations", "Macad.Core.Annotations");
         Serializer.RegisterNamespaceAlias("Occt", "Macad.Occt");
 
         _IsInitialized = true;

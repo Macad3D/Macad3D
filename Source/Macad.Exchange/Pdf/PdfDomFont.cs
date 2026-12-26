@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using System.Windows;
 using System.Windows.Media;
 using Macad.Common;
@@ -73,12 +74,13 @@ internal sealed class PdfDomFont : PdfDomObject
                 // Create list of glyphs and widths
                 int[] widths = new int[_LastChar - _FirstChar + 1];
                 List<ushort> glyphs = new();
+                var encoding = Encoding.GetEncoding(1252);
                 for (int i = _FirstChar; i <= _LastChar; i++)
                 {
-                    if (!_Characters.Contains(i) || !glyphTypeface.CharacterToGlyphMap.ContainsKey(i))
+                    // The characters are bytes in WinAnsiEncoding, the glyphs are found by Unicode
+                    if (!_Characters.Contains(i) || !glyphTypeface.CharacterToGlyphMap.TryGetValue(encoding.GetString([(byte)i])[0], out ushort glyph))
                         continue;
 
-                    ushort glyph = glyphTypeface.CharacterToGlyphMap[i];
                     widths[i - _FirstChar] = (glyphTypeface.AdvanceWidths[glyph] * 1000.0).ToRoundedInt();
                     glyphs.Add(glyph);
                 }

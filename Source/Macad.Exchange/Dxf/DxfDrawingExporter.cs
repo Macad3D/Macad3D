@@ -105,7 +105,7 @@ internal sealed class DxfDrawingExporter: IDrawingRenderer, IRendererCapabilitie
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Groups can be nested, like the dimensions in the group of a measurement set. The outermost group
+    /// Groups can be nested, like the dimensions in the group of an annotation set. The outermost group
     /// decides the layer, so everything in a group lands on its layer.
     /// </summary>
     void IDrawingRenderer.BeginGroup(string name)
@@ -301,9 +301,41 @@ internal sealed class DxfDrawingExporter: IDrawingRenderer, IRendererCapabilitie
 
     void IDrawingRenderer.Text(string text, Pnt2d position, double rotation)
     {
-        var fontSize = (_CurrentFontStyle?.Size ?? 3.0) / 1.3; // assumed EU/EO = 0.3 * H
-        var entity = new DxfDomText(_CurrentLayerName, position, fontSize, -rotation, text);
+        var font = _CurrentFontStyle ?? DrawingRenderHelper.GetDefaultFontStyle();
+        var entity = new DxfDomText(_CurrentLayerName, position, DrawingRenderHelper.GetCapitalHeight(font), -rotation, text)
+        {
+            StyleName = _GetOrAddTextStyle(font.Family).Name
+        };
         _AddEntity(entity);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// There is one style per font. The standard one has the default font of drawings, since that is the font
+    /// of dimensions, and readers which draw a dimension themselves take the standard style.
+    /// </summary>
+    DxfDomTextStyle _GetOrAddTextStyle(string fontFamily)
+    {
+        var style = _Document.TextStyles.Find(style => style.FontFamily == fontFamily);
+        if (style != null)
+            return style;
+
+        if (fontFamily == DrawingRenderHelper.GetDefaultFontStyle().Family)
+        {
+            style = _Document.TextStyles.Find(style => style.Name == DxfDomTextStyle.StandardName);
+            style.FontFamily = fontFamily;
+            return style;
+        }
+
+        var name = DxfDomTextStyle.GetNameForFont(fontFamily);
+        if (_Document.TextStyles.Exists(style => style.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+        {
+            name += _Document.TextStyles.Count;
+        }
+        style = new DxfDomTextStyle(name, fontFamily);
+        _Document.TextStyles.Add(style);
+        return style;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -347,6 +379,11 @@ internal sealed class DxfDrawingExporter: IDrawingRenderer, IRendererCapabilitie
         _DimensionCount++;
         _CurrentBlock = new DxfDomBlock($"*D{_DimensionCount}", true);
         _Document.Blocks.Add(_CurrentBlock);
+
+        // For readers which draw the dimension themselves, the same text as in the block
+        var font = DrawingRenderHelper.GetDefaultFontStyle();
+        _GetOrAddTextStyle(font.Family);
+        _Document.DimensionTextHeight = DrawingRenderHelper.GetCapitalHeight(font);
     }
 
     //--------------------------------------------------------------------------------------------------

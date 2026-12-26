@@ -3,6 +3,8 @@ using System.IO;
 using System.Text;
 using System.Threading;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using System.Xml;
@@ -107,6 +109,72 @@ public static class PresentationHelper
         if (!element.Focus())
         {
             element.Dispatcher.BeginInvoke(DispatcherPriority.Input, new ThreadStart(() => element.Focus()));
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Takes over what was typed into the text boxes that have the focus in their windows. Most text boxes do this when
+    /// they lose the focus, which does not happen when a window is closed.
+    /// </summary>
+    public static void CommitFocusedTextBoxes()
+    {
+        CommitTextBox(Keyboard.FocusedElement as TextBox);
+        if (Application.Current == null)
+            return;
+
+        // A window that is not active keeps its focus, without the keyboard
+        foreach (Window window in Application.Current.Windows)
+        {
+            CommitTextBox(FocusManager.GetFocusedElement(window) as TextBox);
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Takes over what was typed into a text box, as if it lost the focus. Does nothing if nothing was typed.
+    /// </summary>
+    /// <param name="textBox">The text box, or <c>null</c>.</param>
+    public static void CommitTextBox(TextBox textBox)
+    {
+        var binding = textBox?.GetBindingExpression(TextBox.TextProperty);
+        if (textBox is ValueEditBox valueEditBox)
+        {
+            valueEditBox.CommitText();
+        }
+        else if (binding is { IsDirty: true })
+        {
+            binding.UpdateSource();
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <summary>
+    /// Gives the focus to a text box and selects its whole text, so typing replaces it. A text box that is not
+    /// shown yet gets the focus when it is loaded.
+    /// </summary>
+    /// <param name="textBox">The text box to receive focus.</param>
+    public static void FocusAndSelectAll(TextBox textBox)
+    {
+        if (textBox.IsLoaded)
+        {
+            ForceFocus(textBox);
+            textBox.SelectAll();
+            return;
+        }
+
+        textBox.Loaded += __OnLoaded;
+
+        //--------------------------------------------------------------------------------------------------
+
+        void __OnLoaded(object sender, RoutedEventArgs e)
+        {
+            textBox.Loaded -= __OnLoaded;
+            ForceFocus(textBox);
+            textBox.SelectAll();
         }
     }
 

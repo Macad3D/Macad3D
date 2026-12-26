@@ -6,11 +6,11 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
-using Macad.Interaction.Editors.Measurements;
+using Macad.Interaction.Editors.Annotations;
 using Macad.Interaction.Visual;
 using Macad.Common;
 using Macad.Core;
-using Macad.Core.Measurements;
+using Macad.Core.Annotations;
 using Macad.Core.Topology;
 using Macad.Occt;
 using Macad.Occt.Extensions;
@@ -225,11 +225,11 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
 
         // The Scratch set goes away with the workspace; stop following the bodies. Only after the
         // selection is gone: removing a selected set would change the selection and start an editor.
-        if (_ScratchMeasurementSet != null)
+        if (_ScratchAnnotationSet != null)
         {
-            _ScratchMeasurementSet.PropertyChanged -= _ScratchMeasurementSet_PropertyChanged;
-            _ScratchMeasurementSet.Remove();
-            _ScratchMeasurementSet = null;
+            _ScratchAnnotationSet.PropertyChanged -= _ScratchAnnotationSet_PropertyChanged;
+            _ScratchAnnotationSet.Remove();
+            _ScratchAnnotationSet = null;
         }
 
         Highlighter.Dispose();
@@ -1028,90 +1028,90 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
         }
 
         UpdateEditor();
-        RaisePropertyChanged(nameof(HasActiveMeasurementSet));
+        RaisePropertyChanged(nameof(HasActiveAnnotationSet));
     }
 
     //--------------------------------------------------------------------------------------------------
 
     #endregion
 
-    #region Measurement sets
+    #region Annotation sets
 
     /// <summary>
-    /// The Scratch set of this workspace: collects the measurements made while no measurement set is
+    /// The Scratch set of this workspace: collects the annotations made while no annotation set is
     /// selected. Created on first use, it is never part of the model: not saved, not undoable, not in the
     /// Document Explorer. It goes away with the workspace.
     /// </summary>
-    public MeasurementSet ScratchMeasurementSet
+    public AnnotationSet ScratchAnnotationSet
     {
         get
         {
-            if (_ScratchMeasurementSet == null)
+            if (_ScratchAnnotationSet == null)
             {
-                _ScratchMeasurementSet = MeasurementSet.CreateScratch(Workspace.Model);
-                _ScratchMeasurementSet.IsVisible = InteractiveContext.Current.EditorState.IsScratchMeasurementSetVisible;
-                _ScratchMeasurementCount = 0;
-                _ScratchMeasurementSet.PropertyChanged += _ScratchMeasurementSet_PropertyChanged;
+                _ScratchAnnotationSet = AnnotationSet.CreateScratch(Workspace.Model);
+                _ScratchAnnotationSet.IsVisible = InteractiveContext.Current.EditorState.IsScratchAnnotationSetVisible;
+                _ScratchAnnotationCount = 0;
+                _ScratchAnnotationSet.PropertyChanged += _ScratchAnnotationSet_PropertyChanged;
             }
-            return _ScratchMeasurementSet;
+            return _ScratchAnnotationSet;
         }
     }
 
-    MeasurementSet _ScratchMeasurementSet;
-    int _ScratchMeasurementCount;
+    AnnotationSet _ScratchAnnotationSet;
+    int _ScratchAnnotationCount;
 
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Shows the Scratch set when a measurement was added to it, so the new measurement is not hidden.
+    /// Shows the Scratch set when an annotation was added to it, so the new annotation is not hidden.
     /// </summary>
-    void _ScratchMeasurementSet_PropertyChanged(object sender, PropertyChangedEventArgs e)
+    void _ScratchAnnotationSet_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName != nameof(MeasurementSet.Measurements) || _ScratchMeasurementSet == null)
+        if (e.PropertyName != nameof(AnnotationSet.Annotations) || _ScratchAnnotationSet == null)
             return;
 
-        int count = _ScratchMeasurementSet.Measurements.Count;
-        if (count > _ScratchMeasurementCount)
+        int count = _ScratchAnnotationSet.Annotations.Count;
+        if (count > _ScratchAnnotationCount)
         {
-            InteractiveContext.Current.EditorState.IsScratchMeasurementSetVisible = true;
+            InteractiveContext.Current.EditorState.IsScratchAnnotationSetVisible = true;
         }
-        _ScratchMeasurementCount = count;
+        _ScratchAnnotationCount = count;
     }
 
     //--------------------------------------------------------------------------------------------------
 
     void _EditorState_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(EditorState.IsScratchMeasurementSetVisible) && _ScratchMeasurementSet != null)
+        if (e.PropertyName == nameof(EditorState.IsScratchAnnotationSetVisible) && _ScratchAnnotationSet != null)
         {
-            _ScratchMeasurementSet.IsVisible = InteractiveContext.Current.EditorState.IsScratchMeasurementSetVisible;
+            _ScratchAnnotationSet.IsVisible = InteractiveContext.Current.EditorState.IsScratchAnnotationSetVisible;
         }
     }
 
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Whether there is an Active set new measurements can go into; see <see cref="GetActiveMeasurementSet"/>.
+    /// Whether there is an Active set new annotations can go into; see <see cref="GetActiveAnnotationSet"/>.
     /// </summary>
-    public bool HasActiveMeasurementSet
+    public bool HasActiveAnnotationSet
     {
-        get { return _TryGetSelectedMeasurementSet(out _); }
+        get { return _TryGetSelectedAnnotationSet(out _); }
     }
 
     //--------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Returns the Active set, the set new measurements go into: the selected set if exactly one set
-    /// is selected, the <see cref="ScratchMeasurementSet"/> if no set is selected. There is no Active set
+    /// Returns the Active set, the set new annotations go into: the selected set if exactly one set
+    /// is selected, the <see cref="ScratchAnnotationSet"/> if no set is selected. There is no Active set
     /// if two or more sets are selected, or if the layer of the selected set is locked.
     /// </summary>
     /// <returns>The Active set, or <c>null</c> if there is none.</returns>
-    public MeasurementSet GetActiveMeasurementSet()
+    public AnnotationSet GetActiveAnnotationSet()
     {
-        if (!_TryGetSelectedMeasurementSet(out var selectedSet))
+        if (!_TryGetSelectedAnnotationSet(out var selectedSet))
             return null;
 
-        return selectedSet ?? ScratchMeasurementSet;
+        return selectedSet ?? ScratchAnnotationSet;
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -1121,14 +1121,14 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
     /// </summary>
     /// <param name="selectedSet">The selected set, or <c>null</c> if no set is selected and the Scratch set is the Active set.</param>
     /// <returns>False if there is no Active set.</returns>
-    bool _TryGetSelectedMeasurementSet(out MeasurementSet selectedSet)
+    bool _TryGetSelectedAnnotationSet(out AnnotationSet selectedSet)
     {
         selectedSet = null;
-        foreach (var measurementSet in Selection.SelectedEntities.OfType<MeasurementSet>())
+        foreach (var annotationSet in Selection.SelectedEntities.OfType<AnnotationSet>())
         {
             if (selectedSet != null)
                 return false; // Two or more sets selected
-            selectedSet = measurementSet;
+            selectedSet = annotationSet;
         }
 
         return !(selectedSet?.Layer?.IsLocked ?? false);
@@ -1385,7 +1385,7 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
 
     // Delete, Duplicate and the clipboard are asked in this order: the current tool, the current editor if
     // something is selected inside its entity, then the selected entities of the document.
-    // Measurements on the clipboard are pasted into the Active set.
+    // Annotations on the clipboard are pasted into the Active set.
 
     Editor _EditCommandEditor
     {
@@ -1469,8 +1469,8 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
             return CurrentTool.CanPasteFromClipboard();
         if (_CurrentEditor?.CanPasteFromClipboard() ?? false)
             return true;
-        if (MeasurementClipboard.ContainsMeasurement())
-            return HasActiveMeasurementSet;
+        if (AnnotationClipboard.ContainsAnnotation())
+            return HasActiveAnnotationSet;
         return InteractiveContext.Current.DocumentController.CanPasteFromClipboard();
     }
 
@@ -1482,8 +1482,8 @@ public sealed class WorkspaceController : BaseObject, IContextMenuItemProvider, 
             return CurrentTool.PasteFromClipboard();
         if (_CurrentEditor?.CanPasteFromClipboard() ?? false)
             return _CurrentEditor.PasteFromClipboard();
-        if (MeasurementClipboard.ContainsMeasurement())
-            return MeasurementClipboard.Paste(this);
+        if (AnnotationClipboard.ContainsAnnotation())
+            return AnnotationClipboard.Paste(this);
         return InteractiveContext.Current.DocumentController.PasteFromClipboard();
     }
 

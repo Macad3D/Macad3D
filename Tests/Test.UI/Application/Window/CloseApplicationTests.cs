@@ -57,6 +57,32 @@ public class CloseApplicationTests
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// The text box still has the focus when the window is closed, so it has not taken over the text by itself.
+    /// </summary>
+    [Test]
+    public void CloseApplicationWhileTyping()
+    {
+        TestDataGenerator.GenerateBox(MainWindow);
+        MainWindow.Ribbon.ClickFileMenuItem("SaveModel");
+        FileDialogAdaptor.DoSaveModel(MainWindow);
+
+        var panel = MainWindow.PropertyView.FindPanelByClass("BodyPropertyPanel");
+        panel.Click("EntityName");
+        var pipe = new DebugPipeClient();
+        pipe.TypeText("Typed");
+        pipe.Cleanup();
+        MainWindow.ClickCloseButton();
+
+        // Save model?
+        var dlg = new TaskDialogAdaptor(MainWindow);
+        Assert.That(dlg.Title, Is.EqualTo("Unsaved Changes"));
+        dlg.ClickButton(TaskDialogAdaptor.Button.Cancel);
+        Assert.That(panel.GetValue<string>("EntityName"), Does.Contain("Typed"));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     [Test]
     public void CloseApplicationSaveChangesNo()
     {

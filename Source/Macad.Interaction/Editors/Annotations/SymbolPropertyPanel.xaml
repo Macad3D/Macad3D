@@ -1,0 +1,74 @@
+﻿<annotations:AnnotationPropertyPanel x:Class="Macad.Interaction.Editors.Annotations.SymbolPropertyPanel"
+                                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                     xmlns:annotations="clr-namespace:Macad.Interaction.Editors.Annotations"
+                                     xmlns:mmp="clr-namespace:Macad.Presentation;assembly=Macad.Presentation"
+                                     DataContext="{Binding RelativeSource={RelativeSource Self}}"
+                                     Style="{DynamicResource Macad.Styles.PropertyPanel}"
+                                     Header="{Binding Item.TypeName}">
+
+    <StackPanel>
+        <annotations:AnnotationWarning />
+
+        <Grid Margin="0,4,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="90" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Symbol"
+                       Style="{StaticResource Macad.Styles.TextBlock.Property}" />
+            <Button Grid.Row="0" Grid.Column="1" Margin="0,4"
+                    HorizontalAlignment="Left"
+                    MinWidth="120"
+                    Style="{DynamicResource Macad.Styles.Button.DropDown}"
+                    AutomationProperties.AutomationId="SymbolSelector"
+                    AutomationProperties.Name="{Binding SymbolTitle}">
+                <mmp:Behaviors.Behavior>
+                    <mmp:DropDownButtonBehavior>
+                        <mmp:DropDownButtonBehavior.DropDownContent>
+                            <mmp:Popup x:Name="SymbolPopup" Header="SYMBOL" DataContext="{Binding}">
+                                <annotations:SymbolTileMenu Command="{Binding SelectSymbolCommand}"
+                                                            ButtonBase.Click="_SymbolTileMenu_Click" />
+                            </mmp:Popup>
+                        </mmp:DropDownButtonBehavior.DropDownContent>
+                    </mmp:DropDownButtonBehavior>
+                </mmp:Behaviors.Behavior>
+                <StackPanel Orientation="Horizontal">
+                    <Viewbox Width="20" Height="20" Margin="0,0,6,0">
+                        <Path Width="24" Height="24"
+                              Data="{Binding DrawnSymbol, Converter={x:Static annotations:SymbolToGeometryConverter.Instance}}"
+                              Stroke="{mmp:AppResource Macad.Brushes.Text}"
+                              StrokeThickness="1.5"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              StrokeLineJoin="Round" />
+                    </Viewbox>
+                    <TextBlock Text="{Binding SymbolTitle}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,0,0,4"
+                       Text="This version does not know this symbol. It is kept unless you select another one."
+                       TextWrapping="Wrap"
+                       Visibility="{Binding IsUnknownSymbol, Converter={mmp:BoolToVisibleCollapsedConverter}}"
+                       AutomationProperties.AutomationId="UnknownSymbol" />
+
+            <TextBlock Grid.Row="2" Text="Border"
+                       Style="{StaticResource Macad.Styles.TextBlock.Property}" />
+            <annotations:BorderShapeSelector Grid.Row="2" Grid.Column="1" Margin="0,4"
+                                             AllowsNone="True"
+                                             SelectedName="{Binding BorderShapeName, Mode=TwoWay}"
+                                             AutomationProperties.AutomationId="SymbolBorderShape" />
+        </Grid>
+
+        <annotations:AnnotationReferenceList References="{Binding References}" />
+    </StackPanel>
+
+</annotations:AnnotationPropertyPanel>

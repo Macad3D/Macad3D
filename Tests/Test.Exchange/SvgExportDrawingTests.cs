@@ -1,7 +1,9 @@
 ﻿using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text;
 using Macad.Core;
+using Macad.Core.Annotations;
 using Macad.Test.Utils;
 using Macad.Core.Drawing;
 using Macad.Exchange.Svg;
@@ -460,6 +462,45 @@ public class SvgExportDrawingTests
 
         var svg = SvgDrawingExporter.Export(drawing);
         AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "CurvedLengthMeasurements.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void Annotations()
+    {
+        Context.InitWithDefault();
+        var drawing = TestAnnotationGenerator.Create();
+
+        var svg = SvgDrawingExporter.Export(drawing);
+        AssertHelper.IsSameTextFile(Path.Combine(_BasePath, "Annotations.svg"), svg, AssertHelper.TextCompareFlags.IgnoreFloatPrecision);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void NoteWithControlCharacters()
+    {
+        var note = new NoteAnnotation(MeasurePoint.CreateFree(Pnt.Origin), "Glue\vhe\u0001re");
+        var drawing = new Drawing();
+        drawing.Add(new NoteElement(new Pnt2d(20, 20), ((NoteContent)note.Evaluate().Geometry.Content).Lines, true));
+
+        var svg = Encoding.UTF8.GetString(SvgDrawingExporter.Export(drawing).ToArray());
+        Assert.That(svg, Does.Contain(">Glue</text>"));
+        Assert.That(svg, Does.Contain(">here</text>"));
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    [Test]
+    public void IndentationOfANoteIsKept()
+    {
+        var drawing = new Drawing();
+        drawing.Add(new NoteElement(new Pnt2d(20, 20), ["Steps:", "   - glue"], true));
+
+        var svg = Encoding.UTF8.GetString(SvgDrawingExporter.Export(drawing).ToArray());
+        Assert.That(svg, Does.Match("<text[^>]*xml:space=\"preserve\"[^>]*>   - glue</text>"));
+        Assert.That(svg, Does.Match("<text(?![^>]*xml:space)[^>]*>Steps:</text>"));
     }
 
     //--------------------------------------------------------------------------------------------------

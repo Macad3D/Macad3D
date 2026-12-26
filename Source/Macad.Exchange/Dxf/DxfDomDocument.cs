@@ -29,6 +29,12 @@ internal sealed class DxfDomDocument
     public List<DxfDomBlock> Blocks { get; } = new();
     public List<DxfDomLayer> Layers { get; } = new();
     public List<DxfDomLinetype> Linetypes { get; } = new();
+    public List<DxfDomTextStyle> TextStyles { get; } = new();
+
+    /// <summary>
+    /// The height of a capital letter in dimensions which the reader draws itself.
+    /// </summary>
+    public double DimensionTextHeight { get; set; } = 2.0;
 
     //--------------------------------------------------------------------------------------------------
 
@@ -51,6 +57,8 @@ internal sealed class DxfDomDocument
         Linetypes.Add(new DxfDomLinetype("BYBLOCK", "", 0.0, new double[0]));
         Linetypes.Add(new DxfDomLinetype("BYLAYER", "", 0.0, new double[0]));
         Linetypes.Add(new DxfDomLinetype("CONTINUOUS", "Solid line", 0.0, new double[0]));
+
+        TextStyles.Add(new DxfDomTextStyle(DxfDomTextStyle.StandardName));
 
         if (Version >= DxfVersion.AC1012)
         {
@@ -79,6 +87,13 @@ internal sealed class DxfDomDocument
             _WriteHeader(writer);
             _WriteClasses(writer);
             _WriteTables(writer);
+        }
+        else if (TextStyles.Exists(style => style.FontFamily != null))
+        {
+            writer.Write(0, "SECTION");
+            writer.Write(2, "TABLES");
+            _WriteTextStyleTable(writer);
+            writer.Write(0, "ENDSEC");
         }
 
         _WriteBlocks(writer);
@@ -163,29 +178,7 @@ internal sealed class DxfDomDocument
         writer.Write(0, "ENDTAB");
 
         // STYLE
-        writer.Write(0, "TABLE");
-        {
-            writer.Write(2, "STYLE");
-            writer.WriteHandle();
-            writer.WriteSubclass("AcDbSymbolTable");
-            writer.Write(70, 1);
-            {
-                writer.Write(0, "STYLE");
-                writer.WriteHandle();
-                writer.WriteSubclass("AcDbSymbolTableRecord");
-                writer.WriteSubclass("AcDbTextStyleTableRecord");
-                writer.Write(2, "Standard");
-                writer.Write(70, 0);
-                writer.Write(40, 0.0);
-                writer.Write(41, 1.0);
-                writer.Write(50, 0.0);
-                writer.Write(71, 0);
-                writer.Write(42, 2.5);
-                writer.Write(3, "TXT.SHX");
-                writer.Write(4, "");
-            }
-        }
-        writer.Write(0, "ENDTAB");
+        _WriteTextStyleTable(writer);
 
         // VIEW
         writer.Write(0, "TABLE");
@@ -245,7 +238,7 @@ internal sealed class DxfDomDocument
                 writer.Write(2, "Standard");
                 writer.Write(70, 0);
                 writer.Write(40, 1.0); // DIMSCALE, text size
-                writer.Write(140, 2.0); // DIMTXT, text size
+                writer.Write(140, DimensionTextHeight); // DIMTXT, text size
                 writer.Write(45, 0.1); // DIMRND
                 writer.Write(41, 3.0); // DIMASZ, arrow length
                 writer.Write(275, 0); // DIMAUNIT, Degrees
@@ -279,6 +272,21 @@ internal sealed class DxfDomDocument
         writer.Write(0, "ENDTAB");
         
         writer.Write(0, "ENDSEC");
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    void _WriteTextStyleTable(DxfWriter writer)
+    {
+        writer.Write(0, "TABLE");
+        {
+            writer.Write(2, "STYLE");
+            writer.WriteHandle();
+            writer.WriteSubclass("AcDbSymbolTable");
+            writer.Write(70, TextStyles.Count);
+            TextStyles.ForEach(style => style.Write(writer));
+        }
+        writer.Write(0, "ENDTAB");
     }
 
     //--------------------------------------------------------------------------------------------------
