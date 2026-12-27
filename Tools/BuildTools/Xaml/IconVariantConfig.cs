@@ -41,14 +41,23 @@ record IconVariantRule
     /// <summary>Neutral colors with at least this lightness are faces, all others are ink.</summary>
     public double? FaceLightness { get; init; }
 
-    /// <summary>Dark neutral colors: outlines, lines, glyphs.</summary>
+    /// <summary>Dark neutral colors directly on the background: lines, glyphs.</summary>
     public IconLightnessRange Ink { get; init; }
+
+    /// <summary>Dark neutral colors on a face: contours of filled shapes, lines and glyphs inside of them.</summary>
+    public IconLightnessRange Contour { get; init; }
 
     /// <summary>Light neutral colors: faces, paper.</summary>
     public IconLightnessRange Face { get; init; }
 
     /// <summary>All other colors. They are never darkened.</summary>
     public IconLightnessRange Chromatic { get; init; }
+
+    /// <summary>
+    /// Factor for the opacity of translucent faces. If specified, they are glass: lines on it are drawn as if they
+    /// were directly on the background. Otherwise, translucent faces are treated like all other faces.
+    /// </summary>
+    public double? GlassOpacity { get; init; }
 
     /// <summary>Exact replacements for fills without outline, precedes <see cref="Fill"/>.</summary>
     public Dictionary<string, string> PlainFill { get; init; } = new();
@@ -63,7 +72,7 @@ record IconVariantRule
 
     public bool IsComplete => Unchanged == true
                               || (NeutralChroma.HasValue && FaceLightness.HasValue 
-                                  && Ink?.IsValid == true && Face?.IsValid == true && Chromatic?.IsValid == true);
+                                  && Ink?.IsValid == true && Contour?.IsValid == true && Face?.IsValid == true && Chromatic?.IsValid == true);
 
     //--------------------------------------------------------------------------------------------------
 
@@ -75,8 +84,10 @@ record IconVariantRule
             NeutralChroma = other.NeutralChroma ?? NeutralChroma,
             FaceLightness = other.FaceLightness ?? FaceLightness,
             Ink = other.Ink ?? Ink,
+            Contour = other.Contour ?? Contour,
             Face = other.Face ?? Face,
             Chromatic = other.Chromatic ?? Chromatic,
+            GlassOpacity = other.GlassOpacity ?? GlassOpacity,
             PlainFill = _Merge(PlainFill, other.PlainFill),
             Fill = _Merge(Fill, other.Fill),
             Stroke = _Merge(Stroke, other.Stroke)
@@ -85,7 +96,17 @@ record IconVariantRule
 
     //--------------------------------------------------------------------------------------------------
 
-    public Color Translate(Color color)
+    public bool IsInk(Color color)
+    {
+        var source = OklchColor.FromColor(color);
+        return source.Chroma < NeutralChroma && source.Lightness < FaceLightness;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    /// <param name="color">Original color.</param>
+    /// <param name="onFace">The color is drawn on a face, and not directly on the background.</param>
+    public Color Translate(Color color, bool onFace)
     {
         var source = OklchColor.FromColor(color);
         double lightness;
@@ -95,7 +116,8 @@ record IconVariantRule
         }
         else
         {
-            lightness = (source.Lightness >= FaceLightness ? Face : Ink).Map(source.Lightness);
+            var range = source.Lightness >= FaceLightness ? Face : onFace ? Contour : Ink;
+            lightness = range.Map(source.Lightness);
         }
 
         return (source with { Lightness = lightness }).ToColor(color.A);

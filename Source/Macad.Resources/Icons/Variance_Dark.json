@@ -5,16 +5,14 @@
     "*": {
         "NeutralChroma": 0.06,
         "FaceLightness": 0.72,
-        "Ink": { "From": [0.0, 0.72], "To": [1.0, 0.85] },
-        "Face": { "From": [0.72, 1.0], "To": [0.26, 0.42] },
-        "Chromatic": { "From": [0.3, 0.7], "To": [0.64, 0.76] },
+        "Ink": { "From": [0.0, 0.72], "To": [0.92, 0.80] },
+        "Contour": { "From": [0.0, 0.72], "To": [0.20, 0.55] },
+        "Face": { "From": [0.72, 1.0], "To": [0.66, 0.92] },
+        "Chromatic": { "From": [0.4, 0.7], "To": [0.60, 0.76] },
         "Fill": {
             // Halos, which are only visible on other backgrounds than the light one
             "#FFF6F6F6": "Transparent",
-            "#FFF0EFF1": "Transparent",
-            // Selected areas, need contrast to their light outline
-            "#FFB3BBE5": "#FF56639F",
-            "#FFB2BBE6": "#FF56639F"
+            "#FFF0EFF1": "Transparent"
         },
         "Stroke": {
             "#FFF0EFF1": "Transparent"
@@ -35,11 +33,18 @@
     // White symbol on a colored background
     "Generic-Info": { "Fill": { "#FFFFFFFF": "#FFFFFFFF" } },
 
-    // Brighter symbols in the lens
-    "Zoom-*": {
+    // Transparent bodies, only their edges and highlighted faces are important
+    "View-*": { "GlassOpacity": 0.3 },
+    "*-CrossSection": { "GlassOpacity": 0.3 },
+    "Tool-ShapeInspect": { "GlassOpacity": 0.3 },
+    "Tool-EdgesSelection": { "GlassOpacity": 0.3 },
+    "Sketch-ClipPlane": { "GlassOpacity": 0.6 },
+
+    // The shapes hide the lines behind them
+    "OCCT-*": {
         "Fill": {
-            "#FF4C5580": "#FFB4C3F8",
-            "#FF4D557F": "#FFB4C3F8"
+            "#FFF6F6F6": "#FF2A2A26",
+            "#FFF0EFF1": "#FF2A2A26"
         }
     },
 

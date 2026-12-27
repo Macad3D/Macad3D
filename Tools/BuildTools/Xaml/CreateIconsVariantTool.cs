@@ -2,13 +2,25 @@
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Windows.Markup;
 using System.Windows.Media;
 using System.Xml.Linq;
+using Macad.Build.Imaging;
 
 namespace Macad.Build.Xaml;
 
 public class CreateIconsVariantTool : BuildTool
 {
+    // Lines and glyphs covering faces with at least this share of their area belong to the face
+    const double _MinCoverageOnFace = 0.45;
+    // Darker fills are not perceived as face, lines on them need to be light
+    const double _MinFaceLightness = 0.5;
+    const double _MinFaceArea = 0.01;
+    const double _MaxGlassOpacity = 0.9;
+    const double _GeometryTolerance = 0.01;
+
+    //--------------------------------------------------------------------------------------------------
+
     public override bool Execute(Parameters parameters)
     {
         // Input list
@@ -88,7 +100,7 @@ public class CreateIconsVariantTool : BuildTool
 
             if (rule.Unchanged != true)
             {
-                _ModifyElement(element, rule);
+                _ModifyElement(element, rule, Matrix.Identity, []);
             }
         }
 
@@ -107,65 +119,170 @@ public class CreateIconsVariantTool : BuildTool
 
     //--------------------------------------------------------------------------------------------------
 
-    static void _ModifyElement(XElement element, IconVariantRule rule)
+    /// <param name="faces">Area covered by all faces drawn so far, the elements are visited in drawing order.</param>
+    static void _ModifyElement(XElement element, IconVariantRule rule, Matrix transform, List<Geometry> faces)
     {
         switch (element.Name.LocalName)
         {
-            case "GeometryDrawing":
-                bool hasOutline = element.Element(XamlUtils.PresentationNameSpace + "GeometryDrawing.Pen") != null;
-                _ModifyBrush(element, rule, hasOutline ? [rule.Fill] : [rule.PlainFill, rule.Fill]);
+            case "DrawingGroup":
+                transform = _GetTransform(element) * transform;
                 break;
 
-            case "Pen":
-                _ModifyBrush(element, rule, [rule.Stroke]);
-                break;
+            case "GeometryDrawing":
+                _ModifyGeometryDrawing(element, rule, transform, faces);
+                return;
         }
 
         foreach (var child in element.Elements())
         {
-            _ModifyElement(child, rule);
+            _ModifyElement(child, rule, transform, faces);
         }
     }
 
     //--------------------------------------------------------------------------------------------------
 
-    static void _ModifyBrush(XElement owner, IconVariantRule rule, Dictionary<string, string>[] colorMaps)
+    static void _ModifyGeometryDrawing(XElement element, IconVariantRule rule, Matrix transform, List<Geometry> faces)
     {
-        // Simple brushes are specified as attribute
-        _ModifyColorAttribute(owner, "Brush", rule, colorMaps);
-
-        // All others as element: SolidColorBrush has the color itself, gradient brushes have it in their stops
-        var brushElement = owner.Element(XamlUtils.PresentationNameSpace + (owner.Name.LocalName + ".Brush"));
-        if (brushElement == null)
+        var geometryElement = element.Element(XamlUtils.PresentationNameSpace + "GeometryDrawing.Geometry")?.Elements().FirstOrDefault();
+        if (geometryElement == null)
             return;
 
-        foreach (var element in brushElement.Descendants())
+        var penElement = element.Element(XamlUtils.PresentationNameSpace + "GeometryDrawing.Pen")
+                                ?.Element(XamlUtils.PresentationNameSpace + "Pen");
+        var geometry = _Parse<Geometry>(geometryElement);
+
+        // Fill, which can be a face or a glyph
+        var fillColors = _GetColorAttributes(element);
+        bool isInkFill = fillColors.Count > 0 && fillColors.All(attribute => rule.IsInk(_GetColor(attribute)));
+        bool isOnFace = isInkFill && _IsOnFace(geometry, transform, faces);
+        _ModifyColors(fillColors, rule, isOnFace, penElement != null ? [rule.Fill] : [rule.PlainFill, rule.Fill]);
+
+        bool isGlass = !isInkFill && _ModifyGlass(element, rule);
+        bool isFace = !isInkFill && !isGlass
+                      && fillColors.Any(attribute => _GetColor(attribute) is { A: > 0 } color && OklchColor.FromColor(color).Lightness >= _MinFaceLightness)
+                      && geometry.GetArea(_GeometryTolerance, ToleranceType.Absolute) >= _MinFaceArea;
+        if (isFace)
         {
-            _ModifyColorAttribute(element, "Color", rule, colorMaps);
+            faces.Add(_Combine(new PathGeometry(), geometry, GeometryCombineMode.Union, transform));
         }
-    }
 
-    //--------------------------------------------------------------------------------------------------
-
-    static void _ModifyColorAttribute(XElement element, string attributeName, IconVariantRule rule, Dictionary<string, string>[] colorMaps)
-    {
-        var attribute = element.Attribute(attributeName);
-        if (attribute == null || attribute.Value == "Transparent")
-            return;
-
-        var color = (Color)ColorConverter.ConvertFromString(attribute.Value);
-
-        // A direct mapping for this color precedes the common translation
-        foreach (var colorMap in colorMaps)
+        // Stroke, which can be the contour of a face, the bold outline of a glyph, or a line
+        if (penElement != null)
         {
-            if (colorMap.TryGetValue(color.ToString(), out string mappedColor))
+            if (isFace)
             {
-                attribute.Value = mappedColor;
-                return;
+                isOnFace = true;
             }
+            else if (!isInkFill)
+            {
+                isOnFace = _IsOnFace(geometry.GetWidenedPathGeometry(_GetPen(penElement)), transform, faces);
+            }
+            _ModifyColors(_GetColorAttributes(penElement), rule, isOnFace, [rule.Stroke]);
         }
+    }
 
-        attribute.Value = rule.Translate(color).ToString();
+    //--------------------------------------------------------------------------------------------------
+
+    static bool _ModifyGlass(XElement element, IconVariantRule rule)
+    {
+        if (!rule.GlassOpacity.HasValue)
+            return false;
+
+        var opacity = element.Element(XamlUtils.PresentationNameSpace + "GeometryDrawing.Brush")
+                             ?.Elements().Attributes("Opacity").FirstOrDefault();
+        if (opacity == null || (double)opacity > _MaxGlassOpacity)
+            return false;
+
+        opacity.SetValue((double)opacity * rule.GlassOpacity.Value);
+        return true;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static bool _IsOnFace(Geometry geometry, Matrix transform, List<Geometry> faces)
+    {
+        var shape = _Combine(new PathGeometry(), geometry, GeometryCombineMode.Union, transform);
+        double area = shape.GetArea(_GeometryTolerance, ToleranceType.Absolute);
+
+        // Take away everything covered by a face
+        var uncovered = faces.Where(face => face.Bounds.IntersectsWith(shape.Bounds))
+                             .Aggregate(shape, (rest, face) => _Combine(rest, face, GeometryCombineMode.Exclude));
+        return area > 0 && uncovered.GetArea(_GeometryTolerance, ToleranceType.Absolute) <= area * (1.0 - _MinCoverageOnFace);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static Geometry _Combine(Geometry first, Geometry second, GeometryCombineMode mode, Matrix? secondTransform = null)
+    {
+        if (secondTransform.HasValue)
+        {
+            second = second.Clone();
+            second.Transform = new MatrixTransform((second.Transform?.Value ?? Matrix.Identity) * secondTransform.Value);
+        }
+        return Geometry.Combine(first, second, mode, null, _GeometryTolerance, ToleranceType.Absolute);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static Matrix _GetTransform(XElement group)
+    {
+        var attribute = group.Attribute("Transform");
+        if (attribute != null)
+            return Matrix.Parse(attribute.Value);
+
+        var element = group.Element(XamlUtils.PresentationNameSpace + "DrawingGroup.Transform")?.Elements().FirstOrDefault();
+        return element != null ? _Parse<Transform>(element).Value : Matrix.Identity;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static Pen _GetPen(XElement penElement)
+    {
+        // The dashes are part of the line, the gaps would only change the size of the area
+        var pen = _Parse<Pen>(penElement).Clone();
+        pen.DashStyle = DashStyles.Solid;
+        return pen;
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static T _Parse<T>(XElement element)
+    {
+        return (T)XamlReader.Parse(element.ToString());
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static List<XAttribute> _GetColorAttributes(XElement owner)
+    {
+        // Simple brushes are specified as attribute, all others as element: 
+        // SolidColorBrush has the color itself, gradient brushes have it in their stops
+        var brushElement = owner.Element(XamlUtils.PresentationNameSpace + (owner.Name.LocalName + ".Brush"));
+        return owner.Attributes("Brush")
+                    .Concat(brushElement?.Descendants().Attributes("Color") ?? [])
+                    .Where(attribute => attribute.Value != "Transparent")
+                    .ToList();
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static Color _GetColor(XAttribute attribute)
+    {
+        return (Color)ColorConverter.ConvertFromString(attribute.Value);
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
+    static void _ModifyColors(List<XAttribute> attributes, IconVariantRule rule, bool onFace, Dictionary<string, string>[] colorMaps)
+    {
+        foreach (var attribute in attributes)
+        {
+            // A direct mapping for this color precedes the common translation
+            var color = _GetColor(attribute);
+            string mappedColor = colorMaps.Select(colorMap => colorMap.GetValueOrDefault(color.ToString()))
+                                          .FirstOrDefault(value => value != null);
+            attribute.Value = mappedColor ?? rule.Translate(color, onFace).ToString();
+        }
     }
 
     //--------------------------------------------------------------------------------------------------
