@@ -100,7 +100,7 @@ void AISX_OutlinePostProcess::_Render(const opencascade::handle<OpenGl_Workspace
     }
 
     _HasError = false;
-    if (_HighlightFramebuffer.IsNull())
+    if (!_HasHighlights || _HighlightFramebuffer.IsNull())
     {
         return;
     }
@@ -299,6 +299,14 @@ bool AISX_OutlinePostProcess::UpdateHighlights(int theLayer)
     if (aCtx.IsNull())
     {
         return false;
+    }
+
+    // Without any highlighted structure there is no outline, so skip the expensive full-screen pass
+    opencascade::handle<Graphic3d_Layer> layer = g3dView->Layer(theLayer);
+    _HasHighlights = !layer.IsNull() && layer->NbStructures() > 0;
+    if (!_HasHighlights)
+    {
+        return true;
     }
 
     // Invalidate framebuffer if size has changed

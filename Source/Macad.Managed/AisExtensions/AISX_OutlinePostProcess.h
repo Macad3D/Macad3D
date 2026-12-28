@@ -41,6 +41,7 @@ private:
     int _HighlightFramebufferWidth = 0;
     int _HighlightFramebufferHeight = 0;
     bool _HasError = false;
+    bool _HasHighlights = false;
     bool _InHlrMode = false;
 
     //--------------------------------------------------------------------------------------------------
