@@ -100,7 +100,7 @@ public sealed class Context : InteractiveContext
 
         Current._ViewportSize = viewportSize;
         Current.RenderWindow = new (Current.WorkspaceController, Color.Black, 1.0);
-        Current.RenderWindow.Init(IntPtr.Zero, new Int32Rect(0, 0, viewportSize, viewportSize));
+        Current.RenderWindow.Init(IntPtr.Zero, new Int32Rect(0, 0, viewportSize, viewportSize), visible: false);
 
         // Neutralize View
         var ocView = Current.ViewportController.V3dView;
@@ -154,7 +154,7 @@ public sealed class Context : InteractiveContext
             if (WorkspaceController != null && _ViewportSize != 0)
             {
                 RenderWindow = new(WorkspaceController, Color.Black, 1.0);
-                RenderWindow.Init(IntPtr.Zero, new Int32Rect(0, 0, _ViewportSize, _ViewportSize));
+                RenderWindow.Init(IntPtr.Zero, new Int32Rect(0, 0, _ViewportSize, _ViewportSize), visible: false);
             }
         }
     }

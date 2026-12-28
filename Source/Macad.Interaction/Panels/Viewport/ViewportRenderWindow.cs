@@ -58,16 +58,30 @@ internal sealed class ViewportRenderWindow : IDisposable
 
     //--------------------------------------------------------------------------------------------------
 
-    public void Init(IntPtr parentHWnd, Int32Rect initialRect)
+    /// <summary>
+    /// Creates the native window and assigns it to the workspace.
+    /// </summary>
+    /// <param name="parentHWnd">Handle of the parent window, or zero to create a top-level window.</param>
+    /// <param name="initialRect">Initial position and size of the window.</param>
+    /// <param name="visible">If false, the window is never shown and only hosts the OpenGL context.
+    /// The viewport can still be rendered to an image.</param>
+    public void Init(IntPtr parentHWnd, Int32Rect initialRect, bool visible = true)
     {
         if (initialRect.IsEmpty)
         {
             initialRect = new Int32Rect(0, 0, 64, 64);
         }
 
-        uint style = Win32Api.WS_VISIBLE | (parentHWnd == IntPtr.Zero ? Win32Api.WS_POPUP : Win32Api.WS_CHILD);
+        uint style = parentHWnd == IntPtr.Zero ? Win32Api.WS_POPUP : Win32Api.WS_CHILD;
+        if (visible)
+        {
+            style |= Win32Api.WS_VISIBLE;
+        }
         _WntWindow = new("WorkspaceView", _WindowClass, style, initialRect.X, initialRect.Y, initialRect.Width, initialRect.Height, Quantity_NameOfColor.GRAY50, parentHWnd);
-        _WntWindow.Map();
+        if (visible)
+        {
+            _WntWindow.Map();
+        }
 
         _WorkspaceController.ViewportLayoutManager.SetWindow(_WntWindow);
     }
