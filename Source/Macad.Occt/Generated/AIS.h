@@ -957,10 +957,13 @@ public:
     /// </summary>
     property double Pts {
         double get() {
-            return ((::AIS_AnimationProgress*)_NativeInstance)->Pts;
+            auto _return = ((::AIS_AnimationProgress*)_NativeInstance)->Pts;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::AIS_AnimationProgress*)_NativeInstance)->Pts = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -969,10 +972,13 @@ public:
     /// </summary>
     property double LocalPts {
         double get() {
-            return ((::AIS_AnimationProgress*)_NativeInstance)->LocalPts;
+            auto _return = ((::AIS_AnimationProgress*)_NativeInstance)->LocalPts;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::AIS_AnimationProgress*)_NativeInstance)->LocalPts = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -981,10 +987,13 @@ public:
     /// </summary>
     property double LocalNormalized {
         double get() {
-            return ((::AIS_AnimationProgress*)_NativeInstance)->LocalNormalized;
+            auto _return = ((::AIS_AnimationProgress*)_NativeInstance)->LocalNormalized;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::AIS_AnimationProgress*)_NativeInstance)->LocalNormalized = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1029,10 +1038,13 @@ public:
     /// </summary>
     property double Value {
         double get() {
-            return ((::AIS_WalkPart*)_NativeInstance)->Value;
+            auto _return = ((::AIS_WalkPart*)_NativeInstance)->Value;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::AIS_WalkPart*)_NativeInstance)->Value = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1041,10 +1053,13 @@ public:
     /// </summary>
     property double Pressure {
         double get() {
-            return ((::AIS_WalkPart*)_NativeInstance)->Pressure;
+            auto _return = ((::AIS_WalkPart*)_NativeInstance)->Pressure;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::AIS_WalkPart*)_NativeInstance)->Pressure = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1053,10 +1068,13 @@ public:
     /// </summary>
     property double Duration {
         double get() {
-            return ((::AIS_WalkPart*)_NativeInstance)->Duration;
+            auto _return = ((::AIS_WalkPart*)_NativeInstance)->Duration;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::AIS_WalkPart*)_NativeInstance)->Duration = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -4271,46 +4289,61 @@ public:
     /// @name list of overridden properties
     property bool myIsHidden {
         bool get() {
-            return ((::AIS_ColoredDrawer*)_NativeInstance)->myIsHidden;
+            auto _return = ((::AIS_ColoredDrawer*)_NativeInstance)->myIsHidden;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::AIS_ColoredDrawer*)_NativeInstance)->myIsHidden = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property bool myHasOwnMaterial {
         bool get() {
-            return ((::AIS_ColoredDrawer*)_NativeInstance)->myHasOwnMaterial;
+            auto _return = ((::AIS_ColoredDrawer*)_NativeInstance)->myHasOwnMaterial;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::AIS_ColoredDrawer*)_NativeInstance)->myHasOwnMaterial = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property bool myHasOwnColor {
         bool get() {
-            return ((::AIS_ColoredDrawer*)_NativeInstance)->myHasOwnColor;
+            auto _return = ((::AIS_ColoredDrawer*)_NativeInstance)->myHasOwnColor;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::AIS_ColoredDrawer*)_NativeInstance)->myHasOwnColor = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property bool myHasOwnTransp {
         bool get() {
-            return ((::AIS_ColoredDrawer*)_NativeInstance)->myHasOwnTransp;
+            auto _return = ((::AIS_ColoredDrawer*)_NativeInstance)->myHasOwnTransp;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::AIS_ColoredDrawer*)_NativeInstance)->myHasOwnTransp = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property bool myHasOwnWidth {
         bool get() {
-            return ((::AIS_ColoredDrawer*)_NativeInstance)->myHasOwnWidth;
+            auto _return = ((::AIS_ColoredDrawer*)_NativeInstance)->myHasOwnWidth;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::AIS_ColoredDrawer*)_NativeInstance)->myHasOwnWidth = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -7843,10 +7876,13 @@ public:
     /// </summary>
     property bool IsNewGesture {
         bool get() {
-            return ((::AIS_ViewInputBuffer*)_NativeInstance)->IsNewGesture;
+            auto _return = ((::AIS_ViewInputBuffer*)_NativeInstance)->IsNewGesture;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::AIS_ViewInputBuffer*)_NativeInstance)->IsNewGesture = value;
+            System::GC::KeepAlive(this);
         }
     }
 

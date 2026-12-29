@@ -38,7 +38,7 @@ public class MethodToPropertyPass : Pass
     void _GetBodyGenerate(PropertyDecl pd, SourceWriter writer)
     {
         // This works only for fundamental types!
-        writer.WriteLine($"return ((::{pd.Class.FullNativeName}*)_NativeInstance)->{pd.Name}();");
+        writer.WriteReturnAndKeepAlive($"((::{pd.Class.FullNativeName}*)_NativeInstance)->{pd.Name}()", "this");
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -47,5 +47,6 @@ public class MethodToPropertyPass : Pass
     {
         // This works only for fundamental types!
         writer.WriteLine($"((::{pd.Class.FullNativeName}*)_NativeInstance)->{pd.Name}() = value;");
+        writer.WriteReturnAndKeepAlive("", "this");
     }
 }

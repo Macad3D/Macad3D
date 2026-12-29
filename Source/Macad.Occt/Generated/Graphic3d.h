@@ -3142,10 +3142,13 @@ public:
     /// </summary>
     property int Start {
         int get() {
-            return ((::Graphic3d_BufferRange*)_NativeInstance)->Start;
+            auto _return = ((::Graphic3d_BufferRange*)_NativeInstance)->Start;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_BufferRange*)_NativeInstance)->Start = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3154,10 +3157,13 @@ public:
     /// </summary>
     property int Length {
         int get() {
-            return ((::Graphic3d_BufferRange*)_NativeInstance)->Length;
+            auto _return = ((::Graphic3d_BufferRange*)_NativeInstance)->Length;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_BufferRange*)_NativeInstance)->Length = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3225,10 +3231,13 @@ public:
     /// </summary>
     property Macad::Occt::Graphic3d_TypeOfAttribute Id {
         Macad::Occt::Graphic3d_TypeOfAttribute get() {
-            return (Macad::Occt::Graphic3d_TypeOfAttribute)(((::Graphic3d_Attribute*)_NativeInstance)->Id);
+            auto _return = (Macad::Occt::Graphic3d_TypeOfAttribute)(((::Graphic3d_Attribute*)_NativeInstance)->Id);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::Graphic3d_TypeOfAttribute value) {
             ((::Graphic3d_Attribute*)_NativeInstance)->Id = (::Graphic3d_TypeOfAttribute)value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3237,10 +3246,13 @@ public:
     /// </summary>
     property Macad::Occt::Graphic3d_TypeOfData DataType {
         Macad::Occt::Graphic3d_TypeOfData get() {
-            return (Macad::Occt::Graphic3d_TypeOfData)(((::Graphic3d_Attribute*)_NativeInstance)->DataType);
+            auto _return = (Macad::Occt::Graphic3d_TypeOfData)(((::Graphic3d_Attribute*)_NativeInstance)->DataType);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::Graphic3d_TypeOfData value) {
             ((::Graphic3d_Attribute*)_NativeInstance)->DataType = (::Graphic3d_TypeOfData)value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3289,28 +3301,37 @@ public:
 public:
     property Macad::Occt::Aspect_PolygonOffsetMode Mode {
         Macad::Occt::Aspect_PolygonOffsetMode get() {
-            return (Macad::Occt::Aspect_PolygonOffsetMode)(((::Graphic3d_PolygonOffset*)_NativeInstance)->Mode);
+            auto _return = (Macad::Occt::Aspect_PolygonOffsetMode)(((::Graphic3d_PolygonOffset*)_NativeInstance)->Mode);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::Aspect_PolygonOffsetMode value) {
             ((::Graphic3d_PolygonOffset*)_NativeInstance)->Mode = (::Aspect_PolygonOffsetMode)value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property float Factor {
         float get() {
-            return ((::Graphic3d_PolygonOffset*)_NativeInstance)->Factor;
+            auto _return = ((::Graphic3d_PolygonOffset*)_NativeInstance)->Factor;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_PolygonOffset*)_NativeInstance)->Factor = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property float Units {
         float get() {
-            return ((::Graphic3d_PolygonOffset*)_NativeInstance)->Units;
+            auto _return = ((::Graphic3d_PolygonOffset*)_NativeInstance)->Units;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_PolygonOffset*)_NativeInstance)->Units = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3608,10 +3629,13 @@ public:
     /// </summary>
     property int NbBounds {
         int get() {
-            return ((::Graphic3d_BoundBuffer*)_NativeInstance)->NbBounds;
+            auto _return = ((::Graphic3d_BoundBuffer*)_NativeInstance)->NbBounds;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_BoundBuffer*)_NativeInstance)->NbBounds = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3620,10 +3644,13 @@ public:
     /// </summary>
     property int NbMaxBounds {
         int get() {
-            return ((::Graphic3d_BoundBuffer*)_NativeInstance)->NbMaxBounds;
+            auto _return = ((::Graphic3d_BoundBuffer*)_NativeInstance)->NbMaxBounds;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_BoundBuffer*)_NativeInstance)->NbMaxBounds = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -8544,10 +8571,13 @@ public:
 public:
     property unsigned int IsInfinite {
         unsigned int get() {
-            return ((::Graphic3d_CStructure*)_NativeInstance)->IsInfinite;
+            auto _return = ((::Graphic3d_CStructure*)_NativeInstance)->IsInfinite;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned int value) {
             ((::Graphic3d_CStructure*)_NativeInstance)->IsInfinite = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -8556,19 +8586,25 @@ public:
     /// </summary>
     property unsigned int stick {
         unsigned int get() {
-            return ((::Graphic3d_CStructure*)_NativeInstance)->stick;
+            auto _return = ((::Graphic3d_CStructure*)_NativeInstance)->stick;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned int value) {
             ((::Graphic3d_CStructure*)_NativeInstance)->stick = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property unsigned int highlight {
         unsigned int get() {
-            return ((::Graphic3d_CStructure*)_NativeInstance)->highlight;
+            auto _return = ((::Graphic3d_CStructure*)_NativeInstance)->highlight;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned int value) {
             ((::Graphic3d_CStructure*)_NativeInstance)->highlight = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -8577,46 +8613,61 @@ public:
     /// </summary>
     property unsigned int visible {
         unsigned int get() {
-            return ((::Graphic3d_CStructure*)_NativeInstance)->visible;
+            auto _return = ((::Graphic3d_CStructure*)_NativeInstance)->visible;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned int value) {
             ((::Graphic3d_CStructure*)_NativeInstance)->visible = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property unsigned int HLRValidation {
         unsigned int get() {
-            return ((::Graphic3d_CStructure*)_NativeInstance)->HLRValidation;
+            auto _return = ((::Graphic3d_CStructure*)_NativeInstance)->HLRValidation;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned int value) {
             ((::Graphic3d_CStructure*)_NativeInstance)->HLRValidation = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property unsigned int IsForHighlight {
         unsigned int get() {
-            return ((::Graphic3d_CStructure*)_NativeInstance)->IsForHighlight;
+            auto _return = ((::Graphic3d_CStructure*)_NativeInstance)->IsForHighlight;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned int value) {
             ((::Graphic3d_CStructure*)_NativeInstance)->IsForHighlight = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property unsigned int IsMutable {
         unsigned int get() {
-            return ((::Graphic3d_CStructure*)_NativeInstance)->IsMutable;
+            auto _return = ((::Graphic3d_CStructure*)_NativeInstance)->IsMutable;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned int value) {
             ((::Graphic3d_CStructure*)_NativeInstance)->IsMutable = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property unsigned int Is2dText {
         unsigned int get() {
-            return ((::Graphic3d_CStructure*)_NativeInstance)->Is2dText;
+            auto _return = ((::Graphic3d_CStructure*)_NativeInstance)->Is2dText;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned int value) {
             ((::Graphic3d_CStructure*)_NativeInstance)->Is2dText = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -8828,10 +8879,13 @@ public:
     /// </returns>
     property long long unsigned int ProjectionState {
         long long unsigned int get() {
-            return ((::Graphic3d_WorldViewProjState*)_NativeInstance)->ProjectionState();
+            auto _return = ((::Graphic3d_WorldViewProjState*)_NativeInstance)->ProjectionState();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(long long unsigned int value) {
             ((::Graphic3d_WorldViewProjState*)_NativeInstance)->ProjectionState() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -8842,10 +8896,13 @@ public:
     /// </returns>
     property long long unsigned int WorldViewState {
         long long unsigned int get() {
-            return ((::Graphic3d_WorldViewProjState*)_NativeInstance)->WorldViewState();
+            auto _return = ((::Graphic3d_WorldViewProjState*)_NativeInstance)->WorldViewState();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(long long unsigned int value) {
             ((::Graphic3d_WorldViewProjState*)_NativeInstance)->WorldViewState() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -9784,10 +9841,13 @@ public:
     /// </summary>
     property bool IsTopDown {
         bool get() {
-            return ((::Graphic3d_CameraTile*)_NativeInstance)->IsTopDown;
+            auto _return = ((::Graphic3d_CameraTile*)_NativeInstance)->IsTopDown;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_CameraTile*)_NativeInstance)->IsTopDown = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13837,10 +13897,13 @@ public:
     /// </summary>
     property Macad::Occt::Graphic3d_RenderingMode Method {
         Macad::Occt::Graphic3d_RenderingMode get() {
-            return (Macad::Occt::Graphic3d_RenderingMode)(((::Graphic3d_RenderingParams*)_NativeInstance)->Method);
+            auto _return = (Macad::Occt::Graphic3d_RenderingMode)(((::Graphic3d_RenderingParams*)_NativeInstance)->Method);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::Graphic3d_RenderingMode value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->Method = (::Graphic3d_RenderingMode)value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13849,10 +13912,13 @@ public:
     /// </summary>
     property Macad::Occt::Graphic3d_TypeOfShadingModel ShadingModel {
         Macad::Occt::Graphic3d_TypeOfShadingModel get() {
-            return (Macad::Occt::Graphic3d_TypeOfShadingModel)(((::Graphic3d_RenderingParams*)_NativeInstance)->ShadingModel);
+            auto _return = (Macad::Occt::Graphic3d_TypeOfShadingModel)(((::Graphic3d_RenderingParams*)_NativeInstance)->ShadingModel);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::Graphic3d_TypeOfShadingModel value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->ShadingModel = (::Graphic3d_TypeOfShadingModel)value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13861,10 +13927,13 @@ public:
     /// </summary>
     property Macad::Occt::Graphic3d_RenderTransparentMethod TransparencyMethod {
         Macad::Occt::Graphic3d_RenderTransparentMethod get() {
-            return (Macad::Occt::Graphic3d_RenderTransparentMethod)(((::Graphic3d_RenderingParams*)_NativeInstance)->TransparencyMethod);
+            auto _return = (Macad::Occt::Graphic3d_RenderTransparentMethod)(((::Graphic3d_RenderingParams*)_NativeInstance)->TransparencyMethod);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::Graphic3d_RenderTransparentMethod value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->TransparencyMethod = (::Graphic3d_RenderTransparentMethod)value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13873,10 +13942,13 @@ public:
     /// </summary>
     property unsigned int Resolution {
         unsigned int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->Resolution;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->Resolution;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->Resolution = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13885,10 +13957,13 @@ public:
     /// </summary>
     property float LineFeather {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->LineFeather;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->LineFeather;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->LineFeather = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13897,10 +13972,13 @@ public:
     /// </summary>
     property int PbrEnvPow2Size {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvPow2Size;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvPow2Size;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvPow2Size = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13909,10 +13987,13 @@ public:
     /// </summary>
     property int PbrEnvSpecMapNbLevels {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvSpecMapNbLevels;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvSpecMapNbLevels;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvSpecMapNbLevels = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13921,10 +14002,13 @@ public:
     /// </summary>
     property int PbrEnvBakingDiffNbSamples {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvBakingDiffNbSamples;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvBakingDiffNbSamples;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvBakingDiffNbSamples = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13933,10 +14017,13 @@ public:
     /// </summary>
     property int PbrEnvBakingSpecNbSamples {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvBakingSpecNbSamples;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvBakingSpecNbSamples;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvBakingSpecNbSamples = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13945,10 +14032,13 @@ public:
     /// </summary>
     property float PbrEnvBakingProbability {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvBakingProbability;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvBakingProbability;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->PbrEnvBakingProbability = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13957,10 +14047,13 @@ public:
     /// </summary>
     property float OitDepthFactor {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->OitDepthFactor;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->OitDepthFactor;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->OitDepthFactor = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13969,10 +14062,13 @@ public:
     /// </summary>
     property int NbOitDepthPeelingLayers {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->NbOitDepthPeelingLayers;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->NbOitDepthPeelingLayers;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->NbOitDepthPeelingLayers = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13981,10 +14077,13 @@ public:
     /// </summary>
     property int NbMsaaSamples {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->NbMsaaSamples;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->NbMsaaSamples;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->NbMsaaSamples = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -13993,10 +14092,13 @@ public:
     /// </summary>
     property float RenderResolutionScale {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->RenderResolutionScale;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->RenderResolutionScale;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->RenderResolutionScale = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14005,10 +14107,13 @@ public:
     /// </summary>
     property int ShadowMapResolution {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->ShadowMapResolution;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->ShadowMapResolution;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->ShadowMapResolution = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14017,10 +14122,13 @@ public:
     /// </summary>
     property float ShadowMapBias {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->ShadowMapBias;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->ShadowMapBias;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->ShadowMapBias = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14029,10 +14137,13 @@ public:
     /// </summary>
     property bool ToEnableDepthPrepass {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->ToEnableDepthPrepass;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->ToEnableDepthPrepass;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->ToEnableDepthPrepass = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14041,10 +14152,13 @@ public:
     /// </summary>
     property bool ToEnableAlphaToCoverage {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->ToEnableAlphaToCoverage;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->ToEnableAlphaToCoverage;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->ToEnableAlphaToCoverage = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14053,10 +14167,13 @@ public:
     /// </summary>
     property bool IsGlobalIlluminationEnabled {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->IsGlobalIlluminationEnabled;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->IsGlobalIlluminationEnabled;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->IsGlobalIlluminationEnabled = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14065,10 +14182,13 @@ public:
     /// </summary>
     property int SamplesPerPixel {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->SamplesPerPixel;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->SamplesPerPixel;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->SamplesPerPixel = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14077,10 +14197,13 @@ public:
     /// </summary>
     property int RaytracingDepth {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->RaytracingDepth;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->RaytracingDepth;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->RaytracingDepth = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14089,10 +14212,13 @@ public:
     /// </summary>
     property bool IsShadowEnabled {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->IsShadowEnabled;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->IsShadowEnabled;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->IsShadowEnabled = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14101,10 +14227,13 @@ public:
     /// </summary>
     property bool IsReflectionEnabled {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->IsReflectionEnabled;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->IsReflectionEnabled;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->IsReflectionEnabled = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14113,10 +14242,13 @@ public:
     /// </summary>
     property bool IsAntialiasingEnabled {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->IsAntialiasingEnabled;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->IsAntialiasingEnabled;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->IsAntialiasingEnabled = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14125,10 +14257,13 @@ public:
     /// </summary>
     property bool IsTransparentShadowEnabled {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->IsTransparentShadowEnabled;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->IsTransparentShadowEnabled;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->IsTransparentShadowEnabled = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14137,10 +14272,13 @@ public:
     /// </summary>
     property bool UseEnvironmentMapBackground {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->UseEnvironmentMapBackground;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->UseEnvironmentMapBackground;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->UseEnvironmentMapBackground = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14149,10 +14287,13 @@ public:
     /// </summary>
     property bool ToIgnoreNormalMapInRayTracing {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->ToIgnoreNormalMapInRayTracing;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->ToIgnoreNormalMapInRayTracing;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->ToIgnoreNormalMapInRayTracing = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14161,10 +14302,13 @@ public:
     /// </summary>
     property bool CoherentPathTracingMode {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->CoherentPathTracingMode;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->CoherentPathTracingMode;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->CoherentPathTracingMode = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14173,10 +14317,13 @@ public:
     /// </summary>
     property bool AdaptiveScreenSampling {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->AdaptiveScreenSampling;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->AdaptiveScreenSampling;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->AdaptiveScreenSampling = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14185,10 +14332,13 @@ public:
     /// </summary>
     property bool AdaptiveScreenSamplingAtomic {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->AdaptiveScreenSamplingAtomic;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->AdaptiveScreenSamplingAtomic;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->AdaptiveScreenSamplingAtomic = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14197,10 +14347,13 @@ public:
     /// </summary>
     property bool ShowSamplingTiles {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->ShowSamplingTiles;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->ShowSamplingTiles;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->ShowSamplingTiles = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14209,10 +14362,13 @@ public:
     /// </summary>
     property bool TwoSidedBsdfModels {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->TwoSidedBsdfModels;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->TwoSidedBsdfModels;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->TwoSidedBsdfModels = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14221,10 +14377,13 @@ public:
     /// </summary>
     property float RadianceClampingValue {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->RadianceClampingValue;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->RadianceClampingValue;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->RadianceClampingValue = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14233,10 +14392,13 @@ public:
     /// </summary>
     property bool RebuildRayTracingShaders {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->RebuildRayTracingShaders;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->RebuildRayTracingShaders;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->RebuildRayTracingShaders = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14245,10 +14407,13 @@ public:
     /// </summary>
     property int RayTracingTileSize {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->RayTracingTileSize;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->RayTracingTileSize;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->RayTracingTileSize = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14257,10 +14422,13 @@ public:
     /// </summary>
     property int NbRayTracingTiles {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->NbRayTracingTiles;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->NbRayTracingTiles;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->NbRayTracingTiles = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14269,10 +14437,13 @@ public:
     /// </summary>
     property float CameraApertureRadius {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->CameraApertureRadius;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->CameraApertureRadius;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->CameraApertureRadius = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14281,10 +14452,13 @@ public:
     /// </summary>
     property float CameraFocalPlaneDist {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->CameraFocalPlaneDist;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->CameraFocalPlaneDist;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->CameraFocalPlaneDist = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14293,10 +14467,13 @@ public:
     /// </summary>
     property Macad::Occt::Graphic3d_RenderingParams::FrustumCulling FrustumCullingState {
         Macad::Occt::Graphic3d_RenderingParams::FrustumCulling get() {
-            return (Macad::Occt::Graphic3d_RenderingParams::FrustumCulling)(((::Graphic3d_RenderingParams*)_NativeInstance)->FrustumCullingState);
+            auto _return = (Macad::Occt::Graphic3d_RenderingParams::FrustumCulling)(((::Graphic3d_RenderingParams*)_NativeInstance)->FrustumCullingState);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::Graphic3d_RenderingParams::FrustumCulling value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->FrustumCullingState = (::Graphic3d_RenderingParams::FrustumCulling)value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14305,10 +14482,13 @@ public:
     /// </summary>
     property Macad::Occt::Graphic3d_ToneMappingMethod ToneMappingMethod {
         Macad::Occt::Graphic3d_ToneMappingMethod get() {
-            return (Macad::Occt::Graphic3d_ToneMappingMethod)(((::Graphic3d_RenderingParams*)_NativeInstance)->ToneMappingMethod);
+            auto _return = (Macad::Occt::Graphic3d_ToneMappingMethod)(((::Graphic3d_RenderingParams*)_NativeInstance)->ToneMappingMethod);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::Graphic3d_ToneMappingMethod value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->ToneMappingMethod = (::Graphic3d_ToneMappingMethod)value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14317,10 +14497,13 @@ public:
     /// </summary>
     property float Exposure {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->Exposure;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->Exposure;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->Exposure = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14329,10 +14512,13 @@ public:
     /// </summary>
     property float WhitePoint {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->WhitePoint;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->WhitePoint;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->WhitePoint = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14341,10 +14527,13 @@ public:
     /// </summary>
     property Macad::Occt::Graphic3d_StereoMode StereoMode {
         Macad::Occt::Graphic3d_StereoMode get() {
-            return (Macad::Occt::Graphic3d_StereoMode)(((::Graphic3d_RenderingParams*)_NativeInstance)->StereoMode);
+            auto _return = (Macad::Occt::Graphic3d_StereoMode)(((::Graphic3d_RenderingParams*)_NativeInstance)->StereoMode);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::Graphic3d_StereoMode value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->StereoMode = (::Graphic3d_StereoMode)value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14353,10 +14542,13 @@ public:
     /// </summary>
     property float HmdFov2d {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->HmdFov2d;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->HmdFov2d;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->HmdFov2d = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14365,10 +14557,13 @@ public:
     /// </summary>
     property Macad::Occt::Graphic3d_RenderingParams::Anaglyph AnaglyphFilter {
         Macad::Occt::Graphic3d_RenderingParams::Anaglyph get() {
-            return (Macad::Occt::Graphic3d_RenderingParams::Anaglyph)(((::Graphic3d_RenderingParams*)_NativeInstance)->AnaglyphFilter);
+            auto _return = (Macad::Occt::Graphic3d_RenderingParams::Anaglyph)(((::Graphic3d_RenderingParams*)_NativeInstance)->AnaglyphFilter);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::Graphic3d_RenderingParams::Anaglyph value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->AnaglyphFilter = (::Graphic3d_RenderingParams::Anaglyph)value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14377,10 +14572,13 @@ public:
     /// </summary>
     property bool ToReverseStereo {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->ToReverseStereo;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->ToReverseStereo;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->ToReverseStereo = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14389,10 +14587,13 @@ public:
     /// </summary>
     property bool ToSmoothInterlacing {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->ToSmoothInterlacing;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->ToSmoothInterlacing;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->ToSmoothInterlacing = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14401,10 +14602,13 @@ public:
     /// </summary>
     property bool ToMirrorComposer {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->ToMirrorComposer;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->ToMirrorComposer;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->ToMirrorComposer = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14413,10 +14617,13 @@ public:
     /// </summary>
     property float StatsUpdateInterval {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->StatsUpdateInterval;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->StatsUpdateInterval;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->StatsUpdateInterval = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14425,10 +14632,13 @@ public:
     /// </summary>
     property int StatsTextHeight {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->StatsTextHeight;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->StatsTextHeight;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->StatsTextHeight = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14437,10 +14647,13 @@ public:
     /// </summary>
     property int StatsNbFrames {
         int get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->StatsNbFrames;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->StatsNbFrames;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->StatsNbFrames = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14449,10 +14662,13 @@ public:
     /// </summary>
     property float StatsMaxChartTime {
         float get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->StatsMaxChartTime;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->StatsMaxChartTime;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->StatsMaxChartTime = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14461,10 +14677,13 @@ public:
     /// </summary>
     property Macad::Occt::Graphic3d_RenderingParams::PerfCounters CollectedStats {
         Macad::Occt::Graphic3d_RenderingParams::PerfCounters get() {
-            return (Macad::Occt::Graphic3d_RenderingParams::PerfCounters)(((::Graphic3d_RenderingParams*)_NativeInstance)->CollectedStats);
+            auto _return = (Macad::Occt::Graphic3d_RenderingParams::PerfCounters)(((::Graphic3d_RenderingParams*)_NativeInstance)->CollectedStats);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::Graphic3d_RenderingParams::PerfCounters value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->CollectedStats = (::Graphic3d_RenderingParams::PerfCounters)value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14473,10 +14692,13 @@ public:
     /// </summary>
     property bool ToShowStats {
         bool get() {
-            return ((::Graphic3d_RenderingParams*)_NativeInstance)->ToShowStats;
+            auto _return = ((::Graphic3d_RenderingParams*)_NativeInstance)->ToShowStats;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Graphic3d_RenderingParams*)_NativeInstance)->ToShowStats = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14877,10 +15099,13 @@ public:
     /// </summary>
     property double ChangeFrameRate {
         double get() {
-            return ((::Graphic3d_FrameStatsDataTmp*)_NativeInstance)->ChangeFrameRate();
+            auto _return = ((::Graphic3d_FrameStatsDataTmp*)_NativeInstance)->ChangeFrameRate();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::Graphic3d_FrameStatsDataTmp*)_NativeInstance)->ChangeFrameRate() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14889,10 +15114,13 @@ public:
     /// </summary>
     property double ChangeFrameRateCpu {
         double get() {
-            return ((::Graphic3d_FrameStatsDataTmp*)_NativeInstance)->ChangeFrameRateCpu();
+            auto _return = ((::Graphic3d_FrameStatsDataTmp*)_NativeInstance)->ChangeFrameRateCpu();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::Graphic3d_FrameStatsDataTmp*)_NativeInstance)->ChangeFrameRateCpu() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14901,10 +15129,13 @@ public:
     /// </summary>
     property double ChangeImmediateFrameRate {
         double get() {
-            return ((::Graphic3d_FrameStatsDataTmp*)_NativeInstance)->ChangeImmediateFrameRate();
+            auto _return = ((::Graphic3d_FrameStatsDataTmp*)_NativeInstance)->ChangeImmediateFrameRate();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::Graphic3d_FrameStatsDataTmp*)_NativeInstance)->ChangeImmediateFrameRate() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -14913,10 +15144,13 @@ public:
     /// </summary>
     property double ChangeImmediateFrameRateCpu {
         double get() {
-            return ((::Graphic3d_FrameStatsDataTmp*)_NativeInstance)->ChangeImmediateFrameRateCpu();
+            auto _return = ((::Graphic3d_FrameStatsDataTmp*)_NativeInstance)->ChangeImmediateFrameRateCpu();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::Graphic3d_FrameStatsDataTmp*)_NativeInstance)->ChangeImmediateFrameRateCpu() = value;
+            System::GC::KeepAlive(this);
         }
     }
 

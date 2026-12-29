@@ -117,13 +117,13 @@ public class EqualityMethodPass : Pass
         w.Indent();
 
         w.Write(comparer.IsStatic 
-            ? $"return ::{method.Class.Name}::{comparer.NativeName}("
-            : $"return NativeInstance->{comparer.NativeName}(");
+            ? $"bool _result = ::{method.Class.Name}::{comparer.NativeName}("
+            : $"bool _result = NativeInstance->{comparer.NativeName}(");
         var pd = comparer.Parameters[0];
         w.Write(pd.Type.IsPointer || pd.Type.IsHandle ? $"(({method.Class.Name}^)obj)->NativeInstance" 
                                                       : $"*(({method.Class.Name}^)obj)->NativeInstance");
         w.WriteLine(");");
-
+        w.WriteReturnAndKeepAlive("_result", "this", "obj");
         w.Outdent();
         w.WriteLine("}");
         w.WriteLine("return false;");
@@ -148,12 +148,13 @@ public class EqualityMethodPass : Pass
         w.WriteLine("}");
 
         w.Write(comparer.IsStatic
-            ? $"return ::{method.Class.Name}::{comparer.NativeName}("
-            : $"return NativeInstance->{comparer.NativeName}(");
+            ? $"bool _result = ::{method.Class.Name}::{comparer.NativeName}("
+            : $"bool _result = NativeInstance->{comparer.NativeName}(");
         var pd = comparer.Parameters[0];
         w.Write(pd.Type.IsPointer || pd.Type.IsHandle ? $"(({method.Class.Name}^)other)->NativeInstance"
             : $"*(({method.Class.Name}^)other)->NativeInstance");
         w.WriteLine(");");
+        w.WriteReturnAndKeepAlive("_result", "this", "other");
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -177,7 +178,8 @@ public class EqualityMethodPass : Pass
 
     void _HashCodeBodyGenerate(MethodDecl method, SourceWriter w)
     {
-        w.WriteLine($"return std::hash<::{method.Class.Name}>{{}}(*NativeInstance);");
+        w.WriteLine($"int _result = (int)std::hash<::{method.Class.Name}>{{}}(*NativeInstance);");
+        w.WriteReturnAndKeepAlive("_result", "this");
     }
 
     //--------------------------------------------------------------------------------------------------

@@ -55,12 +55,14 @@ Macad::Occt::BRepPrimAPI_MakeBox::BRepPrimAPI_MakeBox(Macad::Occt::Ax2 Axes, dou
 void Macad::Occt::BRepPrimAPI_MakeBox::Init(double theDX, double theDY, double theDZ)
 {
     ((::BRepPrimAPI_MakeBox*)_NativeInstance)->Init(theDX, theDY, theDZ);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::BRepPrimAPI_MakeBox::Init(Macad::Occt::Pnt thePnt, double theDX, double theDY, double theDZ)
 {
     pin_ptr<Macad::Occt::Pnt> pp_thePnt = &thePnt;
     ((::BRepPrimAPI_MakeBox*)_NativeInstance)->Init(*(gp_Pnt*)pp_thePnt, theDX, theDY, theDZ);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::BRepPrimAPI_MakeBox::Init(Macad::Occt::Pnt thePnt1, Macad::Occt::Pnt thePnt2)
@@ -68,85 +70,108 @@ void Macad::Occt::BRepPrimAPI_MakeBox::Init(Macad::Occt::Pnt thePnt1, Macad::Occ
     pin_ptr<Macad::Occt::Pnt> pp_thePnt1 = &thePnt1;
     pin_ptr<Macad::Occt::Pnt> pp_thePnt2 = &thePnt2;
     ((::BRepPrimAPI_MakeBox*)_NativeInstance)->Init(*(gp_Pnt*)pp_thePnt1, *(gp_Pnt*)pp_thePnt2);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::BRepPrimAPI_MakeBox::Init(Macad::Occt::Ax2 theAxes, double theDX, double theDY, double theDZ)
 {
     pin_ptr<Macad::Occt::Ax2> pp_theAxes = &theAxes;
     ((::BRepPrimAPI_MakeBox*)_NativeInstance)->Init(*(gp_Ax2*)pp_theAxes, theDX, theDY, theDZ);
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::BRepPrim_Wedge^ Macad::Occt::BRepPrimAPI_MakeBox::Wedge()
 {
     ::BRepPrim_Wedge* _result = new ::BRepPrim_Wedge();
     *_result = ((::BRepPrimAPI_MakeBox*)_NativeInstance)->Wedge();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::BRepPrim_Wedge(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::BRepPrim_Wedge(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::BRepPrimAPI_MakeBox::Build(Macad::Occt::Message_ProgressRange^ theRange)
 {
     ((::BRepPrimAPI_MakeBox*)_NativeInstance)->Build(*(::Message_ProgressRange*)theRange->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theRange);
 }
 
 void Macad::Occt::BRepPrimAPI_MakeBox::Build()
 {
     ((::BRepPrimAPI_MakeBox*)_NativeInstance)->Build(::Message_ProgressRange());
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::TopoDS_Shell^ Macad::Occt::BRepPrimAPI_MakeBox::Shell()
 {
     ::TopoDS_Shell* _result = new ::TopoDS_Shell();
     *_result = (::TopoDS_Shell)((::BRepPrimAPI_MakeBox*)_NativeInstance)->Shell();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shell(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shell(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Solid^ Macad::Occt::BRepPrimAPI_MakeBox::Solid()
 {
     ::TopoDS_Solid* _result = new ::TopoDS_Solid();
     *_result = (::TopoDS_Solid)((::BRepPrimAPI_MakeBox*)_NativeInstance)->Solid();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Solid(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Solid(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Face^ Macad::Occt::BRepPrimAPI_MakeBox::BottomFace()
 {
     ::TopoDS_Face* _result = new ::TopoDS_Face();
     *_result = (::TopoDS_Face)((::BRepPrimAPI_MakeBox*)_NativeInstance)->BottomFace();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Face^ Macad::Occt::BRepPrimAPI_MakeBox::BackFace()
 {
     ::TopoDS_Face* _result = new ::TopoDS_Face();
     *_result = (::TopoDS_Face)((::BRepPrimAPI_MakeBox*)_NativeInstance)->BackFace();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Face^ Macad::Occt::BRepPrimAPI_MakeBox::FrontFace()
 {
     ::TopoDS_Face* _result = new ::TopoDS_Face();
     *_result = (::TopoDS_Face)((::BRepPrimAPI_MakeBox*)_NativeInstance)->FrontFace();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Face^ Macad::Occt::BRepPrimAPI_MakeBox::LeftFace()
 {
     ::TopoDS_Face* _result = new ::TopoDS_Face();
     *_result = (::TopoDS_Face)((::BRepPrimAPI_MakeBox*)_NativeInstance)->LeftFace();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Face^ Macad::Occt::BRepPrimAPI_MakeBox::RightFace()
 {
     ::TopoDS_Face* _result = new ::TopoDS_Face();
     *_result = (::TopoDS_Face)((::BRepPrimAPI_MakeBox*)_NativeInstance)->RightFace();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Face^ Macad::Occt::BRepPrimAPI_MakeBox::TopFace()
 {
     ::TopoDS_Face* _result = new ::TopoDS_Face();
     *_result = (::TopoDS_Face)((::BRepPrimAPI_MakeBox*)_NativeInstance)->TopFace();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -164,38 +189,49 @@ Macad::Occt::BRepPrimAPI_MakeOneAxis::BRepPrimAPI_MakeOneAxis()
 System::IntPtr Macad::Occt::BRepPrimAPI_MakeOneAxis::OneAxis()
 {
     void* _result = ((::BRepPrimAPI_MakeOneAxis*)_NativeInstance)->OneAxis();
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::BRepPrimAPI_MakeOneAxis::Build(Macad::Occt::Message_ProgressRange^ theRange)
 {
     ((::BRepPrimAPI_MakeOneAxis*)_NativeInstance)->Build(*(::Message_ProgressRange*)theRange->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theRange);
 }
 
 void Macad::Occt::BRepPrimAPI_MakeOneAxis::Build()
 {
     ((::BRepPrimAPI_MakeOneAxis*)_NativeInstance)->Build(::Message_ProgressRange());
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::TopoDS_Face^ Macad::Occt::BRepPrimAPI_MakeOneAxis::Face()
 {
     ::TopoDS_Face* _result = new ::TopoDS_Face();
     *_result = (::TopoDS_Face)((::BRepPrimAPI_MakeOneAxis*)_NativeInstance)->Face();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Shell^ Macad::Occt::BRepPrimAPI_MakeOneAxis::Shell()
 {
     ::TopoDS_Shell* _result = new ::TopoDS_Shell();
     *_result = (::TopoDS_Shell)((::BRepPrimAPI_MakeOneAxis*)_NativeInstance)->Shell();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shell(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shell(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Solid^ Macad::Occt::BRepPrimAPI_MakeOneAxis::Solid()
 {
     ::TopoDS_Solid* _result = new ::TopoDS_Solid();
     *_result = (::TopoDS_Solid)((::BRepPrimAPI_MakeOneAxis*)_NativeInstance)->Solid();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Solid(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Solid(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -233,13 +269,17 @@ Macad::Occt::BRepPrimAPI_MakeCone::BRepPrimAPI_MakeCone(Macad::Occt::Ax2 Axes, d
 System::IntPtr Macad::Occt::BRepPrimAPI_MakeCone::OneAxis()
 {
     void* _result = ((::BRepPrimAPI_MakeCone*)_NativeInstance)->OneAxis();
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::BRepPrim_Cone^ Macad::Occt::BRepPrimAPI_MakeCone::Cone()
 {
     ::BRepPrim_Cone& _result = ((::BRepPrimAPI_MakeCone*)_NativeInstance)->Cone();
-    return gcnew Macad::Occt::BRepPrim_Cone(_result);
+    auto _return = gcnew Macad::Occt::BRepPrim_Cone(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -277,13 +317,17 @@ Macad::Occt::BRepPrimAPI_MakeCylinder::BRepPrimAPI_MakeCylinder(Macad::Occt::Ax2
 System::IntPtr Macad::Occt::BRepPrimAPI_MakeCylinder::OneAxis()
 {
     void* _result = ((::BRepPrimAPI_MakeCylinder*)_NativeInstance)->OneAxis();
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::BRepPrim_Cylinder^ Macad::Occt::BRepPrimAPI_MakeCylinder::Cylinder()
 {
     ::BRepPrim_Cylinder& _result = ((::BRepPrimAPI_MakeCylinder*)_NativeInstance)->Cylinder();
-    return gcnew Macad::Occt::BRepPrim_Cylinder(_result);
+    auto _return = gcnew Macad::Occt::BRepPrim_Cylinder(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -297,6 +341,7 @@ Macad::Occt::BRepPrimAPI_MakeHalfSpace::BRepPrimAPI_MakeHalfSpace(Macad::Occt::T
 {
     pin_ptr<Macad::Occt::Pnt> pp_RefPnt = &RefPnt;
     _NativeInstance = new ::BRepPrimAPI_MakeHalfSpace(*(::TopoDS_Face*)Face->NativeInstance, *(gp_Pnt*)pp_RefPnt);
+    System::GC::KeepAlive(Face);
 }
 
 Macad::Occt::BRepPrimAPI_MakeHalfSpace::BRepPrimAPI_MakeHalfSpace(Macad::Occt::TopoDS_Shell^ Shell, Macad::Occt::Pnt RefPnt)
@@ -304,13 +349,16 @@ Macad::Occt::BRepPrimAPI_MakeHalfSpace::BRepPrimAPI_MakeHalfSpace(Macad::Occt::T
 {
     pin_ptr<Macad::Occt::Pnt> pp_RefPnt = &RefPnt;
     _NativeInstance = new ::BRepPrimAPI_MakeHalfSpace(*(::TopoDS_Shell*)Shell->NativeInstance, *(gp_Pnt*)pp_RefPnt);
+    System::GC::KeepAlive(Shell);
 }
 
 Macad::Occt::TopoDS_Solid^ Macad::Occt::BRepPrimAPI_MakeHalfSpace::Solid()
 {
     ::TopoDS_Solid* _result = new ::TopoDS_Solid();
     *_result = (::TopoDS_Solid)((::BRepPrimAPI_MakeHalfSpace*)_NativeInstance)->Solid();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Solid(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Solid(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -329,14 +377,18 @@ Macad::Occt::TopoDS_Shape^ Macad::Occt::BRepPrimAPI_MakeSweep::FirstShape()
 {
     ::TopoDS_Shape* _result = new ::TopoDS_Shape();
     *_result = ((::BRepPrimAPI_MakeSweep*)_NativeInstance)->FirstShape();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Shape^ Macad::Occt::BRepPrimAPI_MakeSweep::LastShape()
 {
     ::TopoDS_Shape* _result = new ::TopoDS_Shape();
     *_result = ((::BRepPrimAPI_MakeSweep*)_NativeInstance)->LastShape();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -350,6 +402,7 @@ Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Sh
 {
     pin_ptr<Macad::Occt::Vec> pp_V = &V;
     _NativeInstance = new ::BRepPrimAPI_MakePrism(*(::TopoDS_Shape*)S->NativeInstance, *(gp_Vec*)pp_V, Copy, Canonize);
+    System::GC::KeepAlive(S);
 }
 
 Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Shape^ S, Macad::Occt::Vec V, bool Copy)
@@ -357,6 +410,7 @@ Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Sh
 {
     pin_ptr<Macad::Occt::Vec> pp_V = &V;
     _NativeInstance = new ::BRepPrimAPI_MakePrism(*(::TopoDS_Shape*)S->NativeInstance, *(gp_Vec*)pp_V, Copy, true);
+    System::GC::KeepAlive(S);
 }
 
 Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Shape^ S, Macad::Occt::Vec V)
@@ -364,6 +418,7 @@ Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Sh
 {
     pin_ptr<Macad::Occt::Vec> pp_V = &V;
     _NativeInstance = new ::BRepPrimAPI_MakePrism(*(::TopoDS_Shape*)S->NativeInstance, *(gp_Vec*)pp_V, false, true);
+    System::GC::KeepAlive(S);
 }
 
 Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Shape^ S, Macad::Occt::Dir D, bool Inf, bool Copy, bool Canonize)
@@ -371,6 +426,7 @@ Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Sh
 {
     pin_ptr<Macad::Occt::Dir> pp_D = &D;
     _NativeInstance = new ::BRepPrimAPI_MakePrism(*(::TopoDS_Shape*)S->NativeInstance, *(gp_Dir*)pp_D, Inf, Copy, Canonize);
+    System::GC::KeepAlive(S);
 }
 
 Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Shape^ S, Macad::Occt::Dir D, bool Inf, bool Copy)
@@ -378,6 +434,7 @@ Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Sh
 {
     pin_ptr<Macad::Occt::Dir> pp_D = &D;
     _NativeInstance = new ::BRepPrimAPI_MakePrism(*(::TopoDS_Shape*)S->NativeInstance, *(gp_Dir*)pp_D, Inf, Copy, true);
+    System::GC::KeepAlive(S);
 }
 
 Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Shape^ S, Macad::Occt::Dir D, bool Inf)
@@ -385,6 +442,7 @@ Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Sh
 {
     pin_ptr<Macad::Occt::Dir> pp_D = &D;
     _NativeInstance = new ::BRepPrimAPI_MakePrism(*(::TopoDS_Shape*)S->NativeInstance, *(gp_Dir*)pp_D, Inf, false, true);
+    System::GC::KeepAlive(S);
 }
 
 Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Shape^ S, Macad::Occt::Dir D)
@@ -392,42 +450,55 @@ Macad::Occt::BRepPrimAPI_MakePrism::BRepPrimAPI_MakePrism(Macad::Occt::TopoDS_Sh
 {
     pin_ptr<Macad::Occt::Dir> pp_D = &D;
     _NativeInstance = new ::BRepPrimAPI_MakePrism(*(::TopoDS_Shape*)S->NativeInstance, *(gp_Dir*)pp_D, true, false, true);
+    System::GC::KeepAlive(S);
 }
 
 void Macad::Occt::BRepPrimAPI_MakePrism::Build(Macad::Occt::Message_ProgressRange^ theRange)
 {
     ((::BRepPrimAPI_MakePrism*)_NativeInstance)->Build(*(::Message_ProgressRange*)theRange->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theRange);
 }
 
 void Macad::Occt::BRepPrimAPI_MakePrism::Build()
 {
     ((::BRepPrimAPI_MakePrism*)_NativeInstance)->Build(::Message_ProgressRange());
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::TopoDS_Shape^ Macad::Occt::BRepPrimAPI_MakePrism::FirstShape()
 {
     ::TopoDS_Shape* _result = new ::TopoDS_Shape();
     *_result = ((::BRepPrimAPI_MakePrism*)_NativeInstance)->FirstShape();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Shape^ Macad::Occt::BRepPrimAPI_MakePrism::LastShape()
 {
     ::TopoDS_Shape* _result = new ::TopoDS_Shape();
     *_result = ((::BRepPrimAPI_MakePrism*)_NativeInstance)->LastShape();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopTools_ListOfShape^ Macad::Occt::BRepPrimAPI_MakePrism::Generated(Macad::Occt::TopoDS_Shape^ S)
 {
     ::TopTools_ListOfShape* _result = new ::TopTools_ListOfShape();
     *_result = (::TopTools_ListOfShape)((::BRepPrimAPI_MakePrism*)_NativeInstance)->Generated(*(::TopoDS_Shape*)S->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopTools_ListOfShape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopTools_ListOfShape(_result);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(S);
+    return _return;
 }
 
 bool Macad::Occt::BRepPrimAPI_MakePrism::IsDeleted(Macad::Occt::TopoDS_Shape^ S)
 {
     bool _result = ((::BRepPrimAPI_MakePrism*)_NativeInstance)->IsDeleted(*(::TopoDS_Shape*)S->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(S);
     return _result;
 }
 
@@ -435,14 +506,20 @@ Macad::Occt::TopoDS_Shape^ Macad::Occt::BRepPrimAPI_MakePrism::FirstShape(Macad:
 {
     ::TopoDS_Shape* _result = new ::TopoDS_Shape();
     *_result = ((::BRepPrimAPI_MakePrism*)_NativeInstance)->FirstShape(*(::TopoDS_Shape*)theShape->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theShape);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Shape^ Macad::Occt::BRepPrimAPI_MakePrism::LastShape(Macad::Occt::TopoDS_Shape^ theShape)
 {
     ::TopoDS_Shape* _result = new ::TopoDS_Shape();
     *_result = ((::BRepPrimAPI_MakePrism*)_NativeInstance)->LastShape(*(::TopoDS_Shape*)theShape->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theShape);
+    return _return;
 }
 
 
@@ -456,6 +533,7 @@ Macad::Occt::BRepPrimAPI_MakeRevol::BRepPrimAPI_MakeRevol(Macad::Occt::TopoDS_Sh
 {
     pin_ptr<Macad::Occt::Ax1> pp_A = &A;
     _NativeInstance = new ::BRepPrimAPI_MakeRevol(*(::TopoDS_Shape*)S->NativeInstance, *(gp_Ax1*)pp_A, D, Copy);
+    System::GC::KeepAlive(S);
 }
 
 Macad::Occt::BRepPrimAPI_MakeRevol::BRepPrimAPI_MakeRevol(Macad::Occt::TopoDS_Shape^ S, Macad::Occt::Ax1 A, double D)
@@ -463,6 +541,7 @@ Macad::Occt::BRepPrimAPI_MakeRevol::BRepPrimAPI_MakeRevol(Macad::Occt::TopoDS_Sh
 {
     pin_ptr<Macad::Occt::Ax1> pp_A = &A;
     _NativeInstance = new ::BRepPrimAPI_MakeRevol(*(::TopoDS_Shape*)S->NativeInstance, *(gp_Ax1*)pp_A, D, false);
+    System::GC::KeepAlive(S);
 }
 
 Macad::Occt::BRepPrimAPI_MakeRevol::BRepPrimAPI_MakeRevol(Macad::Occt::TopoDS_Shape^ S, Macad::Occt::Ax1 A, bool Copy)
@@ -470,6 +549,7 @@ Macad::Occt::BRepPrimAPI_MakeRevol::BRepPrimAPI_MakeRevol(Macad::Occt::TopoDS_Sh
 {
     pin_ptr<Macad::Occt::Ax1> pp_A = &A;
     _NativeInstance = new ::BRepPrimAPI_MakeRevol(*(::TopoDS_Shape*)S->NativeInstance, *(gp_Ax1*)pp_A, Copy);
+    System::GC::KeepAlive(S);
 }
 
 Macad::Occt::BRepPrimAPI_MakeRevol::BRepPrimAPI_MakeRevol(Macad::Occt::TopoDS_Shape^ S, Macad::Occt::Ax1 A)
@@ -477,42 +557,55 @@ Macad::Occt::BRepPrimAPI_MakeRevol::BRepPrimAPI_MakeRevol(Macad::Occt::TopoDS_Sh
 {
     pin_ptr<Macad::Occt::Ax1> pp_A = &A;
     _NativeInstance = new ::BRepPrimAPI_MakeRevol(*(::TopoDS_Shape*)S->NativeInstance, *(gp_Ax1*)pp_A, false);
+    System::GC::KeepAlive(S);
 }
 
 void Macad::Occt::BRepPrimAPI_MakeRevol::Build(Macad::Occt::Message_ProgressRange^ theRange)
 {
     ((::BRepPrimAPI_MakeRevol*)_NativeInstance)->Build(*(::Message_ProgressRange*)theRange->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theRange);
 }
 
 void Macad::Occt::BRepPrimAPI_MakeRevol::Build()
 {
     ((::BRepPrimAPI_MakeRevol*)_NativeInstance)->Build(::Message_ProgressRange());
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::TopoDS_Shape^ Macad::Occt::BRepPrimAPI_MakeRevol::FirstShape()
 {
     ::TopoDS_Shape* _result = new ::TopoDS_Shape();
     *_result = ((::BRepPrimAPI_MakeRevol*)_NativeInstance)->FirstShape();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Shape^ Macad::Occt::BRepPrimAPI_MakeRevol::LastShape()
 {
     ::TopoDS_Shape* _result = new ::TopoDS_Shape();
     *_result = ((::BRepPrimAPI_MakeRevol*)_NativeInstance)->LastShape();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopTools_ListOfShape^ Macad::Occt::BRepPrimAPI_MakeRevol::Generated(Macad::Occt::TopoDS_Shape^ S)
 {
     ::TopTools_ListOfShape* _result = new ::TopTools_ListOfShape();
     *_result = (::TopTools_ListOfShape)((::BRepPrimAPI_MakeRevol*)_NativeInstance)->Generated(*(::TopoDS_Shape*)S->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopTools_ListOfShape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopTools_ListOfShape(_result);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(S);
+    return _return;
 }
 
 bool Macad::Occt::BRepPrimAPI_MakeRevol::IsDeleted(Macad::Occt::TopoDS_Shape^ S)
 {
     bool _result = ((::BRepPrimAPI_MakeRevol*)_NativeInstance)->IsDeleted(*(::TopoDS_Shape*)S->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(S);
     return _result;
 }
 
@@ -520,19 +613,26 @@ Macad::Occt::TopoDS_Shape^ Macad::Occt::BRepPrimAPI_MakeRevol::FirstShape(Macad:
 {
     ::TopoDS_Shape* _result = new ::TopoDS_Shape();
     *_result = ((::BRepPrimAPI_MakeRevol*)_NativeInstance)->FirstShape(*(::TopoDS_Shape*)theShape->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theShape);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Shape^ Macad::Occt::BRepPrimAPI_MakeRevol::LastShape(Macad::Occt::TopoDS_Shape^ theShape)
 {
     ::TopoDS_Shape* _result = new ::TopoDS_Shape();
     *_result = ((::BRepPrimAPI_MakeRevol*)_NativeInstance)->LastShape(*(::TopoDS_Shape*)theShape->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shape(_result);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theShape);
+    return _return;
 }
 
 bool Macad::Occt::BRepPrimAPI_MakeRevol::HasDegenerated()
 {
     bool _result = ((::BRepPrimAPI_MakeRevol*)_NativeInstance)->HasDegenerated();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -540,7 +640,9 @@ Macad::Occt::TopTools_ListOfShape^ Macad::Occt::BRepPrimAPI_MakeRevol::Degenerat
 {
     ::TopTools_ListOfShape* _result = new ::TopTools_ListOfShape();
     *_result = (::TopTools_ListOfShape)((::BRepPrimAPI_MakeRevol*)_NativeInstance)->Degenerated();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopTools_ListOfShape(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopTools_ListOfShape(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -553,24 +655,28 @@ Macad::Occt::BRepPrimAPI_MakeRevolution::BRepPrimAPI_MakeRevolution(Macad::Occt:
     : Macad::Occt::BRepPrimAPI_MakeOneAxis(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::BRepPrimAPI_MakeRevolution(Handle(::Geom_Curve)(Meridian->NativeInstance));
+    System::GC::KeepAlive(Meridian);
 }
 
 Macad::Occt::BRepPrimAPI_MakeRevolution::BRepPrimAPI_MakeRevolution(Macad::Occt::Geom_Curve^ Meridian, double angle)
     : Macad::Occt::BRepPrimAPI_MakeOneAxis(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::BRepPrimAPI_MakeRevolution(Handle(::Geom_Curve)(Meridian->NativeInstance), angle);
+    System::GC::KeepAlive(Meridian);
 }
 
 Macad::Occt::BRepPrimAPI_MakeRevolution::BRepPrimAPI_MakeRevolution(Macad::Occt::Geom_Curve^ Meridian, double VMin, double VMax)
     : Macad::Occt::BRepPrimAPI_MakeOneAxis(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::BRepPrimAPI_MakeRevolution(Handle(::Geom_Curve)(Meridian->NativeInstance), VMin, VMax);
+    System::GC::KeepAlive(Meridian);
 }
 
 Macad::Occt::BRepPrimAPI_MakeRevolution::BRepPrimAPI_MakeRevolution(Macad::Occt::Geom_Curve^ Meridian, double VMin, double VMax, double angle)
     : Macad::Occt::BRepPrimAPI_MakeOneAxis(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::BRepPrimAPI_MakeRevolution(Handle(::Geom_Curve)(Meridian->NativeInstance), VMin, VMax, angle);
+    System::GC::KeepAlive(Meridian);
 }
 
 Macad::Occt::BRepPrimAPI_MakeRevolution::BRepPrimAPI_MakeRevolution(Macad::Occt::Ax2 Axes, Macad::Occt::Geom_Curve^ Meridian)
@@ -578,6 +684,7 @@ Macad::Occt::BRepPrimAPI_MakeRevolution::BRepPrimAPI_MakeRevolution(Macad::Occt:
 {
     pin_ptr<Macad::Occt::Ax2> pp_Axes = &Axes;
     _NativeInstance = new ::BRepPrimAPI_MakeRevolution(*(gp_Ax2*)pp_Axes, Handle(::Geom_Curve)(Meridian->NativeInstance));
+    System::GC::KeepAlive(Meridian);
 }
 
 Macad::Occt::BRepPrimAPI_MakeRevolution::BRepPrimAPI_MakeRevolution(Macad::Occt::Ax2 Axes, Macad::Occt::Geom_Curve^ Meridian, double angle)
@@ -585,6 +692,7 @@ Macad::Occt::BRepPrimAPI_MakeRevolution::BRepPrimAPI_MakeRevolution(Macad::Occt:
 {
     pin_ptr<Macad::Occt::Ax2> pp_Axes = &Axes;
     _NativeInstance = new ::BRepPrimAPI_MakeRevolution(*(gp_Ax2*)pp_Axes, Handle(::Geom_Curve)(Meridian->NativeInstance), angle);
+    System::GC::KeepAlive(Meridian);
 }
 
 Macad::Occt::BRepPrimAPI_MakeRevolution::BRepPrimAPI_MakeRevolution(Macad::Occt::Ax2 Axes, Macad::Occt::Geom_Curve^ Meridian, double VMin, double VMax)
@@ -592,6 +700,7 @@ Macad::Occt::BRepPrimAPI_MakeRevolution::BRepPrimAPI_MakeRevolution(Macad::Occt:
 {
     pin_ptr<Macad::Occt::Ax2> pp_Axes = &Axes;
     _NativeInstance = new ::BRepPrimAPI_MakeRevolution(*(gp_Ax2*)pp_Axes, Handle(::Geom_Curve)(Meridian->NativeInstance), VMin, VMax);
+    System::GC::KeepAlive(Meridian);
 }
 
 Macad::Occt::BRepPrimAPI_MakeRevolution::BRepPrimAPI_MakeRevolution(Macad::Occt::Ax2 Axes, Macad::Occt::Geom_Curve^ Meridian, double VMin, double VMax, double angle)
@@ -599,18 +708,23 @@ Macad::Occt::BRepPrimAPI_MakeRevolution::BRepPrimAPI_MakeRevolution(Macad::Occt:
 {
     pin_ptr<Macad::Occt::Ax2> pp_Axes = &Axes;
     _NativeInstance = new ::BRepPrimAPI_MakeRevolution(*(gp_Ax2*)pp_Axes, Handle(::Geom_Curve)(Meridian->NativeInstance), VMin, VMax, angle);
+    System::GC::KeepAlive(Meridian);
 }
 
 System::IntPtr Macad::Occt::BRepPrimAPI_MakeRevolution::OneAxis()
 {
     void* _result = ((::BRepPrimAPI_MakeRevolution*)_NativeInstance)->OneAxis();
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::BRepPrim_Revolution^ Macad::Occt::BRepPrimAPI_MakeRevolution::Revolution()
 {
     ::BRepPrim_Revolution& _result = ((::BRepPrimAPI_MakeRevolution*)_NativeInstance)->Revolution();
-    return gcnew Macad::Occt::BRepPrim_Revolution(_result);
+    auto _return = gcnew Macad::Occt::BRepPrim_Revolution(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -702,13 +816,17 @@ Macad::Occt::BRepPrimAPI_MakeSphere::BRepPrimAPI_MakeSphere(Macad::Occt::Ax2 Axi
 System::IntPtr Macad::Occt::BRepPrimAPI_MakeSphere::OneAxis()
 {
     void* _result = ((::BRepPrimAPI_MakeSphere*)_NativeInstance)->OneAxis();
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::BRepPrim_Sphere^ Macad::Occt::BRepPrimAPI_MakeSphere::Sphere()
 {
     ::BRepPrim_Sphere& _result = ((::BRepPrimAPI_MakeSphere*)_NativeInstance)->Sphere();
-    return gcnew Macad::Occt::BRepPrim_Sphere(_result);
+    auto _return = gcnew Macad::Occt::BRepPrim_Sphere(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -772,13 +890,17 @@ Macad::Occt::BRepPrimAPI_MakeTorus::BRepPrimAPI_MakeTorus(Macad::Occt::Ax2 Axes,
 System::IntPtr Macad::Occt::BRepPrimAPI_MakeTorus::OneAxis()
 {
     void* _result = ((::BRepPrimAPI_MakeTorus*)_NativeInstance)->OneAxis();
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::BRepPrim_Torus^ Macad::Occt::BRepPrimAPI_MakeTorus::Torus()
 {
     ::BRepPrim_Torus& _result = ((::BRepPrimAPI_MakeTorus*)_NativeInstance)->Torus();
-    return gcnew Macad::Occt::BRepPrim_Torus(_result);
+    auto _return = gcnew Macad::Occt::BRepPrim_Torus(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -817,31 +939,40 @@ Macad::Occt::BRepPrim_Wedge^ Macad::Occt::BRepPrimAPI_MakeWedge::Wedge()
 {
     ::BRepPrim_Wedge* _result = new ::BRepPrim_Wedge();
     *_result = ((::BRepPrimAPI_MakeWedge*)_NativeInstance)->Wedge();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::BRepPrim_Wedge(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::BRepPrim_Wedge(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::BRepPrimAPI_MakeWedge::Build(Macad::Occt::Message_ProgressRange^ theRange)
 {
     ((::BRepPrimAPI_MakeWedge*)_NativeInstance)->Build(*(::Message_ProgressRange*)theRange->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theRange);
 }
 
 void Macad::Occt::BRepPrimAPI_MakeWedge::Build()
 {
     ((::BRepPrimAPI_MakeWedge*)_NativeInstance)->Build(::Message_ProgressRange());
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::TopoDS_Shell^ Macad::Occt::BRepPrimAPI_MakeWedge::Shell()
 {
     ::TopoDS_Shell* _result = new ::TopoDS_Shell();
     *_result = (::TopoDS_Shell)((::BRepPrimAPI_MakeWedge*)_NativeInstance)->Shell();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shell(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shell(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TopoDS_Solid^ Macad::Occt::BRepPrimAPI_MakeWedge::Solid()
 {
     ::TopoDS_Solid* _result = new ::TopoDS_Solid();
     *_result = (::TopoDS_Solid)((::BRepPrimAPI_MakeWedge*)_NativeInstance)->Solid();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Solid(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Solid(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 

@@ -606,10 +606,13 @@ public:
     /// </summary>
     property bool ClosedMode {
         bool get() {
-            return ((::ShapeFix_ComposeShell*)_NativeInstance)->ClosedMode();
+            auto _return = ((::ShapeFix_ComposeShell*)_NativeInstance)->ClosedMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeFix_ComposeShell*)_NativeInstance)->ClosedMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1174,10 +1177,13 @@ public:
     /// </summary>
     property bool ModifyTopologyMode {
         bool get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->ModifyTopologyMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->ModifyTopologyMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeFix_Wire*)_NativeInstance)->ModifyTopologyMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1187,10 +1193,13 @@ public:
     /// </summary>
     property bool ModifyGeometryMode {
         bool get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->ModifyGeometryMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->ModifyGeometryMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeFix_Wire*)_NativeInstance)->ModifyGeometryMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1200,10 +1209,13 @@ public:
     /// </summary>
     property int ModifyRemoveLoopMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->ModifyRemoveLoopMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->ModifyRemoveLoopMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->ModifyRemoveLoopMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1214,10 +1226,13 @@ public:
     /// </summary>
     property bool ClosedWireMode {
         bool get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->ClosedWireMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->ClosedWireMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeFix_Wire*)_NativeInstance)->ClosedWireMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1228,10 +1243,13 @@ public:
     /// </summary>
     property bool PreferencePCurveMode {
         bool get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->PreferencePCurveMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->PreferencePCurveMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeFix_Wire*)_NativeInstance)->PreferencePCurveMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1242,82 +1260,109 @@ public:
     /// </summary>
     property bool FixGapsByRangesMode {
         bool get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixGapsByRangesMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixGapsByRangesMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixGapsByRangesMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixReorderMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixReorderMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixReorderMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixReorderMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixSmallMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixSmallMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixSmallMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixSmallMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixConnectedMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixConnectedMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixConnectedMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixConnectedMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixEdgeCurvesMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixEdgeCurvesMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixEdgeCurvesMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixEdgeCurvesMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixDegeneratedMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixDegeneratedMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixDegeneratedMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixDegeneratedMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixSelfIntersectionMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixSelfIntersectionMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixSelfIntersectionMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixSelfIntersectionMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixLackingMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixLackingMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixLackingMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixLackingMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixGaps3dMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixGaps3dMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixGaps3dMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixGaps3dMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1331,118 +1376,157 @@ public:
     /// </summary>
     property int FixGaps2dMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixGaps2dMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixGaps2dMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixGaps2dMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixReversed2dMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixReversed2dMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixReversed2dMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixReversed2dMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixRemovePCurveMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixRemovePCurveMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixRemovePCurveMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixRemovePCurveMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixAddPCurveMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixAddPCurveMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixAddPCurveMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixAddPCurveMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixRemoveCurve3dMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixRemoveCurve3dMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixRemoveCurve3dMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixRemoveCurve3dMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixAddCurve3dMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixAddCurve3dMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixAddCurve3dMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixAddCurve3dMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixSeamMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixSeamMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixSeamMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixSeamMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixShiftedMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixShiftedMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixShiftedMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixShiftedMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixSameParameterMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixSameParameterMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixSameParameterMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixSameParameterMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixVertexToleranceMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixVertexToleranceMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixVertexToleranceMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixVertexToleranceMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixNotchedEdgesMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixNotchedEdgesMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixNotchedEdgesMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixNotchedEdgesMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixSelfIntersectingEdgeMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixSelfIntersectingEdgeMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixSelfIntersectingEdgeMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixSelfIntersectingEdgeMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixIntersectingEdgesMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixIntersectingEdgesMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixIntersectingEdgesMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixIntersectingEdgesMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1456,19 +1540,25 @@ public:
     /// </summary>
     property int FixNonAdjacentIntersectingEdgesMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixNonAdjacentIntersectingEdgesMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixNonAdjacentIntersectingEdgesMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixNonAdjacentIntersectingEdgesMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int FixTailMode {
         int get() {
-            return ((::ShapeFix_Wire*)_NativeInstance)->FixTailMode();
+            auto _return = ((::ShapeFix_Wire*)_NativeInstance)->FixTailMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Wire*)_NativeInstance)->FixTailMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1863,10 +1953,13 @@ public:
     /// </summary>
     property int FixWireMode {
         int get() {
-            return ((::ShapeFix_Face*)_NativeInstance)->FixWireMode();
+            auto _return = ((::ShapeFix_Face*)_NativeInstance)->FixWireMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Face*)_NativeInstance)->FixWireMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1876,10 +1969,13 @@ public:
     /// </summary>
     property int FixOrientationMode {
         int get() {
-            return ((::ShapeFix_Face*)_NativeInstance)->FixOrientationMode();
+            auto _return = ((::ShapeFix_Face*)_NativeInstance)->FixOrientationMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Face*)_NativeInstance)->FixOrientationMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1891,10 +1987,13 @@ public:
     /// </summary>
     property int FixAddNaturalBoundMode {
         int get() {
-            return ((::ShapeFix_Face*)_NativeInstance)->FixAddNaturalBoundMode();
+            auto _return = ((::ShapeFix_Face*)_NativeInstance)->FixAddNaturalBoundMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Face*)_NativeInstance)->FixAddNaturalBoundMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1904,10 +2003,13 @@ public:
     /// </summary>
     property int FixMissingSeamMode {
         int get() {
-            return ((::ShapeFix_Face*)_NativeInstance)->FixMissingSeamMode();
+            auto _return = ((::ShapeFix_Face*)_NativeInstance)->FixMissingSeamMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Face*)_NativeInstance)->FixMissingSeamMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1917,10 +2019,13 @@ public:
     /// </summary>
     property int FixSmallAreaWireMode {
         int get() {
-            return ((::ShapeFix_Face*)_NativeInstance)->FixSmallAreaWireMode();
+            auto _return = ((::ShapeFix_Face*)_NativeInstance)->FixSmallAreaWireMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Face*)_NativeInstance)->FixSmallAreaWireMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1930,10 +2035,13 @@ public:
     /// </summary>
     property int RemoveSmallAreaFaceMode {
         int get() {
-            return ((::ShapeFix_Face*)_NativeInstance)->RemoveSmallAreaFaceMode();
+            auto _return = ((::ShapeFix_Face*)_NativeInstance)->RemoveSmallAreaFaceMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Face*)_NativeInstance)->RemoveSmallAreaFaceMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1943,10 +2051,13 @@ public:
     /// </summary>
     property int FixIntersectingWiresMode {
         int get() {
-            return ((::ShapeFix_Face*)_NativeInstance)->FixIntersectingWiresMode();
+            auto _return = ((::ShapeFix_Face*)_NativeInstance)->FixIntersectingWiresMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Face*)_NativeInstance)->FixIntersectingWiresMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1956,10 +2067,13 @@ public:
     /// </summary>
     property int FixLoopWiresMode {
         int get() {
-            return ((::ShapeFix_Face*)_NativeInstance)->FixLoopWiresMode();
+            auto _return = ((::ShapeFix_Face*)_NativeInstance)->FixLoopWiresMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Face*)_NativeInstance)->FixLoopWiresMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1969,10 +2083,13 @@ public:
     /// </summary>
     property int FixSplitFaceMode {
         int get() {
-            return ((::ShapeFix_Face*)_NativeInstance)->FixSplitFaceMode();
+            auto _return = ((::ShapeFix_Face*)_NativeInstance)->FixSplitFaceMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Face*)_NativeInstance)->FixSplitFaceMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1982,10 +2099,13 @@ public:
     /// </summary>
     property int AutoCorrectPrecisionMode {
         int get() {
-            return ((::ShapeFix_Face*)_NativeInstance)->AutoCorrectPrecisionMode();
+            auto _return = ((::ShapeFix_Face*)_NativeInstance)->AutoCorrectPrecisionMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Face*)_NativeInstance)->AutoCorrectPrecisionMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1995,10 +2115,13 @@ public:
     /// </summary>
     property int FixPeriodicDegeneratedMode {
         int get() {
-            return ((::ShapeFix_Face*)_NativeInstance)->FixPeriodicDegeneratedMode();
+            auto _return = ((::ShapeFix_Face*)_NativeInstance)->FixPeriodicDegeneratedMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Face*)_NativeInstance)->FixPeriodicDegeneratedMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2550,10 +2673,13 @@ public:
     /// </summary>
     property int FixShellMode {
         int get() {
-            return ((::ShapeFix_Solid*)_NativeInstance)->FixShellMode();
+            auto _return = ((::ShapeFix_Solid*)_NativeInstance)->FixShellMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Solid*)_NativeInstance)->FixShellMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2563,10 +2689,13 @@ public:
     /// </summary>
     property int FixShellOrientationMode {
         int get() {
-            return ((::ShapeFix_Solid*)_NativeInstance)->FixShellOrientationMode();
+            auto _return = ((::ShapeFix_Solid*)_NativeInstance)->FixShellOrientationMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Solid*)_NativeInstance)->FixShellOrientationMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2579,10 +2708,13 @@ public:
     /// </summary>
     property bool CreateOpenSolidMode {
         bool get() {
-            return ((::ShapeFix_Solid*)_NativeInstance)->CreateOpenSolidMode();
+            auto _return = ((::ShapeFix_Solid*)_NativeInstance)->CreateOpenSolidMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeFix_Solid*)_NativeInstance)->CreateOpenSolidMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2685,10 +2817,13 @@ public:
     /// </summary>
     property int FixFaceMode {
         int get() {
-            return ((::ShapeFix_Shell*)_NativeInstance)->FixFaceMode();
+            auto _return = ((::ShapeFix_Shell*)_NativeInstance)->FixFaceMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Shell*)_NativeInstance)->FixFaceMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2698,10 +2833,13 @@ public:
     /// </summary>
     property int FixOrientationMode {
         int get() {
-            return ((::ShapeFix_Shell*)_NativeInstance)->FixOrientationMode();
+            auto _return = ((::ShapeFix_Shell*)_NativeInstance)->FixOrientationMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Shell*)_NativeInstance)->FixOrientationMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2865,10 +3003,13 @@ public:
     /// </summary>
     property int FixSolidMode {
         int get() {
-            return ((::ShapeFix_Shape*)_NativeInstance)->FixSolidMode();
+            auto _return = ((::ShapeFix_Shape*)_NativeInstance)->FixSolidMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Shape*)_NativeInstance)->FixSolidMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2878,10 +3019,13 @@ public:
     /// </summary>
     property int FixFreeShellMode {
         int get() {
-            return ((::ShapeFix_Shape*)_NativeInstance)->FixFreeShellMode();
+            auto _return = ((::ShapeFix_Shape*)_NativeInstance)->FixFreeShellMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Shape*)_NativeInstance)->FixFreeShellMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2891,10 +3035,13 @@ public:
     /// </summary>
     property int FixFreeFaceMode {
         int get() {
-            return ((::ShapeFix_Shape*)_NativeInstance)->FixFreeFaceMode();
+            auto _return = ((::ShapeFix_Shape*)_NativeInstance)->FixFreeFaceMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Shape*)_NativeInstance)->FixFreeFaceMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2904,10 +3051,13 @@ public:
     /// </summary>
     property int FixFreeWireMode {
         int get() {
-            return ((::ShapeFix_Shape*)_NativeInstance)->FixFreeWireMode();
+            auto _return = ((::ShapeFix_Shape*)_NativeInstance)->FixFreeWireMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Shape*)_NativeInstance)->FixFreeWireMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2917,10 +3067,13 @@ public:
     /// </summary>
     property int FixSameParameterMode {
         int get() {
-            return ((::ShapeFix_Shape*)_NativeInstance)->FixSameParameterMode();
+            auto _return = ((::ShapeFix_Shape*)_NativeInstance)->FixSameParameterMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Shape*)_NativeInstance)->FixSameParameterMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2930,10 +3083,13 @@ public:
     /// </summary>
     property int FixVertexPositionMode {
         int get() {
-            return ((::ShapeFix_Shape*)_NativeInstance)->FixVertexPositionMode();
+            auto _return = ((::ShapeFix_Shape*)_NativeInstance)->FixVertexPositionMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Shape*)_NativeInstance)->FixVertexPositionMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2943,10 +3099,13 @@ public:
     /// </summary>
     property int FixVertexTolMode {
         int get() {
-            return ((::ShapeFix_Shape*)_NativeInstance)->FixVertexTolMode();
+            auto _return = ((::ShapeFix_Shape*)_NativeInstance)->FixVertexTolMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeFix_Shape*)_NativeInstance)->FixVertexTolMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3256,10 +3415,13 @@ public:
     /// </summary>
     property bool ModeDropSmallEdges {
         bool get() {
-            return ((::ShapeFix_Wireframe*)_NativeInstance)->ModeDropSmallEdges();
+            auto _return = ((::ShapeFix_Wireframe*)_NativeInstance)->ModeDropSmallEdges();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeFix_Wireframe*)_NativeInstance)->ModeDropSmallEdges() = value;
+            System::GC::KeepAlive(this);
         }
     }
 

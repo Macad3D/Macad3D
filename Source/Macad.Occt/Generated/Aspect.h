@@ -1093,10 +1093,13 @@ public:
     /// </summary>
     property long long unsigned int ActiveOrigin {
         long long unsigned int get() {
-            return ((::Aspect_XRAnalogActionData*)_NativeInstance)->ActiveOrigin;
+            auto _return = ((::Aspect_XRAnalogActionData*)_NativeInstance)->ActiveOrigin;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(long long unsigned int value) {
             ((::Aspect_XRAnalogActionData*)_NativeInstance)->ActiveOrigin = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1105,10 +1108,13 @@ public:
     /// </summary>
     property float UpdateTime {
         float get() {
-            return ((::Aspect_XRAnalogActionData*)_NativeInstance)->UpdateTime;
+            auto _return = ((::Aspect_XRAnalogActionData*)_NativeInstance)->UpdateTime;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Aspect_XRAnalogActionData*)_NativeInstance)->UpdateTime = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1117,10 +1123,13 @@ public:
     /// </summary>
     property bool IsActive {
         bool get() {
-            return ((::Aspect_XRAnalogActionData*)_NativeInstance)->IsActive;
+            auto _return = ((::Aspect_XRAnalogActionData*)_NativeInstance)->IsActive;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Aspect_XRAnalogActionData*)_NativeInstance)->IsActive = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1172,10 +1181,13 @@ public:
     /// </summary>
     property long long unsigned int ActiveOrigin {
         long long unsigned int get() {
-            return ((::Aspect_XRDigitalActionData*)_NativeInstance)->ActiveOrigin;
+            auto _return = ((::Aspect_XRDigitalActionData*)_NativeInstance)->ActiveOrigin;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(long long unsigned int value) {
             ((::Aspect_XRDigitalActionData*)_NativeInstance)->ActiveOrigin = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1184,10 +1196,13 @@ public:
     /// </summary>
     property float UpdateTime {
         float get() {
-            return ((::Aspect_XRDigitalActionData*)_NativeInstance)->UpdateTime;
+            auto _return = ((::Aspect_XRDigitalActionData*)_NativeInstance)->UpdateTime;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Aspect_XRDigitalActionData*)_NativeInstance)->UpdateTime = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1196,10 +1211,13 @@ public:
     /// </summary>
     property bool IsActive {
         bool get() {
-            return ((::Aspect_XRDigitalActionData*)_NativeInstance)->IsActive;
+            auto _return = ((::Aspect_XRDigitalActionData*)_NativeInstance)->IsActive;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Aspect_XRDigitalActionData*)_NativeInstance)->IsActive = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1208,10 +1226,13 @@ public:
     /// </summary>
     property bool IsPressed {
         bool get() {
-            return ((::Aspect_XRDigitalActionData*)_NativeInstance)->IsPressed;
+            auto _return = ((::Aspect_XRDigitalActionData*)_NativeInstance)->IsPressed;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Aspect_XRDigitalActionData*)_NativeInstance)->IsPressed = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1220,10 +1241,13 @@ public:
     /// </summary>
     property bool IsChanged {
         bool get() {
-            return ((::Aspect_XRDigitalActionData*)_NativeInstance)->IsChanged;
+            auto _return = ((::Aspect_XRDigitalActionData*)_NativeInstance)->IsChanged;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Aspect_XRDigitalActionData*)_NativeInstance)->IsChanged = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1271,10 +1295,13 @@ public:
     /// </summary>
     property float Delay {
         float get() {
-            return ((::Aspect_XRHapticActionData*)_NativeInstance)->Delay;
+            auto _return = ((::Aspect_XRHapticActionData*)_NativeInstance)->Delay;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Aspect_XRHapticActionData*)_NativeInstance)->Delay = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1283,10 +1310,13 @@ public:
     /// </summary>
     property float Duration {
         float get() {
-            return ((::Aspect_XRHapticActionData*)_NativeInstance)->Duration;
+            auto _return = ((::Aspect_XRHapticActionData*)_NativeInstance)->Duration;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Aspect_XRHapticActionData*)_NativeInstance)->Duration = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1295,10 +1325,13 @@ public:
     /// </summary>
     property float Frequency {
         float get() {
-            return ((::Aspect_XRHapticActionData*)_NativeInstance)->Frequency;
+            auto _return = ((::Aspect_XRHapticActionData*)_NativeInstance)->Frequency;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Aspect_XRHapticActionData*)_NativeInstance)->Frequency = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1307,10 +1340,13 @@ public:
     /// </summary>
     property float Amplitude {
         float get() {
-            return ((::Aspect_XRHapticActionData*)_NativeInstance)->Amplitude;
+            auto _return = ((::Aspect_XRHapticActionData*)_NativeInstance)->Amplitude;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::Aspect_XRHapticActionData*)_NativeInstance)->Amplitude = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1362,10 +1398,13 @@ public:
     /// </summary>
     property bool IsValidPose {
         bool get() {
-            return ((::Aspect_TrackedDevicePose*)_NativeInstance)->IsValidPose;
+            auto _return = ((::Aspect_TrackedDevicePose*)_NativeInstance)->IsValidPose;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Aspect_TrackedDevicePose*)_NativeInstance)->IsValidPose = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1374,10 +1413,13 @@ public:
     /// </summary>
     property bool IsConnectedDevice {
         bool get() {
-            return ((::Aspect_TrackedDevicePose*)_NativeInstance)->IsConnectedDevice;
+            auto _return = ((::Aspect_TrackedDevicePose*)_NativeInstance)->IsConnectedDevice;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Aspect_TrackedDevicePose*)_NativeInstance)->IsConnectedDevice = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1425,10 +1467,13 @@ public:
     /// </summary>
     property long long unsigned int ActiveOrigin {
         long long unsigned int get() {
-            return ((::Aspect_XRPoseActionData*)_NativeInstance)->ActiveOrigin;
+            auto _return = ((::Aspect_XRPoseActionData*)_NativeInstance)->ActiveOrigin;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(long long unsigned int value) {
             ((::Aspect_XRPoseActionData*)_NativeInstance)->ActiveOrigin = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1437,10 +1482,13 @@ public:
     /// </summary>
     property bool IsActive {
         bool get() {
-            return ((::Aspect_XRPoseActionData*)_NativeInstance)->IsActive;
+            auto _return = ((::Aspect_XRPoseActionData*)_NativeInstance)->IsActive;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Aspect_XRPoseActionData*)_NativeInstance)->IsActive = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1488,10 +1536,13 @@ public:
     /// </summary>
     property double Delta {
         double get() {
-            return ((::Aspect_ScrollDelta*)_NativeInstance)->Delta;
+            auto _return = ((::Aspect_ScrollDelta*)_NativeInstance)->Delta;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::Aspect_ScrollDelta*)_NativeInstance)->Delta = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1500,10 +1551,13 @@ public:
     /// </summary>
     property unsigned int Flags {
         unsigned int get() {
-            return ((::Aspect_ScrollDelta*)_NativeInstance)->Flags;
+            auto _return = ((::Aspect_ScrollDelta*)_NativeInstance)->Flags;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned int value) {
             ((::Aspect_ScrollDelta*)_NativeInstance)->Flags = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3182,10 +3236,13 @@ public:
     /// </summary>
     property bool IsPreciseDevice {
         bool get() {
-            return ((::Aspect_Touch*)_NativeInstance)->IsPreciseDevice;
+            auto _return = ((::Aspect_Touch*)_NativeInstance)->IsPreciseDevice;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::Aspect_Touch*)_NativeInstance)->IsPreciseDevice = value;
+            System::GC::KeepAlive(this);
         }
     }
 

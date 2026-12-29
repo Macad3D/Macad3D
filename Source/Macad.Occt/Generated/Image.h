@@ -685,10 +685,13 @@ public:
     /// </summary>
     property int Width {
         int get() {
-            return ((::Image_VideoParams*)_NativeInstance)->Width;
+            auto _return = ((::Image_VideoParams*)_NativeInstance)->Width;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Image_VideoParams*)_NativeInstance)->Width = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -697,10 +700,13 @@ public:
     /// </summary>
     property int Height {
         int get() {
-            return ((::Image_VideoParams*)_NativeInstance)->Height;
+            auto _return = ((::Image_VideoParams*)_NativeInstance)->Height;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Image_VideoParams*)_NativeInstance)->Height = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -709,10 +715,13 @@ public:
     /// </summary>
     property int FpsNum {
         int get() {
-            return ((::Image_VideoParams*)_NativeInstance)->FpsNum;
+            auto _return = ((::Image_VideoParams*)_NativeInstance)->FpsNum;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Image_VideoParams*)_NativeInstance)->FpsNum = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -721,10 +730,13 @@ public:
     /// </summary>
     property int FpsDen {
         int get() {
-            return ((::Image_VideoParams*)_NativeInstance)->FpsDen;
+            auto _return = ((::Image_VideoParams*)_NativeInstance)->FpsDen;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Image_VideoParams*)_NativeInstance)->FpsDen = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -782,10 +794,13 @@ public:
     /// </summary>
     property long long unsigned int SizeBPP {
         long long unsigned int get() {
-            return ((::Image_PixMapData*)_NativeInstance)->SizeBPP;
+            auto _return = ((::Image_PixMapData*)_NativeInstance)->SizeBPP;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(long long unsigned int value) {
             ((::Image_PixMapData*)_NativeInstance)->SizeBPP = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -794,10 +809,13 @@ public:
     /// </summary>
     property long long unsigned int SizeX {
         long long unsigned int get() {
-            return ((::Image_PixMapData*)_NativeInstance)->SizeX;
+            auto _return = ((::Image_PixMapData*)_NativeInstance)->SizeX;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(long long unsigned int value) {
             ((::Image_PixMapData*)_NativeInstance)->SizeX = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -806,10 +824,13 @@ public:
     /// </summary>
     property long long unsigned int SizeY {
         long long unsigned int get() {
-            return ((::Image_PixMapData*)_NativeInstance)->SizeY;
+            auto _return = ((::Image_PixMapData*)_NativeInstance)->SizeY;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(long long unsigned int value) {
             ((::Image_PixMapData*)_NativeInstance)->SizeY = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -818,10 +839,13 @@ public:
     /// </summary>
     property long long unsigned int SizeZ {
         long long unsigned int get() {
-            return ((::Image_PixMapData*)_NativeInstance)->SizeZ;
+            auto _return = ((::Image_PixMapData*)_NativeInstance)->SizeZ;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(long long unsigned int value) {
             ((::Image_PixMapData*)_NativeInstance)->SizeZ = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -830,10 +854,13 @@ public:
     /// </summary>
     property long long unsigned int SizeRowBytes {
         long long unsigned int get() {
-            return ((::Image_PixMapData*)_NativeInstance)->SizeRowBytes;
+            auto _return = ((::Image_PixMapData*)_NativeInstance)->SizeRowBytes;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(long long unsigned int value) {
             ((::Image_PixMapData*)_NativeInstance)->SizeRowBytes = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -842,10 +869,13 @@ public:
     /// </summary>
     property long long unsigned int SizeSliceBytes {
         long long unsigned int get() {
-            return ((::Image_PixMapData*)_NativeInstance)->SizeSliceBytes;
+            auto _return = ((::Image_PixMapData*)_NativeInstance)->SizeSliceBytes;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(long long unsigned int value) {
             ((::Image_PixMapData*)_NativeInstance)->SizeSliceBytes = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -854,10 +884,13 @@ public:
     /// </summary>
     property long long unsigned int TopToDown {
         long long unsigned int get() {
-            return ((::Image_PixMapData*)_NativeInstance)->TopToDown;
+            auto _return = ((::Image_PixMapData*)_NativeInstance)->TopToDown;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(long long unsigned int value) {
             ((::Image_PixMapData*)_NativeInstance)->TopToDown = value;
+            System::GC::KeepAlive(this);
         }
     }
 

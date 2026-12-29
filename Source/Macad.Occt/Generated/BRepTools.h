@@ -1499,10 +1499,13 @@ public:
     /// </summary>
     property bool ModeConsiderLocation {
         bool get() {
-            return ((::BRepTools_ReShape*)_NativeInstance)->ModeConsiderLocation();
+            auto _return = ((::BRepTools_ReShape*)_NativeInstance)->ModeConsiderLocation();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::BRepTools_ReShape*)_NativeInstance)->ModeConsiderLocation() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2062,10 +2065,13 @@ public:
     /// </summary>
     property bool IsCopyMesh {
         bool get() {
-            return ((::BRepTools_TrsfModification*)_NativeInstance)->IsCopyMesh();
+            auto _return = ((::BRepTools_TrsfModification*)_NativeInstance)->IsCopyMesh();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::BRepTools_TrsfModification*)_NativeInstance)->IsCopyMesh() = value;
+            System::GC::KeepAlive(this);
         }
     }
 

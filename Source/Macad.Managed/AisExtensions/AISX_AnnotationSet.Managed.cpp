@@ -56,6 +56,7 @@ namespace Macad
 				void ClearAnnotations()
 				{
 					NativeInstance->ClearAnnotations();
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -64,7 +65,9 @@ namespace Macad
 				/// <returns>The index of the new annotation.</returns>
 				int AddAnnotation()
 				{
-					return NativeInstance->AddAnnotation();
+					auto _result = NativeInstance->AddAnnotation();
+					System::GC::KeepAlive(this);
+					return _result;
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -79,6 +82,7 @@ namespace Macad
 					STRUCT_PIN(start, Pnt, gp_Pnt);
 					STRUCT_PIN(end, Pnt, gp_Pnt);
 					NativeInstance->AddSegment(index, *start_ptr, *end_ptr, (::AISX_AnnotationSet::LineKind)kind);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -90,6 +94,7 @@ namespace Macad
 				{
 					STRUCT_PIN(point, Pnt, gp_Pnt);
 					NativeInstance->AddDot(index, *point_ptr);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -106,6 +111,7 @@ namespace Macad
 						nativePoints.emplace_back(point.X, point.Y, point.Z);
 					}
 					NativeInstance->AddPolyline(index, nativePoints, (::AISX_AnnotationSet::LineKind)kind);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -116,6 +122,7 @@ namespace Macad
 				void SetWarning(int index, bool hasWarning)
 				{
 					NativeInstance->SetWarning(index, hasWarning);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -127,6 +134,7 @@ namespace Macad
 				{
 					pin_ptr<const wchar_t> symbolPtr = PtrToStringChars(symbol == nullptr ? String::Empty : symbol);
 					NativeInstance->SetLabelSymbol(index, ::TCollection_ExtendedString((Standard_ExtString)symbolPtr));
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -142,6 +150,7 @@ namespace Macad
 					STRUCT_PIN(anchor, Pnt, gp_Pnt);
 					pin_ptr<const wchar_t> textPtr = PtrToStringChars(text == nullptr ? String::Empty : text);
 					NativeInstance->SetLabel(index, *anchor_ptr, ::TCollection_ExtendedString((Standard_ExtString)textPtr), isOriginalSize, isOverridden);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -162,6 +171,7 @@ namespace Macad
 						nativeOutline.emplace_back(point.X, point.Y);
 					}
 					NativeInstance->SetElement(index, *anchor_ptr, ::TCollection_ExtendedString((Standard_ExtString)textPtr), nativeOutline);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -194,6 +204,7 @@ namespace Macad
 						nativeOutline.emplace_back(point.X, point.Y);
 					}
 					NativeInstance->SetElement(index, *anchor_ptr, nativeStrokes, nativeOutline, hasBorder);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -224,6 +235,7 @@ namespace Macad
 						nativeOutline.emplace_back(point.X, point.Y);
 					}
 					NativeInstance->SetTextElement(index, *anchor_ptr, nativeLines, lineHeight, nativeOutline, hasBorder);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -241,6 +253,7 @@ namespace Macad
 					STRUCT_PIN(first, Dir, gp_Dir);
 					STRUCT_PIN(second, Dir, gp_Dir);
 					NativeInstance->SetCross(index, *point_ptr, *first_ptr, *second_ptr, size);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -253,6 +266,7 @@ namespace Macad
 				{
 					STRUCT_PIN(point, Pnt, gp_Pnt);
 					NativeInstance->SetCross(index, *point_ptr, size);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -263,7 +277,9 @@ namespace Macad
 				double GetElementTextWidth(String^ text)
 				{
 					pin_ptr<const wchar_t> textPtr = PtrToStringChars(text == nullptr ? String::Empty : text);
-					return NativeInstance->ElementTextWidth(::TCollection_ExtendedString((Standard_ExtString)textPtr));
+					auto _result = NativeInstance->ElementTextWidth(::TCollection_ExtendedString((Standard_ExtString)textPtr));
+					System::GC::KeepAlive(this);
+					return _result;
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -273,6 +289,7 @@ namespace Macad
 				void SetElementZLayer(int layerId)
 				{
 					NativeInstance->SetElementZLayer(layerId);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -283,6 +300,7 @@ namespace Macad
 				void SetBroken(int index, bool isBroken)
 				{
 					NativeInstance->SetBroken(index, isBroken);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -292,6 +310,8 @@ namespace Macad
 				void SetSelectionColor(Quantity_Color^ color)
 				{
 					NativeInstance->SetSelectionColor(*color->NativeInstance);
+					System::GC::KeepAlive(this);
+					System::GC::KeepAlive(color);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -301,6 +321,8 @@ namespace Macad
 				void SetBrokenColor(Quantity_Color^ color)
 				{
 					NativeInstance->SetBrokenColor(*color->NativeInstance);
+					System::GC::KeepAlive(this);
+					System::GC::KeepAlive(color);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -310,6 +332,8 @@ namespace Macad
 				void SetTextColor(Quantity_Color^ color)
 				{
 					NativeInstance->SetTextColor(*color->NativeInstance);
+					System::GC::KeepAlive(this);
+					System::GC::KeepAlive(color);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -319,6 +343,7 @@ namespace Macad
 				void SetItalic(bool isItalic)
 				{
 					NativeInstance->SetItalic(isItalic);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -328,6 +353,7 @@ namespace Macad
 				void SetDpiScale(double scale)
 				{
 					NativeInstance->SetDpiScale(scale);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -339,6 +365,7 @@ namespace Macad
 				void SetFocusedAnnotation(int index)
 				{
 					NativeInstance->SetFocusedAnnotation(index);
+					System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -355,6 +382,9 @@ namespace Macad
 				void AddLabelsToBox(Bnd_Box^ box, V3d_View^ view)
 				{
 					NativeInstance->AddLabelsToBox(*box->NativeInstance, Handle(::V3d_View)(view->NativeInstance));
+					System::GC::KeepAlive(this);
+					System::GC::KeepAlive(box);
+					System::GC::KeepAlive(view);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -366,7 +396,9 @@ namespace Macad
 				{
 					if (owner == nullptr)
 						return -1;
-					return ::AISX_AnnotationSet::GetAnnotationIndex(Handle(::SelectMgr_EntityOwner)(owner->NativeInstance));
+					int _result = ::AISX_AnnotationSet::GetAnnotationIndex(Handle(::SelectMgr_EntityOwner)(owner->NativeInstance));
+					System::GC::KeepAlive(owner);
+					return _result;
 				}
 			};
 		};

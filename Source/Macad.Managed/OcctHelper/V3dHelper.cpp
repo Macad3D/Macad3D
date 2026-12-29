@@ -16,6 +16,7 @@ namespace Macad
 			    static void SetSubviewComposer(Macad::Occt::V3d_View^ view, bool theIsComposer)
 				{
 					view->NativeInstance->View()->SetSubviewComposer(theIsComposer);
+					System::GC::KeepAlive(view);
 				}
 
                 //--------------------------------------------------------------------------------------------------
@@ -26,6 +27,9 @@ namespace Macad
                     gview->SetSubviewSize(*(::Graphic3d_Vec2d*)theSize->NativeInstance);
 					gview->SetSubviewOffset(*(::Graphic3d_Vec2d*)theOffset->NativeInstance);
 					gview->Resized();
+					System::GC::KeepAlive(view);
+					System::GC::KeepAlive(theSize);
+					System::GC::KeepAlive(theOffset);
 				}
 			};
 		}

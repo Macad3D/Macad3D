@@ -1830,10 +1830,13 @@ public:
     /// </summary>
     property bool ModifyBigSplineMode {
         bool get() {
-            return ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyBigSplineMode();
+            auto _return = ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyBigSplineMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyBigSplineMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1842,10 +1845,13 @@ public:
     /// </summary>
     property bool ModifyIndirectMode {
         bool get() {
-            return ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyIndirectMode();
+            auto _return = ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyIndirectMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyIndirectMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1854,10 +1860,13 @@ public:
     /// </summary>
     property bool ModifyOffsetSurfaceMode {
         bool get() {
-            return ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyOffsetSurfaceMode();
+            auto _return = ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyOffsetSurfaceMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyOffsetSurfaceMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1867,10 +1876,13 @@ public:
     /// </summary>
     property bool ModifyTrimmed3dMode {
         bool get() {
-            return ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyTrimmed3dMode();
+            auto _return = ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyTrimmed3dMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyTrimmed3dMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1880,10 +1892,13 @@ public:
     /// </summary>
     property bool ModifyOffsetCurveMode {
         bool get() {
-            return ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyOffsetCurveMode();
+            auto _return = ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyOffsetCurveMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyOffsetCurveMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1893,19 +1908,25 @@ public:
     /// </summary>
     property bool ModifyTrimmed2dMode {
         bool get() {
-            return ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyTrimmed2dMode();
+            auto _return = ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyTrimmed2dMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyTrimmed2dMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property bool ModifyOffestSurfaceMode {
         bool get() {
-            return ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyOffestSurfaceMode();
+            auto _return = ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyOffestSurfaceMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeAnalysis_ShapeContents*)_NativeInstance)->ModifyOffestSurfaceMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2681,10 +2702,13 @@ public:
     /// </summary>
     property bool ForceProjection {
         bool get() {
-            return ((::ShapeAnalysis_TransferParametersProj*)_NativeInstance)->ForceProjection();
+            auto _return = ((::ShapeAnalysis_TransferParametersProj*)_NativeInstance)->ForceProjection();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeAnalysis_TransferParametersProj*)_NativeInstance)->ForceProjection() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2789,10 +2813,13 @@ public:
     /// </summary>
     property bool KeepLoopsMode {
         bool get() {
-            return ((::ShapeAnalysis_WireOrder*)_NativeInstance)->KeepLoopsMode();
+            auto _return = ((::ShapeAnalysis_WireOrder*)_NativeInstance)->KeepLoopsMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeAnalysis_WireOrder*)_NativeInstance)->KeepLoopsMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 

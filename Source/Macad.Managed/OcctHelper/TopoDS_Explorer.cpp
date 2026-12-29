@@ -168,6 +168,7 @@ namespace Macad
 						// Init first level
 						_Initialized = true;
 						_iteratorStack->push(new ::TopoDS_Iterator(*_Shape->NativeInstance, _CumOrientation, _CumLocation));
+						System::GC::KeepAlive(_Shape);
 						return _FindNext();
 					}
 				};

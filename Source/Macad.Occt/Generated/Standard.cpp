@@ -44,6 +44,7 @@ Macad::Occt::Standard_DumpValue::Standard_DumpValue(Macad::Occt::TCollection_Asc
     : Macad::Occt::BaseClass<::Standard_DumpValue>(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::Standard_DumpValue(*(::TCollection_AsciiString*)theValue->NativeInstance, theStartPos);
+    System::GC::KeepAlive(theValue);
 }
 
 
@@ -172,12 +173,15 @@ void Macad::Occt::Standard_Failure::Print(System::IO::TextWriter^ theStream)
     std::ostringstream oss_theStream;
     ((::Standard_Failure*)_NativeInstance)->Print(oss_theStream);
     theStream->Write(gcnew System::String(oss_theStream.str().c_str()));
+    System::GC::KeepAlive(this);
 }
 
 System::String^ Macad::Occt::Standard_Failure::GetMessageString()
 {
     Standard_CString _result = ((::Standard_Failure*)_NativeInstance)->GetMessageString();
-    return gcnew System::String(_result);
+    auto _return = gcnew System::String(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::Standard_Failure::SetMessageString(System::String^ theMessage)
@@ -185,12 +189,15 @@ void Macad::Occt::Standard_Failure::SetMessageString(System::String^ theMessage)
     const char* sz_theMessage = (char*)(void*)Marshal::StringToHGlobalAnsi(theMessage);
     ((::Standard_Failure*)_NativeInstance)->SetMessageString(sz_theMessage);
     Marshal::FreeHGlobal((System::IntPtr)(void*)sz_theMessage);
+    System::GC::KeepAlive(this);
 }
 
 System::String^ Macad::Occt::Standard_Failure::GetStackString()
 {
     Standard_CString _result = ((::Standard_Failure*)_NativeInstance)->GetStackString();
-    return gcnew System::String(_result);
+    auto _return = gcnew System::String(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::Standard_Failure::SetStackString(System::String^ theStack)
@@ -198,11 +205,13 @@ void Macad::Occt::Standard_Failure::SetStackString(System::String^ theStack)
     const char* sz_theStack = (char*)(void*)Marshal::StringToHGlobalAnsi(theStack);
     ((::Standard_Failure*)_NativeInstance)->SetStackString(sz_theStack);
     Marshal::FreeHGlobal((System::IntPtr)(void*)sz_theStack);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Standard_Failure::Reraise()
 {
     ((::Standard_Failure*)_NativeInstance)->Reraise();
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Standard_Failure::Reraise(System::String^ aMessage)
@@ -210,6 +219,7 @@ void Macad::Occt::Standard_Failure::Reraise(System::String^ aMessage)
     const char* sz_aMessage = (char*)(void*)Marshal::StringToHGlobalAnsi(aMessage);
     ((::Standard_Failure*)_NativeInstance)->Reraise(sz_aMessage);
     Marshal::FreeHGlobal((System::IntPtr)(void*)sz_aMessage);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Standard_Failure::Raise(System::String^ aMessage)
@@ -256,6 +266,7 @@ void Macad::Occt::Standard_Failure::SetDefaultStackTraceLength(int theNbStackTra
 void Macad::Occt::Standard_Failure::Jump()
 {
     ((::Standard_Failure*)_NativeInstance)->Jump();
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::Standard_Failure^ Macad::Occt::Standard_Failure::CreateDowncasted(::Standard_Failure* instance)
@@ -911,7 +922,9 @@ Macad::Occt::Standard_OutOfMemory::Standard_OutOfMemory()
 System::String^ Macad::Occt::Standard_OutOfMemory::GetMessageString()
 {
     Standard_CString _result = ((::Standard_OutOfMemory*)_NativeInstance)->GetMessageString();
-    return gcnew System::String(_result);
+    auto _return = gcnew System::String(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::Standard_OutOfMemory::SetMessageString(System::String^ aMessage)
@@ -919,6 +932,7 @@ void Macad::Occt::Standard_OutOfMemory::SetMessageString(System::String^ aMessag
     const char* sz_aMessage = (char*)(void*)Marshal::StringToHGlobalAnsi(aMessage);
     ((::Standard_OutOfMemory*)_NativeInstance)->SetMessageString(sz_aMessage);
     Marshal::FreeHGlobal((System::IntPtr)(void*)sz_aMessage);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Standard_OutOfMemory::Raise(System::String^ theMessage)
@@ -1207,6 +1221,7 @@ Macad::Occt::Standard_Dump::Standard_Dump()
 bool Macad::Occt::Standard_Dump::HasChildKey(Macad::Occt::TCollection_AsciiString^ theSourceValue)
 {
     bool _result = ::Standard_Dump::HasChildKey(*(::TCollection_AsciiString*)theSourceValue->NativeInstance);
+    System::GC::KeepAlive(theSourceValue);
     return _result;
 }
 
@@ -1240,14 +1255,18 @@ Macad::Occt::TCollection_AsciiString^ Macad::Occt::Standard_Dump::GetPointerInfo
 {
     ::TCollection_AsciiString* _result = new ::TCollection_AsciiString();
     *_result = ::Standard_Dump::GetPointerInfo(Handle(::Standard_Transient)(thePointer->NativeInstance), isShortInfo);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    System::GC::KeepAlive(thePointer);
+    return _return;
 }
 
 Macad::Occt::TCollection_AsciiString^ Macad::Occt::Standard_Dump::GetPointerInfo(Macad::Occt::Standard_Transient^ thePointer)
 {
     ::TCollection_AsciiString* _result = new ::TCollection_AsciiString();
     *_result = ::Standard_Dump::GetPointerInfo(Handle(::Standard_Transient)(thePointer->NativeInstance), true);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    System::GC::KeepAlive(thePointer);
+    return _return;
 }
 
 Macad::Occt::TCollection_AsciiString^ Macad::Occt::Standard_Dump::GetPointerInfo(System::IntPtr thePointer, bool isShortInfo)
@@ -1269,6 +1288,8 @@ void Macad::Occt::Standard_Dump::DumpKeyToClass(System::IO::TextWriter^ theOStre
     std::ostringstream oss_theOStream;
     ::Standard_Dump::DumpKeyToClass(oss_theOStream, *(::TCollection_AsciiString*)theKey->NativeInstance, *(::TCollection_AsciiString*)theField->NativeInstance);
     theOStream->Write(gcnew System::String(oss_theOStream.str().c_str()));
+    System::GC::KeepAlive(theKey);
+    System::GC::KeepAlive(theField);
 }
 
 void Macad::Occt::Standard_Dump::DumpCharacterValues(System::IO::TextWriter^ theOStream, int theCount)
@@ -1289,6 +1310,8 @@ bool Macad::Occt::Standard_Dump::ProcessStreamName(Macad::Occt::TCollection_Asci
 {
     pin_ptr<int> pp_theStreamPos = &theStreamPos;
     bool _result = ::Standard_Dump::ProcessStreamName(*(::TCollection_AsciiString*)theStreamStr->NativeInstance, *(::TCollection_AsciiString*)theName->NativeInstance, *(int*)pp_theStreamPos);
+    System::GC::KeepAlive(theStreamStr);
+    System::GC::KeepAlive(theName);
     return _result;
 }
 
@@ -1296,6 +1319,8 @@ bool Macad::Occt::Standard_Dump::ProcessFieldName(Macad::Occt::TCollection_Ascii
 {
     pin_ptr<int> pp_theStreamPos = &theStreamPos;
     bool _result = ::Standard_Dump::ProcessFieldName(*(::TCollection_AsciiString*)theStreamStr->NativeInstance, *(::TCollection_AsciiString*)theName->NativeInstance, *(int*)pp_theStreamPos);
+    System::GC::KeepAlive(theStreamStr);
+    System::GC::KeepAlive(theName);
     return _result;
 }
 
@@ -1303,6 +1328,7 @@ bool Macad::Occt::Standard_Dump::InitRealValues(Macad::Occt::TCollection_AsciiSt
 {
     pin_ptr<int> pp_theStreamPos = &theStreamPos;
     bool _result = ::Standard_Dump::InitRealValues(*(::TCollection_AsciiString*)theStreamStr->NativeInstance, *(int*)pp_theStreamPos, theCount);
+    System::GC::KeepAlive(theStreamStr);
     return _result;
 }
 
@@ -1310,6 +1336,8 @@ bool Macad::Occt::Standard_Dump::InitValue(Macad::Occt::TCollection_AsciiString^
 {
     pin_ptr<int> pp_theStreamPos = &theStreamPos;
     bool _result = ::Standard_Dump::InitValue(*(::TCollection_AsciiString*)theStreamStr->NativeInstance, *(int*)pp_theStreamPos, *(::TCollection_AsciiString*)theValue->NativeInstance);
+    System::GC::KeepAlive(theStreamStr);
+    System::GC::KeepAlive(theValue);
     return _result;
 }
 
@@ -1317,7 +1345,9 @@ Macad::Occt::TCollection_AsciiString^ Macad::Occt::Standard_Dump::DumpFieldToNam
 {
     ::TCollection_AsciiString* _result = new ::TCollection_AsciiString();
     *_result = ::Standard_Dump::DumpFieldToName(*(::TCollection_AsciiString*)theField->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    System::GC::KeepAlive(theField);
+    return _return;
 }
 
 
@@ -1406,40 +1436,48 @@ Macad::Occt::Standard_Condition::Standard_Condition(bool theIsSet)
 void Macad::Occt::Standard_Condition::Set()
 {
     ((::Standard_Condition*)_NativeInstance)->Set();
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Standard_Condition::Reset()
 {
     ((::Standard_Condition*)_NativeInstance)->Reset();
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Standard_Condition::Wait()
 {
     ((::Standard_Condition*)_NativeInstance)->Wait();
+    System::GC::KeepAlive(this);
 }
 
 bool Macad::Occt::Standard_Condition::Wait(int theTimeMilliseconds)
 {
     bool _result = ((::Standard_Condition*)_NativeInstance)->Wait(theTimeMilliseconds);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Standard_Condition::Check()
 {
     bool _result = ((::Standard_Condition*)_NativeInstance)->Check();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Standard_Condition::CheckReset()
 {
     bool _result = ((::Standard_Condition*)_NativeInstance)->CheckReset();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 System::IntPtr Macad::Occt::Standard_Condition::getHandle()
 {
     void* _result = ((::Standard_Condition*)_NativeInstance)->getHandle();
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -1621,17 +1659,21 @@ Macad::Occt::Standard_ErrorHandler::Standard_ErrorHandler()
 void Macad::Occt::Standard_ErrorHandler::Destroy()
 {
     ((::Standard_ErrorHandler*)_NativeInstance)->Destroy();
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Standard_ErrorHandler::Unlink()
 {
     ((::Standard_ErrorHandler*)_NativeInstance)->Unlink();
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::Standard_Failure^ Macad::Occt::Standard_ErrorHandler::Error()
 {
     Handle(::Standard_Failure) _result = ((::Standard_ErrorHandler*)_NativeInstance)->Error();
-    return _result.IsNull() ? nullptr : Macad::Occt::Standard_Failure::CreateDowncasted(_result.get());
+    auto _return = _result.IsNull() ? nullptr : Macad::Occt::Standard_Failure::CreateDowncasted(_result.get());
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Standard_Failure^ Macad::Occt::Standard_ErrorHandler::LastCaughtError()
@@ -1655,16 +1697,19 @@ bool Macad::Occt::Standard_ErrorHandler::IsInTryBlock()
 void Macad::Occt::Standard_ErrorHandler::Callback::RegisterCallback()
 {
     ((::Standard_ErrorHandler::Callback*)_NativeInstance)->RegisterCallback();
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Standard_ErrorHandler::Callback::UnregisterCallback()
 {
     ((::Standard_ErrorHandler::Callback*)_NativeInstance)->UnregisterCallback();
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Standard_ErrorHandler::Callback::DestroyCallback()
 {
     ((::Standard_ErrorHandler::Callback*)_NativeInstance)->DestroyCallback();
+    System::GC::KeepAlive(this);
 }
 
 
@@ -1690,41 +1735,53 @@ Macad::Occt::Standard_GUID::Standard_GUID(Macad::Occt::Standard_UUID^ aGuid)
     : Macad::Occt::BaseClass<::Standard_GUID>(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::Standard_GUID(*(::Standard_UUID*)aGuid->NativeInstance);
+    System::GC::KeepAlive(aGuid);
 }
 
 Macad::Occt::Standard_UUID^ Macad::Occt::Standard_GUID::ToUUID()
 {
     ::Standard_UUID* _result = new ::Standard_UUID();
     *_result = ((::Standard_GUID*)_NativeInstance)->ToUUID();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::Standard_UUID(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Standard_UUID(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::Standard_GUID::ToCString(char aStrGuid)
 {
     pin_ptr<char> pp_aStrGuid = &aStrGuid;
     ((::Standard_GUID*)_NativeInstance)->ToCString((char*)pp_aStrGuid);
+    System::GC::KeepAlive(this);
 }
 
 bool Macad::Occt::Standard_GUID::IsSame(Macad::Occt::Standard_GUID^ uid)
 {
     bool _result = ((::Standard_GUID*)_NativeInstance)->IsSame(*(::Standard_GUID*)uid->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(uid);
     return _result;
 }
 
 bool Macad::Occt::Standard_GUID::IsNotSame(Macad::Occt::Standard_GUID^ uid)
 {
     bool _result = ((::Standard_GUID*)_NativeInstance)->IsNotSame(*(::Standard_GUID*)uid->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(uid);
     return _result;
 }
 
 void Macad::Occt::Standard_GUID::Assign(Macad::Occt::Standard_GUID^ uid)
 {
     ((::Standard_GUID*)_NativeInstance)->Assign(*(::Standard_GUID*)uid->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(uid);
 }
 
 void Macad::Occt::Standard_GUID::Assign(Macad::Occt::Standard_UUID^ uid)
 {
     ((::Standard_GUID*)_NativeInstance)->Assign(*(::Standard_UUID*)uid->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(uid);
 }
 
 void Macad::Occt::Standard_GUID::ShallowDump(System::IO::TextWriter^ aStream)
@@ -1732,6 +1789,7 @@ void Macad::Occt::Standard_GUID::ShallowDump(System::IO::TextWriter^ aStream)
     std::ostringstream oss_aStream;
     ((::Standard_GUID*)_NativeInstance)->ShallowDump(oss_aStream);
     aStream->Write(gcnew System::String(oss_aStream.str().c_str()));
+    System::GC::KeepAlive(this);
 }
 
 bool Macad::Occt::Standard_GUID::CheckGUIDFormat(System::String^ aGuid)
@@ -1756,7 +1814,10 @@ bool Macad::Occt::Standard_GUID::Equals(System::Object^ obj)
     System::Type^ objType = obj->GetType();
     if (myType->Equals(objType) || objType->IsSubclassOf(myType))
     {
-        return NativeInstance->IsSame(*((Standard_GUID^)obj)->NativeInstance);
+        bool _result = NativeInstance->IsSame(*((Standard_GUID^)obj)->NativeInstance);
+        System::GC::KeepAlive(this);
+        System::GC::KeepAlive(obj);
+        return _result;
     }
     return false;
 }
@@ -1771,12 +1832,17 @@ bool Macad::Occt::Standard_GUID::Equals(Macad::Occt::Standard_GUID^ other)
     {
         return true;
     }
-    return NativeInstance->IsSame(*((Standard_GUID^)other)->NativeInstance);
+    bool _result = NativeInstance->IsSame(*((Standard_GUID^)other)->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(other);
+    return _result;
 }
 
 int Macad::Occt::Standard_GUID::GetHashCode()
 {
-    return std::hash<::Standard_GUID>{}(*NativeInstance);
+    int _result = (int)std::hash<::Standard_GUID>{}(*NativeInstance);
+    System::GC::KeepAlive(this);
+    return _result;
 }
 
 
@@ -2013,29 +2079,36 @@ Macad::Occt::Standard_MMgrRoot::Standard_MMgrRoot()
 System::IntPtr Macad::Occt::Standard_MMgrRoot::Allocate(long long unsigned int theSize)
 {
     void* _result = ((::Standard_MMgrRoot*)_NativeInstance)->Allocate(theSize);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 System::IntPtr Macad::Occt::Standard_MMgrRoot::Reallocate(System::IntPtr thePtr, long long unsigned int theSize)
 {
     void* _result = ((::Standard_MMgrRoot*)_NativeInstance)->Reallocate(thePtr.ToPointer(), theSize);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::Standard_MMgrRoot::Free(System::IntPtr thePtr)
 {
     ((::Standard_MMgrRoot*)_NativeInstance)->Free(thePtr.ToPointer());
+    System::GC::KeepAlive(this);
 }
 
 int Macad::Occt::Standard_MMgrRoot::Purge(bool isDestroyed)
 {
     int _result = ((::Standard_MMgrRoot*)_NativeInstance)->Purge(isDestroyed);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 int Macad::Occt::Standard_MMgrRoot::Purge()
 {
     int _result = ((::Standard_MMgrRoot*)_NativeInstance)->Purge(false);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -2486,16 +2559,19 @@ Macad::Occt::Standard_ReadBuffer::Standard_ReadBuffer(long long int theDataLen, 
 void Macad::Occt::Standard_ReadBuffer::Init(long long int theDataLen, long long unsigned int theChunkLen, bool theIsPartialPayload)
 {
     ((::Standard_ReadBuffer*)_NativeInstance)->Init(theDataLen, theChunkLen, theIsPartialPayload);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Standard_ReadBuffer::Init(long long int theDataLen, long long unsigned int theChunkLen)
 {
     ((::Standard_ReadBuffer*)_NativeInstance)->Init(theDataLen, theChunkLen, false);
+    System::GC::KeepAlive(this);
 }
 
 bool Macad::Occt::Standard_ReadBuffer::IsDone()
 {
     bool _result = ((::Standard_ReadBuffer*)_NativeInstance)->IsDone();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -2514,28 +2590,33 @@ Macad::Occt::Standard_ReadLineBuffer::Standard_ReadLineBuffer(long long unsigned
 void Macad::Occt::Standard_ReadLineBuffer::Clear()
 {
     ((::Standard_ReadLineBuffer*)_NativeInstance)->Clear();
+    System::GC::KeepAlive(this);
 }
 
 bool Macad::Occt::Standard_ReadLineBuffer::IsMultilineMode()
 {
     bool _result = ((::Standard_ReadLineBuffer*)_NativeInstance)->IsMultilineMode();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Standard_ReadLineBuffer::ToPutGapInMultiline()
 {
     bool _result = ((::Standard_ReadLineBuffer*)_NativeInstance)->ToPutGapInMultiline();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Standard_ReadLineBuffer::SetMultilineMode(bool theMultilineMode, bool theToPutGap)
 {
     ((::Standard_ReadLineBuffer*)_NativeInstance)->SetMultilineMode(theMultilineMode, theToPutGap);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Standard_ReadLineBuffer::SetMultilineMode(bool theMultilineMode)
 {
     ((::Standard_ReadLineBuffer*)_NativeInstance)->SetMultilineMode(theMultilineMode, true);
+    System::GC::KeepAlive(this);
 }
 
 

@@ -30,18 +30,21 @@ int Macad::Occt::Image_ColorRGB::Length()
 unsigned char Macad::Occt::Image_ColorRGB::r()
 {
     unsigned char _result = ((::Image_ColorRGB*)_NativeInstance)->r();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorRGB::g()
 {
     unsigned char _result = ((::Image_ColorRGB*)_NativeInstance)->g();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorRGB::b()
 {
     unsigned char _result = ((::Image_ColorRGB*)_NativeInstance)->b();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -66,24 +69,28 @@ int Macad::Occt::Image_ColorRGB32::Length()
 unsigned char Macad::Occt::Image_ColorRGB32::r()
 {
     unsigned char _result = ((::Image_ColorRGB32*)_NativeInstance)->r();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorRGB32::g()
 {
     unsigned char _result = ((::Image_ColorRGB32*)_NativeInstance)->g();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorRGB32::b()
 {
     unsigned char _result = ((::Image_ColorRGB32*)_NativeInstance)->b();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorRGB32::a_()
 {
     unsigned char _result = ((::Image_ColorRGB32*)_NativeInstance)->a_();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -108,24 +115,28 @@ int Macad::Occt::Image_ColorRGBA::Length()
 unsigned char Macad::Occt::Image_ColorRGBA::r()
 {
     unsigned char _result = ((::Image_ColorRGBA*)_NativeInstance)->r();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorRGBA::g()
 {
     unsigned char _result = ((::Image_ColorRGBA*)_NativeInstance)->g();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorRGBA::b()
 {
     unsigned char _result = ((::Image_ColorRGBA*)_NativeInstance)->b();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorRGBA::a()
 {
     unsigned char _result = ((::Image_ColorRGBA*)_NativeInstance)->a();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -150,18 +161,21 @@ int Macad::Occt::Image_ColorBGR::Length()
 unsigned char Macad::Occt::Image_ColorBGR::r()
 {
     unsigned char _result = ((::Image_ColorBGR*)_NativeInstance)->r();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorBGR::g()
 {
     unsigned char _result = ((::Image_ColorBGR*)_NativeInstance)->g();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorBGR::b()
 {
     unsigned char _result = ((::Image_ColorBGR*)_NativeInstance)->b();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -186,24 +200,28 @@ int Macad::Occt::Image_ColorBGR32::Length()
 unsigned char Macad::Occt::Image_ColorBGR32::r()
 {
     unsigned char _result = ((::Image_ColorBGR32*)_NativeInstance)->r();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorBGR32::g()
 {
     unsigned char _result = ((::Image_ColorBGR32*)_NativeInstance)->g();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorBGR32::b()
 {
     unsigned char _result = ((::Image_ColorBGR32*)_NativeInstance)->b();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorBGR32::a_()
 {
     unsigned char _result = ((::Image_ColorBGR32*)_NativeInstance)->a_();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -228,24 +246,28 @@ int Macad::Occt::Image_ColorBGRA::Length()
 unsigned char Macad::Occt::Image_ColorBGRA::r()
 {
     unsigned char _result = ((::Image_ColorBGRA*)_NativeInstance)->r();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorBGRA::g()
 {
     unsigned char _result = ((::Image_ColorBGRA*)_NativeInstance)->g();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorBGRA::b()
 {
     unsigned char _result = ((::Image_ColorBGRA*)_NativeInstance)->b();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 unsigned char Macad::Occt::Image_ColorBGRA::a()
 {
     unsigned char _result = ((::Image_ColorBGRA*)_NativeInstance)->a();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -270,12 +292,14 @@ int Macad::Occt::Image_ColorRGF::Length()
 float Macad::Occt::Image_ColorRGF::r()
 {
     float _result = ((::Image_ColorRGF*)_NativeInstance)->r();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 float Macad::Occt::Image_ColorRGF::g()
 {
     float _result = ((::Image_ColorRGF*)_NativeInstance)->g();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -300,18 +324,21 @@ int Macad::Occt::Image_ColorRGBF::Length()
 float Macad::Occt::Image_ColorRGBF::r()
 {
     float _result = ((::Image_ColorRGBF*)_NativeInstance)->r();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 float Macad::Occt::Image_ColorRGBF::g()
 {
     float _result = ((::Image_ColorRGBF*)_NativeInstance)->g();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 float Macad::Occt::Image_ColorRGBF::b()
 {
     float _result = ((::Image_ColorRGBF*)_NativeInstance)->b();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -336,18 +363,21 @@ int Macad::Occt::Image_ColorBGRF::Length()
 float Macad::Occt::Image_ColorBGRF::r()
 {
     float _result = ((::Image_ColorBGRF*)_NativeInstance)->r();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 float Macad::Occt::Image_ColorBGRF::g()
 {
     float _result = ((::Image_ColorBGRF*)_NativeInstance)->g();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 float Macad::Occt::Image_ColorBGRF::b()
 {
     float _result = ((::Image_ColorBGRF*)_NativeInstance)->b();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -372,24 +402,28 @@ int Macad::Occt::Image_ColorRGBAF::Length()
 float Macad::Occt::Image_ColorRGBAF::r()
 {
     float _result = ((::Image_ColorRGBAF*)_NativeInstance)->r();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 float Macad::Occt::Image_ColorRGBAF::g()
 {
     float _result = ((::Image_ColorRGBAF*)_NativeInstance)->g();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 float Macad::Occt::Image_ColorRGBAF::b()
 {
     float _result = ((::Image_ColorRGBAF*)_NativeInstance)->b();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 float Macad::Occt::Image_ColorRGBAF::a()
 {
     float _result = ((::Image_ColorRGBAF*)_NativeInstance)->a();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -414,24 +448,28 @@ int Macad::Occt::Image_ColorBGRAF::Length()
 float Macad::Occt::Image_ColorBGRAF::r()
 {
     float _result = ((::Image_ColorBGRAF*)_NativeInstance)->r();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 float Macad::Occt::Image_ColorBGRAF::g()
 {
     float _result = ((::Image_ColorBGRAF*)_NativeInstance)->g();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 float Macad::Occt::Image_ColorBGRAF::b()
 {
     float _result = ((::Image_ColorBGRAF*)_NativeInstance)->b();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 float Macad::Occt::Image_ColorBGRAF::a()
 {
     float _result = ((::Image_ColorBGRAF*)_NativeInstance)->a();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -450,11 +488,13 @@ Macad::Occt::Image_VideoParams::Image_VideoParams()
 void Macad::Occt::Image_VideoParams::SetFramerate(int theNumerator, int theDenominator)
 {
     ((::Image_VideoParams*)_NativeInstance)->SetFramerate(theNumerator, theDenominator);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Image_VideoParams::SetFramerate(int theValue)
 {
     ((::Image_VideoParams*)_NativeInstance)->SetFramerate(theValue);
+    System::GC::KeepAlive(this);
 }
 
 
@@ -473,12 +513,15 @@ bool Macad::Occt::Image_PixMapData::Init(Macad::Occt::NCollection_BaseAllocator^
 {
     pin_ptr<unsigned char> pp_theDataPtr = &theDataPtr;
     bool _result = ((::Image_PixMapData*)_NativeInstance)->Init(Handle(::NCollection_BaseAllocator)(theAlloc->NativeInstance), theSizeBPP, theSizeX, theSizeY, theSizeRowBytes, (unsigned char*)pp_theDataPtr);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theAlloc);
     return _result;
 }
 
 void Macad::Occt::Image_PixMapData::ZeroData()
 {
     ((::Image_PixMapData*)_NativeInstance)->ZeroData();
+    System::GC::KeepAlive(this);
 }
 
 unsigned char Macad::Occt::Image_PixMapData::Row(long long unsigned int theRow)
@@ -544,12 +587,14 @@ unsigned char Macad::Occt::Image_PixMapData::ChangeValueXYZ(long long unsigned i
 long long unsigned int Macad::Occt::Image_PixMapData::MaxRowAligmentBytes()
 {
     long long unsigned int _result = ((::Image_PixMapData*)_NativeInstance)->MaxRowAligmentBytes();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Image_PixMapData::SetTopDown(bool theIsTopDown)
 {
     ((::Image_PixMapData*)_NativeInstance)->SetTopDown(theIsTopDown);
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::Image_PixMapData^ Macad::Occt::Image_PixMapData::CreateDowncasted(::Image_PixMapData* instance)
@@ -584,17 +629,20 @@ long long unsigned int Macad::Occt::Image_PixMap::SizePixelBytes(Macad::Occt::Im
 bool Macad::Occt::Image_PixMap::SwapRgbaBgra(Macad::Occt::Image_PixMap^ theImage)
 {
     bool _result = ::Image_PixMap::SwapRgbaBgra(*(::Image_PixMap*)theImage->NativeInstance);
+    System::GC::KeepAlive(theImage);
     return _result;
 }
 
 void Macad::Occt::Image_PixMap::ToBlackWhite(Macad::Occt::Image_PixMap^ theImage)
 {
     ::Image_PixMap::ToBlackWhite(*(::Image_PixMap*)theImage->NativeInstance);
+    System::GC::KeepAlive(theImage);
 }
 
 bool Macad::Occt::Image_PixMap::FlipY(Macad::Occt::Image_PixMap^ theImage)
 {
     bool _result = ::Image_PixMap::FlipY(*(::Image_PixMap*)theImage->NativeInstance);
+    System::GC::KeepAlive(theImage);
     return _result;
 }
 
@@ -636,70 +684,83 @@ void Macad::Occt::Image_PixMap::ColorToRawPixel(unsigned char% theRawValue, Maca
 {
     pin_ptr<unsigned char> pp_theRawValue = &theRawValue;
     ::Image_PixMap::ColorToRawPixel((unsigned char*)pp_theRawValue, (::Image_Format)theFormat, *(::Quantity_ColorRGBA*)theColor->NativeInstance, theToDeLinearize);
+    System::GC::KeepAlive(theColor);
 }
 
 void Macad::Occt::Image_PixMap::ColorToRawPixel(unsigned char% theRawValue, Macad::Occt::Image_Format theFormat, Macad::Occt::Quantity_ColorRGBA^ theColor)
 {
     pin_ptr<unsigned char> pp_theRawValue = &theRawValue;
     ::Image_PixMap::ColorToRawPixel((unsigned char*)pp_theRawValue, (::Image_Format)theFormat, *(::Quantity_ColorRGBA*)theColor->NativeInstance, false);
+    System::GC::KeepAlive(theColor);
 }
 
 Macad::Occt::Image_Format Macad::Occt::Image_PixMap::Format()
 {
     ::Image_Format _result = ((::Image_PixMap*)_NativeInstance)->Format();
-    return (Macad::Occt::Image_Format)_result;
+    auto _return = (Macad::Occt::Image_Format)_result;
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::Image_PixMap::SetFormat(Macad::Occt::Image_Format thePixelFormat)
 {
     ((::Image_PixMap*)_NativeInstance)->SetFormat((::Image_Format)thePixelFormat);
+    System::GC::KeepAlive(this);
 }
 
 long long unsigned int Macad::Occt::Image_PixMap::Width()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->Width();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::Image_PixMap::Height()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->Height();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::Image_PixMap::Depth()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->Depth();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::Image_PixMap::SizeX()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->SizeX();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::Image_PixMap::SizeY()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->SizeY();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::Image_PixMap::SizeZ()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->SizeZ();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 double Macad::Occt::Image_PixMap::Ratio()
 {
     double _result = ((::Image_PixMap*)_NativeInstance)->Ratio();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Image_PixMap::IsEmpty()
 {
     bool _result = ((::Image_PixMap*)_NativeInstance)->IsEmpty();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -707,40 +768,53 @@ Macad::Occt::Quantity_ColorRGBA^ Macad::Occt::Image_PixMap::PixelColor(int theX,
 {
     ::Quantity_ColorRGBA* _result = new ::Quantity_ColorRGBA();
     *_result = ((::Image_PixMap*)_NativeInstance)->PixelColor(theX, theY, theToLinearize);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::Quantity_ColorRGBA(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Quantity_ColorRGBA(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Quantity_ColorRGBA^ Macad::Occt::Image_PixMap::PixelColor(int theX, int theY)
 {
     ::Quantity_ColorRGBA* _result = new ::Quantity_ColorRGBA();
     *_result = ((::Image_PixMap*)_NativeInstance)->PixelColor(theX, theY, false);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::Quantity_ColorRGBA(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Quantity_ColorRGBA(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::Image_PixMap::SetPixelColor(int theX, int theY, Macad::Occt::Quantity_Color^ theColor, bool theToDeLinearize)
 {
     ((::Image_PixMap*)_NativeInstance)->SetPixelColor(theX, theY, *(::Quantity_Color*)theColor->NativeInstance, theToDeLinearize);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theColor);
 }
 
 void Macad::Occt::Image_PixMap::SetPixelColor(int theX, int theY, Macad::Occt::Quantity_Color^ theColor)
 {
     ((::Image_PixMap*)_NativeInstance)->SetPixelColor(theX, theY, *(::Quantity_Color*)theColor->NativeInstance, false);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theColor);
 }
 
 void Macad::Occt::Image_PixMap::SetPixelColor(int theX, int theY, Macad::Occt::Quantity_ColorRGBA^ theColor, bool theToDeLinearize)
 {
     ((::Image_PixMap*)_NativeInstance)->SetPixelColor(theX, theY, *(::Quantity_ColorRGBA*)theColor->NativeInstance, theToDeLinearize);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theColor);
 }
 
 void Macad::Occt::Image_PixMap::SetPixelColor(int theX, int theY, Macad::Occt::Quantity_ColorRGBA^ theColor)
 {
     ((::Image_PixMap*)_NativeInstance)->SetPixelColor(theX, theY, *(::Quantity_ColorRGBA*)theColor->NativeInstance, false);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theColor);
 }
 
 bool Macad::Occt::Image_PixMap::InitWrapper(Macad::Occt::Image_Format thePixelFormat, unsigned char% theDataPtr, long long unsigned int theSizeX, long long unsigned int theSizeY, long long unsigned int theSizeRowBytes)
 {
     pin_ptr<unsigned char> pp_theDataPtr = &theDataPtr;
     bool _result = ((::Image_PixMap*)_NativeInstance)->InitWrapper((::Image_Format)thePixelFormat, (unsigned char*)pp_theDataPtr, theSizeX, theSizeY, theSizeRowBytes);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -748,64 +822,76 @@ bool Macad::Occt::Image_PixMap::InitWrapper(Macad::Occt::Image_Format thePixelFo
 {
     pin_ptr<unsigned char> pp_theDataPtr = &theDataPtr;
     bool _result = ((::Image_PixMap*)_NativeInstance)->InitWrapper((::Image_Format)thePixelFormat, (unsigned char*)pp_theDataPtr, theSizeX, theSizeY, 0);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Image_PixMap::InitTrash(Macad::Occt::Image_Format thePixelFormat, long long unsigned int theSizeX, long long unsigned int theSizeY, long long unsigned int theSizeRowBytes)
 {
     bool _result = ((::Image_PixMap*)_NativeInstance)->InitTrash((::Image_Format)thePixelFormat, theSizeX, theSizeY, theSizeRowBytes);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Image_PixMap::InitTrash(Macad::Occt::Image_Format thePixelFormat, long long unsigned int theSizeX, long long unsigned int theSizeY)
 {
     bool _result = ((::Image_PixMap*)_NativeInstance)->InitTrash((::Image_Format)thePixelFormat, theSizeX, theSizeY, 0);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Image_PixMap::InitCopy(Macad::Occt::Image_PixMap^ theCopy)
 {
     bool _result = ((::Image_PixMap*)_NativeInstance)->InitCopy(*(::Image_PixMap*)theCopy->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theCopy);
     return _result;
 }
 
 bool Macad::Occt::Image_PixMap::InitZero(Macad::Occt::Image_Format thePixelFormat, long long unsigned int theSizeX, long long unsigned int theSizeY, long long unsigned int theSizeRowBytes, unsigned char theValue)
 {
     bool _result = ((::Image_PixMap*)_NativeInstance)->InitZero((::Image_Format)thePixelFormat, theSizeX, theSizeY, theSizeRowBytes, theValue);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Image_PixMap::InitZero(Macad::Occt::Image_Format thePixelFormat, long long unsigned int theSizeX, long long unsigned int theSizeY, long long unsigned int theSizeRowBytes)
 {
     bool _result = ((::Image_PixMap*)_NativeInstance)->InitZero((::Image_Format)thePixelFormat, theSizeX, theSizeY, theSizeRowBytes, 0);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Image_PixMap::InitZero(Macad::Occt::Image_Format thePixelFormat, long long unsigned int theSizeX, long long unsigned int theSizeY)
 {
     bool _result = ((::Image_PixMap*)_NativeInstance)->InitZero((::Image_Format)thePixelFormat, theSizeX, theSizeY, 0, 0);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Image_PixMap::Clear()
 {
     ((::Image_PixMap*)_NativeInstance)->Clear();
+    System::GC::KeepAlive(this);
 }
 
 bool Macad::Occt::Image_PixMap::IsTopDown()
 {
     bool _result = ((::Image_PixMap*)_NativeInstance)->IsTopDown();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Image_PixMap::SetTopDown(bool theIsTopDown)
 {
     ((::Image_PixMap*)_NativeInstance)->SetTopDown(theIsTopDown);
+    System::GC::KeepAlive(this);
 }
 
 long long unsigned int Macad::Occt::Image_PixMap::TopDownInc()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->TopDownInc();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -852,36 +938,42 @@ unsigned char Macad::Occt::Image_PixMap::ChangeSliceRow(long long unsigned int t
 long long unsigned int Macad::Occt::Image_PixMap::SizePixelBytes()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->SizePixelBytes();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::Image_PixMap::SizeRowBytes()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->SizeRowBytes();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::Image_PixMap::RowExtraBytes()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->RowExtraBytes();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::Image_PixMap::MaxRowAligmentBytes()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->MaxRowAligmentBytes();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::Image_PixMap::SizeSliceBytes()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->SizeSliceBytes();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::Image_PixMap::SizeBytes()
 {
     long long unsigned int _result = ((::Image_PixMap*)_NativeInstance)->SizeBytes();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -959,6 +1051,8 @@ bool Macad::Occt::Image_AlienPixMap::IsTopDownDefault()
 bool Macad::Occt::Image_AlienPixMap::Load(Macad::Occt::TCollection_AsciiString^ theFileName)
 {
     bool _result = ((::Image_AlienPixMap*)_NativeInstance)->Load(*(::TCollection_AsciiString*)theFileName->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theFileName);
     return _result;
 }
 
@@ -966,12 +1060,16 @@ bool Macad::Occt::Image_AlienPixMap::Load(unsigned char theData, long long unsig
 {
     pin_ptr<unsigned char> pp_theData = &theData;
     bool _result = ((::Image_AlienPixMap*)_NativeInstance)->Load((unsigned char*)pp_theData, theLength, *(::TCollection_AsciiString*)theFileName->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theFileName);
     return _result;
 }
 
 bool Macad::Occt::Image_AlienPixMap::Save(Macad::Occt::TCollection_AsciiString^ theFileName)
 {
     bool _result = ((::Image_AlienPixMap*)_NativeInstance)->Save(*(::TCollection_AsciiString*)theFileName->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theFileName);
     return _result;
 }
 
@@ -979,35 +1077,43 @@ bool Macad::Occt::Image_AlienPixMap::Save(unsigned char% theBuffer, long long un
 {
     pin_ptr<unsigned char> pp_theBuffer = &theBuffer;
     bool _result = ((::Image_AlienPixMap*)_NativeInstance)->Save((unsigned char*)pp_theBuffer, theLength, *(::TCollection_AsciiString*)theFileName->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theFileName);
     return _result;
 }
 
 bool Macad::Occt::Image_AlienPixMap::InitTrash(Macad::Occt::Image_Format thePixelFormat, long long unsigned int theSizeX, long long unsigned int theSizeY, long long unsigned int theSizeRowBytes)
 {
     bool _result = ((::Image_AlienPixMap*)_NativeInstance)->InitTrash((::Image_Format)thePixelFormat, theSizeX, theSizeY, theSizeRowBytes);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Image_AlienPixMap::InitTrash(Macad::Occt::Image_Format thePixelFormat, long long unsigned int theSizeX, long long unsigned int theSizeY)
 {
     bool _result = ((::Image_AlienPixMap*)_NativeInstance)->InitTrash((::Image_Format)thePixelFormat, theSizeX, theSizeY, 0);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Image_AlienPixMap::InitCopy(Macad::Occt::Image_PixMap^ theCopy)
 {
     bool _result = ((::Image_AlienPixMap*)_NativeInstance)->InitCopy(*(::Image_PixMap*)theCopy->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theCopy);
     return _result;
 }
 
 void Macad::Occt::Image_AlienPixMap::Clear()
 {
     ((::Image_AlienPixMap*)_NativeInstance)->Clear();
+    System::GC::KeepAlive(this);
 }
 
 bool Macad::Occt::Image_AlienPixMap::AdjustGamma(double theGammaCorr)
 {
     bool _result = ((::Image_AlienPixMap*)_NativeInstance)->AdjustGamma(theGammaCorr);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -1031,104 +1137,128 @@ Macad::Occt::Image_CompressedPixMap::Image_CompressedPixMap()
 Macad::Occt::Image_Format Macad::Occt::Image_CompressedPixMap::BaseFormat()
 {
     ::Image_Format _result = ((::Image_CompressedPixMap*)_NativeInstance)->BaseFormat();
-    return (Macad::Occt::Image_Format)_result;
+    auto _return = (Macad::Occt::Image_Format)_result;
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::Image_CompressedPixMap::SetBaseFormat(Macad::Occt::Image_Format theFormat)
 {
     ((::Image_CompressedPixMap*)_NativeInstance)->SetBaseFormat((::Image_Format)theFormat);
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::Image_CompressedFormat Macad::Occt::Image_CompressedPixMap::CompressedFormat()
 {
     ::Image_CompressedFormat _result = ((::Image_CompressedPixMap*)_NativeInstance)->CompressedFormat();
-    return (Macad::Occt::Image_CompressedFormat)_result;
+    auto _return = (Macad::Occt::Image_CompressedFormat)_result;
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::Image_CompressedPixMap::SetCompressedFormat(Macad::Occt::Image_CompressedFormat theFormat)
 {
     ((::Image_CompressedPixMap*)_NativeInstance)->SetCompressedFormat((::Image_CompressedFormat)theFormat);
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::NCollection_Buffer^ Macad::Occt::Image_CompressedPixMap::FaceData()
 {
     Handle(::NCollection_Buffer) _result = ((::Image_CompressedPixMap*)_NativeInstance)->FaceData();
-    return _result.IsNull() ? nullptr : Macad::Occt::NCollection_Buffer::CreateDowncasted(_result.get());
+    auto _return = _result.IsNull() ? nullptr : Macad::Occt::NCollection_Buffer::CreateDowncasted(_result.get());
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::Image_CompressedPixMap::SetFaceData(Macad::Occt::NCollection_Buffer^ theBuffer)
 {
     ((::Image_CompressedPixMap*)_NativeInstance)->SetFaceData(Handle(::NCollection_Buffer)(theBuffer->NativeInstance));
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theBuffer);
 }
 
 Macad::Occt::TColStd_Array1OfInteger^ Macad::Occt::Image_CompressedPixMap::MipMaps()
 {
     ::TColStd_Array1OfInteger* _result = new ::TColStd_Array1OfInteger();
     *_result = (::TColStd_Array1OfInteger)((::Image_CompressedPixMap*)_NativeInstance)->MipMaps();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array1OfInteger(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array1OfInteger(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TColStd_Array1OfInteger^ Macad::Occt::Image_CompressedPixMap::ChangeMipMaps()
 {
     ::TColStd_Array1OfInteger* _result = new ::TColStd_Array1OfInteger();
     *_result = ((::Image_CompressedPixMap*)_NativeInstance)->ChangeMipMaps();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array1OfInteger(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array1OfInteger(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 bool Macad::Occt::Image_CompressedPixMap::IsCompleteMipMapSet()
 {
     bool _result = ((::Image_CompressedPixMap*)_NativeInstance)->IsCompleteMipMapSet();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Image_CompressedPixMap::SetCompleteMipMapSet(bool theIsComplete)
 {
     ((::Image_CompressedPixMap*)_NativeInstance)->SetCompleteMipMapSet(theIsComplete);
+    System::GC::KeepAlive(this);
 }
 
 long long unsigned int Macad::Occt::Image_CompressedPixMap::FaceBytes()
 {
     long long unsigned int _result = ((::Image_CompressedPixMap*)_NativeInstance)->FaceBytes();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Image_CompressedPixMap::SetFaceBytes(long long unsigned int theSize)
 {
     ((::Image_CompressedPixMap*)_NativeInstance)->SetFaceBytes(theSize);
+    System::GC::KeepAlive(this);
 }
 
 int Macad::Occt::Image_CompressedPixMap::SizeX()
 {
     int _result = ((::Image_CompressedPixMap*)_NativeInstance)->SizeX();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 int Macad::Occt::Image_CompressedPixMap::SizeY()
 {
     int _result = ((::Image_CompressedPixMap*)_NativeInstance)->SizeY();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Image_CompressedPixMap::SetSize(int theSizeX, int theSizeY)
 {
     ((::Image_CompressedPixMap*)_NativeInstance)->SetSize(theSizeX, theSizeY);
+    System::GC::KeepAlive(this);
 }
 
 bool Macad::Occt::Image_CompressedPixMap::IsTopDown()
 {
     bool _result = ((::Image_CompressedPixMap*)_NativeInstance)->IsTopDown();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 int Macad::Occt::Image_CompressedPixMap::NbFaces()
 {
     int _result = ((::Image_CompressedPixMap*)_NativeInstance)->NbFaces();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Image_CompressedPixMap::SetNbFaces(int theSize)
 {
     ((::Image_CompressedPixMap*)_NativeInstance)->SetNbFaces(theSize);
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::Image_CompressedPixMap^ Macad::Occt::Image_CompressedPixMap::CreateDowncasted(::Image_CompressedPixMap* instance)
@@ -1151,34 +1281,40 @@ Macad::Occt::Image_SupportedFormats::Image_SupportedFormats()
 bool Macad::Occt::Image_SupportedFormats::IsSupported(Macad::Occt::Image_Format theFormat)
 {
     bool _result = ((::Image_SupportedFormats*)_NativeInstance)->IsSupported((::Image_Format)theFormat);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Image_SupportedFormats::Add(Macad::Occt::Image_Format theFormat)
 {
     ((::Image_SupportedFormats*)_NativeInstance)->Add((::Image_Format)theFormat);
+    System::GC::KeepAlive(this);
 }
 
 bool Macad::Occt::Image_SupportedFormats::HasCompressed()
 {
     bool _result = ((::Image_SupportedFormats*)_NativeInstance)->HasCompressed();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Image_SupportedFormats::IsSupported(Macad::Occt::Image_CompressedFormat theFormat)
 {
     bool _result = ((::Image_SupportedFormats*)_NativeInstance)->IsSupported((::Image_CompressedFormat)theFormat);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Image_SupportedFormats::Add(Macad::Occt::Image_CompressedFormat theFormat)
 {
     ((::Image_SupportedFormats*)_NativeInstance)->Add((::Image_CompressedFormat)theFormat);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Image_SupportedFormats::Clear()
 {
     ((::Image_SupportedFormats*)_NativeInstance)->Clear();
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::Image_SupportedFormats^ Macad::Occt::Image_SupportedFormats::CreateDowncasted(::Image_SupportedFormats* instance)
@@ -1201,19 +1337,28 @@ Macad::Occt::Image_DDSParser::Image_DDSParser()
 Macad::Occt::Image_CompressedPixMap^ Macad::Occt::Image_DDSParser::Load(Macad::Occt::Image_SupportedFormats^ theSupported, Macad::Occt::TCollection_AsciiString^ theFile, int theFaceIndex, long long int theFileOffset)
 {
     Handle(::Image_CompressedPixMap) _result = ::Image_DDSParser::Load(Handle(::Image_SupportedFormats)(theSupported->NativeInstance), *(::TCollection_AsciiString*)theFile->NativeInstance, theFaceIndex, theFileOffset);
-    return _result.IsNull() ? nullptr : Macad::Occt::Image_CompressedPixMap::CreateDowncasted(_result.get());
+    auto _return = _result.IsNull() ? nullptr : Macad::Occt::Image_CompressedPixMap::CreateDowncasted(_result.get());
+    System::GC::KeepAlive(theSupported);
+    System::GC::KeepAlive(theFile);
+    return _return;
 }
 
 Macad::Occt::Image_CompressedPixMap^ Macad::Occt::Image_DDSParser::Load(Macad::Occt::Image_SupportedFormats^ theSupported, Macad::Occt::TCollection_AsciiString^ theFile, int theFaceIndex)
 {
     Handle(::Image_CompressedPixMap) _result = ::Image_DDSParser::Load(Handle(::Image_SupportedFormats)(theSupported->NativeInstance), *(::TCollection_AsciiString*)theFile->NativeInstance, theFaceIndex, 0);
-    return _result.IsNull() ? nullptr : Macad::Occt::Image_CompressedPixMap::CreateDowncasted(_result.get());
+    auto _return = _result.IsNull() ? nullptr : Macad::Occt::Image_CompressedPixMap::CreateDowncasted(_result.get());
+    System::GC::KeepAlive(theSupported);
+    System::GC::KeepAlive(theFile);
+    return _return;
 }
 
 Macad::Occt::Image_CompressedPixMap^ Macad::Occt::Image_DDSParser::Load(Macad::Occt::Image_SupportedFormats^ theSupported, Macad::Occt::NCollection_Buffer^ theBuffer, int theFaceIndex)
 {
     Handle(::Image_CompressedPixMap) _result = ::Image_DDSParser::Load(Handle(::Image_SupportedFormats)(theSupported->NativeInstance), Handle(::NCollection_Buffer)(theBuffer->NativeInstance), theFaceIndex);
-    return _result.IsNull() ? nullptr : Macad::Occt::Image_CompressedPixMap::CreateDowncasted(_result.get());
+    auto _return = _result.IsNull() ? nullptr : Macad::Occt::Image_CompressedPixMap::CreateDowncasted(_result.get());
+    System::GC::KeepAlive(theSupported);
+    System::GC::KeepAlive(theBuffer);
+    return _return;
 }
 
 
@@ -1231,64 +1376,85 @@ Macad::Occt::Image_Diff::Image_Diff()
 bool Macad::Occt::Image_Diff::Init(Macad::Occt::Image_PixMap^ theImageRef, Macad::Occt::Image_PixMap^ theImageNew, bool theToBlackWhite)
 {
     bool _result = ((::Image_Diff*)_NativeInstance)->Init(Handle(::Image_PixMap)(theImageRef->NativeInstance), Handle(::Image_PixMap)(theImageNew->NativeInstance), theToBlackWhite);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theImageRef);
+    System::GC::KeepAlive(theImageNew);
     return _result;
 }
 
 bool Macad::Occt::Image_Diff::Init(Macad::Occt::Image_PixMap^ theImageRef, Macad::Occt::Image_PixMap^ theImageNew)
 {
     bool _result = ((::Image_Diff*)_NativeInstance)->Init(Handle(::Image_PixMap)(theImageRef->NativeInstance), Handle(::Image_PixMap)(theImageNew->NativeInstance), false);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theImageRef);
+    System::GC::KeepAlive(theImageNew);
     return _result;
 }
 
 bool Macad::Occt::Image_Diff::Init(Macad::Occt::TCollection_AsciiString^ theImgPathRef, Macad::Occt::TCollection_AsciiString^ theImgPathNew, bool theToBlackWhite)
 {
     bool _result = ((::Image_Diff*)_NativeInstance)->Init(*(::TCollection_AsciiString*)theImgPathRef->NativeInstance, *(::TCollection_AsciiString*)theImgPathNew->NativeInstance, theToBlackWhite);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theImgPathRef);
+    System::GC::KeepAlive(theImgPathNew);
     return _result;
 }
 
 bool Macad::Occt::Image_Diff::Init(Macad::Occt::TCollection_AsciiString^ theImgPathRef, Macad::Occt::TCollection_AsciiString^ theImgPathNew)
 {
     bool _result = ((::Image_Diff*)_NativeInstance)->Init(*(::TCollection_AsciiString*)theImgPathRef->NativeInstance, *(::TCollection_AsciiString*)theImgPathNew->NativeInstance, false);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theImgPathRef);
+    System::GC::KeepAlive(theImgPathNew);
     return _result;
 }
 
 void Macad::Occt::Image_Diff::SetColorTolerance(double theTolerance)
 {
     ((::Image_Diff*)_NativeInstance)->SetColorTolerance(theTolerance);
+    System::GC::KeepAlive(this);
 }
 
 double Macad::Occt::Image_Diff::ColorTolerance()
 {
     double _result = ((::Image_Diff*)_NativeInstance)->ColorTolerance();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Image_Diff::SetBorderFilterOn(bool theToIgnore)
 {
     ((::Image_Diff*)_NativeInstance)->SetBorderFilterOn(theToIgnore);
+    System::GC::KeepAlive(this);
 }
 
 bool Macad::Occt::Image_Diff::IsBorderFilterOn()
 {
     bool _result = ((::Image_Diff*)_NativeInstance)->IsBorderFilterOn();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 int Macad::Occt::Image_Diff::Compare()
 {
     int _result = ((::Image_Diff*)_NativeInstance)->Compare();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Image_Diff::SaveDiffImage(Macad::Occt::Image_PixMap^ theDiffImage)
 {
     bool _result = ((::Image_Diff*)_NativeInstance)->SaveDiffImage(*(::Image_PixMap*)theDiffImage->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theDiffImage);
     return _result;
 }
 
 bool Macad::Occt::Image_Diff::SaveDiffImage(Macad::Occt::TCollection_AsciiString^ theDiffPath)
 {
     bool _result = ((::Image_Diff*)_NativeInstance)->SaveDiffImage(*(::TCollection_AsciiString*)theDiffPath->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theDiffPath);
     return _result;
 }
 
@@ -1307,81 +1473,105 @@ Macad::Occt::Image_Texture::Image_Texture(Macad::Occt::TCollection_AsciiString^ 
     : Macad::Occt::Standard_Transient(BaseClass::InitMode::Uninitialized)
 {
     NativeInstance = new ::Image_Texture(*(::TCollection_AsciiString*)theFileName->NativeInstance);
+    System::GC::KeepAlive(theFileName);
 }
 
 Macad::Occt::Image_Texture::Image_Texture(Macad::Occt::TCollection_AsciiString^ theFileName, long long int theOffset, long long int theLength)
     : Macad::Occt::Standard_Transient(BaseClass::InitMode::Uninitialized)
 {
     NativeInstance = new ::Image_Texture(*(::TCollection_AsciiString*)theFileName->NativeInstance, theOffset, theLength);
+    System::GC::KeepAlive(theFileName);
 }
 
 Macad::Occt::Image_Texture::Image_Texture(Macad::Occt::NCollection_Buffer^ theBuffer, Macad::Occt::TCollection_AsciiString^ theId)
     : Macad::Occt::Standard_Transient(BaseClass::InitMode::Uninitialized)
 {
     NativeInstance = new ::Image_Texture(Handle(::NCollection_Buffer)(theBuffer->NativeInstance), *(::TCollection_AsciiString*)theId->NativeInstance);
+    System::GC::KeepAlive(theBuffer);
+    System::GC::KeepAlive(theId);
 }
 
 Macad::Occt::TCollection_AsciiString^ Macad::Occt::Image_Texture::TextureId()
 {
     ::TCollection_AsciiString* _result = new ::TCollection_AsciiString();
     *_result = (::TCollection_AsciiString)((::Image_Texture*)_NativeInstance)->TextureId();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TCollection_AsciiString^ Macad::Occt::Image_Texture::FilePath()
 {
     ::TCollection_AsciiString* _result = new ::TCollection_AsciiString();
     *_result = (::TCollection_AsciiString)((::Image_Texture*)_NativeInstance)->FilePath();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 long long int Macad::Occt::Image_Texture::FileOffset()
 {
     long long int _result = ((::Image_Texture*)_NativeInstance)->FileOffset();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long int Macad::Occt::Image_Texture::FileLength()
 {
     long long int _result = ((::Image_Texture*)_NativeInstance)->FileLength();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 Macad::Occt::NCollection_Buffer^ Macad::Occt::Image_Texture::DataBuffer()
 {
     Handle(::NCollection_Buffer) _result = ((::Image_Texture*)_NativeInstance)->DataBuffer();
-    return _result.IsNull() ? nullptr : Macad::Occt::NCollection_Buffer::CreateDowncasted(_result.get());
+    auto _return = _result.IsNull() ? nullptr : Macad::Occt::NCollection_Buffer::CreateDowncasted(_result.get());
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TCollection_AsciiString^ Macad::Occt::Image_Texture::MimeType()
 {
     ::TCollection_AsciiString* _result = new ::TCollection_AsciiString();
     *_result = ((::Image_Texture*)_NativeInstance)->MimeType();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::TCollection_AsciiString^ Macad::Occt::Image_Texture::ProbeImageFileFormat()
 {
     ::TCollection_AsciiString* _result = new ::TCollection_AsciiString();
     *_result = ((::Image_Texture*)_NativeInstance)->ProbeImageFileFormat();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TCollection_AsciiString(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Image_CompressedPixMap^ Macad::Occt::Image_Texture::ReadCompressedImage(Macad::Occt::Image_SupportedFormats^ theSupported)
 {
     Handle(::Image_CompressedPixMap) _result = ((::Image_Texture*)_NativeInstance)->ReadCompressedImage(Handle(::Image_SupportedFormats)(theSupported->NativeInstance));
-    return _result.IsNull() ? nullptr : Macad::Occt::Image_CompressedPixMap::CreateDowncasted(_result.get());
+    auto _return = _result.IsNull() ? nullptr : Macad::Occt::Image_CompressedPixMap::CreateDowncasted(_result.get());
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theSupported);
+    return _return;
 }
 
 Macad::Occt::Image_PixMap^ Macad::Occt::Image_Texture::ReadImage(Macad::Occt::Image_SupportedFormats^ theSupported)
 {
     Handle(::Image_PixMap) _result = ((::Image_Texture*)_NativeInstance)->ReadImage(Handle(::Image_SupportedFormats)(theSupported->NativeInstance));
-    return _result.IsNull() ? nullptr : Macad::Occt::Image_PixMap::CreateDowncasted(_result.get());
+    auto _return = _result.IsNull() ? nullptr : Macad::Occt::Image_PixMap::CreateDowncasted(_result.get());
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theSupported);
+    return _return;
 }
 
 bool Macad::Occt::Image_Texture::WriteImage(Macad::Occt::TCollection_AsciiString^ theFile)
 {
     bool _result = ((::Image_Texture*)_NativeInstance)->WriteImage(*(::TCollection_AsciiString*)theFile->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theFile);
     return _result;
 }
 
@@ -1390,6 +1580,7 @@ void Macad::Occt::Image_Texture::DumpJson(System::IO::TextWriter^ theOStream, in
     std::ostringstream oss_theOStream;
     ((::Image_Texture*)_NativeInstance)->DumpJson(oss_theOStream, theDepth);
     theOStream->Write(gcnew System::String(oss_theOStream.str().c_str()));
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Image_Texture::DumpJson(System::IO::TextWriter^ theOStream)
@@ -1397,6 +1588,7 @@ void Macad::Occt::Image_Texture::DumpJson(System::IO::TextWriter^ theOStream)
     std::ostringstream oss_theOStream;
     ((::Image_Texture*)_NativeInstance)->DumpJson(oss_theOStream, -1);
     theOStream->Write(gcnew System::String(oss_theOStream.str().c_str()));
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::Image_Texture^ Macad::Occt::Image_Texture::CreateDowncasted(::Image_Texture* instance)
@@ -1419,24 +1611,29 @@ Macad::Occt::Image_VideoRecorder::Image_VideoRecorder()
 void Macad::Occt::Image_VideoRecorder::Close()
 {
     ((::Image_VideoRecorder*)_NativeInstance)->Close();
+    System::GC::KeepAlive(this);
 }
 
 bool Macad::Occt::Image_VideoRecorder::Open(char theFileName, Macad::Occt::Image_VideoParams^ theParams)
 {
     pin_ptr<char> pp_theFileName = &theFileName;
     bool _result = ((::Image_VideoRecorder*)_NativeInstance)->Open((char*)pp_theFileName, *(::Image_VideoParams*)theParams->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theParams);
     return _result;
 }
 
 long long int Macad::Occt::Image_VideoRecorder::FrameCount()
 {
     long long int _result = ((::Image_VideoRecorder*)_NativeInstance)->FrameCount();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Image_VideoRecorder::PushFrame()
 {
     bool _result = ((::Image_VideoRecorder*)_NativeInstance)->PushFrame();
+    System::GC::KeepAlive(this);
     return _result;
 }
 

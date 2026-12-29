@@ -327,10 +327,13 @@ public:
     /// </summary>
     property bool BuildCurveMode {
         bool get() {
-            return ((::ShapeConstruct_ProjectCurveOnSurface*)_NativeInstance)->BuildCurveMode();
+            auto _return = ((::ShapeConstruct_ProjectCurveOnSurface*)_NativeInstance)->BuildCurveMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeConstruct_ProjectCurveOnSurface*)_NativeInstance)->BuildCurveMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -349,10 +352,13 @@ public:
     /// </summary>
     property int AdjustOverDegenMode {
         int get() {
-            return ((::ShapeConstruct_ProjectCurveOnSurface*)_NativeInstance)->AdjustOverDegenMode();
+            auto _return = ((::ShapeConstruct_ProjectCurveOnSurface*)_NativeInstance)->AdjustOverDegenMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeConstruct_ProjectCurveOnSurface*)_NativeInstance)->AdjustOverDegenMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 

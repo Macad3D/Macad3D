@@ -89,6 +89,7 @@ namespace Helper
 				source += pm->RowExtraBytes();
 			}
 
+			System::GC::KeepAlive(pixMap);
 			bitmap->UnlockBits(bitmapData);
 			return bitmap;
 		}
@@ -236,7 +237,9 @@ namespace Helper
 			unsigned char* source = reinterpret_cast<unsigned char*>(sourcePinPtr);
 			const char* sz_theFilename = (char*)(void*)Marshal::StringToHGlobalAnsi(theFilename);
 
-			return pixmap->NativeInstance->Load(source, byteArray->Length, ::TCollection_AsciiString(sz_theFilename));
+			bool result = pixmap->NativeInstance->Load(source, byteArray->Length, ::TCollection_AsciiString(sz_theFilename));
+			System::GC::KeepAlive(pixmap);
+			return result;
 		}
 	};
 }

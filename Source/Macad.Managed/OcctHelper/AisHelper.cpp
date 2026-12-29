@@ -32,6 +32,7 @@ namespace Helper {
 			    return nullptr;
 
 		    auto brepOwner = Handle(::StdSelect_BRepOwner)::DownCast(owner->NativeInstance);
+		    System::GC::KeepAlive(owner); // brepOwner holds its own reference
 		    if (brepOwner.IsNull() || !brepOwner->HasShape())
 			    return nullptr;
 
@@ -59,7 +60,10 @@ namespace Helper {
 		    selector->AllowOverlapDetection(bAllowOverlapDetection);
 		    selector->Pick(points, theView->NativeInstance);
 
-		    return _GetPickedFromSelector(*selector, interactives, shapes);
+		    auto result = _GetPickedFromSelector(*selector, interactives, shapes);
+		    System::GC::KeepAlive(aisContext);
+		    System::GC::KeepAlive(theView);
+		    return result;
 	    }
 
 	    //--------------------------------------------------------------------------------------------------
@@ -77,7 +81,10 @@ namespace Helper {
 		    selector->AllowOverlapDetection(bAllowOverlapDetection);
 		    selector->Pick(theXPMin, theYPMin, theXPMax, theYPMax, theView->NativeInstance);
 
-		    return _GetPickedFromSelector(*selector, interactives, shapes);
+		    auto result = _GetPickedFromSelector(*selector, interactives, shapes);
+		    System::GC::KeepAlive(aisContext);
+		    System::GC::KeepAlive(theView);
+		    return result;
 	    }
 		
 	    //--------------------------------------------------------------------------------------------------
@@ -91,7 +98,10 @@ namespace Helper {
 		    auto selector = aisContext->NativeInstance->MainSelector();
 		    selector->Pick(theScreenX, theScreenY, theView->NativeInstance);
 
-		    return _GetPickedFromSelector(*selector, interactives, shapes);
+		    auto result = _GetPickedFromSelector(*selector, interactives, shapes);
+		    System::GC::KeepAlive(aisContext);
+		    System::GC::KeepAlive(theView);
+		    return result;
 	    }
 				
 	    //--------------------------------------------------------------------------------------------------
@@ -105,7 +115,10 @@ namespace Helper {
 		    auto selector = aisContext->NativeInstance->MainSelector();
 		    selector->Pick(theScreenX, theScreenY, theView->NativeInstance);
 
-		    return _GetOnePickedFromSelector(*selector, interactive, shape);
+		    auto result = _GetOnePickedFromSelector(*selector, interactive, shape);
+		    System::GC::KeepAlive(aisContext);
+		    System::GC::KeepAlive(theView);
+		    return result;
 	    }
 
 	    //--------------------------------------------------------------------------------------------------
@@ -115,7 +128,9 @@ namespace Helper {
 									     List<Macad::Occt::TopoDS_Shape^>^ shapes)
 		{
 			auto selector = aisContext->NativeInstance->MainSelector();
-			return _GetPickedFromSelector(*selector, aisObjects, shapes);
+			auto result = _GetPickedFromSelector(*selector, aisObjects, shapes);
+			System::GC::KeepAlive(aisContext);
+			return result;
 		}
 
 	    //--------------------------------------------------------------------------------------------------
@@ -211,6 +226,7 @@ namespace Helper {
 			    ::Graphic3d_Vec2i vec2i(point.Item1, viewportHeight - point.Item2);
 			    rubberband->AddPoint(vec2i);
 		    }
+		    System::GC::KeepAlive(aisRubberband);
 	    }
 
 	    //--------------------------------------------------------------------------------------------------
@@ -218,6 +234,7 @@ namespace Helper {
 	    static void DisableGlobalClipPlanes(Macad::Occt::PrsMgr_PresentableObject^ obj)
 	    {
             obj->NativeInstance->SetClipPlanes(EmptySequenceOfClipPlanes);
+            System::GC::KeepAlive(obj);
 	    }
 
 	    //--------------------------------------------------------------------------------------------------

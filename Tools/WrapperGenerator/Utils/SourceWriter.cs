@@ -79,6 +79,33 @@ public class SourceWriter
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// Writes the return statement of a method which uses the native instances of wrapper objects.
+    /// The garbage collector does not know that native code works with these instances. It could finalize
+    /// the wrapper objects while the call is still running, or before the result has been converted.
+    /// </summary>
+    public void WriteReturnAndKeepAlive(string returnValue, params string[] wrapperObjects)
+    {
+        bool needsVariable = wrapperObjects.Length > 0 && !string.IsNullOrEmpty(returnValue) && returnValue != "_result";
+        if (needsVariable)
+        {
+            WriteLine($"auto _return = {returnValue};");
+            returnValue = "_return";
+        }
+
+        foreach (var wrapperObject in wrapperObjects)
+        {
+            WriteLine($"System::GC::KeepAlive({wrapperObject});");
+        }
+
+        if (!string.IsNullOrEmpty(returnValue))
+        {
+            WriteLine($"return {returnValue};");
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     public void Indent()
     {
         _Indentation++;

@@ -32,6 +32,7 @@ namespace Macad
 					shapeSet.Add(*shape->NativeInstance);
 					shapeSet.Write(out);
 					shapeSet.Write(*shape->NativeInstance, out);
+					System::GC::KeepAlive(shape);
 
 					if (out.str().length() > 0)
 					{
@@ -80,6 +81,7 @@ namespace Macad
 					shapeSet.Add(*shape->NativeInstance);
 					shapeSet.Write(out);
 					shapeSet.Write(*shape->NativeInstance, out);
+					System::GC::KeepAlive(shape);
 
 					if (out.str().length() > 0)
 					{

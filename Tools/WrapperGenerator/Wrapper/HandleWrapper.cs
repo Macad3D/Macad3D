@@ -6,6 +6,10 @@ public class HandleWrapper : TypeWrapper
 
     //--------------------------------------------------------------------------------------------------
 
+    public override bool IsNativeOwner => true;
+
+    //--------------------------------------------------------------------------------------------------
+
     public override bool GetDeclaration(TypeDecl td, bool isMethodType, out string decl)
     {
         decl = $"{Context.Current.Settings.Namespace}::{td.Name}^";

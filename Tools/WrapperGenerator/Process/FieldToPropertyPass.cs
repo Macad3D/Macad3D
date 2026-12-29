@@ -41,9 +41,9 @@ public class FieldToPropertyPass : Pass
     {
         // This works only for fundamental or enum types!
         if(pd.Type.Wrapper is EnumWrapper wrapper)
-            writer.WriteLine($"return {wrapper.ToManaged(pd.Type)}(((::{pd.Class.FullNativeName}*)_NativeInstance)->{pd.Name});");
+            writer.WriteReturnAndKeepAlive($"{wrapper.ToManaged(pd.Type)}(((::{pd.Class.FullNativeName}*)_NativeInstance)->{pd.Name})", "this");
         else
-            writer.WriteLine($"return ((::{pd.Class.FullNativeName}*)_NativeInstance)->{pd.Name};");
+            writer.WriteReturnAndKeepAlive($"((::{pd.Class.FullNativeName}*)_NativeInstance)->{pd.Name}", "this");
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -55,5 +55,6 @@ public class FieldToPropertyPass : Pass
             writer.WriteLine($"((::{pd.Class.FullNativeName}*)_NativeInstance)->{pd.Name} = {wrapper.ToNative(pd.Type)}value;");
         else
             writer.WriteLine($"((::{pd.Class.FullNativeName}*)_NativeInstance)->{pd.Name} = value;");
+        writer.WriteReturnAndKeepAlive("", "this");
     }
 }

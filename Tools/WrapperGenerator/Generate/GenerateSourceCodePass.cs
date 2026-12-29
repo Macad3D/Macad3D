@@ -507,10 +507,14 @@ public class GenerateSourceCodePass : Pass
 
         writer.WriteLine(");");
 
-        if (!string.IsNullOrEmpty(returnValue))
+        var wrapperObjects = md.Parameters.Take(maxParameterCount)
+                               .Where(pd => pd.Type.Wrapper.IsNativeOwner)
+                               .Select(pd => pd.Name);
+        if (!md.IsStatic && !md.IsConstructor && !md.IsOperator)
         {
-            writerPost.WriteLine($"return {returnValue};");
+            wrapperObjects = wrapperObjects.Prepend("this");
         }
+        writerPost.WriteReturnAndKeepAlive(returnValue, wrapperObjects.ToArray());
 
         return true;
     }

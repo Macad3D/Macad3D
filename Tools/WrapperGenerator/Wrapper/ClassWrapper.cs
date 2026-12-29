@@ -5,6 +5,10 @@ namespace Macad.Occt.Generator;
 public class ClassWrapper : TypeWrapper
 {
     public static TypeWrapper Instance { get; } = new ClassWrapper();
+
+    //--------------------------------------------------------------------------------------------------
+
+    public override bool IsNativeOwner => true;
     
     //--------------------------------------------------------------------------------------------------
 

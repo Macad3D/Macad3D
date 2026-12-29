@@ -601,10 +601,13 @@ public:
     public:
         property int ChangeValue {
             int get() {
-                return ((::TopTools_DataMapOfOrientedShapeInteger::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TopTools_DataMapOfOrientedShapeInteger::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(int value) {
                 ((::TopTools_DataMapOfOrientedShapeInteger::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -777,10 +780,13 @@ public:
     public:
         property int ChangeValue {
             int get() {
-                return ((::TopTools_DataMapOfShapeInteger::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TopTools_DataMapOfShapeInteger::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(int value) {
                 ((::TopTools_DataMapOfShapeInteger::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -1037,10 +1043,13 @@ public:
     public:
         property double ChangeValue {
             double get() {
-                return ((::TopTools_DataMapOfShapeReal::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TopTools_DataMapOfShapeReal::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(double value) {
                 ((::TopTools_DataMapOfShapeReal::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -1664,10 +1673,13 @@ public:
     public:
         property double ChangeValue {
             double get() {
-                return ((::TopTools_IndexedDataMapOfShapeReal::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TopTools_IndexedDataMapOfShapeReal::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(double value) {
                 ((::TopTools_IndexedDataMapOfShapeReal::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 

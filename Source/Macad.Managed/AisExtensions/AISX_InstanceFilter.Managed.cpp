@@ -28,6 +28,8 @@ namespace Macad
 				void Add(AIS_InteractiveObject^ hInstance)
 				{
 				    NativeInstance->Add(hInstance->NativeInstance);
+				    System::GC::KeepAlive(this);
+				    System::GC::KeepAlive(hInstance);
 				}
 
                 //--------------------------------------------------------------------------------------------------

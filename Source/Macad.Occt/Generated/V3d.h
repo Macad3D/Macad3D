@@ -327,10 +327,13 @@ public:
     /// </summary>
     property int Width {
         int get() {
-            return ((::V3d_ImageDumpOptions*)_NativeInstance)->Width;
+            auto _return = ((::V3d_ImageDumpOptions*)_NativeInstance)->Width;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::V3d_ImageDumpOptions*)_NativeInstance)->Width = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -339,10 +342,13 @@ public:
     /// </summary>
     property int Height {
         int get() {
-            return ((::V3d_ImageDumpOptions*)_NativeInstance)->Height;
+            auto _return = ((::V3d_ImageDumpOptions*)_NativeInstance)->Height;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::V3d_ImageDumpOptions*)_NativeInstance)->Height = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -351,10 +357,13 @@ public:
     /// </summary>
     property Macad::Occt::Graphic3d_BufferType BufferType {
         Macad::Occt::Graphic3d_BufferType get() {
-            return (Macad::Occt::Graphic3d_BufferType)(((::V3d_ImageDumpOptions*)_NativeInstance)->BufferType);
+            auto _return = (Macad::Occt::Graphic3d_BufferType)(((::V3d_ImageDumpOptions*)_NativeInstance)->BufferType);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::Graphic3d_BufferType value) {
             ((::V3d_ImageDumpOptions*)_NativeInstance)->BufferType = (::Graphic3d_BufferType)value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -363,10 +372,13 @@ public:
     /// </summary>
     property Macad::Occt::V3d_StereoDumpOptions StereoOptions {
         Macad::Occt::V3d_StereoDumpOptions get() {
-            return (Macad::Occt::V3d_StereoDumpOptions)(((::V3d_ImageDumpOptions*)_NativeInstance)->StereoOptions);
+            auto _return = (Macad::Occt::V3d_StereoDumpOptions)(((::V3d_ImageDumpOptions*)_NativeInstance)->StereoOptions);
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(Macad::Occt::V3d_StereoDumpOptions value) {
             ((::V3d_ImageDumpOptions*)_NativeInstance)->StereoOptions = (::V3d_StereoDumpOptions)value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -375,10 +387,13 @@ public:
     /// </summary>
     property int TileSize {
         int get() {
-            return ((::V3d_ImageDumpOptions*)_NativeInstance)->TileSize;
+            auto _return = ((::V3d_ImageDumpOptions*)_NativeInstance)->TileSize;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::V3d_ImageDumpOptions*)_NativeInstance)->TileSize = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -387,10 +402,13 @@ public:
     /// </summary>
     property bool ToAdjustAspect {
         bool get() {
-            return ((::V3d_ImageDumpOptions*)_NativeInstance)->ToAdjustAspect;
+            auto _return = ((::V3d_ImageDumpOptions*)_NativeInstance)->ToAdjustAspect;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::V3d_ImageDumpOptions*)_NativeInstance)->ToAdjustAspect = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -399,19 +417,25 @@ public:
     /// </summary>
     property int TargetZLayerId {
         int get() {
-            return ((::V3d_ImageDumpOptions*)_NativeInstance)->TargetZLayerId;
+            auto _return = ((::V3d_ImageDumpOptions*)_NativeInstance)->TargetZLayerId;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::V3d_ImageDumpOptions*)_NativeInstance)->TargetZLayerId = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property bool IsSingleLayer {
         bool get() {
-            return ((::V3d_ImageDumpOptions*)_NativeInstance)->IsSingleLayer;
+            auto _return = ((::V3d_ImageDumpOptions*)_NativeInstance)->IsSingleLayer;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::V3d_ImageDumpOptions*)_NativeInstance)->IsSingleLayer = value;
+            System::GC::KeepAlive(this);
         }
     }
 

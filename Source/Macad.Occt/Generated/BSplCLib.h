@@ -86,10 +86,13 @@ public:
     /// </summary>
     property double SpanStart {
         double get() {
-            return ((::BSplCLib_CacheParams*)_NativeInstance)->SpanStart;
+            auto _return = ((::BSplCLib_CacheParams*)_NativeInstance)->SpanStart;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::BSplCLib_CacheParams*)_NativeInstance)->SpanStart = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -98,10 +101,13 @@ public:
     /// </summary>
     property double SpanLength {
         double get() {
-            return ((::BSplCLib_CacheParams*)_NativeInstance)->SpanLength;
+            auto _return = ((::BSplCLib_CacheParams*)_NativeInstance)->SpanLength;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::BSplCLib_CacheParams*)_NativeInstance)->SpanLength = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -110,10 +116,13 @@ public:
     /// </summary>
     property int SpanIndex {
         int get() {
-            return ((::BSplCLib_CacheParams*)_NativeInstance)->SpanIndex;
+            auto _return = ((::BSplCLib_CacheParams*)_NativeInstance)->SpanIndex;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::BSplCLib_CacheParams*)_NativeInstance)->SpanIndex = value;
+            System::GC::KeepAlive(this);
         }
     }
 

@@ -11,5 +11,8 @@ Macad::Occt::Graphic3d_RenderingParams^ Macad::Occt::V3d_View::ChangeRenderingPa
 
 bool Macad::Occt::V3d_View::IsParentView(Macad::Occt::V3d_View^ theView)
 {
-	return NativeInstance->ParentView() == theView->NativeInstance;
+	bool result = NativeInstance->ParentView() == theView->NativeInstance;
+	System::GC::KeepAlive(this);
+	System::GC::KeepAlive(theView);
+	return result;
 }

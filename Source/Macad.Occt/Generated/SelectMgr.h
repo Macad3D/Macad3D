@@ -955,10 +955,13 @@ public:
     public:
         property int ChangeValue {
             int get() {
-                return ((::SelectMgr_MapOfOwners::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::SelectMgr_MapOfOwners::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(int value) {
                 ((::SelectMgr_MapOfOwners::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -3148,10 +3151,13 @@ public:
     /// </summary>
     property double Depth {
         double get() {
-            return ((::SelectMgr_SortCriterion*)_NativeInstance)->Depth;
+            auto _return = ((::SelectMgr_SortCriterion*)_NativeInstance)->Depth;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::SelectMgr_SortCriterion*)_NativeInstance)->Depth = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3160,10 +3166,13 @@ public:
     /// </summary>
     property double MinDist {
         double get() {
-            return ((::SelectMgr_SortCriterion*)_NativeInstance)->MinDist;
+            auto _return = ((::SelectMgr_SortCriterion*)_NativeInstance)->MinDist;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::SelectMgr_SortCriterion*)_NativeInstance)->MinDist = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3172,10 +3181,13 @@ public:
     /// </summary>
     property double Tolerance {
         double get() {
-            return ((::SelectMgr_SortCriterion*)_NativeInstance)->Tolerance;
+            auto _return = ((::SelectMgr_SortCriterion*)_NativeInstance)->Tolerance;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::SelectMgr_SortCriterion*)_NativeInstance)->Tolerance = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3184,10 +3196,13 @@ public:
     /// </summary>
     property int SelectionPriority {
         int get() {
-            return ((::SelectMgr_SortCriterion*)_NativeInstance)->SelectionPriority;
+            auto _return = ((::SelectMgr_SortCriterion*)_NativeInstance)->SelectionPriority;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::SelectMgr_SortCriterion*)_NativeInstance)->SelectionPriority = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3196,10 +3211,13 @@ public:
     /// </summary>
     property int DisplayPriority {
         int get() {
-            return ((::SelectMgr_SortCriterion*)_NativeInstance)->DisplayPriority;
+            auto _return = ((::SelectMgr_SortCriterion*)_NativeInstance)->DisplayPriority;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::SelectMgr_SortCriterion*)_NativeInstance)->DisplayPriority = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3208,10 +3226,13 @@ public:
     /// </summary>
     property int ZLayerPosition {
         int get() {
-            return ((::SelectMgr_SortCriterion*)_NativeInstance)->ZLayerPosition;
+            auto _return = ((::SelectMgr_SortCriterion*)_NativeInstance)->ZLayerPosition;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::SelectMgr_SortCriterion*)_NativeInstance)->ZLayerPosition = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3220,10 +3241,13 @@ public:
     /// </summary>
     property int NbOwnerMatches {
         int get() {
-            return ((::SelectMgr_SortCriterion*)_NativeInstance)->NbOwnerMatches;
+            auto _return = ((::SelectMgr_SortCriterion*)_NativeInstance)->NbOwnerMatches;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::SelectMgr_SortCriterion*)_NativeInstance)->NbOwnerMatches = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3232,10 +3256,13 @@ public:
     /// </summary>
     property bool IsPreferPriority {
         bool get() {
-            return ((::SelectMgr_SortCriterion*)_NativeInstance)->IsPreferPriority;
+            auto _return = ((::SelectMgr_SortCriterion*)_NativeInstance)->IsPreferPriority;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::SelectMgr_SortCriterion*)_NativeInstance)->IsPreferPriority = value;
+            System::GC::KeepAlive(this);
         }
     }
 

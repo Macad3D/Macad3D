@@ -16,6 +16,7 @@ namespace Macad
 				static int GetPartnerHashCode(TopoDS_Shape^ shape)
 				{
 					const auto hash64 = opencascade::hash(shape->NativeInstance->TShape().get());
+					System::GC::KeepAlive(shape);
 					return Hash64To32(hash64);
 				}
 				
@@ -24,6 +25,7 @@ namespace Macad
 				static int GetSameHashCode(TopoDS_Shape^ shape)
 				{
 					const auto hash64 = std::hash<::TopoDS_Shape>{}(*shape->NativeInstance);
+					System::GC::KeepAlive(shape);
 					return Hash64To32(hash64);
 				}
 				
@@ -33,6 +35,7 @@ namespace Macad
 				{
 					auto hash64 = std::hash<::TopoDS_Shape>{}(*shape->NativeInstance);
 					hash64 ^= static_cast<std::uint64_t>(shape->Orientation());
+					System::GC::KeepAlive(shape);
 					return Hash64To32(hash64);
 				}
 				

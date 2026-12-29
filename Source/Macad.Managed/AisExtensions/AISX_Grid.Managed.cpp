@@ -17,6 +17,7 @@ namespace Macad
                 void SetExtents(double x, double y)
                 {
                     NativeInstance->SetExtents(x, y);
+                    System::GC::KeepAlive(this);
                 }
 
                 //--------------------------------------------------------------------------------------------------
@@ -25,6 +26,7 @@ namespace Macad
                 {
                     pin_ptr<Macad::Occt::Ax3> pp_position = &position;
                     NativeInstance->SetPosition(*(gp_Ax3*)pp_position);
+                    System::GC::KeepAlive(this);
                 }
 
                 //--------------------------------------------------------------------------------------------------
@@ -32,6 +34,7 @@ namespace Macad
                 void SetDivisions(double linearStep, int angularCount)
                 {
                     NativeInstance->SetDivisions(linearStep, angularCount);
+                    System::GC::KeepAlive(this);
                 }
 
                 //--------------------------------------------------------------------------------------------------

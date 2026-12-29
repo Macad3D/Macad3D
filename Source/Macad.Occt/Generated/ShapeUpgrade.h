@@ -1146,10 +1146,13 @@ public:
     /// </summary>
     property double MaxArea {
         double get() {
-            return ((::ShapeUpgrade_FaceDivideArea*)_NativeInstance)->MaxArea();
+            auto _return = ((::ShapeUpgrade_FaceDivideArea*)_NativeInstance)->MaxArea();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::ShapeUpgrade_FaceDivideArea*)_NativeInstance)->MaxArea() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1158,10 +1161,13 @@ public:
     /// </summary>
     property int NbParts {
         int get() {
-            return ((::ShapeUpgrade_FaceDivideArea*)_NativeInstance)->NbParts();
+            auto _return = ((::ShapeUpgrade_FaceDivideArea*)_NativeInstance)->NbParts();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeUpgrade_FaceDivideArea*)_NativeInstance)->NbParts() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1318,10 +1324,13 @@ public:
     /// </summary>
     property double MinArea {
         double get() {
-            return ((::ShapeUpgrade_RemoveInternalWires*)_NativeInstance)->MinArea();
+            auto _return = ((::ShapeUpgrade_RemoveInternalWires*)_NativeInstance)->MinArea();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::ShapeUpgrade_RemoveInternalWires*)_NativeInstance)->MinArea() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1332,10 +1341,13 @@ public:
     /// </summary>
     property bool RemoveFaceMode {
         bool get() {
-            return ((::ShapeUpgrade_RemoveInternalWires*)_NativeInstance)->RemoveFaceMode();
+            auto _return = ((::ShapeUpgrade_RemoveInternalWires*)_NativeInstance)->RemoveFaceMode();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::ShapeUpgrade_RemoveInternalWires*)_NativeInstance)->RemoveFaceMode() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1785,10 +1797,13 @@ public:
     /// </summary>
     property double MaxArea {
         double get() {
-            return ((::ShapeUpgrade_ShapeDivideArea*)_NativeInstance)->MaxArea();
+            auto _return = ((::ShapeUpgrade_ShapeDivideArea*)_NativeInstance)->MaxArea();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::ShapeUpgrade_ShapeDivideArea*)_NativeInstance)->MaxArea() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1798,10 +1813,13 @@ public:
     /// </summary>
     property int NbParts {
         int get() {
-            return ((::ShapeUpgrade_ShapeDivideArea*)_NativeInstance)->NbParts();
+            auto _return = ((::ShapeUpgrade_ShapeDivideArea*)_NativeInstance)->NbParts();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeUpgrade_ShapeDivideArea*)_NativeInstance)->NbParts() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2280,10 +2298,13 @@ public:
     /// </summary>
     property int NbParts {
         int get() {
-            return ((::ShapeUpgrade_SplitSurfaceArea*)_NativeInstance)->NbParts();
+            auto _return = ((::ShapeUpgrade_SplitSurfaceArea*)_NativeInstance)->NbParts();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::ShapeUpgrade_SplitSurfaceArea*)_NativeInstance)->NbParts() = value;
+            System::GC::KeepAlive(this);
         }
     }
 

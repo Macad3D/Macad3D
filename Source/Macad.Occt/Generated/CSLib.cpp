@@ -57,36 +57,48 @@ void Macad::Occt::CSLib::Normal(int MaxOrder, Macad::Occt::TColgp_Array2OfVec^ D
     pin_ptr<int> pp_OrderU = &OrderU;
     pin_ptr<int> pp_OrderV = &OrderV;
     ::CSLib::Normal(MaxOrder, *(::TColgp_Array2OfVec*)DerNUV->NativeInstance, MagTol, U, V, Umin, Umax, Vmin, Vmax, *(::CSLib_NormalStatus*)pp_theStatus, *(gp_Dir*)pp_Normal, *(int*)pp_OrderU, *(int*)pp_OrderV);
+    System::GC::KeepAlive(DerNUV);
 }
 
 Macad::Occt::Vec Macad::Occt::CSLib::DNNUV(int Nu, int Nv, Macad::Occt::TColgp_Array2OfVec^ DerSurf)
 {
     ::gp_Vec _nativeResult = ::CSLib::DNNUV(Nu, Nv, *(::TColgp_Array2OfVec*)DerSurf->NativeInstance);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(DerSurf);
+    return _return;
 }
 
 Macad::Occt::Vec Macad::Occt::CSLib::DNNUV(int Nu, int Nv, Macad::Occt::TColgp_Array2OfVec^ DerSurf1, Macad::Occt::TColgp_Array2OfVec^ DerSurf2)
 {
     ::gp_Vec _nativeResult = ::CSLib::DNNUV(Nu, Nv, *(::TColgp_Array2OfVec*)DerSurf1->NativeInstance, *(::TColgp_Array2OfVec*)DerSurf2->NativeInstance);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(DerSurf1);
+    System::GC::KeepAlive(DerSurf2);
+    return _return;
 }
 
 Macad::Occt::Vec Macad::Occt::CSLib::DNNormal(int Nu, int Nv, Macad::Occt::TColgp_Array2OfVec^ DerNUV, int Iduref, int Idvref)
 {
     ::gp_Vec _nativeResult = ::CSLib::DNNormal(Nu, Nv, *(::TColgp_Array2OfVec*)DerNUV->NativeInstance, Iduref, Idvref);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(DerNUV);
+    return _return;
 }
 
 Macad::Occt::Vec Macad::Occt::CSLib::DNNormal(int Nu, int Nv, Macad::Occt::TColgp_Array2OfVec^ DerNUV, int Iduref)
 {
     ::gp_Vec _nativeResult = ::CSLib::DNNormal(Nu, Nv, *(::TColgp_Array2OfVec*)DerNUV->NativeInstance, Iduref, 0);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(DerNUV);
+    return _return;
 }
 
 Macad::Occt::Vec Macad::Occt::CSLib::DNNormal(int Nu, int Nv, Macad::Occt::TColgp_Array2OfVec^ DerNUV)
 {
     ::gp_Vec _nativeResult = ::CSLib::DNNormal(Nu, Nv, *(::TColgp_Array2OfVec*)DerNUV->NativeInstance, 0, 0);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(DerNUV);
+    return _return;
 }
 
 
@@ -99,18 +111,21 @@ Macad::Occt::CSLib_Class2d::CSLib_Class2d(Macad::Occt::TColgp_Array1OfPnt2d^ the
     : Macad::Occt::BaseClass<::CSLib_Class2d>(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::CSLib_Class2d(*(::TColgp_Array1OfPnt2d*)thePnts2d->NativeInstance, theTolU, theTolV, theUMin, theVMin, theUMax, theVMax);
+    System::GC::KeepAlive(thePnts2d);
 }
 
 Macad::Occt::CSLib_Class2d::CSLib_Class2d(Macad::Occt::TColgp_SequenceOfPnt2d^ thePnts2d, double theTolU, double theTolV, double theUMin, double theVMin, double theUMax, double theVMax)
     : Macad::Occt::BaseClass<::CSLib_Class2d>(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::CSLib_Class2d(*(::TColgp_SequenceOfPnt2d*)thePnts2d->NativeInstance, theTolU, theTolV, theUMin, theVMin, theUMax, theVMax);
+    System::GC::KeepAlive(thePnts2d);
 }
 
 int Macad::Occt::CSLib_Class2d::SiDans(Macad::Occt::Pnt2d P)
 {
     pin_ptr<Macad::Occt::Pnt2d> pp_P = &P;
     int _result = ((::CSLib_Class2d*)_NativeInstance)->SiDans(*(gp_Pnt2d*)pp_P);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -118,18 +133,21 @@ int Macad::Occt::CSLib_Class2d::SiDans_OnMode(Macad::Occt::Pnt2d P, double Tol)
 {
     pin_ptr<Macad::Occt::Pnt2d> pp_P = &P;
     int _result = ((::CSLib_Class2d*)_NativeInstance)->SiDans_OnMode(*(gp_Pnt2d*)pp_P, Tol);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 int Macad::Occt::CSLib_Class2d::InternalSiDans(double X, double Y)
 {
     int _result = ((::CSLib_Class2d*)_NativeInstance)->InternalSiDans(X, Y);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 int Macad::Occt::CSLib_Class2d::InternalSiDansOuOn(double X, double Y)
 {
     int _result = ((::CSLib_Class2d*)_NativeInstance)->InternalSiDansOuOn(X, Y);
+    System::GC::KeepAlive(this);
     return _result;
 }
 

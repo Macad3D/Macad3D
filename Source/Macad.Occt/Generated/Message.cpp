@@ -24,11 +24,13 @@ Macad::Occt::Message_ListOfAlert::Message_ListOfAlert(Macad::Occt::NCollection_B
     : Macad::Occt::NCollection_BaseList(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::Message_ListOfAlert(Handle(::NCollection_BaseAllocator)(theAllocator->NativeInstance));
+    System::GC::KeepAlive(theAllocator);
 }
 
 int Macad::Occt::Message_ListOfAlert::Size()
 {
     int _result = ((::Message_ListOfAlert*)_NativeInstance)->Size();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
@@ -36,27 +38,35 @@ Macad::Occt::Message_ListOfAlert^ Macad::Occt::Message_ListOfAlert::Assign(Macad
 {
     ::Message_ListOfAlert* _result = new ::Message_ListOfAlert();
     *_result = ((::Message_ListOfAlert*)_NativeInstance)->Assign(*(::Message_ListOfAlert*)theOther->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::Message_ListOfAlert(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Message_ListOfAlert(_result);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theOther);
+    return _return;
 }
 
 void Macad::Occt::Message_ListOfAlert::Clear(Macad::Occt::NCollection_BaseAllocator^ theAllocator)
 {
     ((::Message_ListOfAlert*)_NativeInstance)->Clear(Handle(::NCollection_BaseAllocator)(theAllocator->NativeInstance));
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theAllocator);
 }
 
 void Macad::Occt::Message_ListOfAlert::Clear()
 {
     ((::Message_ListOfAlert*)_NativeInstance)->Clear(0L);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_ListOfAlert::RemoveFirst()
 {
     ((::Message_ListOfAlert*)_NativeInstance)->RemoveFirst();
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_ListOfAlert::Reverse()
 {
     ((::Message_ListOfAlert*)_NativeInstance)->Reverse();
+    System::GC::KeepAlive(this);
 }
 
 
@@ -68,17 +78,22 @@ void Macad::Occt::Message_ListOfAlert::Reverse()
 Macad::Occt::Message_Gravity Macad::Occt::Message_Printer::GetTraceLevel()
 {
     ::Message_Gravity _result = ((::Message_Printer*)_NativeInstance)->GetTraceLevel();
-    return (Macad::Occt::Message_Gravity)_result;
+    auto _return = (Macad::Occt::Message_Gravity)_result;
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::Message_Printer::SetTraceLevel(Macad::Occt::Message_Gravity theTraceLevel)
 {
     ((::Message_Printer*)_NativeInstance)->SetTraceLevel((::Message_Gravity)theTraceLevel);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Printer::Send(Macad::Occt::TCollection_ExtendedString^ theString, Macad::Occt::Message_Gravity theGravity)
 {
     ((::Message_Printer*)_NativeInstance)->Send(*(::TCollection_ExtendedString*)theString->NativeInstance, (::Message_Gravity)theGravity);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theString);
 }
 
 void Macad::Occt::Message_Printer::Send(System::String^ theString, Macad::Occt::Message_Gravity theGravity)
@@ -86,16 +101,21 @@ void Macad::Occt::Message_Printer::Send(System::String^ theString, Macad::Occt::
     const char* sz_theString = (char*)(void*)Marshal::StringToHGlobalAnsi(theString);
     ((::Message_Printer*)_NativeInstance)->Send(sz_theString, (::Message_Gravity)theGravity);
     Marshal::FreeHGlobal((System::IntPtr)(void*)sz_theString);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Printer::Send(Macad::Occt::TCollection_AsciiString^ theString, Macad::Occt::Message_Gravity theGravity)
 {
     ((::Message_Printer*)_NativeInstance)->Send(*(::TCollection_AsciiString*)theString->NativeInstance, (::Message_Gravity)theGravity);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theString);
 }
 
 void Macad::Occt::Message_Printer::SendObject(Macad::Occt::Standard_Transient^ theObject, Macad::Occt::Message_Gravity theGravity)
 {
     ((::Message_Printer*)_NativeInstance)->SendObject(Handle(::Standard_Transient)(theObject->NativeInstance), (::Message_Gravity)theGravity);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theObject);
 }
 
 Macad::Occt::Message_Printer^ Macad::Occt::Message_Printer::CreateDowncasted(::Message_Printer* instance)
@@ -119,17 +139,22 @@ Macad::Occt::Message_Messenger::Message_Messenger(Macad::Occt::Message_Printer^ 
     : Macad::Occt::Standard_Transient(BaseClass::InitMode::Uninitialized)
 {
     NativeInstance = new ::Message_Messenger(Handle(::Message_Printer)(thePrinter->NativeInstance));
+    System::GC::KeepAlive(thePrinter);
 }
 
 bool Macad::Occt::Message_Messenger::AddPrinter(Macad::Occt::Message_Printer^ thePrinter)
 {
     bool _result = ((::Message_Messenger*)_NativeInstance)->AddPrinter(Handle(::Message_Printer)(thePrinter->NativeInstance));
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(thePrinter);
     return _result;
 }
 
 bool Macad::Occt::Message_Messenger::RemovePrinter(Macad::Occt::Message_Printer^ thePrinter)
 {
     bool _result = ((::Message_Messenger*)_NativeInstance)->RemovePrinter(Handle(::Message_Printer)(thePrinter->NativeInstance));
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(thePrinter);
     return _result;
 }
 
@@ -138,6 +163,7 @@ void Macad::Occt::Message_Messenger::Send(System::String^ theString, Macad::Occt
     const char* sz_theString = (char*)(void*)Marshal::StringToHGlobalAnsi(theString);
     ((::Message_Messenger*)_NativeInstance)->Send(sz_theString, (::Message_Gravity)theGravity);
     Marshal::FreeHGlobal((System::IntPtr)(void*)sz_theString);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Messenger::Send(System::String^ theString)
@@ -145,61 +171,84 @@ void Macad::Occt::Message_Messenger::Send(System::String^ theString)
     const char* sz_theString = (char*)(void*)Marshal::StringToHGlobalAnsi(theString);
     ((::Message_Messenger*)_NativeInstance)->Send(sz_theString, Message_Warning);
     Marshal::FreeHGlobal((System::IntPtr)(void*)sz_theString);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Messenger::Send(Macad::Occt::TCollection_AsciiString^ theString, Macad::Occt::Message_Gravity theGravity)
 {
     ((::Message_Messenger*)_NativeInstance)->Send(*(::TCollection_AsciiString*)theString->NativeInstance, (::Message_Gravity)theGravity);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theString);
 }
 
 void Macad::Occt::Message_Messenger::Send(Macad::Occt::TCollection_AsciiString^ theString)
 {
     ((::Message_Messenger*)_NativeInstance)->Send(*(::TCollection_AsciiString*)theString->NativeInstance, Message_Warning);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theString);
 }
 
 void Macad::Occt::Message_Messenger::Send(Macad::Occt::TCollection_ExtendedString^ theString, Macad::Occt::Message_Gravity theGravity)
 {
     ((::Message_Messenger*)_NativeInstance)->Send(*(::TCollection_ExtendedString*)theString->NativeInstance, (::Message_Gravity)theGravity);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theString);
 }
 
 void Macad::Occt::Message_Messenger::Send(Macad::Occt::TCollection_ExtendedString^ theString)
 {
     ((::Message_Messenger*)_NativeInstance)->Send(*(::TCollection_ExtendedString*)theString->NativeInstance, Message_Warning);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theString);
 }
 
 void Macad::Occt::Message_Messenger::Send(Macad::Occt::Standard_Transient^ theObject, Macad::Occt::Message_Gravity theGravity)
 {
     ((::Message_Messenger*)_NativeInstance)->Send(Handle(::Standard_Transient)(theObject->NativeInstance), (::Message_Gravity)theGravity);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theObject);
 }
 
 void Macad::Occt::Message_Messenger::Send(Macad::Occt::Standard_Transient^ theObject)
 {
     ((::Message_Messenger*)_NativeInstance)->Send(Handle(::Standard_Transient)(theObject->NativeInstance), Message_Warning);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theObject);
 }
 
 void Macad::Occt::Message_Messenger::SendFail(Macad::Occt::TCollection_AsciiString^ theMessage)
 {
     ((::Message_Messenger*)_NativeInstance)->SendFail(*(::TCollection_AsciiString*)theMessage->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theMessage);
 }
 
 void Macad::Occt::Message_Messenger::SendAlarm(Macad::Occt::TCollection_AsciiString^ theMessage)
 {
     ((::Message_Messenger*)_NativeInstance)->SendAlarm(*(::TCollection_AsciiString*)theMessage->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theMessage);
 }
 
 void Macad::Occt::Message_Messenger::SendWarning(Macad::Occt::TCollection_AsciiString^ theMessage)
 {
     ((::Message_Messenger*)_NativeInstance)->SendWarning(*(::TCollection_AsciiString*)theMessage->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theMessage);
 }
 
 void Macad::Occt::Message_Messenger::SendInfo(Macad::Occt::TCollection_AsciiString^ theMessage)
 {
     ((::Message_Messenger*)_NativeInstance)->SendInfo(*(::TCollection_AsciiString*)theMessage->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theMessage);
 }
 
 void Macad::Occt::Message_Messenger::SendTrace(Macad::Occt::TCollection_AsciiString^ theMessage)
 {
     ((::Message_Messenger*)_NativeInstance)->SendTrace(*(::TCollection_AsciiString*)theMessage->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theMessage);
 }
 
 void Macad::Occt::Message_Messenger::DumpJson(System::IO::TextWriter^ theOStream, int theDepth)
@@ -207,6 +256,7 @@ void Macad::Occt::Message_Messenger::DumpJson(System::IO::TextWriter^ theOStream
     std::ostringstream oss_theOStream;
     ((::Message_Messenger*)_NativeInstance)->DumpJson(oss_theOStream, theDepth);
     theOStream->Write(gcnew System::String(oss_theOStream.str().c_str()));
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Messenger::DumpJson(System::IO::TextWriter^ theOStream)
@@ -214,6 +264,7 @@ void Macad::Occt::Message_Messenger::DumpJson(System::IO::TextWriter^ theOStream
     std::ostringstream oss_theOStream;
     ((::Message_Messenger*)_NativeInstance)->DumpJson(oss_theOStream, -1);
     theOStream->Write(gcnew System::String(oss_theOStream.str().c_str()));
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::Message_Messenger^ Macad::Occt::Message_Messenger::CreateDowncasted(::Message_Messenger* instance)
@@ -237,70 +288,87 @@ Macad::Occt::Message_ListOfAlert^ Macad::Occt::Message_Report::GetAlerts(Macad::
 {
     ::Message_ListOfAlert* _result = new ::Message_ListOfAlert();
     *_result = (::Message_ListOfAlert)((::Message_Report*)_NativeInstance)->GetAlerts((::Message_Gravity)theGravity);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::Message_ListOfAlert(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Message_ListOfAlert(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 bool Macad::Occt::Message_Report::IsActiveInMessenger(Macad::Occt::Message_Messenger^ theMessenger)
 {
     bool _result = ((::Message_Report*)_NativeInstance)->IsActiveInMessenger(Handle(::Message_Messenger)(theMessenger->NativeInstance));
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theMessenger);
     return _result;
 }
 
 bool Macad::Occt::Message_Report::IsActiveInMessenger()
 {
     bool _result = ((::Message_Report*)_NativeInstance)->IsActiveInMessenger(nullptr);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Message_Report::ActivateInMessenger(bool toActivate, Macad::Occt::Message_Messenger^ theMessenger)
 {
     ((::Message_Report*)_NativeInstance)->ActivateInMessenger(toActivate, Handle(::Message_Messenger)(theMessenger->NativeInstance));
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theMessenger);
 }
 
 void Macad::Occt::Message_Report::ActivateInMessenger(bool toActivate)
 {
     ((::Message_Report*)_NativeInstance)->ActivateInMessenger(toActivate, nullptr);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Report::UpdateActiveInMessenger(Macad::Occt::Message_Messenger^ theMessenger)
 {
     ((::Message_Report*)_NativeInstance)->UpdateActiveInMessenger(Handle(::Message_Messenger)(theMessenger->NativeInstance));
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theMessenger);
 }
 
 void Macad::Occt::Message_Report::UpdateActiveInMessenger()
 {
     ((::Message_Report*)_NativeInstance)->UpdateActiveInMessenger(nullptr);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Report::Clear()
 {
     ((::Message_Report*)_NativeInstance)->Clear();
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Report::Clear(Macad::Occt::Message_Gravity theGravity)
 {
     ((::Message_Report*)_NativeInstance)->Clear((::Message_Gravity)theGravity);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Report::SetActiveMetric(Macad::Occt::Message_MetricType theMetricType, bool theActivate)
 {
     ((::Message_Report*)_NativeInstance)->SetActiveMetric((::Message_MetricType)theMetricType, theActivate);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Report::ClearMetrics()
 {
     ((::Message_Report*)_NativeInstance)->ClearMetrics();
+    System::GC::KeepAlive(this);
 }
 
 int Macad::Occt::Message_Report::Limit()
 {
     int _result = ((::Message_Report*)_NativeInstance)->Limit();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Message_Report::SetLimit(int theLimit)
 {
     ((::Message_Report*)_NativeInstance)->SetLimit(theLimit);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Report::Dump(System::IO::TextWriter^ theOS)
@@ -308,6 +376,7 @@ void Macad::Occt::Message_Report::Dump(System::IO::TextWriter^ theOS)
     std::ostringstream oss_theOS;
     ((::Message_Report*)_NativeInstance)->Dump(oss_theOS);
     theOS->Write(gcnew System::String(oss_theOS.str().c_str()));
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Report::Dump(System::IO::TextWriter^ theOS, Macad::Occt::Message_Gravity theGravity)
@@ -315,26 +384,35 @@ void Macad::Occt::Message_Report::Dump(System::IO::TextWriter^ theOS, Macad::Occ
     std::ostringstream oss_theOS;
     ((::Message_Report*)_NativeInstance)->Dump(oss_theOS, (::Message_Gravity)theGravity);
     theOS->Write(gcnew System::String(oss_theOS.str().c_str()));
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Report::SendMessages(Macad::Occt::Message_Messenger^ theMessenger)
 {
     ((::Message_Report*)_NativeInstance)->SendMessages(Handle(::Message_Messenger)(theMessenger->NativeInstance));
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theMessenger);
 }
 
 void Macad::Occt::Message_Report::SendMessages(Macad::Occt::Message_Messenger^ theMessenger, Macad::Occt::Message_Gravity theGravity)
 {
     ((::Message_Report*)_NativeInstance)->SendMessages(Handle(::Message_Messenger)(theMessenger->NativeInstance), (::Message_Gravity)theGravity);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theMessenger);
 }
 
 void Macad::Occt::Message_Report::Merge(Macad::Occt::Message_Report^ theOther)
 {
     ((::Message_Report*)_NativeInstance)->Merge(Handle(::Message_Report)(theOther->NativeInstance));
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theOther);
 }
 
 void Macad::Occt::Message_Report::Merge(Macad::Occt::Message_Report^ theOther, Macad::Occt::Message_Gravity theGravity)
 {
     ((::Message_Report*)_NativeInstance)->Merge(Handle(::Message_Report)(theOther->NativeInstance), (::Message_Gravity)theGravity);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theOther);
 }
 
 void Macad::Occt::Message_Report::DumpJson(System::IO::TextWriter^ theOStream, int theDepth)
@@ -342,6 +420,7 @@ void Macad::Occt::Message_Report::DumpJson(System::IO::TextWriter^ theOStream, i
     std::ostringstream oss_theOStream;
     ((::Message_Report*)_NativeInstance)->DumpJson(oss_theOStream, theDepth);
     theOStream->Write(gcnew System::String(oss_theOStream.str().c_str()));
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::Message_Report::DumpJson(System::IO::TextWriter^ theOStream)
@@ -349,6 +428,7 @@ void Macad::Occt::Message_Report::DumpJson(System::IO::TextWriter^ theOStream)
     std::ostringstream oss_theOStream;
     ((::Message_Report*)_NativeInstance)->DumpJson(oss_theOStream, -1);
     theOStream->Write(gcnew System::String(oss_theOStream.str().c_str()));
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::Message_Report^ Macad::Occt::Message_Report::CreateDowncasted(::Message_Report* instance)
@@ -377,31 +457,37 @@ Macad::Occt::Message_Messenger^ Macad::Occt::Message::DefaultMessenger()
 void Macad::Occt::Message::Send(Macad::Occt::TCollection_AsciiString^ theMessage, Macad::Occt::Message_Gravity theGravity)
 {
     ::Message::Send(*(::TCollection_AsciiString*)theMessage->NativeInstance, (::Message_Gravity)theGravity);
+    System::GC::KeepAlive(theMessage);
 }
 
 void Macad::Occt::Message::SendFail(Macad::Occt::TCollection_AsciiString^ theMessage)
 {
     ::Message::SendFail(*(::TCollection_AsciiString*)theMessage->NativeInstance);
+    System::GC::KeepAlive(theMessage);
 }
 
 void Macad::Occt::Message::SendAlarm(Macad::Occt::TCollection_AsciiString^ theMessage)
 {
     ::Message::SendAlarm(*(::TCollection_AsciiString*)theMessage->NativeInstance);
+    System::GC::KeepAlive(theMessage);
 }
 
 void Macad::Occt::Message::SendWarning(Macad::Occt::TCollection_AsciiString^ theMessage)
 {
     ::Message::SendWarning(*(::TCollection_AsciiString*)theMessage->NativeInstance);
+    System::GC::KeepAlive(theMessage);
 }
 
 void Macad::Occt::Message::SendInfo(Macad::Occt::TCollection_AsciiString^ theMessage)
 {
     ::Message::SendInfo(*(::TCollection_AsciiString*)theMessage->NativeInstance);
+    System::GC::KeepAlive(theMessage);
 }
 
 void Macad::Occt::Message::SendTrace(Macad::Occt::TCollection_AsciiString^ theMessage)
 {
     ::Message::SendTrace(*(::TCollection_AsciiString*)theMessage->NativeInstance);
+    System::GC::KeepAlive(theMessage);
 }
 
 Macad::Occt::TCollection_AsciiString^ Macad::Occt::Message::FillTime(int Hour, int Minute, double Second)
@@ -461,24 +547,28 @@ Macad::Occt::Message_ProgressRange::Message_ProgressRange()
 bool Macad::Occt::Message_ProgressRange::UserBreak()
 {
     bool _result = ((::Message_ProgressRange*)_NativeInstance)->UserBreak();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Message_ProgressRange::More()
 {
     bool _result = ((::Message_ProgressRange*)_NativeInstance)->More();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::Message_ProgressRange::IsActive()
 {
     bool _result = ((::Message_ProgressRange*)_NativeInstance)->IsActive();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::Message_ProgressRange::Close()
 {
     ((::Message_ProgressRange*)_NativeInstance)->Close();
+    System::GC::KeepAlive(this);
 }
 
 

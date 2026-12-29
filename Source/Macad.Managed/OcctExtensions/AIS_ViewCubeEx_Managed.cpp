@@ -25,11 +25,14 @@ namespace Macad
 				void SetTexture(Image_PixMap^ thePixMap)
 				{
 					NativeInstance->SetTexture(thePixMap->NativeInstance);
+					System::GC::KeepAlive(this);
+					System::GC::KeepAlive(thePixMap);
 				}
 
 				void ResetViewAnimation()
 				{
 					NativeInstance->SetViewAnimation(opencascade::handle<::AIS_AnimationCamera>());
+					System::GC::KeepAlive(this);
 				}
 			};
 		};

@@ -27,6 +27,8 @@ namespace Macad
 				void SetCircle(gp_Circ^ circle)
 				{
 				    NativeInstance->SetCircle(*circle->NativeInstance);
+				    System::GC::KeepAlive(this);
+				    System::GC::KeepAlive(circle);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -34,6 +36,7 @@ namespace Macad
 				void SetLimits(double startParam, double endParam)
 				{
 				    NativeInstance->SetLimits(startParam, endParam);
+				    System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -41,6 +44,7 @@ namespace Macad
 				void SetSector(double startParam, double endParam)
 				{
 				    NativeInstance->SetSector(startParam, endParam);
+				    System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -48,6 +52,7 @@ namespace Macad
 			    void SetKnobPosition(double param)
 				{
 				    NativeInstance->SetKnobPosition(param);
+				    System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------

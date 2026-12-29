@@ -26,7 +26,9 @@ namespace Macad
                 /// <returns>true on success, otherwise false.</returns>
                 bool UpdateHighlights(int layer)
                 {
-                    return NativeInstance->UpdateHighlights(layer);
+                    auto _result = NativeInstance->UpdateHighlights(layer);
+                    System::GC::KeepAlive(this);
+                    return _result;
                 }
 
                 //--------------------------------------------------------------------------------------------------
@@ -37,7 +39,9 @@ namespace Macad
                 /// <returns>true if the object a render error; otherwise false.</returns>
                 bool HasError()
                 {
-                    return NativeInstance->HasError();
+                    auto _result = NativeInstance->HasError();
+                    System::GC::KeepAlive(this);
+                    return _result;
                 }
 
                 //--------------------------------------------------------------------------------------------------
@@ -51,6 +55,7 @@ namespace Macad
                 AISX_OutlinePostProcess(Macad::Occt::V3d_View^ View)
                     : AISX_OutlinePostProcess(new ::AISX_OutlinePostProcess(View->NativeInstance))
                 {
+                    System::GC::KeepAlive(View);
                 }
 
                 //--------------------------------------------------------------------------------------------------

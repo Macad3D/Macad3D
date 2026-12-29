@@ -28,25 +28,33 @@ Macad::Occt::Pnt Macad::Occt::ElSLib::Value(double U, double V, Macad::Occt::Pln
 Macad::Occt::Pnt Macad::Occt::ElSLib::Value(double U, double V, Macad::Occt::gp_Cone^ C)
 {
     ::gp_Pnt _nativeResult = ::ElSLib::Value(U, V, *(::gp_Cone*)C->NativeInstance);
-    return Macad::Occt::Pnt(_nativeResult);
+    auto _return = Macad::Occt::Pnt(_nativeResult);
+    System::GC::KeepAlive(C);
+    return _return;
 }
 
 Macad::Occt::Pnt Macad::Occt::ElSLib::Value(double U, double V, Macad::Occt::gp_Cylinder^ C)
 {
     ::gp_Pnt _nativeResult = ::ElSLib::Value(U, V, *(::gp_Cylinder*)C->NativeInstance);
-    return Macad::Occt::Pnt(_nativeResult);
+    auto _return = Macad::Occt::Pnt(_nativeResult);
+    System::GC::KeepAlive(C);
+    return _return;
 }
 
 Macad::Occt::Pnt Macad::Occt::ElSLib::Value(double U, double V, Macad::Occt::gp_Sphere^ S)
 {
     ::gp_Pnt _nativeResult = ::ElSLib::Value(U, V, *(::gp_Sphere*)S->NativeInstance);
-    return Macad::Occt::Pnt(_nativeResult);
+    auto _return = Macad::Occt::Pnt(_nativeResult);
+    System::GC::KeepAlive(S);
+    return _return;
 }
 
 Macad::Occt::Pnt Macad::Occt::ElSLib::Value(double U, double V, Macad::Occt::gp_Torus^ T)
 {
     ::gp_Pnt _nativeResult = ::ElSLib::Value(U, V, *(::gp_Torus*)T->NativeInstance);
-    return Macad::Occt::Pnt(_nativeResult);
+    auto _return = Macad::Occt::Pnt(_nativeResult);
+    System::GC::KeepAlive(T);
+    return _return;
 }
 
 Macad::Occt::Vec Macad::Occt::ElSLib::DN(double U, double V, Macad::Occt::Pln Pl, int Nu, int Nv)
@@ -59,25 +67,33 @@ Macad::Occt::Vec Macad::Occt::ElSLib::DN(double U, double V, Macad::Occt::Pln Pl
 Macad::Occt::Vec Macad::Occt::ElSLib::DN(double U, double V, Macad::Occt::gp_Cone^ C, int Nu, int Nv)
 {
     ::gp_Vec _nativeResult = ::ElSLib::DN(U, V, *(::gp_Cone*)C->NativeInstance, Nu, Nv);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(C);
+    return _return;
 }
 
 Macad::Occt::Vec Macad::Occt::ElSLib::DN(double U, double V, Macad::Occt::gp_Cylinder^ C, int Nu, int Nv)
 {
     ::gp_Vec _nativeResult = ::ElSLib::DN(U, V, *(::gp_Cylinder*)C->NativeInstance, Nu, Nv);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(C);
+    return _return;
 }
 
 Macad::Occt::Vec Macad::Occt::ElSLib::DN(double U, double V, Macad::Occt::gp_Sphere^ S, int Nu, int Nv)
 {
     ::gp_Vec _nativeResult = ::ElSLib::DN(U, V, *(::gp_Sphere*)S->NativeInstance, Nu, Nv);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(S);
+    return _return;
 }
 
 Macad::Occt::Vec Macad::Occt::ElSLib::DN(double U, double V, Macad::Occt::gp_Torus^ T, int Nu, int Nv)
 {
     ::gp_Vec _nativeResult = ::ElSLib::DN(U, V, *(::gp_Torus*)T->NativeInstance, Nu, Nv);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(T);
+    return _return;
 }
 
 void Macad::Occt::ElSLib::D0(double U, double V, Macad::Occt::Pln Pl, Macad::Occt::Pnt% P)
@@ -91,24 +107,28 @@ void Macad::Occt::ElSLib::D0(double U, double V, Macad::Occt::gp_Cone^ C, Macad:
 {
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     ::ElSLib::D0(U, V, *(::gp_Cone*)C->NativeInstance, *(gp_Pnt*)pp_P);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElSLib::D0(double U, double V, Macad::Occt::gp_Cylinder^ C, Macad::Occt::Pnt% P)
 {
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     ::ElSLib::D0(U, V, *(::gp_Cylinder*)C->NativeInstance, *(gp_Pnt*)pp_P);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElSLib::D0(double U, double V, Macad::Occt::gp_Sphere^ S, Macad::Occt::Pnt% P)
 {
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     ::ElSLib::D0(U, V, *(::gp_Sphere*)S->NativeInstance, *(gp_Pnt*)pp_P);
+    System::GC::KeepAlive(S);
 }
 
 void Macad::Occt::ElSLib::D0(double U, double V, Macad::Occt::gp_Torus^ T, Macad::Occt::Pnt% P)
 {
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     ::ElSLib::D0(U, V, *(::gp_Torus*)T->NativeInstance, *(gp_Pnt*)pp_P);
+    System::GC::KeepAlive(T);
 }
 
 void Macad::Occt::ElSLib::D1(double U, double V, Macad::Occt::Pln Pl, Macad::Occt::Pnt% P, Macad::Occt::Vec% Vu, Macad::Occt::Vec% Vv)
@@ -126,6 +146,7 @@ void Macad::Occt::ElSLib::D1(double U, double V, Macad::Occt::gp_Cone^ C, Macad:
     pin_ptr<Macad::Occt::Vec> pp_Vu = &Vu;
     pin_ptr<Macad::Occt::Vec> pp_Vv = &Vv;
     ::ElSLib::D1(U, V, *(::gp_Cone*)C->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_Vu, *(gp_Vec*)pp_Vv);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElSLib::D1(double U, double V, Macad::Occt::gp_Cylinder^ C, Macad::Occt::Pnt% P, Macad::Occt::Vec% Vu, Macad::Occt::Vec% Vv)
@@ -134,6 +155,7 @@ void Macad::Occt::ElSLib::D1(double U, double V, Macad::Occt::gp_Cylinder^ C, Ma
     pin_ptr<Macad::Occt::Vec> pp_Vu = &Vu;
     pin_ptr<Macad::Occt::Vec> pp_Vv = &Vv;
     ::ElSLib::D1(U, V, *(::gp_Cylinder*)C->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_Vu, *(gp_Vec*)pp_Vv);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElSLib::D1(double U, double V, Macad::Occt::gp_Sphere^ S, Macad::Occt::Pnt% P, Macad::Occt::Vec% Vu, Macad::Occt::Vec% Vv)
@@ -142,6 +164,7 @@ void Macad::Occt::ElSLib::D1(double U, double V, Macad::Occt::gp_Sphere^ S, Maca
     pin_ptr<Macad::Occt::Vec> pp_Vu = &Vu;
     pin_ptr<Macad::Occt::Vec> pp_Vv = &Vv;
     ::ElSLib::D1(U, V, *(::gp_Sphere*)S->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_Vu, *(gp_Vec*)pp_Vv);
+    System::GC::KeepAlive(S);
 }
 
 void Macad::Occt::ElSLib::D1(double U, double V, Macad::Occt::gp_Torus^ T, Macad::Occt::Pnt% P, Macad::Occt::Vec% Vu, Macad::Occt::Vec% Vv)
@@ -150,6 +173,7 @@ void Macad::Occt::ElSLib::D1(double U, double V, Macad::Occt::gp_Torus^ T, Macad
     pin_ptr<Macad::Occt::Vec> pp_Vu = &Vu;
     pin_ptr<Macad::Occt::Vec> pp_Vv = &Vv;
     ::ElSLib::D1(U, V, *(::gp_Torus*)T->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_Vu, *(gp_Vec*)pp_Vv);
+    System::GC::KeepAlive(T);
 }
 
 void Macad::Occt::ElSLib::D2(double U, double V, Macad::Occt::gp_Cone^ C, Macad::Occt::Pnt% P, Macad::Occt::Vec% Vu, Macad::Occt::Vec% Vv, Macad::Occt::Vec% Vuu, Macad::Occt::Vec% Vvv, Macad::Occt::Vec% Vuv)
@@ -161,6 +185,7 @@ void Macad::Occt::ElSLib::D2(double U, double V, Macad::Occt::gp_Cone^ C, Macad:
     pin_ptr<Macad::Occt::Vec> pp_Vvv = &Vvv;
     pin_ptr<Macad::Occt::Vec> pp_Vuv = &Vuv;
     ::ElSLib::D2(U, V, *(::gp_Cone*)C->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_Vu, *(gp_Vec*)pp_Vv, *(gp_Vec*)pp_Vuu, *(gp_Vec*)pp_Vvv, *(gp_Vec*)pp_Vuv);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElSLib::D2(double U, double V, Macad::Occt::gp_Cylinder^ C, Macad::Occt::Pnt% P, Macad::Occt::Vec% Vu, Macad::Occt::Vec% Vv, Macad::Occt::Vec% Vuu, Macad::Occt::Vec% Vvv, Macad::Occt::Vec% Vuv)
@@ -172,6 +197,7 @@ void Macad::Occt::ElSLib::D2(double U, double V, Macad::Occt::gp_Cylinder^ C, Ma
     pin_ptr<Macad::Occt::Vec> pp_Vvv = &Vvv;
     pin_ptr<Macad::Occt::Vec> pp_Vuv = &Vuv;
     ::ElSLib::D2(U, V, *(::gp_Cylinder*)C->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_Vu, *(gp_Vec*)pp_Vv, *(gp_Vec*)pp_Vuu, *(gp_Vec*)pp_Vvv, *(gp_Vec*)pp_Vuv);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElSLib::D2(double U, double V, Macad::Occt::gp_Sphere^ S, Macad::Occt::Pnt% P, Macad::Occt::Vec% Vu, Macad::Occt::Vec% Vv, Macad::Occt::Vec% Vuu, Macad::Occt::Vec% Vvv, Macad::Occt::Vec% Vuv)
@@ -183,6 +209,7 @@ void Macad::Occt::ElSLib::D2(double U, double V, Macad::Occt::gp_Sphere^ S, Maca
     pin_ptr<Macad::Occt::Vec> pp_Vvv = &Vvv;
     pin_ptr<Macad::Occt::Vec> pp_Vuv = &Vuv;
     ::ElSLib::D2(U, V, *(::gp_Sphere*)S->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_Vu, *(gp_Vec*)pp_Vv, *(gp_Vec*)pp_Vuu, *(gp_Vec*)pp_Vvv, *(gp_Vec*)pp_Vuv);
+    System::GC::KeepAlive(S);
 }
 
 void Macad::Occt::ElSLib::D2(double U, double V, Macad::Occt::gp_Torus^ T, Macad::Occt::Pnt% P, Macad::Occt::Vec% Vu, Macad::Occt::Vec% Vv, Macad::Occt::Vec% Vuu, Macad::Occt::Vec% Vvv, Macad::Occt::Vec% Vuv)
@@ -194,6 +221,7 @@ void Macad::Occt::ElSLib::D2(double U, double V, Macad::Occt::gp_Torus^ T, Macad
     pin_ptr<Macad::Occt::Vec> pp_Vvv = &Vvv;
     pin_ptr<Macad::Occt::Vec> pp_Vuv = &Vuv;
     ::ElSLib::D2(U, V, *(::gp_Torus*)T->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_Vu, *(gp_Vec*)pp_Vv, *(gp_Vec*)pp_Vuu, *(gp_Vec*)pp_Vvv, *(gp_Vec*)pp_Vuv);
+    System::GC::KeepAlive(T);
 }
 
 void Macad::Occt::ElSLib::D3(double U, double V, Macad::Occt::gp_Cone^ C, Macad::Occt::Pnt% P, Macad::Occt::Vec% Vu, Macad::Occt::Vec% Vv, Macad::Occt::Vec% Vuu, Macad::Occt::Vec% Vvv, Macad::Occt::Vec% Vuv, Macad::Occt::Vec% Vuuu, Macad::Occt::Vec% Vvvv, Macad::Occt::Vec% Vuuv, Macad::Occt::Vec% Vuvv)
@@ -209,6 +237,7 @@ void Macad::Occt::ElSLib::D3(double U, double V, Macad::Occt::gp_Cone^ C, Macad:
     pin_ptr<Macad::Occt::Vec> pp_Vuuv = &Vuuv;
     pin_ptr<Macad::Occt::Vec> pp_Vuvv = &Vuvv;
     ::ElSLib::D3(U, V, *(::gp_Cone*)C->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_Vu, *(gp_Vec*)pp_Vv, *(gp_Vec*)pp_Vuu, *(gp_Vec*)pp_Vvv, *(gp_Vec*)pp_Vuv, *(gp_Vec*)pp_Vuuu, *(gp_Vec*)pp_Vvvv, *(gp_Vec*)pp_Vuuv, *(gp_Vec*)pp_Vuvv);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElSLib::D3(double U, double V, Macad::Occt::gp_Cylinder^ C, Macad::Occt::Pnt% P, Macad::Occt::Vec% Vu, Macad::Occt::Vec% Vv, Macad::Occt::Vec% Vuu, Macad::Occt::Vec% Vvv, Macad::Occt::Vec% Vuv, Macad::Occt::Vec% Vuuu, Macad::Occt::Vec% Vvvv, Macad::Occt::Vec% Vuuv, Macad::Occt::Vec% Vuvv)
@@ -224,6 +253,7 @@ void Macad::Occt::ElSLib::D3(double U, double V, Macad::Occt::gp_Cylinder^ C, Ma
     pin_ptr<Macad::Occt::Vec> pp_Vuuv = &Vuuv;
     pin_ptr<Macad::Occt::Vec> pp_Vuvv = &Vuvv;
     ::ElSLib::D3(U, V, *(::gp_Cylinder*)C->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_Vu, *(gp_Vec*)pp_Vv, *(gp_Vec*)pp_Vuu, *(gp_Vec*)pp_Vvv, *(gp_Vec*)pp_Vuv, *(gp_Vec*)pp_Vuuu, *(gp_Vec*)pp_Vvvv, *(gp_Vec*)pp_Vuuv, *(gp_Vec*)pp_Vuvv);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElSLib::D3(double U, double V, Macad::Occt::gp_Sphere^ S, Macad::Occt::Pnt% P, Macad::Occt::Vec% Vu, Macad::Occt::Vec% Vv, Macad::Occt::Vec% Vuu, Macad::Occt::Vec% Vvv, Macad::Occt::Vec% Vuv, Macad::Occt::Vec% Vuuu, Macad::Occt::Vec% Vvvv, Macad::Occt::Vec% Vuuv, Macad::Occt::Vec% Vuvv)
@@ -239,6 +269,7 @@ void Macad::Occt::ElSLib::D3(double U, double V, Macad::Occt::gp_Sphere^ S, Maca
     pin_ptr<Macad::Occt::Vec> pp_Vuuv = &Vuuv;
     pin_ptr<Macad::Occt::Vec> pp_Vuvv = &Vuvv;
     ::ElSLib::D3(U, V, *(::gp_Sphere*)S->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_Vu, *(gp_Vec*)pp_Vv, *(gp_Vec*)pp_Vuu, *(gp_Vec*)pp_Vvv, *(gp_Vec*)pp_Vuv, *(gp_Vec*)pp_Vuuu, *(gp_Vec*)pp_Vvvv, *(gp_Vec*)pp_Vuuv, *(gp_Vec*)pp_Vuvv);
+    System::GC::KeepAlive(S);
 }
 
 void Macad::Occt::ElSLib::D3(double U, double V, Macad::Occt::gp_Torus^ T, Macad::Occt::Pnt% P, Macad::Occt::Vec% Vu, Macad::Occt::Vec% Vv, Macad::Occt::Vec% Vuu, Macad::Occt::Vec% Vvv, Macad::Occt::Vec% Vuv, Macad::Occt::Vec% Vuuu, Macad::Occt::Vec% Vvvv, Macad::Occt::Vec% Vuuv, Macad::Occt::Vec% Vuvv)
@@ -254,6 +285,7 @@ void Macad::Occt::ElSLib::D3(double U, double V, Macad::Occt::gp_Torus^ T, Macad
     pin_ptr<Macad::Occt::Vec> pp_Vuuv = &Vuuv;
     pin_ptr<Macad::Occt::Vec> pp_Vuvv = &Vuvv;
     ::ElSLib::D3(U, V, *(::gp_Torus*)T->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_Vu, *(gp_Vec*)pp_Vv, *(gp_Vec*)pp_Vuu, *(gp_Vec*)pp_Vvv, *(gp_Vec*)pp_Vuv, *(gp_Vec*)pp_Vuuu, *(gp_Vec*)pp_Vvvv, *(gp_Vec*)pp_Vuuv, *(gp_Vec*)pp_Vuvv);
+    System::GC::KeepAlive(T);
 }
 
 Macad::Occt::Pnt Macad::Occt::ElSLib::PlaneValue(double U, double V, Macad::Occt::Ax3 Pos)
@@ -533,6 +565,7 @@ void Macad::Occt::ElSLib::Parameters(Macad::Occt::gp_Cylinder^ C, Macad::Occt::P
     pin_ptr<double> pp_U = &U;
     pin_ptr<double> pp_V = &V;
     ::ElSLib::Parameters(*(::gp_Cylinder*)C->NativeInstance, *(gp_Pnt*)pp_P, *(double*)pp_U, *(double*)pp_V);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElSLib::Parameters(Macad::Occt::gp_Cone^ C, Macad::Occt::Pnt P, double% U, double% V)
@@ -541,6 +574,7 @@ void Macad::Occt::ElSLib::Parameters(Macad::Occt::gp_Cone^ C, Macad::Occt::Pnt P
     pin_ptr<double> pp_U = &U;
     pin_ptr<double> pp_V = &V;
     ::ElSLib::Parameters(*(::gp_Cone*)C->NativeInstance, *(gp_Pnt*)pp_P, *(double*)pp_U, *(double*)pp_V);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElSLib::Parameters(Macad::Occt::gp_Sphere^ S, Macad::Occt::Pnt P, double% U, double% V)
@@ -549,6 +583,7 @@ void Macad::Occt::ElSLib::Parameters(Macad::Occt::gp_Sphere^ S, Macad::Occt::Pnt
     pin_ptr<double> pp_U = &U;
     pin_ptr<double> pp_V = &V;
     ::ElSLib::Parameters(*(::gp_Sphere*)S->NativeInstance, *(gp_Pnt*)pp_P, *(double*)pp_U, *(double*)pp_V);
+    System::GC::KeepAlive(S);
 }
 
 void Macad::Occt::ElSLib::Parameters(Macad::Occt::gp_Torus^ T, Macad::Occt::Pnt P, double% U, double% V)
@@ -557,6 +592,7 @@ void Macad::Occt::ElSLib::Parameters(Macad::Occt::gp_Torus^ T, Macad::Occt::Pnt 
     pin_ptr<double> pp_U = &U;
     pin_ptr<double> pp_V = &V;
     ::ElSLib::Parameters(*(::gp_Torus*)T->NativeInstance, *(gp_Pnt*)pp_P, *(double*)pp_U, *(double*)pp_V);
+    System::GC::KeepAlive(T);
 }
 
 void Macad::Occt::ElSLib::PlaneParameters(Macad::Occt::Ax3 Pos, Macad::Occt::Pnt P, double% U, double% V)

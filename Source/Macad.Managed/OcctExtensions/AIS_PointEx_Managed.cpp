@@ -19,16 +19,20 @@ namespace Macad
 				    : Macad::Occt::AIS_Point(InitMode::Uninitialized)
 				{
 					NativeInstance = new ::AIS_PointEx(aComponent->NativeInstance);
+					System::GC::KeepAlive(aComponent);
 				}
 
 				void EnableBackground(double theTransparency)
 				{
 					NativeInstance->EnableBackground(theTransparency);
+					System::GC::KeepAlive(this);
 				}
 
 				void SetBackgroundColor(Macad::Occt::Quantity_Color^ aColor)
 				{
 					NativeInstance->SetBackgroundColor(*aColor->NativeInstance);
+					System::GC::KeepAlive(this);
+					System::GC::KeepAlive(aColor);
 				}
 			};
 		};

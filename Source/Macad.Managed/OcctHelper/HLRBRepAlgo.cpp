@@ -113,6 +113,7 @@ namespace Helper
 			for each (Macad::Occt::TopoDS_Shape^ shape in shapes)
 			{
 				(*_Algo)->Add(*shape->NativeInstance);
+				System::GC::KeepAlive(shape);
 			}
 		}
 
@@ -147,6 +148,7 @@ namespace Helper
 			(*_Algo)->Projector(*_Projector);
 			(*_Algo)->Update();
 			(*_Algo)->Hide();
+			System::GC::KeepAlive(this);
 		}
 
 		//--------------------------------------------------------------------------------------------------
@@ -190,6 +192,8 @@ namespace Helper
 				break;
 			}
 
+			System::GC::KeepAlive(this);
+			System::GC::KeepAlive(sourceShape);
 			if (shape.IsNull())
 				return nullptr;
 
@@ -228,6 +232,7 @@ namespace Helper
 
 				// Add
 				(*_Algo)->Load(*shape->NativeInstance);
+				System::GC::KeepAlive(shape);
 			}
 		}
 
@@ -262,6 +267,7 @@ namespace Helper
 			(*_Algo)->Projector(*_Projector);
 			(*_Algo)->Update();
 			_Extractor->Update(*_Algo);
+			System::GC::KeepAlive(this);
 		}
 
 		//--------------------------------------------------------------------------------------------------
@@ -303,6 +309,8 @@ namespace Helper
 				break;
 			}
 
+			System::GC::KeepAlive(this);
+			System::GC::KeepAlive(sourceShape);
 			if (shape.IsNull())
 				return nullptr;
 

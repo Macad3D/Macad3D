@@ -21,13 +21,16 @@ Macad::Occt::gce_Root::gce_Root()
 bool Macad::Occt::gce_Root::IsDone()
 {
     bool _result = ((::gce_Root*)_NativeInstance)->IsDone();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 Macad::Occt::gce_ErrorType Macad::Occt::gce_Root::Status()
 {
     ::gce_ErrorType _result = ((::gce_Root*)_NativeInstance)->Status();
-    return (Macad::Occt::gce_ErrorType)_result;
+    auto _return = (Macad::Occt::gce_ErrorType)_result;
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -47,6 +50,7 @@ Macad::Occt::gce_MakeCirc::gce_MakeCirc(Macad::Occt::gp_Circ^ Circ, double Dist)
     : Macad::Occt::gce_Root(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::gce_MakeCirc(*(::gp_Circ*)Circ->NativeInstance, Dist);
+    System::GC::KeepAlive(Circ);
 }
 
 Macad::Occt::gce_MakeCirc::gce_MakeCirc(Macad::Occt::gp_Circ^ Circ, Macad::Occt::Pnt Point)
@@ -54,6 +58,7 @@ Macad::Occt::gce_MakeCirc::gce_MakeCirc(Macad::Occt::gp_Circ^ Circ, Macad::Occt:
 {
     pin_ptr<Macad::Occt::Pnt> pp_Point = &Point;
     _NativeInstance = new ::gce_MakeCirc(*(::gp_Circ*)Circ->NativeInstance, *(gp_Pnt*)pp_Point);
+    System::GC::KeepAlive(Circ);
 }
 
 Macad::Occt::gce_MakeCirc::gce_MakeCirc(Macad::Occt::Pnt P1, Macad::Occt::Pnt P2, Macad::Occt::Pnt P3)
@@ -100,14 +105,18 @@ Macad::Occt::gp_Circ^ Macad::Occt::gce_MakeCirc::Value()
 {
     ::gp_Circ* _result = new ::gp_Circ();
     *_result = (::gp_Circ)((::gce_MakeCirc*)_NativeInstance)->Value();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Circ(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Circ(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::gp_Circ^ Macad::Occt::gce_MakeCirc::Operator()
 {
     ::gp_Circ* _result = new ::gp_Circ();
     *_result = (::gp_Circ)((::gce_MakeCirc*)_NativeInstance)->Operator();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Circ(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Circ(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -141,6 +150,7 @@ Macad::Occt::gce_MakeCirc2d::gce_MakeCirc2d(Macad::Occt::gp_Circ2d^ Circ, double
     : Macad::Occt::gce_Root(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::gce_MakeCirc2d(*(::gp_Circ2d*)Circ->NativeInstance, Dist);
+    System::GC::KeepAlive(Circ);
 }
 
 Macad::Occt::gce_MakeCirc2d::gce_MakeCirc2d(Macad::Occt::gp_Circ2d^ Circ, Macad::Occt::Pnt2d Point)
@@ -148,6 +158,7 @@ Macad::Occt::gce_MakeCirc2d::gce_MakeCirc2d(Macad::Occt::gp_Circ2d^ Circ, Macad:
 {
     pin_ptr<Macad::Occt::Pnt2d> pp_Point = &Point;
     _NativeInstance = new ::gce_MakeCirc2d(*(::gp_Circ2d*)Circ->NativeInstance, *(gp_Pnt2d*)pp_Point);
+    System::GC::KeepAlive(Circ);
 }
 
 Macad::Occt::gce_MakeCirc2d::gce_MakeCirc2d(Macad::Occt::Pnt2d P1, Macad::Occt::Pnt2d P2, Macad::Occt::Pnt2d P3)
@@ -193,14 +204,18 @@ Macad::Occt::gp_Circ2d^ Macad::Occt::gce_MakeCirc2d::Value()
 {
     ::gp_Circ2d* _result = new ::gp_Circ2d();
     *_result = (::gp_Circ2d)((::gce_MakeCirc2d*)_NativeInstance)->Value();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Circ2d(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Circ2d(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::gp_Circ2d^ Macad::Occt::gce_MakeCirc2d::Operator()
 {
     ::gp_Circ2d* _result = new ::gp_Circ2d();
     *_result = (::gp_Circ2d)((::gce_MakeCirc2d*)_NativeInstance)->Operator();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Circ2d(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Circ2d(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -221,12 +236,14 @@ Macad::Occt::gce_MakeCone::gce_MakeCone(Macad::Occt::gp_Cone^ Cone, Macad::Occt:
 {
     pin_ptr<Macad::Occt::Pnt> pp_Point = &Point;
     _NativeInstance = new ::gce_MakeCone(*(::gp_Cone*)Cone->NativeInstance, *(gp_Pnt*)pp_Point);
+    System::GC::KeepAlive(Cone);
 }
 
 Macad::Occt::gce_MakeCone::gce_MakeCone(Macad::Occt::gp_Cone^ Cone, double Dist)
     : Macad::Occt::gce_Root(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::gce_MakeCone(*(::gp_Cone*)Cone->NativeInstance, Dist);
+    System::GC::KeepAlive(Cone);
 }
 
 Macad::Occt::gce_MakeCone::gce_MakeCone(Macad::Occt::Pnt P1, Macad::Occt::Pnt P2, Macad::Occt::Pnt P3, Macad::Occt::Pnt P4)
@@ -254,6 +271,7 @@ Macad::Occt::gce_MakeCone::gce_MakeCone(Macad::Occt::gp_Lin^ Axis, Macad::Occt::
     pin_ptr<Macad::Occt::Pnt> pp_P1 = &P1;
     pin_ptr<Macad::Occt::Pnt> pp_P2 = &P2;
     _NativeInstance = new ::gce_MakeCone(*(::gp_Lin*)Axis->NativeInstance, *(gp_Pnt*)pp_P1, *(gp_Pnt*)pp_P2);
+    System::GC::KeepAlive(Axis);
 }
 
 Macad::Occt::gce_MakeCone::gce_MakeCone(Macad::Occt::Pnt P1, Macad::Occt::Pnt P2, double R1, double R2)
@@ -268,14 +286,18 @@ Macad::Occt::gp_Cone^ Macad::Occt::gce_MakeCone::Value()
 {
     ::gp_Cone* _result = new ::gp_Cone();
     *_result = (::gp_Cone)((::gce_MakeCone*)_NativeInstance)->Value();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Cone(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Cone(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::gp_Cone^ Macad::Occt::gce_MakeCone::Operator()
 {
     ::gp_Cone* _result = new ::gp_Cone();
     *_result = (::gp_Cone)((::gce_MakeCone*)_NativeInstance)->Operator();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Cone(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Cone(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -296,12 +318,14 @@ Macad::Occt::gce_MakeCylinder::gce_MakeCylinder(Macad::Occt::gp_Cylinder^ Cyl, M
 {
     pin_ptr<Macad::Occt::Pnt> pp_Point = &Point;
     _NativeInstance = new ::gce_MakeCylinder(*(::gp_Cylinder*)Cyl->NativeInstance, *(gp_Pnt*)pp_Point);
+    System::GC::KeepAlive(Cyl);
 }
 
 Macad::Occt::gce_MakeCylinder::gce_MakeCylinder(Macad::Occt::gp_Cylinder^ Cyl, double Dist)
     : Macad::Occt::gce_Root(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::gce_MakeCylinder(*(::gp_Cylinder*)Cyl->NativeInstance, Dist);
+    System::GC::KeepAlive(Cyl);
 }
 
 Macad::Occt::gce_MakeCylinder::gce_MakeCylinder(Macad::Occt::Pnt P1, Macad::Occt::Pnt P2, Macad::Occt::Pnt P3)
@@ -324,20 +348,25 @@ Macad::Occt::gce_MakeCylinder::gce_MakeCylinder(Macad::Occt::gp_Circ^ Circ)
     : Macad::Occt::gce_Root(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::gce_MakeCylinder(*(::gp_Circ*)Circ->NativeInstance);
+    System::GC::KeepAlive(Circ);
 }
 
 Macad::Occt::gp_Cylinder^ Macad::Occt::gce_MakeCylinder::Value()
 {
     ::gp_Cylinder* _result = new ::gp_Cylinder();
     *_result = (::gp_Cylinder)((::gce_MakeCylinder*)_NativeInstance)->Value();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Cylinder(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Cylinder(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::gp_Cylinder^ Macad::Occt::gce_MakeCylinder::Operator()
 {
     ::gp_Cylinder* _result = new ::gp_Cylinder();
     *_result = (::gp_Cylinder)((::gce_MakeCylinder*)_NativeInstance)->Operator();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Cylinder(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Cylinder(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -377,13 +406,17 @@ Macad::Occt::gce_MakeDir::gce_MakeDir(Macad::Occt::Pnt P1, Macad::Occt::Pnt P2)
 Macad::Occt::Dir Macad::Occt::gce_MakeDir::Value()
 {
     ::gp_Dir _nativeResult = ((::gce_MakeDir*)_NativeInstance)->Value();
-    return Macad::Occt::Dir(_nativeResult);
+    auto _return = Macad::Occt::Dir(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Dir Macad::Occt::gce_MakeDir::Operator()
 {
     ::gp_Dir _nativeResult = ((::gce_MakeDir*)_NativeInstance)->Operator();
-    return Macad::Occt::Dir(_nativeResult);
+    auto _return = Macad::Occt::Dir(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -423,13 +456,17 @@ Macad::Occt::gce_MakeDir2d::gce_MakeDir2d(Macad::Occt::Pnt2d P1, Macad::Occt::Pn
 Macad::Occt::Dir2d Macad::Occt::gce_MakeDir2d::Value()
 {
     ::gp_Dir2d _nativeResult = ((::gce_MakeDir2d*)_NativeInstance)->Value();
-    return Macad::Occt::Dir2d(_nativeResult);
+    auto _return = Macad::Occt::Dir2d(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Dir2d Macad::Occt::gce_MakeDir2d::Operator()
 {
     ::gp_Dir2d _nativeResult = ((::gce_MakeDir2d*)_NativeInstance)->Operator();
-    return Macad::Occt::Dir2d(_nativeResult);
+    auto _return = Macad::Occt::Dir2d(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -458,14 +495,18 @@ Macad::Occt::gp_Elips^ Macad::Occt::gce_MakeElips::Value()
 {
     ::gp_Elips* _result = new ::gp_Elips();
     *_result = (::gp_Elips)((::gce_MakeElips*)_NativeInstance)->Value();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Elips(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Elips(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::gp_Elips^ Macad::Occt::gce_MakeElips::Operator()
 {
     ::gp_Elips* _result = new ::gp_Elips();
     *_result = (::gp_Elips)((::gce_MakeElips*)_NativeInstance)->Operator();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Elips(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Elips(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -508,14 +549,18 @@ Macad::Occt::gp_Elips2d^ Macad::Occt::gce_MakeElips2d::Value()
 {
     ::gp_Elips2d* _result = new ::gp_Elips2d();
     *_result = (::gp_Elips2d)((::gce_MakeElips2d*)_NativeInstance)->Value();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Elips2d(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Elips2d(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::gp_Elips2d^ Macad::Occt::gce_MakeElips2d::Operator()
 {
     ::gp_Elips2d* _result = new ::gp_Elips2d();
     *_result = (::gp_Elips2d)((::gce_MakeElips2d*)_NativeInstance)->Operator();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Elips2d(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Elips2d(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -544,14 +589,18 @@ Macad::Occt::gp_Hypr^ Macad::Occt::gce_MakeHypr::Value()
 {
     ::gp_Hypr* _result = new ::gp_Hypr();
     *_result = (::gp_Hypr)((::gce_MakeHypr*)_NativeInstance)->Value();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Hypr(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Hypr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::gp_Hypr^ Macad::Occt::gce_MakeHypr::Operator()
 {
     ::gp_Hypr* _result = new ::gp_Hypr();
     *_result = (::gp_Hypr)((::gce_MakeHypr*)_NativeInstance)->Operator();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Hypr(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Hypr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -587,14 +636,18 @@ Macad::Occt::gp_Hypr2d^ Macad::Occt::gce_MakeHypr2d::Value()
 {
     ::gp_Hypr2d* _result = new ::gp_Hypr2d();
     *_result = (::gp_Hypr2d)((::gce_MakeHypr2d*)_NativeInstance)->Value();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Hypr2d(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Hypr2d(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::gp_Hypr2d^ Macad::Occt::gce_MakeHypr2d::Operator()
 {
     ::gp_Hypr2d* _result = new ::gp_Hypr2d();
     *_result = (::gp_Hypr2d)((::gce_MakeHypr2d*)_NativeInstance)->Operator();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Hypr2d(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Hypr2d(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -623,6 +676,7 @@ Macad::Occt::gce_MakeLin::gce_MakeLin(Macad::Occt::gp_Lin^ Lin, Macad::Occt::Pnt
 {
     pin_ptr<Macad::Occt::Pnt> pp_Point = &Point;
     _NativeInstance = new ::gce_MakeLin(*(::gp_Lin*)Lin->NativeInstance, *(gp_Pnt*)pp_Point);
+    System::GC::KeepAlive(Lin);
 }
 
 Macad::Occt::gce_MakeLin::gce_MakeLin(Macad::Occt::Pnt P1, Macad::Occt::Pnt P2)
@@ -637,14 +691,18 @@ Macad::Occt::gp_Lin^ Macad::Occt::gce_MakeLin::Value()
 {
     ::gp_Lin* _result = new ::gp_Lin();
     *_result = (::gp_Lin)((::gce_MakeLin*)_NativeInstance)->Value();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Lin(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Lin(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::gp_Lin^ Macad::Occt::gce_MakeLin::Operator()
 {
     ::gp_Lin* _result = new ::gp_Lin();
     *_result = (::gp_Lin)((::gce_MakeLin*)_NativeInstance)->Operator();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Lin(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Lin(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -678,6 +736,7 @@ Macad::Occt::gce_MakeLin2d::gce_MakeLin2d(Macad::Occt::gp_Lin2d^ Lin, double Dis
     : Macad::Occt::gce_Root(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::gce_MakeLin2d(*(::gp_Lin2d*)Lin->NativeInstance, Dist);
+    System::GC::KeepAlive(Lin);
 }
 
 Macad::Occt::gce_MakeLin2d::gce_MakeLin2d(Macad::Occt::gp_Lin2d^ Lin, Macad::Occt::Pnt2d Point)
@@ -685,6 +744,7 @@ Macad::Occt::gce_MakeLin2d::gce_MakeLin2d(Macad::Occt::gp_Lin2d^ Lin, Macad::Occ
 {
     pin_ptr<Macad::Occt::Pnt2d> pp_Point = &Point;
     _NativeInstance = new ::gce_MakeLin2d(*(::gp_Lin2d*)Lin->NativeInstance, *(gp_Pnt2d*)pp_Point);
+    System::GC::KeepAlive(Lin);
 }
 
 Macad::Occt::gce_MakeLin2d::gce_MakeLin2d(Macad::Occt::Pnt2d P1, Macad::Occt::Pnt2d P2)
@@ -699,14 +759,18 @@ Macad::Occt::gp_Lin2d^ Macad::Occt::gce_MakeLin2d::Value()
 {
     ::gp_Lin2d* _result = new ::gp_Lin2d();
     *_result = ((::gce_MakeLin2d*)_NativeInstance)->Value();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Lin2d(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Lin2d(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::gp_Lin2d^ Macad::Occt::gce_MakeLin2d::Operator()
 {
     ::gp_Lin2d* _result = new ::gp_Lin2d();
     *_result = ((::gce_MakeLin2d*)_NativeInstance)->Operator();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Lin2d(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Lin2d(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -733,6 +797,7 @@ Macad::Occt::gce_MakeMirror::gce_MakeMirror(Macad::Occt::gp_Lin^ Line)
     : Macad::Occt::BaseClass<::gce_MakeMirror>(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::gce_MakeMirror(*(::gp_Lin*)Line->NativeInstance);
+    System::GC::KeepAlive(Line);
 }
 
 Macad::Occt::gce_MakeMirror::gce_MakeMirror(Macad::Occt::Pnt Point, Macad::Occt::Dir Direc)
@@ -760,13 +825,17 @@ Macad::Occt::gce_MakeMirror::gce_MakeMirror(Macad::Occt::Ax2 Plane)
 Macad::Occt::Trsf Macad::Occt::gce_MakeMirror::Value()
 {
     ::gp_Trsf _nativeResult = ((::gce_MakeMirror*)_NativeInstance)->Value();
-    return Macad::Occt::Trsf(_nativeResult);
+    auto _return = Macad::Occt::Trsf(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Trsf Macad::Occt::gce_MakeMirror::Operator()
 {
     ::gp_Trsf _nativeResult = ((::gce_MakeMirror*)_NativeInstance)->Operator();
-    return Macad::Occt::Trsf(_nativeResult);
+    auto _return = Macad::Occt::Trsf(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -793,6 +862,7 @@ Macad::Occt::gce_MakeMirror2d::gce_MakeMirror2d(Macad::Occt::gp_Lin2d^ Line)
     : Macad::Occt::BaseClass<::gce_MakeMirror2d>(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::gce_MakeMirror2d(*(::gp_Lin2d*)Line->NativeInstance);
+    System::GC::KeepAlive(Line);
 }
 
 Macad::Occt::gce_MakeMirror2d::gce_MakeMirror2d(Macad::Occt::Pnt2d Point, Macad::Occt::Dir2d Direc)
@@ -806,13 +876,17 @@ Macad::Occt::gce_MakeMirror2d::gce_MakeMirror2d(Macad::Occt::Pnt2d Point, Macad:
 Macad::Occt::Trsf2d Macad::Occt::gce_MakeMirror2d::Value()
 {
     ::gp_Trsf2d _nativeResult = ((::gce_MakeMirror2d*)_NativeInstance)->Value();
-    return Macad::Occt::Trsf2d(_nativeResult);
+    auto _return = Macad::Occt::Trsf2d(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Trsf2d Macad::Occt::gce_MakeMirror2d::Operator()
 {
     ::gp_Trsf2d _nativeResult = ((::gce_MakeMirror2d*)_NativeInstance)->Operator();
-    return Macad::Occt::Trsf2d(_nativeResult);
+    auto _return = Macad::Occt::Trsf2d(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -840,14 +914,18 @@ Macad::Occt::gp_Parab^ Macad::Occt::gce_MakeParab::Value()
 {
     ::gp_Parab* _result = new ::gp_Parab();
     *_result = (::gp_Parab)((::gce_MakeParab*)_NativeInstance)->Value();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Parab(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Parab(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::gp_Parab^ Macad::Occt::gce_MakeParab::Operator()
 {
     ::gp_Parab* _result = new ::gp_Parab();
     *_result = (::gp_Parab)((::gce_MakeParab*)_NativeInstance)->Operator();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Parab(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Parab(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -913,14 +991,18 @@ Macad::Occt::gp_Parab2d^ Macad::Occt::gce_MakeParab2d::Value()
 {
     ::gp_Parab2d* _result = new ::gp_Parab2d();
     *_result = (::gp_Parab2d)((::gce_MakeParab2d*)_NativeInstance)->Value();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Parab2d(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Parab2d(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::gp_Parab2d^ Macad::Occt::gce_MakeParab2d::Operator()
 {
     ::gp_Parab2d* _result = new ::gp_Parab2d();
     *_result = (::gp_Parab2d)((::gce_MakeParab2d*)_NativeInstance)->Operator();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Parab2d(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Parab2d(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -992,13 +1074,17 @@ Macad::Occt::gce_MakePln::gce_MakePln(Macad::Occt::Ax1 Axis)
 Macad::Occt::Pln Macad::Occt::gce_MakePln::Value()
 {
     ::gp_Pln _nativeResult = ((::gce_MakePln*)_NativeInstance)->Value();
-    return Macad::Occt::Pln(_nativeResult);
+    auto _return = Macad::Occt::Pln(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Pln Macad::Occt::gce_MakePln::Operator()
 {
     ::gp_Pln _nativeResult = ((::gce_MakePln*)_NativeInstance)->Operator();
-    return Macad::Occt::Pln(_nativeResult);
+    auto _return = Macad::Occt::Pln(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -1011,6 +1097,7 @@ Macad::Occt::gce_MakeRotation::gce_MakeRotation(Macad::Occt::gp_Lin^ Line, doubl
     : Macad::Occt::BaseClass<::gce_MakeRotation>(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::gce_MakeRotation(*(::gp_Lin*)Line->NativeInstance, Angle);
+    System::GC::KeepAlive(Line);
 }
 
 Macad::Occt::gce_MakeRotation::gce_MakeRotation(Macad::Occt::Ax1 Axis, double Angle)
@@ -1031,13 +1118,17 @@ Macad::Occt::gce_MakeRotation::gce_MakeRotation(Macad::Occt::Pnt Point, Macad::O
 Macad::Occt::Trsf Macad::Occt::gce_MakeRotation::Value()
 {
     ::gp_Trsf _nativeResult = ((::gce_MakeRotation*)_NativeInstance)->Value();
-    return Macad::Occt::Trsf(_nativeResult);
+    auto _return = Macad::Occt::Trsf(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Trsf Macad::Occt::gce_MakeRotation::Operator()
 {
     ::gp_Trsf _nativeResult = ((::gce_MakeRotation*)_NativeInstance)->Operator();
-    return Macad::Occt::Trsf(_nativeResult);
+    auto _return = Macad::Occt::Trsf(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -1056,13 +1147,17 @@ Macad::Occt::gce_MakeRotation2d::gce_MakeRotation2d(Macad::Occt::Pnt2d Point, do
 Macad::Occt::Trsf2d Macad::Occt::gce_MakeRotation2d::Value()
 {
     ::gp_Trsf2d _nativeResult = ((::gce_MakeRotation2d*)_NativeInstance)->Value();
-    return Macad::Occt::Trsf2d(_nativeResult);
+    auto _return = Macad::Occt::Trsf2d(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Trsf2d Macad::Occt::gce_MakeRotation2d::Operator()
 {
     ::gp_Trsf2d _nativeResult = ((::gce_MakeRotation2d*)_NativeInstance)->Operator();
-    return Macad::Occt::Trsf2d(_nativeResult);
+    auto _return = Macad::Occt::Trsf2d(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -1081,13 +1176,17 @@ Macad::Occt::gce_MakeScale::gce_MakeScale(Macad::Occt::Pnt Point, double Scale)
 Macad::Occt::Trsf Macad::Occt::gce_MakeScale::Value()
 {
     ::gp_Trsf _nativeResult = ((::gce_MakeScale*)_NativeInstance)->Value();
-    return Macad::Occt::Trsf(_nativeResult);
+    auto _return = Macad::Occt::Trsf(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Trsf Macad::Occt::gce_MakeScale::Operator()
 {
     ::gp_Trsf _nativeResult = ((::gce_MakeScale*)_NativeInstance)->Operator();
-    return Macad::Occt::Trsf(_nativeResult);
+    auto _return = Macad::Occt::Trsf(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -1106,13 +1205,17 @@ Macad::Occt::gce_MakeScale2d::gce_MakeScale2d(Macad::Occt::Pnt2d Point, double S
 Macad::Occt::Trsf2d Macad::Occt::gce_MakeScale2d::Value()
 {
     ::gp_Trsf2d _nativeResult = ((::gce_MakeScale2d*)_NativeInstance)->Value();
-    return Macad::Occt::Trsf2d(_nativeResult);
+    auto _return = Macad::Occt::Trsf2d(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Trsf2d Macad::Occt::gce_MakeScale2d::Operator()
 {
     ::gp_Trsf2d _nativeResult = ((::gce_MakeScale2d*)_NativeInstance)->Operator();
-    return Macad::Occt::Trsf2d(_nativeResult);
+    auto _return = Macad::Occt::Trsf2d(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -1139,13 +1242,17 @@ Macad::Occt::gce_MakeTranslation::gce_MakeTranslation(Macad::Occt::Pnt Point1, M
 Macad::Occt::Trsf Macad::Occt::gce_MakeTranslation::Value()
 {
     ::gp_Trsf _nativeResult = ((::gce_MakeTranslation*)_NativeInstance)->Value();
-    return Macad::Occt::Trsf(_nativeResult);
+    auto _return = Macad::Occt::Trsf(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Trsf Macad::Occt::gce_MakeTranslation::Operator()
 {
     ::gp_Trsf _nativeResult = ((::gce_MakeTranslation*)_NativeInstance)->Operator();
-    return Macad::Occt::Trsf(_nativeResult);
+    auto _return = Macad::Occt::Trsf(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -1172,13 +1279,17 @@ Macad::Occt::gce_MakeTranslation2d::gce_MakeTranslation2d(Macad::Occt::Pnt2d Poi
 Macad::Occt::Trsf2d Macad::Occt::gce_MakeTranslation2d::Value()
 {
     ::gp_Trsf2d _nativeResult = ((::gce_MakeTranslation2d*)_NativeInstance)->Value();
-    return Macad::Occt::Trsf2d(_nativeResult);
+    auto _return = Macad::Occt::Trsf2d(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 Macad::Occt::Trsf2d Macad::Occt::gce_MakeTranslation2d::Operator()
 {
     ::gp_Trsf2d _nativeResult = ((::gce_MakeTranslation2d*)_NativeInstance)->Operator();
-    return Macad::Occt::Trsf2d(_nativeResult);
+    auto _return = Macad::Occt::Trsf2d(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 

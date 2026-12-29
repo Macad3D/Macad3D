@@ -29,6 +29,7 @@ public:
     {
         ::TopoDS_Vertex* _result = new ::TopoDS_Vertex();
         *_result = (::TopoDS_Vertex)::TopoDS::Vertex(*(::TopoDS_Shape*)S->NativeInstance);
+        System::GC::KeepAlive(S);
         return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Vertex(_result);
     }
     /// <summary>
@@ -40,6 +41,7 @@ public:
     {
         ::TopoDS_Edge* _result = new ::TopoDS_Edge();
         *_result = (::TopoDS_Edge)::TopoDS::Edge(*(::TopoDS_Shape*)S->NativeInstance);
+        System::GC::KeepAlive(S);
         return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Edge(_result);
     }
     /// <summary>
@@ -51,6 +53,7 @@ public:
     {
         ::TopoDS_Wire* _result = new ::TopoDS_Wire();
         *_result = (::TopoDS_Wire)::TopoDS::Wire(*(::TopoDS_Shape*)S->NativeInstance);
+        System::GC::KeepAlive(S);
         return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Wire(_result);
     }
     /// <summary>
@@ -62,6 +65,7 @@ public:
     {
         ::TopoDS_Face* _result = new ::TopoDS_Face();
         *_result = (::TopoDS_Face)::TopoDS::Face(*(::TopoDS_Shape*)S->NativeInstance);
+        System::GC::KeepAlive(S);
         return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Face(_result);
     }
     /// <summary>
@@ -73,6 +77,7 @@ public:
     {
         ::TopoDS_Shell* _result = new ::TopoDS_Shell();
         *_result = (::TopoDS_Shell)::TopoDS::Shell(*(::TopoDS_Shape*)S->NativeInstance);
+        System::GC::KeepAlive(S);
         return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Shell(_result);
     }
     /// <summary>
@@ -84,6 +89,7 @@ public:
     {
         ::TopoDS_Solid* _result = new ::TopoDS_Solid();
         *_result = (::TopoDS_Solid)::TopoDS::Solid(*(::TopoDS_Shape*)S->NativeInstance);
+        System::GC::KeepAlive(S);
         return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Solid(_result);
     }
     /// <summary>
@@ -95,6 +101,7 @@ public:
     {
         ::TopoDS_CompSolid* _result = new ::TopoDS_CompSolid();
         *_result = (::TopoDS_CompSolid)::TopoDS::CompSolid(*(::TopoDS_Shape*)S->NativeInstance);
+        System::GC::KeepAlive(S);
         return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_CompSolid(_result);
     }
     /// <summary>
@@ -106,6 +113,7 @@ public:
     {
         ::TopoDS_Compound* _result = new ::TopoDS_Compound();
         *_result = (::TopoDS_Compound)::TopoDS::Compound(*(::TopoDS_Shape*)S->NativeInstance);
+        System::GC::KeepAlive(S);
         return _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_Compound(_result);
     }
 }; // class TopoDS
@@ -123,6 +131,7 @@ Macad::Occt::TopoDS_Vertex^ Macad::Occt::TopoDS_Shape::ToVertex()
         return nullptr;
     }
     ::TopoDS_Vertex* _result = new ::TopoDS_Vertex(*(::TopoDS_Vertex*)NativeInstance);
+    System::GC::KeepAlive(this);
     return gcnew Macad::Occt::TopoDS_Vertex(_result);
 }
 
@@ -135,6 +144,7 @@ Macad::Occt::TopoDS_Edge^ Macad::Occt::TopoDS_Shape::ToEdge()
         return nullptr;
     }
     ::TopoDS_Edge* _result = new ::TopoDS_Edge(*(::TopoDS_Edge*)NativeInstance);
+    System::GC::KeepAlive(this);
     return gcnew Macad::Occt::TopoDS_Edge(_result);
 }
 
@@ -147,6 +157,7 @@ Macad::Occt::TopoDS_Wire^ Macad::Occt::TopoDS_Shape::ToWire()
         return nullptr;
     }
     ::TopoDS_Wire* _result = new ::TopoDS_Wire(*(::TopoDS_Wire*)NativeInstance);
+    System::GC::KeepAlive(this);
     return gcnew Macad::Occt::TopoDS_Wire(_result);
 }
 
@@ -159,6 +170,7 @@ Macad::Occt::TopoDS_Face^ Macad::Occt::TopoDS_Shape::ToFace()
         return nullptr;
     }
     ::TopoDS_Face* _result = new ::TopoDS_Face(*(::TopoDS_Face*)NativeInstance);
+    System::GC::KeepAlive(this);
     return gcnew Macad::Occt::TopoDS_Face(_result);
 }
 
@@ -171,6 +183,7 @@ Macad::Occt::TopoDS_Shell^ Macad::Occt::TopoDS_Shape::ToShell()
         return nullptr;
     }
     ::TopoDS_Shell* _result = new ::TopoDS_Shell(*(::TopoDS_Shell*)NativeInstance);
+    System::GC::KeepAlive(this);
     return gcnew Macad::Occt::TopoDS_Shell(_result);
 }
 
@@ -183,6 +196,7 @@ Macad::Occt::TopoDS_Solid^ Macad::Occt::TopoDS_Shape::ToSolid()
         return nullptr;
     }
     ::TopoDS_Solid* _result = new ::TopoDS_Solid(*(::TopoDS_Solid*)NativeInstance);
+    System::GC::KeepAlive(this);
     return gcnew Macad::Occt::TopoDS_Solid(_result);
 }
 
@@ -195,6 +209,7 @@ Macad::Occt::TopoDS_CompSolid^ Macad::Occt::TopoDS_Shape::ToCompSolid()
         return nullptr;
     }
     ::TopoDS_CompSolid* _result = new ::TopoDS_CompSolid(*(::TopoDS_CompSolid*)NativeInstance);
+    System::GC::KeepAlive(this);
     return gcnew Macad::Occt::TopoDS_CompSolid(_result);
 }
 
@@ -207,6 +222,7 @@ Macad::Occt::TopoDS_Compound^ Macad::Occt::TopoDS_Shape::ToCompound()
         return nullptr;
     }
     ::TopoDS_Compound* _result = new ::TopoDS_Compound(*(::TopoDS_Compound*)NativeInstance);
+    System::GC::KeepAlive(this);
     return gcnew Macad::Occt::TopoDS_Compound(_result);
 }
 

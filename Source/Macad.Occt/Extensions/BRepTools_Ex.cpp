@@ -10,7 +10,9 @@ Macad::Occt::BRepTools_History::BRepTools_History(Macad::Occt::TopoDS_Shape^ sha
 {
     ::NCollection_List<::TopoDS_Shape> shapeList;
     shapeList.Append(*shape->NativeInstance);
+    System::GC::KeepAlive(shape);
     NativeInstance = new ::BRepTools_History(shapeList, *algo->NativeInstance);
+    System::GC::KeepAlive(algo);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -22,8 +24,10 @@ Macad::Occt::BRepTools_History::BRepTools_History(IEnumerable<Macad::Occt::TopoD
     for each (auto shape in shapes)
     {
         shapeList.Append(*shape->NativeInstance);
+        System::GC::KeepAlive(shape);
     }
     NativeInstance = new ::BRepTools_History(shapeList, *algo->NativeInstance);
+    System::GC::KeepAlive(algo);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -32,7 +36,10 @@ void Macad::Occt::BRepTools_History::Merge(Macad::Occt::TopoDS_Shape^ shape, BRe
 {
     ::NCollection_List<::TopoDS_Shape> shapeList;
     shapeList.Append(*shape->NativeInstance);
+    System::GC::KeepAlive(shape);
     ((::BRepTools_History*)_NativeInstance)->Merge(shapeList, *algo->NativeInstance);
+    System::GC::KeepAlive(algo);
+    System::GC::KeepAlive(this);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -43,6 +50,9 @@ void Macad::Occt::BRepTools_History::Merge(IEnumerable<Macad::Occt::TopoDS_Shape
     for each (auto shape in shapes)
     {
         shapeList.Append(*shape->NativeInstance);
+        System::GC::KeepAlive(shape);
     }
     ((::BRepTools_History*)_NativeInstance)->Merge(shapeList, *algo->NativeInstance);
+    System::GC::KeepAlive(algo);
+    System::GC::KeepAlive(this);
 }

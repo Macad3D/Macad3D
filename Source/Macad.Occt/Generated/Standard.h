@@ -73,10 +73,13 @@ public:
     /// </summary>
     property int myStartPosition {
         int get() {
-            return ((::Standard_DumpValue*)_NativeInstance)->myStartPosition;
+            auto _return = ((::Standard_DumpValue*)_NativeInstance)->myStartPosition;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Standard_DumpValue*)_NativeInstance)->myStartPosition = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -116,28 +119,37 @@ public:
 public:
     property unsigned int Data1 {
         unsigned int get() {
-            return ((::Standard_UUID*)_NativeInstance)->Data1;
+            auto _return = ((::Standard_UUID*)_NativeInstance)->Data1;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned int value) {
             ((::Standard_UUID*)_NativeInstance)->Data1 = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property short unsigned int Data2 {
         short unsigned int get() {
-            return ((::Standard_UUID*)_NativeInstance)->Data2;
+            auto _return = ((::Standard_UUID*)_NativeInstance)->Data2;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(short unsigned int value) {
             ((::Standard_UUID*)_NativeInstance)->Data2 = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property short unsigned int Data3 {
         short unsigned int get() {
-            return ((::Standard_UUID*)_NativeInstance)->Data3;
+            auto _return = ((::Standard_UUID*)_NativeInstance)->Data3;
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(short unsigned int value) {
             ((::Standard_UUID*)_NativeInstance)->Data3 = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -950,10 +962,13 @@ public:
 public:
     property int TypeNum {
         int get() {
-            return ((::Standard_Persistent*)_NativeInstance)->TypeNum();
+            auto _return = ((::Standard_Persistent*)_NativeInstance)->TypeNum();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::Standard_Persistent*)_NativeInstance)->TypeNum() = value;
+            System::GC::KeepAlive(this);
         }
     }
 

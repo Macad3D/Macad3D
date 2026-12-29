@@ -34,31 +34,41 @@ void Macad::Occt::ElCLib::AdjustPeriodic(double UFirst, double ULast, double Pre
 Macad::Occt::Pnt Macad::Occt::ElCLib::Value(double U, Macad::Occt::gp_Lin^ L)
 {
     ::gp_Pnt _nativeResult = ::ElCLib::Value(U, *(::gp_Lin*)L->NativeInstance);
-    return Macad::Occt::Pnt(_nativeResult);
+    auto _return = Macad::Occt::Pnt(_nativeResult);
+    System::GC::KeepAlive(L);
+    return _return;
 }
 
 Macad::Occt::Pnt Macad::Occt::ElCLib::Value(double U, Macad::Occt::gp_Circ^ C)
 {
     ::gp_Pnt _nativeResult = ::ElCLib::Value(U, *(::gp_Circ*)C->NativeInstance);
-    return Macad::Occt::Pnt(_nativeResult);
+    auto _return = Macad::Occt::Pnt(_nativeResult);
+    System::GC::KeepAlive(C);
+    return _return;
 }
 
 Macad::Occt::Pnt Macad::Occt::ElCLib::Value(double U, Macad::Occt::gp_Elips^ E)
 {
     ::gp_Pnt _nativeResult = ::ElCLib::Value(U, *(::gp_Elips*)E->NativeInstance);
-    return Macad::Occt::Pnt(_nativeResult);
+    auto _return = Macad::Occt::Pnt(_nativeResult);
+    System::GC::KeepAlive(E);
+    return _return;
 }
 
 Macad::Occt::Pnt Macad::Occt::ElCLib::Value(double U, Macad::Occt::gp_Hypr^ H)
 {
     ::gp_Pnt _nativeResult = ::ElCLib::Value(U, *(::gp_Hypr*)H->NativeInstance);
-    return Macad::Occt::Pnt(_nativeResult);
+    auto _return = Macad::Occt::Pnt(_nativeResult);
+    System::GC::KeepAlive(H);
+    return _return;
 }
 
 Macad::Occt::Pnt Macad::Occt::ElCLib::Value(double U, Macad::Occt::gp_Parab^ Prb)
 {
     ::gp_Pnt _nativeResult = ::ElCLib::Value(U, *(::gp_Parab*)Prb->NativeInstance);
-    return Macad::Occt::Pnt(_nativeResult);
+    auto _return = Macad::Occt::Pnt(_nativeResult);
+    System::GC::KeepAlive(Prb);
+    return _return;
 }
 
 void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Lin^ L, Macad::Occt::Pnt% P, Macad::Occt::Vec% V1)
@@ -66,6 +76,7 @@ void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Lin^ L, Macad::Occt::Pnt%
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     pin_ptr<Macad::Occt::Vec> pp_V1 = &V1;
     ::ElCLib::D1(U, *(::gp_Lin*)L->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_V1);
+    System::GC::KeepAlive(L);
 }
 
 void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Circ^ C, Macad::Occt::Pnt% P, Macad::Occt::Vec% V1)
@@ -73,6 +84,7 @@ void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Circ^ C, Macad::Occt::Pnt
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     pin_ptr<Macad::Occt::Vec> pp_V1 = &V1;
     ::ElCLib::D1(U, *(::gp_Circ*)C->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_V1);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Elips^ E, Macad::Occt::Pnt% P, Macad::Occt::Vec% V1)
@@ -80,6 +92,7 @@ void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Elips^ E, Macad::Occt::Pn
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     pin_ptr<Macad::Occt::Vec> pp_V1 = &V1;
     ::ElCLib::D1(U, *(::gp_Elips*)E->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_V1);
+    System::GC::KeepAlive(E);
 }
 
 void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Hypr^ H, Macad::Occt::Pnt% P, Macad::Occt::Vec% V1)
@@ -87,6 +100,7 @@ void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Hypr^ H, Macad::Occt::Pnt
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     pin_ptr<Macad::Occt::Vec> pp_V1 = &V1;
     ::ElCLib::D1(U, *(::gp_Hypr*)H->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_V1);
+    System::GC::KeepAlive(H);
 }
 
 void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Parab^ Prb, Macad::Occt::Pnt% P, Macad::Occt::Vec% V1)
@@ -94,6 +108,7 @@ void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Parab^ Prb, Macad::Occt::
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     pin_ptr<Macad::Occt::Vec> pp_V1 = &V1;
     ::ElCLib::D1(U, *(::gp_Parab*)Prb->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_V1);
+    System::GC::KeepAlive(Prb);
 }
 
 void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Circ^ C, Macad::Occt::Pnt% P, Macad::Occt::Vec% V1, Macad::Occt::Vec% V2)
@@ -102,6 +117,7 @@ void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Circ^ C, Macad::Occt::Pnt
     pin_ptr<Macad::Occt::Vec> pp_V1 = &V1;
     pin_ptr<Macad::Occt::Vec> pp_V2 = &V2;
     ::ElCLib::D2(U, *(::gp_Circ*)C->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_V1, *(gp_Vec*)pp_V2);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Elips^ E, Macad::Occt::Pnt% P, Macad::Occt::Vec% V1, Macad::Occt::Vec% V2)
@@ -110,6 +126,7 @@ void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Elips^ E, Macad::Occt::Pn
     pin_ptr<Macad::Occt::Vec> pp_V1 = &V1;
     pin_ptr<Macad::Occt::Vec> pp_V2 = &V2;
     ::ElCLib::D2(U, *(::gp_Elips*)E->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_V1, *(gp_Vec*)pp_V2);
+    System::GC::KeepAlive(E);
 }
 
 void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Hypr^ H, Macad::Occt::Pnt% P, Macad::Occt::Vec% V1, Macad::Occt::Vec% V2)
@@ -118,6 +135,7 @@ void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Hypr^ H, Macad::Occt::Pnt
     pin_ptr<Macad::Occt::Vec> pp_V1 = &V1;
     pin_ptr<Macad::Occt::Vec> pp_V2 = &V2;
     ::ElCLib::D2(U, *(::gp_Hypr*)H->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_V1, *(gp_Vec*)pp_V2);
+    System::GC::KeepAlive(H);
 }
 
 void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Parab^ Prb, Macad::Occt::Pnt% P, Macad::Occt::Vec% V1, Macad::Occt::Vec% V2)
@@ -126,6 +144,7 @@ void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Parab^ Prb, Macad::Occt::
     pin_ptr<Macad::Occt::Vec> pp_V1 = &V1;
     pin_ptr<Macad::Occt::Vec> pp_V2 = &V2;
     ::ElCLib::D2(U, *(::gp_Parab*)Prb->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_V1, *(gp_Vec*)pp_V2);
+    System::GC::KeepAlive(Prb);
 }
 
 void Macad::Occt::ElCLib::D3(double U, Macad::Occt::gp_Circ^ C, Macad::Occt::Pnt% P, Macad::Occt::Vec% V1, Macad::Occt::Vec% V2, Macad::Occt::Vec% V3)
@@ -135,6 +154,7 @@ void Macad::Occt::ElCLib::D3(double U, Macad::Occt::gp_Circ^ C, Macad::Occt::Pnt
     pin_ptr<Macad::Occt::Vec> pp_V2 = &V2;
     pin_ptr<Macad::Occt::Vec> pp_V3 = &V3;
     ::ElCLib::D3(U, *(::gp_Circ*)C->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_V1, *(gp_Vec*)pp_V2, *(gp_Vec*)pp_V3);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElCLib::D3(double U, Macad::Occt::gp_Elips^ E, Macad::Occt::Pnt% P, Macad::Occt::Vec% V1, Macad::Occt::Vec% V2, Macad::Occt::Vec% V3)
@@ -144,6 +164,7 @@ void Macad::Occt::ElCLib::D3(double U, Macad::Occt::gp_Elips^ E, Macad::Occt::Pn
     pin_ptr<Macad::Occt::Vec> pp_V2 = &V2;
     pin_ptr<Macad::Occt::Vec> pp_V3 = &V3;
     ::ElCLib::D3(U, *(::gp_Elips*)E->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_V1, *(gp_Vec*)pp_V2, *(gp_Vec*)pp_V3);
+    System::GC::KeepAlive(E);
 }
 
 void Macad::Occt::ElCLib::D3(double U, Macad::Occt::gp_Hypr^ H, Macad::Occt::Pnt% P, Macad::Occt::Vec% V1, Macad::Occt::Vec% V2, Macad::Occt::Vec% V3)
@@ -153,66 +174,87 @@ void Macad::Occt::ElCLib::D3(double U, Macad::Occt::gp_Hypr^ H, Macad::Occt::Pnt
     pin_ptr<Macad::Occt::Vec> pp_V2 = &V2;
     pin_ptr<Macad::Occt::Vec> pp_V3 = &V3;
     ::ElCLib::D3(U, *(::gp_Hypr*)H->NativeInstance, *(gp_Pnt*)pp_P, *(gp_Vec*)pp_V1, *(gp_Vec*)pp_V2, *(gp_Vec*)pp_V3);
+    System::GC::KeepAlive(H);
 }
 
 Macad::Occt::Vec Macad::Occt::ElCLib::DN(double U, Macad::Occt::gp_Lin^ L, int N)
 {
     ::gp_Vec _nativeResult = ::ElCLib::DN(U, *(::gp_Lin*)L->NativeInstance, N);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(L);
+    return _return;
 }
 
 Macad::Occt::Vec Macad::Occt::ElCLib::DN(double U, Macad::Occt::gp_Circ^ C, int N)
 {
     ::gp_Vec _nativeResult = ::ElCLib::DN(U, *(::gp_Circ*)C->NativeInstance, N);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(C);
+    return _return;
 }
 
 Macad::Occt::Vec Macad::Occt::ElCLib::DN(double U, Macad::Occt::gp_Elips^ E, int N)
 {
     ::gp_Vec _nativeResult = ::ElCLib::DN(U, *(::gp_Elips*)E->NativeInstance, N);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(E);
+    return _return;
 }
 
 Macad::Occt::Vec Macad::Occt::ElCLib::DN(double U, Macad::Occt::gp_Hypr^ H, int N)
 {
     ::gp_Vec _nativeResult = ::ElCLib::DN(U, *(::gp_Hypr*)H->NativeInstance, N);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(H);
+    return _return;
 }
 
 Macad::Occt::Vec Macad::Occt::ElCLib::DN(double U, Macad::Occt::gp_Parab^ Prb, int N)
 {
     ::gp_Vec _nativeResult = ::ElCLib::DN(U, *(::gp_Parab*)Prb->NativeInstance, N);
-    return Macad::Occt::Vec(_nativeResult);
+    auto _return = Macad::Occt::Vec(_nativeResult);
+    System::GC::KeepAlive(Prb);
+    return _return;
 }
 
 Macad::Occt::Pnt2d Macad::Occt::ElCLib::Value(double U, Macad::Occt::gp_Lin2d^ L)
 {
     ::gp_Pnt2d _nativeResult = ::ElCLib::Value(U, *(::gp_Lin2d*)L->NativeInstance);
-    return Macad::Occt::Pnt2d(_nativeResult);
+    auto _return = Macad::Occt::Pnt2d(_nativeResult);
+    System::GC::KeepAlive(L);
+    return _return;
 }
 
 Macad::Occt::Pnt2d Macad::Occt::ElCLib::Value(double U, Macad::Occt::gp_Circ2d^ C)
 {
     ::gp_Pnt2d _nativeResult = ::ElCLib::Value(U, *(::gp_Circ2d*)C->NativeInstance);
-    return Macad::Occt::Pnt2d(_nativeResult);
+    auto _return = Macad::Occt::Pnt2d(_nativeResult);
+    System::GC::KeepAlive(C);
+    return _return;
 }
 
 Macad::Occt::Pnt2d Macad::Occt::ElCLib::Value(double U, Macad::Occt::gp_Elips2d^ E)
 {
     ::gp_Pnt2d _nativeResult = ::ElCLib::Value(U, *(::gp_Elips2d*)E->NativeInstance);
-    return Macad::Occt::Pnt2d(_nativeResult);
+    auto _return = Macad::Occt::Pnt2d(_nativeResult);
+    System::GC::KeepAlive(E);
+    return _return;
 }
 
 Macad::Occt::Pnt2d Macad::Occt::ElCLib::Value(double U, Macad::Occt::gp_Hypr2d^ H)
 {
     ::gp_Pnt2d _nativeResult = ::ElCLib::Value(U, *(::gp_Hypr2d*)H->NativeInstance);
-    return Macad::Occt::Pnt2d(_nativeResult);
+    auto _return = Macad::Occt::Pnt2d(_nativeResult);
+    System::GC::KeepAlive(H);
+    return _return;
 }
 
 Macad::Occt::Pnt2d Macad::Occt::ElCLib::Value(double U, Macad::Occt::gp_Parab2d^ Prb)
 {
     ::gp_Pnt2d _nativeResult = ::ElCLib::Value(U, *(::gp_Parab2d*)Prb->NativeInstance);
-    return Macad::Occt::Pnt2d(_nativeResult);
+    auto _return = Macad::Occt::Pnt2d(_nativeResult);
+    System::GC::KeepAlive(Prb);
+    return _return;
 }
 
 void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Lin2d^ L, Macad::Occt::Pnt2d% P, Macad::Occt::Vec2d% V1)
@@ -220,6 +262,7 @@ void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Lin2d^ L, Macad::Occt::Pn
     pin_ptr<Macad::Occt::Pnt2d> pp_P = &P;
     pin_ptr<Macad::Occt::Vec2d> pp_V1 = &V1;
     ::ElCLib::D1(U, *(::gp_Lin2d*)L->NativeInstance, *(gp_Pnt2d*)pp_P, *(gp_Vec2d*)pp_V1);
+    System::GC::KeepAlive(L);
 }
 
 void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Circ2d^ C, Macad::Occt::Pnt2d% P, Macad::Occt::Vec2d% V1)
@@ -227,6 +270,7 @@ void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Circ2d^ C, Macad::Occt::P
     pin_ptr<Macad::Occt::Pnt2d> pp_P = &P;
     pin_ptr<Macad::Occt::Vec2d> pp_V1 = &V1;
     ::ElCLib::D1(U, *(::gp_Circ2d*)C->NativeInstance, *(gp_Pnt2d*)pp_P, *(gp_Vec2d*)pp_V1);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Elips2d^ E, Macad::Occt::Pnt2d% P, Macad::Occt::Vec2d% V1)
@@ -234,6 +278,7 @@ void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Elips2d^ E, Macad::Occt::
     pin_ptr<Macad::Occt::Pnt2d> pp_P = &P;
     pin_ptr<Macad::Occt::Vec2d> pp_V1 = &V1;
     ::ElCLib::D1(U, *(::gp_Elips2d*)E->NativeInstance, *(gp_Pnt2d*)pp_P, *(gp_Vec2d*)pp_V1);
+    System::GC::KeepAlive(E);
 }
 
 void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Hypr2d^ H, Macad::Occt::Pnt2d% P, Macad::Occt::Vec2d% V1)
@@ -241,6 +286,7 @@ void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Hypr2d^ H, Macad::Occt::P
     pin_ptr<Macad::Occt::Pnt2d> pp_P = &P;
     pin_ptr<Macad::Occt::Vec2d> pp_V1 = &V1;
     ::ElCLib::D1(U, *(::gp_Hypr2d*)H->NativeInstance, *(gp_Pnt2d*)pp_P, *(gp_Vec2d*)pp_V1);
+    System::GC::KeepAlive(H);
 }
 
 void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Parab2d^ Prb, Macad::Occt::Pnt2d% P, Macad::Occt::Vec2d% V1)
@@ -248,6 +294,7 @@ void Macad::Occt::ElCLib::D1(double U, Macad::Occt::gp_Parab2d^ Prb, Macad::Occt
     pin_ptr<Macad::Occt::Pnt2d> pp_P = &P;
     pin_ptr<Macad::Occt::Vec2d> pp_V1 = &V1;
     ::ElCLib::D1(U, *(::gp_Parab2d*)Prb->NativeInstance, *(gp_Pnt2d*)pp_P, *(gp_Vec2d*)pp_V1);
+    System::GC::KeepAlive(Prb);
 }
 
 void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Circ2d^ C, Macad::Occt::Pnt2d% P, Macad::Occt::Vec2d% V1, Macad::Occt::Vec2d% V2)
@@ -256,6 +303,7 @@ void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Circ2d^ C, Macad::Occt::P
     pin_ptr<Macad::Occt::Vec2d> pp_V1 = &V1;
     pin_ptr<Macad::Occt::Vec2d> pp_V2 = &V2;
     ::ElCLib::D2(U, *(::gp_Circ2d*)C->NativeInstance, *(gp_Pnt2d*)pp_P, *(gp_Vec2d*)pp_V1, *(gp_Vec2d*)pp_V2);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Elips2d^ E, Macad::Occt::Pnt2d% P, Macad::Occt::Vec2d% V1, Macad::Occt::Vec2d% V2)
@@ -264,6 +312,7 @@ void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Elips2d^ E, Macad::Occt::
     pin_ptr<Macad::Occt::Vec2d> pp_V1 = &V1;
     pin_ptr<Macad::Occt::Vec2d> pp_V2 = &V2;
     ::ElCLib::D2(U, *(::gp_Elips2d*)E->NativeInstance, *(gp_Pnt2d*)pp_P, *(gp_Vec2d*)pp_V1, *(gp_Vec2d*)pp_V2);
+    System::GC::KeepAlive(E);
 }
 
 void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Hypr2d^ H, Macad::Occt::Pnt2d% P, Macad::Occt::Vec2d% V1, Macad::Occt::Vec2d% V2)
@@ -272,6 +321,7 @@ void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Hypr2d^ H, Macad::Occt::P
     pin_ptr<Macad::Occt::Vec2d> pp_V1 = &V1;
     pin_ptr<Macad::Occt::Vec2d> pp_V2 = &V2;
     ::ElCLib::D2(U, *(::gp_Hypr2d*)H->NativeInstance, *(gp_Pnt2d*)pp_P, *(gp_Vec2d*)pp_V1, *(gp_Vec2d*)pp_V2);
+    System::GC::KeepAlive(H);
 }
 
 void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Parab2d^ Prb, Macad::Occt::Pnt2d% P, Macad::Occt::Vec2d% V1, Macad::Occt::Vec2d% V2)
@@ -280,6 +330,7 @@ void Macad::Occt::ElCLib::D2(double U, Macad::Occt::gp_Parab2d^ Prb, Macad::Occt
     pin_ptr<Macad::Occt::Vec2d> pp_V1 = &V1;
     pin_ptr<Macad::Occt::Vec2d> pp_V2 = &V2;
     ::ElCLib::D2(U, *(::gp_Parab2d*)Prb->NativeInstance, *(gp_Pnt2d*)pp_P, *(gp_Vec2d*)pp_V1, *(gp_Vec2d*)pp_V2);
+    System::GC::KeepAlive(Prb);
 }
 
 void Macad::Occt::ElCLib::D3(double U, Macad::Occt::gp_Circ2d^ C, Macad::Occt::Pnt2d% P, Macad::Occt::Vec2d% V1, Macad::Occt::Vec2d% V2, Macad::Occt::Vec2d% V3)
@@ -289,6 +340,7 @@ void Macad::Occt::ElCLib::D3(double U, Macad::Occt::gp_Circ2d^ C, Macad::Occt::P
     pin_ptr<Macad::Occt::Vec2d> pp_V2 = &V2;
     pin_ptr<Macad::Occt::Vec2d> pp_V3 = &V3;
     ::ElCLib::D3(U, *(::gp_Circ2d*)C->NativeInstance, *(gp_Pnt2d*)pp_P, *(gp_Vec2d*)pp_V1, *(gp_Vec2d*)pp_V2, *(gp_Vec2d*)pp_V3);
+    System::GC::KeepAlive(C);
 }
 
 void Macad::Occt::ElCLib::D3(double U, Macad::Occt::gp_Elips2d^ E, Macad::Occt::Pnt2d% P, Macad::Occt::Vec2d% V1, Macad::Occt::Vec2d% V2, Macad::Occt::Vec2d% V3)
@@ -298,6 +350,7 @@ void Macad::Occt::ElCLib::D3(double U, Macad::Occt::gp_Elips2d^ E, Macad::Occt::
     pin_ptr<Macad::Occt::Vec2d> pp_V2 = &V2;
     pin_ptr<Macad::Occt::Vec2d> pp_V3 = &V3;
     ::ElCLib::D3(U, *(::gp_Elips2d*)E->NativeInstance, *(gp_Pnt2d*)pp_P, *(gp_Vec2d*)pp_V1, *(gp_Vec2d*)pp_V2, *(gp_Vec2d*)pp_V3);
+    System::GC::KeepAlive(E);
 }
 
 void Macad::Occt::ElCLib::D3(double U, Macad::Occt::gp_Hypr2d^ H, Macad::Occt::Pnt2d% P, Macad::Occt::Vec2d% V1, Macad::Occt::Vec2d% V2, Macad::Occt::Vec2d% V3)
@@ -307,36 +360,47 @@ void Macad::Occt::ElCLib::D3(double U, Macad::Occt::gp_Hypr2d^ H, Macad::Occt::P
     pin_ptr<Macad::Occt::Vec2d> pp_V2 = &V2;
     pin_ptr<Macad::Occt::Vec2d> pp_V3 = &V3;
     ::ElCLib::D3(U, *(::gp_Hypr2d*)H->NativeInstance, *(gp_Pnt2d*)pp_P, *(gp_Vec2d*)pp_V1, *(gp_Vec2d*)pp_V2, *(gp_Vec2d*)pp_V3);
+    System::GC::KeepAlive(H);
 }
 
 Macad::Occt::Vec2d Macad::Occt::ElCLib::DN(double U, Macad::Occt::gp_Lin2d^ L, int N)
 {
     ::gp_Vec2d _nativeResult = ::ElCLib::DN(U, *(::gp_Lin2d*)L->NativeInstance, N);
-    return Macad::Occt::Vec2d(_nativeResult);
+    auto _return = Macad::Occt::Vec2d(_nativeResult);
+    System::GC::KeepAlive(L);
+    return _return;
 }
 
 Macad::Occt::Vec2d Macad::Occt::ElCLib::DN(double U, Macad::Occt::gp_Circ2d^ C, int N)
 {
     ::gp_Vec2d _nativeResult = ::ElCLib::DN(U, *(::gp_Circ2d*)C->NativeInstance, N);
-    return Macad::Occt::Vec2d(_nativeResult);
+    auto _return = Macad::Occt::Vec2d(_nativeResult);
+    System::GC::KeepAlive(C);
+    return _return;
 }
 
 Macad::Occt::Vec2d Macad::Occt::ElCLib::DN(double U, Macad::Occt::gp_Elips2d^ E, int N)
 {
     ::gp_Vec2d _nativeResult = ::ElCLib::DN(U, *(::gp_Elips2d*)E->NativeInstance, N);
-    return Macad::Occt::Vec2d(_nativeResult);
+    auto _return = Macad::Occt::Vec2d(_nativeResult);
+    System::GC::KeepAlive(E);
+    return _return;
 }
 
 Macad::Occt::Vec2d Macad::Occt::ElCLib::DN(double U, Macad::Occt::gp_Hypr2d^ H, int N)
 {
     ::gp_Vec2d _nativeResult = ::ElCLib::DN(U, *(::gp_Hypr2d*)H->NativeInstance, N);
-    return Macad::Occt::Vec2d(_nativeResult);
+    auto _return = Macad::Occt::Vec2d(_nativeResult);
+    System::GC::KeepAlive(H);
+    return _return;
 }
 
 Macad::Occt::Vec2d Macad::Occt::ElCLib::DN(double U, Macad::Occt::gp_Parab2d^ Prb, int N)
 {
     ::gp_Vec2d _nativeResult = ::ElCLib::DN(U, *(::gp_Parab2d*)Prb->NativeInstance, N);
-    return Macad::Occt::Vec2d(_nativeResult);
+    auto _return = Macad::Occt::Vec2d(_nativeResult);
+    System::GC::KeepAlive(Prb);
+    return _return;
 }
 
 Macad::Occt::Pnt Macad::Occt::ElCLib::LineValue(double U, Macad::Occt::Ax1 Pos)
@@ -695,6 +759,7 @@ double Macad::Occt::ElCLib::Parameter(Macad::Occt::gp_Lin^ L, Macad::Occt::Pnt P
 {
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     double _result = ::ElCLib::Parameter(*(::gp_Lin*)L->NativeInstance, *(gp_Pnt*)pp_P);
+    System::GC::KeepAlive(L);
     return _result;
 }
 
@@ -702,6 +767,7 @@ double Macad::Occt::ElCLib::Parameter(Macad::Occt::gp_Lin2d^ L, Macad::Occt::Pnt
 {
     pin_ptr<Macad::Occt::Pnt2d> pp_P = &P;
     double _result = ::ElCLib::Parameter(*(::gp_Lin2d*)L->NativeInstance, *(gp_Pnt2d*)pp_P);
+    System::GC::KeepAlive(L);
     return _result;
 }
 
@@ -709,6 +775,7 @@ double Macad::Occt::ElCLib::Parameter(Macad::Occt::gp_Circ^ C, Macad::Occt::Pnt 
 {
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     double _result = ::ElCLib::Parameter(*(::gp_Circ*)C->NativeInstance, *(gp_Pnt*)pp_P);
+    System::GC::KeepAlive(C);
     return _result;
 }
 
@@ -716,6 +783,7 @@ double Macad::Occt::ElCLib::Parameter(Macad::Occt::gp_Circ2d^ C, Macad::Occt::Pn
 {
     pin_ptr<Macad::Occt::Pnt2d> pp_P = &P;
     double _result = ::ElCLib::Parameter(*(::gp_Circ2d*)C->NativeInstance, *(gp_Pnt2d*)pp_P);
+    System::GC::KeepAlive(C);
     return _result;
 }
 
@@ -723,6 +791,7 @@ double Macad::Occt::ElCLib::Parameter(Macad::Occt::gp_Elips^ E, Macad::Occt::Pnt
 {
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     double _result = ::ElCLib::Parameter(*(::gp_Elips*)E->NativeInstance, *(gp_Pnt*)pp_P);
+    System::GC::KeepAlive(E);
     return _result;
 }
 
@@ -730,6 +799,7 @@ double Macad::Occt::ElCLib::Parameter(Macad::Occt::gp_Elips2d^ E, Macad::Occt::P
 {
     pin_ptr<Macad::Occt::Pnt2d> pp_P = &P;
     double _result = ::ElCLib::Parameter(*(::gp_Elips2d*)E->NativeInstance, *(gp_Pnt2d*)pp_P);
+    System::GC::KeepAlive(E);
     return _result;
 }
 
@@ -737,6 +807,7 @@ double Macad::Occt::ElCLib::Parameter(Macad::Occt::gp_Hypr^ H, Macad::Occt::Pnt 
 {
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     double _result = ::ElCLib::Parameter(*(::gp_Hypr*)H->NativeInstance, *(gp_Pnt*)pp_P);
+    System::GC::KeepAlive(H);
     return _result;
 }
 
@@ -744,6 +815,7 @@ double Macad::Occt::ElCLib::Parameter(Macad::Occt::gp_Hypr2d^ H, Macad::Occt::Pn
 {
     pin_ptr<Macad::Occt::Pnt2d> pp_P = &P;
     double _result = ::ElCLib::Parameter(*(::gp_Hypr2d*)H->NativeInstance, *(gp_Pnt2d*)pp_P);
+    System::GC::KeepAlive(H);
     return _result;
 }
 
@@ -751,6 +823,7 @@ double Macad::Occt::ElCLib::Parameter(Macad::Occt::gp_Parab^ Prb, Macad::Occt::P
 {
     pin_ptr<Macad::Occt::Pnt> pp_P = &P;
     double _result = ::ElCLib::Parameter(*(::gp_Parab*)Prb->NativeInstance, *(gp_Pnt*)pp_P);
+    System::GC::KeepAlive(Prb);
     return _result;
 }
 
@@ -758,6 +831,7 @@ double Macad::Occt::ElCLib::Parameter(Macad::Occt::gp_Parab2d^ Prb, Macad::Occt:
 {
     pin_ptr<Macad::Occt::Pnt2d> pp_P = &P;
     double _result = ::ElCLib::Parameter(*(::gp_Parab2d*)Prb->NativeInstance, *(gp_Pnt2d*)pp_P);
+    System::GC::KeepAlive(Prb);
     return _result;
 }
 
@@ -886,7 +960,9 @@ Macad::Occt::gp_Lin^ Macad::Occt::ElCLib::To3d(Macad::Occt::Ax2 Pos, Macad::Occt
     ::gp_Lin* _result = new ::gp_Lin();
     pin_ptr<Macad::Occt::Ax2> pp_Pos = &Pos;
     *_result = ::ElCLib::To3d(*(gp_Ax2*)pp_Pos, *(::gp_Lin2d*)L->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Lin(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Lin(_result);
+    System::GC::KeepAlive(L);
+    return _return;
 }
 
 Macad::Occt::gp_Circ^ Macad::Occt::ElCLib::To3d(Macad::Occt::Ax2 Pos, Macad::Occt::gp_Circ2d^ C)
@@ -894,7 +970,9 @@ Macad::Occt::gp_Circ^ Macad::Occt::ElCLib::To3d(Macad::Occt::Ax2 Pos, Macad::Occ
     ::gp_Circ* _result = new ::gp_Circ();
     pin_ptr<Macad::Occt::Ax2> pp_Pos = &Pos;
     *_result = ::ElCLib::To3d(*(gp_Ax2*)pp_Pos, *(::gp_Circ2d*)C->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Circ(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Circ(_result);
+    System::GC::KeepAlive(C);
+    return _return;
 }
 
 Macad::Occt::gp_Elips^ Macad::Occt::ElCLib::To3d(Macad::Occt::Ax2 Pos, Macad::Occt::gp_Elips2d^ E)
@@ -902,7 +980,9 @@ Macad::Occt::gp_Elips^ Macad::Occt::ElCLib::To3d(Macad::Occt::Ax2 Pos, Macad::Oc
     ::gp_Elips* _result = new ::gp_Elips();
     pin_ptr<Macad::Occt::Ax2> pp_Pos = &Pos;
     *_result = ::ElCLib::To3d(*(gp_Ax2*)pp_Pos, *(::gp_Elips2d*)E->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Elips(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Elips(_result);
+    System::GC::KeepAlive(E);
+    return _return;
 }
 
 Macad::Occt::gp_Hypr^ Macad::Occt::ElCLib::To3d(Macad::Occt::Ax2 Pos, Macad::Occt::gp_Hypr2d^ H)
@@ -910,7 +990,9 @@ Macad::Occt::gp_Hypr^ Macad::Occt::ElCLib::To3d(Macad::Occt::Ax2 Pos, Macad::Occ
     ::gp_Hypr* _result = new ::gp_Hypr();
     pin_ptr<Macad::Occt::Ax2> pp_Pos = &Pos;
     *_result = ::ElCLib::To3d(*(gp_Ax2*)pp_Pos, *(::gp_Hypr2d*)H->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Hypr(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Hypr(_result);
+    System::GC::KeepAlive(H);
+    return _return;
 }
 
 Macad::Occt::gp_Parab^ Macad::Occt::ElCLib::To3d(Macad::Occt::Ax2 Pos, Macad::Occt::gp_Parab2d^ Prb)
@@ -918,7 +1000,9 @@ Macad::Occt::gp_Parab^ Macad::Occt::ElCLib::To3d(Macad::Occt::Ax2 Pos, Macad::Oc
     ::gp_Parab* _result = new ::gp_Parab();
     pin_ptr<Macad::Occt::Ax2> pp_Pos = &Pos;
     *_result = ::ElCLib::To3d(*(gp_Ax2*)pp_Pos, *(::gp_Parab2d*)Prb->NativeInstance);
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Parab(_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::gp_Parab(_result);
+    System::GC::KeepAlive(Prb);
+    return _return;
 }
 
 

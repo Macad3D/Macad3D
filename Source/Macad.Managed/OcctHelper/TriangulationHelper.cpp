@@ -86,6 +86,7 @@ namespace Macad
 			    static TriangulationData^ GetTriangulation(Macad::Occt::TopoDS_Shape^ brepShape, bool getNormals, double linDeflection, double angDeflection)
 				{
 					auto shape = *brepShape->NativeInstance;
+					System::GC::KeepAlive(brepShape); // shape is a copy
 
 					// Ensure that all shapes have a mesh
 					if (::BRepTools::Triangulation(shape, linDeflection, false) == Standard_False)
@@ -256,6 +257,7 @@ namespace Macad
 					::TopoDS_Compound compound;
 					builder.MakeCompound(compound);
 					auto shape = *brepShape->NativeInstance;
+					System::GC::KeepAlive(brepShape); // shape is a copy
 
 					for (::TopExp_Explorer exp(shape, TopAbs_FACE); exp.More(); exp.Next())
 					{

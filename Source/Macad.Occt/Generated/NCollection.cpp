@@ -44,7 +44,9 @@ Macad::Occt::XYZ Macad::Occt::NCollection_CellFilter_InspectorXYZ::Shift(Macad::
 {
     pin_ptr<Macad::Occt::XYZ> pp_thePnt = &thePnt;
     ::gp_XYZ _nativeResult = ((::NCollection_CellFilter_InspectorXYZ*)_NativeInstance)->Shift(*(gp_XYZ*)pp_thePnt, theTol);
-    return Macad::Occt::XYZ(_nativeResult);
+    auto _return = Macad::Occt::XYZ(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -70,7 +72,9 @@ Macad::Occt::XY Macad::Occt::NCollection_CellFilter_InspectorXY::Shift(Macad::Oc
 {
     pin_ptr<Macad::Occt::XY> pp_thePnt = &thePnt;
     ::gp_XY _nativeResult = ((::NCollection_CellFilter_InspectorXY*)_NativeInstance)->Shift(*(gp_XY*)pp_thePnt, theTol);
-    return Macad::Occt::XY(_nativeResult);
+    auto _return = Macad::Occt::XY(_nativeResult);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -82,18 +86,23 @@ Macad::Occt::XY Macad::Occt::NCollection_CellFilter_InspectorXY::Shift(Macad::Oc
 System::IntPtr Macad::Occt::NCollection_BaseAllocator::Allocate(long long unsigned int theSize)
 {
     void* _result = ((::NCollection_BaseAllocator*)_NativeInstance)->Allocate(theSize);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 System::IntPtr Macad::Occt::NCollection_BaseAllocator::AllocateOptimal(long long unsigned int theSize)
 {
     void* _result = ((::NCollection_BaseAllocator*)_NativeInstance)->AllocateOptimal(theSize);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::NCollection_BaseAllocator::Free(System::IntPtr theAddress)
 {
     ((::NCollection_BaseAllocator*)_NativeInstance)->Free(theAddress.ToPointer());
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::NCollection_BaseAllocator^ Macad::Occt::NCollection_BaseAllocator::CommonBaseAllocator()
@@ -130,19 +139,23 @@ Macad::Occt::NCollection_BaseAllocator^ Macad::Occt::NCollection_BaseAllocator::
 int Macad::Occt::NCollection_BaseList::Extent()
 {
     int _result = ((::NCollection_BaseList*)_NativeInstance)->Extent();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::NCollection_BaseList::IsEmpty()
 {
     bool _result = ((::NCollection_BaseList*)_NativeInstance)->IsEmpty();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 Macad::Occt::NCollection_BaseAllocator^ Macad::Occt::NCollection_BaseList::Allocator()
 {
     Handle(::NCollection_BaseAllocator) _result = ((::NCollection_BaseList*)_NativeInstance)->Allocator();
-    return _result.IsNull() ? nullptr : Macad::Occt::NCollection_BaseAllocator::CreateDowncasted(_result.get());
+    auto _return = _result.IsNull() ? nullptr : Macad::Occt::NCollection_BaseAllocator::CreateDowncasted(_result.get());
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 
@@ -161,27 +174,35 @@ Macad::Occt::NCollection_BaseList::Iterator::Iterator(Macad::Occt::NCollection_B
     : Macad::Occt::BaseClass<::NCollection_BaseList::Iterator>(BaseClass::InitMode::Uninitialized)
 {
     _NativeInstance = new ::NCollection_BaseList::Iterator(*(::NCollection_BaseList*)theList->NativeInstance);
+    System::GC::KeepAlive(theList);
 }
 
 void Macad::Occt::NCollection_BaseList::Iterator::Init(Macad::Occt::NCollection_BaseList^ theList)
 {
     ((::NCollection_BaseList::Iterator*)_NativeInstance)->Init(*(::NCollection_BaseList*)theList->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theList);
 }
 
 void Macad::Occt::NCollection_BaseList::Iterator::Initialize(Macad::Occt::NCollection_BaseList^ theList)
 {
     ((::NCollection_BaseList::Iterator*)_NativeInstance)->Initialize(*(::NCollection_BaseList*)theList->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theList);
 }
 
 bool Macad::Occt::NCollection_BaseList::Iterator::More()
 {
     bool _result = ((::NCollection_BaseList::Iterator*)_NativeInstance)->More();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 bool Macad::Occt::NCollection_BaseList::Iterator::IsEqual(Macad::Occt::NCollection_BaseList::Iterator^ theOther)
 {
     bool _result = ((::NCollection_BaseList::Iterator*)_NativeInstance)->IsEqual(*(::NCollection_BaseList::Iterator*)theOther->NativeInstance);
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theOther);
     return _result;
 }
 
@@ -199,7 +220,10 @@ bool Macad::Occt::NCollection_BaseList::Iterator::Equals(System::Object^ obj)
     System::Type^ objType = obj->GetType();
     if (myType->Equals(objType) || objType->IsSubclassOf(myType))
     {
-        return NativeInstance->IsEqual(*((Iterator^)obj)->NativeInstance);
+        bool _result = NativeInstance->IsEqual(*((Iterator^)obj)->NativeInstance);
+        System::GC::KeepAlive(this);
+        System::GC::KeepAlive(obj);
+        return _result;
     }
     return false;
 }
@@ -219,56 +243,68 @@ Macad::Occt::NCollection_BasePointerVector::NCollection_BasePointerVector()
 bool Macad::Occt::NCollection_BasePointerVector::IsEmpty()
 {
     bool _result = ((::NCollection_BasePointerVector*)_NativeInstance)->IsEmpty();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::NCollection_BasePointerVector::Size()
 {
     long long unsigned int _result = ((::NCollection_BasePointerVector*)_NativeInstance)->Size();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::NCollection_BasePointerVector::Capacity()
 {
     long long unsigned int _result = ((::NCollection_BasePointerVector*)_NativeInstance)->Capacity();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::NCollection_BasePointerVector::RemoveLast()
 {
     ((::NCollection_BasePointerVector*)_NativeInstance)->RemoveLast();
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::NCollection_BasePointerVector::Clear(bool theReleaseMemory)
 {
     ((::NCollection_BasePointerVector*)_NativeInstance)->Clear(theReleaseMemory);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::NCollection_BasePointerVector::Clear()
 {
     ((::NCollection_BasePointerVector*)_NativeInstance)->Clear(false);
+    System::GC::KeepAlive(this);
 }
 
 System::IntPtr Macad::Occt::NCollection_BasePointerVector::GetArray()
 {
     void* _result = ((::NCollection_BasePointerVector*)_NativeInstance)->GetArray();
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 System::IntPtr Macad::Occt::NCollection_BasePointerVector::Value(long long unsigned int theInd)
 {
     void* _result = ((::NCollection_BasePointerVector*)_NativeInstance)->Value(theInd);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::NCollection_BasePointerVector::Append(System::IntPtr thePnt)
 {
     ((::NCollection_BasePointerVector*)_NativeInstance)->Append(thePnt.ToPointer());
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::NCollection_BasePointerVector::SetValue(long long unsigned int theInd, System::IntPtr thePnt)
 {
     ((::NCollection_BasePointerVector*)_NativeInstance)->SetValue(theInd, thePnt.ToPointer());
+    System::GC::KeepAlive(this);
 }
 
 
@@ -292,18 +328,23 @@ Macad::Occt::NCollection_AccAllocator::NCollection_AccAllocator()
 System::IntPtr Macad::Occt::NCollection_AccAllocator::Allocate(long long unsigned int theSize)
 {
     void* _result = ((::NCollection_AccAllocator*)_NativeInstance)->Allocate(theSize);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 System::IntPtr Macad::Occt::NCollection_AccAllocator::AllocateOptimal(long long unsigned int theSize)
 {
     void* _result = ((::NCollection_AccAllocator*)_NativeInstance)->AllocateOptimal(theSize);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::NCollection_AccAllocator::Free(System::IntPtr theAddress)
 {
     ((::NCollection_AccAllocator*)_NativeInstance)->Free(theAddress.ToPointer());
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::NCollection_AccAllocator^ Macad::Occt::NCollection_AccAllocator::CreateDowncasted(::NCollection_AccAllocator* instance)
@@ -326,18 +367,23 @@ Macad::Occt::NCollection_AlignedAllocator::NCollection_AlignedAllocator(long lon
 System::IntPtr Macad::Occt::NCollection_AlignedAllocator::Allocate(long long unsigned int theSize)
 {
     void* _result = ((::NCollection_AlignedAllocator*)_NativeInstance)->Allocate(theSize);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 System::IntPtr Macad::Occt::NCollection_AlignedAllocator::AllocateOptimal(long long unsigned int theSize)
 {
     void* _result = ((::NCollection_AlignedAllocator*)_NativeInstance)->AllocateOptimal(theSize);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::NCollection_AlignedAllocator::Free(System::IntPtr thePtr)
 {
     ((::NCollection_AlignedAllocator*)_NativeInstance)->Free(thePtr.ToPointer());
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::NCollection_AlignedAllocator^ Macad::Occt::NCollection_AlignedAllocator::CreateDowncasted(::NCollection_AlignedAllocator* instance)
@@ -356,18 +402,21 @@ Macad::Occt::NCollection_Buffer::NCollection_Buffer(Macad::Occt::NCollection_Bas
 {
     pin_ptr<unsigned char> pp_theData = &theData;
     NativeInstance = new ::NCollection_Buffer(Handle(::NCollection_BaseAllocator)(theAlloc->NativeInstance), theSize, (unsigned char*)pp_theData);
+    System::GC::KeepAlive(theAlloc);
 }
 
 Macad::Occt::NCollection_Buffer::NCollection_Buffer(Macad::Occt::NCollection_BaseAllocator^ theAlloc, long long unsigned int theSize)
     : Macad::Occt::Standard_Transient(BaseClass::InitMode::Uninitialized)
 {
     NativeInstance = new ::NCollection_Buffer(Handle(::NCollection_BaseAllocator)(theAlloc->NativeInstance), theSize, nullptr);
+    System::GC::KeepAlive(theAlloc);
 }
 
 Macad::Occt::NCollection_Buffer::NCollection_Buffer(Macad::Occt::NCollection_BaseAllocator^ theAlloc)
     : Macad::Occt::Standard_Transient(BaseClass::InitMode::Uninitialized)
 {
     NativeInstance = new ::NCollection_Buffer(Handle(::NCollection_BaseAllocator)(theAlloc->NativeInstance), 0, nullptr);
+    System::GC::KeepAlive(theAlloc);
 }
 
 unsigned char Macad::Occt::NCollection_Buffer::Data()
@@ -383,35 +432,43 @@ unsigned char Macad::Occt::NCollection_Buffer::ChangeData()
 bool Macad::Occt::NCollection_Buffer::IsEmpty()
 {
     bool _result = ((::NCollection_Buffer*)_NativeInstance)->IsEmpty();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 long long unsigned int Macad::Occt::NCollection_Buffer::Size()
 {
     long long unsigned int _result = ((::NCollection_Buffer*)_NativeInstance)->Size();
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 Macad::Occt::NCollection_BaseAllocator^ Macad::Occt::NCollection_Buffer::Allocator()
 {
     Handle(::NCollection_BaseAllocator) _result = ((::NCollection_Buffer*)_NativeInstance)->Allocator();
-    return _result.IsNull() ? nullptr : Macad::Occt::NCollection_BaseAllocator::CreateDowncasted(_result.get());
+    auto _return = _result.IsNull() ? nullptr : Macad::Occt::NCollection_BaseAllocator::CreateDowncasted(_result.get());
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::NCollection_Buffer::SetAllocator(Macad::Occt::NCollection_BaseAllocator^ theAlloc)
 {
     ((::NCollection_Buffer*)_NativeInstance)->SetAllocator(Handle(::NCollection_BaseAllocator)(theAlloc->NativeInstance));
+    System::GC::KeepAlive(this);
+    System::GC::KeepAlive(theAlloc);
 }
 
 bool Macad::Occt::NCollection_Buffer::Allocate(long long unsigned int theSize)
 {
     bool _result = ((::NCollection_Buffer*)_NativeInstance)->Allocate(theSize);
+    System::GC::KeepAlive(this);
     return _result;
 }
 
 void Macad::Occt::NCollection_Buffer::Free()
 {
     ((::NCollection_Buffer*)_NativeInstance)->Free();
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::NCollection_Buffer::DumpJson(System::IO::TextWriter^ theOStream, int theDepth)
@@ -419,6 +476,7 @@ void Macad::Occt::NCollection_Buffer::DumpJson(System::IO::TextWriter^ theOStrea
     std::ostringstream oss_theOStream;
     ((::NCollection_Buffer*)_NativeInstance)->DumpJson(oss_theOStream, theDepth);
     theOStream->Write(gcnew System::String(oss_theOStream.str().c_str()));
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::NCollection_Buffer::DumpJson(System::IO::TextWriter^ theOStream)
@@ -426,6 +484,7 @@ void Macad::Occt::NCollection_Buffer::DumpJson(System::IO::TextWriter^ theOStrea
     std::ostringstream oss_theOStream;
     ((::NCollection_Buffer*)_NativeInstance)->DumpJson(oss_theOStream, -1);
     theOStream->Write(gcnew System::String(oss_theOStream.str().c_str()));
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::NCollection_Buffer^ Macad::Occt::NCollection_Buffer::CreateDowncasted(::NCollection_Buffer* instance)
@@ -462,38 +521,47 @@ Macad::Occt::NCollection_IncAllocator::NCollection_IncAllocator()
 void Macad::Occt::NCollection_IncAllocator::SetThreadSafe(bool theIsThreadSafe)
 {
     ((::NCollection_IncAllocator*)_NativeInstance)->SetThreadSafe(theIsThreadSafe);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::NCollection_IncAllocator::SetThreadSafe()
 {
     ((::NCollection_IncAllocator*)_NativeInstance)->SetThreadSafe(true);
+    System::GC::KeepAlive(this);
 }
 
 System::IntPtr Macad::Occt::NCollection_IncAllocator::Allocate(long long unsigned int size)
 {
     void* _result = ((::NCollection_IncAllocator*)_NativeInstance)->Allocate(size);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 System::IntPtr Macad::Occt::NCollection_IncAllocator::AllocateOptimal(long long unsigned int size)
 {
     void* _result = ((::NCollection_IncAllocator*)_NativeInstance)->AllocateOptimal(size);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::NCollection_IncAllocator::Free(System::IntPtr parameter1)
 {
     ((::NCollection_IncAllocator*)_NativeInstance)->Free(parameter1.ToPointer());
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::NCollection_IncAllocator::Reset(bool theReleaseMemory)
 {
     ((::NCollection_IncAllocator*)_NativeInstance)->Reset(theReleaseMemory);
+    System::GC::KeepAlive(this);
 }
 
 void Macad::Occt::NCollection_IncAllocator::Reset()
 {
     ((::NCollection_IncAllocator*)_NativeInstance)->Reset(false);
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::NCollection_IncAllocator^ Macad::Occt::NCollection_IncAllocator::CreateDowncasted(::NCollection_IncAllocator* instance)
@@ -510,18 +578,23 @@ Macad::Occt::NCollection_IncAllocator^ Macad::Occt::NCollection_IncAllocator::Cr
 System::IntPtr Macad::Occt::NCollection_HeapAllocator::Allocate(long long unsigned int theSize)
 {
     void* _result = ((::NCollection_HeapAllocator*)_NativeInstance)->Allocate(theSize);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 System::IntPtr Macad::Occt::NCollection_HeapAllocator::AllocateOptimal(long long unsigned int theSize)
 {
     void* _result = ((::NCollection_HeapAllocator*)_NativeInstance)->AllocateOptimal(theSize);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::NCollection_HeapAllocator::Free(System::IntPtr anAddress)
 {
     ((::NCollection_HeapAllocator*)_NativeInstance)->Free(anAddress.ToPointer());
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::NCollection_HeapAllocator^ Macad::Occt::NCollection_HeapAllocator::GlobalHeapAllocator()
@@ -556,18 +629,23 @@ Macad::Occt::NCollection_WinHeapAllocator::NCollection_WinHeapAllocator()
 System::IntPtr Macad::Occt::NCollection_WinHeapAllocator::Allocate(long long unsigned int theSize)
 {
     void* _result = ((::NCollection_WinHeapAllocator*)_NativeInstance)->Allocate(theSize);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 System::IntPtr Macad::Occt::NCollection_WinHeapAllocator::AllocateOptimal(long long unsigned int theSize)
 {
     void* _result = ((::NCollection_WinHeapAllocator*)_NativeInstance)->AllocateOptimal(theSize);
-    return System::IntPtr(_result);
+    auto _return = System::IntPtr(_result);
+    System::GC::KeepAlive(this);
+    return _return;
 }
 
 void Macad::Occt::NCollection_WinHeapAllocator::Free(System::IntPtr theAddress)
 {
     ((::NCollection_WinHeapAllocator*)_NativeInstance)->Free(theAddress.ToPointer());
+    System::GC::KeepAlive(this);
 }
 
 Macad::Occt::NCollection_WinHeapAllocator^ Macad::Occt::NCollection_WinHeapAllocator::CreateDowncasted(::NCollection_WinHeapAllocator* instance)

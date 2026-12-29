@@ -81,7 +81,9 @@ double Pln::Distance(Pnt P)
 double Pln::Distance(Macad::Occt::gp_Lin^ L)
 {
 	STRUCT_PINREF(this, Pln, gp_Pln);
-	return this_ptr->Distance((*(::gp_Lin*)L->NativeInstance));
+	auto result = this_ptr->Distance((*(::gp_Lin*)L->NativeInstance));
+	System::GC::KeepAlive(L);
+	return result;
 }
 
 double Pln::Distance(Pln Other)
@@ -101,7 +103,9 @@ double Pln::SquareDistance(Pnt P)
 double Pln::SquareDistance(Macad::Occt::gp_Lin^ L)
 {
 	STRUCT_PINREF(this, Pln, gp_Pln);
-	return this_ptr->SquareDistance((*(::gp_Lin*)L->NativeInstance));
+	auto result = this_ptr->SquareDistance((*(::gp_Lin*)L->NativeInstance));
+	System::GC::KeepAlive(L);
+	return result;
 }
 
 double Pln::SquareDistance(Pln Other)
@@ -122,7 +126,9 @@ bool Pln::Contains(Pnt P, double LinearTolerance)
 bool Pln::Contains(Macad::Occt::gp_Lin^ L, double LinearTolerance, double AngularTolerance)
 {
 	STRUCT_PINREF(this, Pln, gp_Pln);
-	return this_ptr->Contains((*(::gp_Lin*)L->NativeInstance), LinearTolerance, AngularTolerance);
+	auto result = this_ptr->Contains((*(::gp_Lin*)L->NativeInstance), LinearTolerance, AngularTolerance);
+	System::GC::KeepAlive(L);
+	return result;
 }
 
 void Pln::Mirror(Pnt P)

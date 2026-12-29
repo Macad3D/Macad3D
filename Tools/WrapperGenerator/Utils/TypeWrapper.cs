@@ -27,6 +27,13 @@ public abstract class TypeWrapper
 
     //--------------------------------------------------------------------------------------------------
 
+    /// <summary>
+    /// True, if the managed type is a wrapper object which owns or references the native instance.
+    /// </summary>
+    public virtual bool IsNativeOwner => false;
+
+    //--------------------------------------------------------------------------------------------------
+
     public static void EnumerateTypeWrappers(IDictionary<string, TypeWrapper> dictionary)
     {
         var typeWrappers = Assembly.GetExecutingAssembly()

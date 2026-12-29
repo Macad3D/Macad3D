@@ -30,7 +30,9 @@ namespace Macad
 
 				Guid GetGuid()
 			    {
-					return _ToGuid(NativeInstance->GetGuid());
+					auto _result = _ToGuid(NativeInstance->GetGuid());
+					System::GC::KeepAlive(this);
+					return _result;
 			    }
 
                 //--------------------------------------------------------------------------------------------------
@@ -45,8 +47,10 @@ namespace Macad
 			        if(obj->NativeInstance->IsKind(STANDARD_TYPE(::AISX_Guid)))
 			        {
 			            guid = _ToGuid(((::AISX_Guid*)obj->NativeInstance)->GetGuid());
+						System::GC::KeepAlive(obj);
 						return true;
 			        }
+					System::GC::KeepAlive(obj);
 					guid = Guid::Empty;
 					return false;
 			    }

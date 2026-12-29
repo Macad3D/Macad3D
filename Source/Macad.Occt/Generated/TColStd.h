@@ -159,19 +159,25 @@ public:
 
     property bool ChangeFirst {
         bool get() {
-            return ((::TColStd_Array1OfBoolean*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_Array1OfBoolean*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::TColStd_Array1OfBoolean*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property bool ChangeLast {
         bool get() {
-            return ((::TColStd_Array1OfBoolean*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_Array1OfBoolean*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::TColStd_Array1OfBoolean*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -263,19 +269,25 @@ public:
 
     property unsigned char ChangeFirst {
         unsigned char get() {
-            return ((::TColStd_Array1OfByte*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_Array1OfByte*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned char value) {
             ((::TColStd_Array1OfByte*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property unsigned char ChangeLast {
         unsigned char get() {
-            return ((::TColStd_Array1OfByte*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_Array1OfByte*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned char value) {
             ((::TColStd_Array1OfByte*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -367,19 +379,25 @@ public:
 
     property char ChangeFirst {
         char get() {
-            return ((::TColStd_Array1OfCharacter*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_Array1OfCharacter*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(char value) {
             ((::TColStd_Array1OfCharacter*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property char ChangeLast {
         char get() {
-            return ((::TColStd_Array1OfCharacter*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_Array1OfCharacter*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(char value) {
             ((::TColStd_Array1OfCharacter*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -559,19 +577,25 @@ public:
 
     property int ChangeFirst {
         int get() {
-            return ((::TColStd_Array1OfInteger*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_Array1OfInteger*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::TColStd_Array1OfInteger*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int ChangeLast {
         int get() {
-            return ((::TColStd_Array1OfInteger*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_Array1OfInteger*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::TColStd_Array1OfInteger*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -661,10 +685,13 @@ public:
     public:
         property int ChangeValue {
             int get() {
-                return ((::TColStd_ListOfInteger::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TColStd_ListOfInteger::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(int value) {
                 ((::TColStd_ListOfInteger::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -840,19 +867,25 @@ public:
 
     property double ChangeFirst {
         double get() {
-            return ((::TColStd_Array1OfReal*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_Array1OfReal*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::TColStd_Array1OfReal*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property double ChangeLast {
         double get() {
-            return ((::TColStd_Array1OfReal*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_Array1OfReal*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::TColStd_Array1OfReal*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1031,19 +1064,25 @@ public:
 
     property bool ChangeFirst {
         bool get() {
-            return ((::TColStd_Array2OfBoolean*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_Array2OfBoolean*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::TColStd_Array2OfBoolean*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property bool ChangeLast {
         bool get() {
-            return ((::TColStd_Array2OfBoolean*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_Array2OfBoolean*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::TColStd_Array2OfBoolean*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1141,19 +1180,25 @@ public:
 
     property char ChangeFirst {
         char get() {
-            return ((::TColStd_Array2OfCharacter*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_Array2OfCharacter*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(char value) {
             ((::TColStd_Array2OfCharacter*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property char ChangeLast {
         char get() {
-            return ((::TColStd_Array2OfCharacter*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_Array2OfCharacter*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(char value) {
             ((::TColStd_Array2OfCharacter*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1251,19 +1296,25 @@ public:
 
     property int ChangeFirst {
         int get() {
-            return ((::TColStd_Array2OfInteger*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_Array2OfInteger*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::TColStd_Array2OfInteger*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int ChangeLast {
         int get() {
-            return ((::TColStd_Array2OfInteger*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_Array2OfInteger*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::TColStd_Array2OfInteger*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1361,19 +1412,25 @@ public:
 
     property double ChangeFirst {
         double get() {
-            return ((::TColStd_Array2OfReal*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_Array2OfReal*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::TColStd_Array2OfReal*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property double ChangeLast {
         double get() {
-            return ((::TColStd_Array2OfReal*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_Array2OfReal*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::TColStd_Array2OfReal*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -1563,10 +1620,13 @@ public:
     public:
         property int ChangeValue {
             int get() {
-                return ((::TColStd_DataMapOfAsciiStringInteger::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TColStd_DataMapOfAsciiStringInteger::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(int value) {
                 ((::TColStd_DataMapOfAsciiStringInteger::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -1655,10 +1715,13 @@ public:
     public:
         property int ChangeValue {
             int get() {
-                return ((::TColStd_DataMapOfIntegerInteger::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TColStd_DataMapOfIntegerInteger::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(int value) {
                 ((::TColStd_DataMapOfIntegerInteger::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -1831,10 +1894,13 @@ public:
     public:
         property double ChangeValue {
             double get() {
-                return ((::TColStd_DataMapOfIntegerReal::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TColStd_DataMapOfIntegerReal::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(double value) {
                 ((::TColStd_DataMapOfIntegerReal::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -2007,10 +2073,13 @@ public:
     public:
         property int ChangeValue {
             int get() {
-                return ((::TColStd_DataMapOfStringInteger::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TColStd_DataMapOfStringInteger::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(int value) {
                 ((::TColStd_DataMapOfStringInteger::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -2572,10 +2641,13 @@ public:
     public:
         property int ChangeValue {
             int get() {
-                return ((::TColStd_SequenceOfInteger::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TColStd_SequenceOfInteger::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(int value) {
                 ((::TColStd_SequenceOfInteger::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -2589,19 +2661,25 @@ public:
 
     property int ChangeFirst {
         int get() {
-            return ((::TColStd_SequenceOfInteger*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_SequenceOfInteger*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::TColStd_SequenceOfInteger*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int ChangeLast {
         int get() {
-            return ((::TColStd_SequenceOfInteger*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_SequenceOfInteger*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::TColStd_SequenceOfInteger*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2693,10 +2771,13 @@ public:
     public:
         property double ChangeValue {
             double get() {
-                return ((::TColStd_SequenceOfReal::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TColStd_SequenceOfReal::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(double value) {
                 ((::TColStd_SequenceOfReal::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -2710,19 +2791,25 @@ public:
 
     property double ChangeFirst {
         double get() {
-            return ((::TColStd_SequenceOfReal*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_SequenceOfReal*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::TColStd_SequenceOfReal*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property double ChangeLast {
         double get() {
-            return ((::TColStd_SequenceOfReal*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_SequenceOfReal*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::TColStd_SequenceOfReal*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -2995,10 +3082,13 @@ public:
     public:
         property double ChangeValue {
             double get() {
-                return ((::TColStd_ListOfReal::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TColStd_ListOfReal::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(double value) {
                 ((::TColStd_ListOfReal::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -3631,10 +3721,13 @@ public:
     public:
         property bool ChangeValue {
             bool get() {
-                return ((::TColStd_SequenceOfBoolean::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TColStd_SequenceOfBoolean::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(bool value) {
                 ((::TColStd_SequenceOfBoolean::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -3648,19 +3741,25 @@ public:
 
     property bool ChangeFirst {
         bool get() {
-            return ((::TColStd_SequenceOfBoolean*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_SequenceOfBoolean*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::TColStd_SequenceOfBoolean*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property bool ChangeLast {
         bool get() {
-            return ((::TColStd_SequenceOfBoolean*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_SequenceOfBoolean*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::TColStd_SequenceOfBoolean*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3845,19 +3944,25 @@ public:
 
     property bool ChangeFirst {
         bool get() {
-            return ((::TColStd_HArray1OfBoolean*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_HArray1OfBoolean*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::TColStd_HArray1OfBoolean*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property bool ChangeLast {
         bool get() {
-            return ((::TColStd_HArray1OfBoolean*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_HArray1OfBoolean*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::TColStd_HArray1OfBoolean*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -3952,19 +4057,25 @@ public:
 
     property unsigned char ChangeFirst {
         unsigned char get() {
-            return ((::TColStd_HArray1OfByte*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_HArray1OfByte*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned char value) {
             ((::TColStd_HArray1OfByte*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property unsigned char ChangeLast {
         unsigned char get() {
-            return ((::TColStd_HArray1OfByte*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_HArray1OfByte*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(unsigned char value) {
             ((::TColStd_HArray1OfByte*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -4059,19 +4170,25 @@ public:
 
     property char ChangeFirst {
         char get() {
-            return ((::TColStd_HArray1OfCharacter*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_HArray1OfCharacter*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(char value) {
             ((::TColStd_HArray1OfCharacter*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property char ChangeLast {
         char get() {
-            return ((::TColStd_HArray1OfCharacter*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_HArray1OfCharacter*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(char value) {
             ((::TColStd_HArray1OfCharacter*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -4257,19 +4374,25 @@ public:
 
     property int ChangeFirst {
         int get() {
-            return ((::TColStd_HArray1OfInteger*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_HArray1OfInteger*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::TColStd_HArray1OfInteger*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int ChangeLast {
         int get() {
-            return ((::TColStd_HArray1OfInteger*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_HArray1OfInteger*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::TColStd_HArray1OfInteger*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -4452,19 +4575,25 @@ public:
 
     property double ChangeFirst {
         double get() {
-            return ((::TColStd_HArray1OfReal*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_HArray1OfReal*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::TColStd_HArray1OfReal*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property double ChangeLast {
         double get() {
-            return ((::TColStd_HArray1OfReal*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_HArray1OfReal*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::TColStd_HArray1OfReal*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -4649,19 +4778,25 @@ public:
 
     property bool ChangeFirst {
         bool get() {
-            return ((::TColStd_HArray2OfBoolean*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_HArray2OfBoolean*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::TColStd_HArray2OfBoolean*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property bool ChangeLast {
         bool get() {
-            return ((::TColStd_HArray2OfBoolean*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_HArray2OfBoolean*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(bool value) {
             ((::TColStd_HArray2OfBoolean*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -4761,19 +4896,25 @@ public:
 
     property char ChangeFirst {
         char get() {
-            return ((::TColStd_HArray2OfCharacter*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_HArray2OfCharacter*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(char value) {
             ((::TColStd_HArray2OfCharacter*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property char ChangeLast {
         char get() {
-            return ((::TColStd_HArray2OfCharacter*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_HArray2OfCharacter*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(char value) {
             ((::TColStd_HArray2OfCharacter*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -4873,19 +5014,25 @@ public:
 
     property int ChangeFirst {
         int get() {
-            return ((::TColStd_HArray2OfInteger*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_HArray2OfInteger*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::TColStd_HArray2OfInteger*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int ChangeLast {
         int get() {
-            return ((::TColStd_HArray2OfInteger*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_HArray2OfInteger*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::TColStd_HArray2OfInteger*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -4985,19 +5132,25 @@ public:
 
     property double ChangeFirst {
         double get() {
-            return ((::TColStd_HArray2OfReal*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_HArray2OfReal*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::TColStd_HArray2OfReal*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property double ChangeLast {
         double get() {
-            return ((::TColStd_HArray2OfReal*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_HArray2OfReal*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::TColStd_HArray2OfReal*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -5876,10 +6029,13 @@ public:
     public:
         property int ChangeValue {
             int get() {
-                return ((::TColStd_HSequenceOfInteger::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TColStd_HSequenceOfInteger::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(int value) {
                 ((::TColStd_HSequenceOfInteger::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -5893,19 +6049,25 @@ public:
 
     property int ChangeFirst {
         int get() {
-            return ((::TColStd_HSequenceOfInteger*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_HSequenceOfInteger*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::TColStd_HSequenceOfInteger*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property int ChangeLast {
         int get() {
-            return ((::TColStd_HSequenceOfInteger*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_HSequenceOfInteger*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(int value) {
             ((::TColStd_HSequenceOfInteger*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -6001,10 +6163,13 @@ public:
     public:
         property double ChangeValue {
             double get() {
-                return ((::TColStd_HSequenceOfReal::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TColStd_HSequenceOfReal::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(double value) {
                 ((::TColStd_HSequenceOfReal::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -6018,19 +6183,25 @@ public:
 
     property double ChangeFirst {
         double get() {
-            return ((::TColStd_HSequenceOfReal*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TColStd_HSequenceOfReal*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::TColStd_HSequenceOfReal*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property double ChangeLast {
         double get() {
-            return ((::TColStd_HSequenceOfReal*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TColStd_HSequenceOfReal*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(double value) {
             ((::TColStd_HSequenceOfReal*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 

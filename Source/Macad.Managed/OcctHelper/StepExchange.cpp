@@ -49,7 +49,10 @@ namespace Helper
 
 		bool AddSolid(Macad::Occt::TopoDS_Shape^ shape)
 		{
-			return _Writer->Transfer(*shape->NativeInstance, STEPControl_AsIs) == IFSelect_RetDone;
+			bool result = _Writer->Transfer(*shape->NativeInstance, STEPControl_AsIs) == IFSelect_RetDone;
+			System::GC::KeepAlive(this);
+			System::GC::KeepAlive(shape);
+			return result;
 		}
 
 		//--------------------------------------------------------------------------------------------------
@@ -59,6 +62,7 @@ namespace Helper
 			char* pathCString = static_cast<char*>(Marshal::StringToCoTaskMemUTF8(path).ToPointer());
 			bool result = _Writer->Write(pathCString) == IFSelect_RetDone;
 			Marshal::FreeCoTaskMem((IntPtr)pathCString);
+			System::GC::KeepAlive(this);
 			return result;
 		}
 	};
@@ -103,7 +107,9 @@ namespace Helper
 			if(_Reader->TransferRoots()==0)
 				return nullptr;
 
-			return gcnew TopoDS_Shape(new ::TopoDS_Shape(_Reader->OneShape()));
+			auto result = gcnew TopoDS_Shape(new ::TopoDS_Shape(_Reader->OneShape()));
+			System::GC::KeepAlive(this);
+			return result;
 		}
 
 		//--------------------------------------------------------------------------------------------------
@@ -113,6 +119,7 @@ namespace Helper
 			char* pathCString = static_cast<char*>(Marshal::StringToCoTaskMemUTF8(path).ToPointer());
 			bool result = _Reader->ReadFile(pathCString) == IFSelect_RetDone;
 			Marshal::FreeCoTaskMem((IntPtr)pathCString);
+			System::GC::KeepAlive(this);
 			return result;
 		}
 	};

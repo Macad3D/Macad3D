@@ -70,19 +70,25 @@ public:
 
     property float ChangeFirst {
         float get() {
-            return ((::TShort_Array1OfShortReal*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TShort_Array1OfShortReal*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::TShort_Array1OfShortReal*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property float ChangeLast {
         float get() {
-            return ((::TShort_Array1OfShortReal*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TShort_Array1OfShortReal*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::TShort_Array1OfShortReal*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -173,19 +179,25 @@ public:
 
     property float ChangeFirst {
         float get() {
-            return ((::TShort_Array2OfShortReal*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TShort_Array2OfShortReal*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::TShort_Array2OfShortReal*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property float ChangeLast {
         float get() {
-            return ((::TShort_Array2OfShortReal*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TShort_Array2OfShortReal*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::TShort_Array2OfShortReal*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -282,10 +294,13 @@ public:
     public:
         property float ChangeValue {
             float get() {
-                return ((::TShort_SequenceOfShortReal::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TShort_SequenceOfShortReal::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(float value) {
                 ((::TShort_SequenceOfShortReal::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -299,19 +314,25 @@ public:
 
     property float ChangeFirst {
         float get() {
-            return ((::TShort_SequenceOfShortReal*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TShort_SequenceOfShortReal*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::TShort_SequenceOfShortReal*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property float ChangeLast {
         float get() {
-            return ((::TShort_SequenceOfShortReal*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TShort_SequenceOfShortReal*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::TShort_SequenceOfShortReal*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -405,19 +426,25 @@ public:
 
     property float ChangeFirst {
         float get() {
-            return ((::TShort_HArray1OfShortReal*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TShort_HArray1OfShortReal*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::TShort_HArray1OfShortReal*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property float ChangeLast {
         float get() {
-            return ((::TShort_HArray1OfShortReal*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TShort_HArray1OfShortReal*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::TShort_HArray1OfShortReal*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -511,19 +538,25 @@ public:
 
     property float ChangeFirst {
         float get() {
-            return ((::TShort_HArray2OfShortReal*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TShort_HArray2OfShortReal*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::TShort_HArray2OfShortReal*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property float ChangeLast {
         float get() {
-            return ((::TShort_HArray2OfShortReal*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TShort_HArray2OfShortReal*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::TShort_HArray2OfShortReal*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
@@ -622,10 +655,13 @@ public:
     public:
         property float ChangeValue {
             float get() {
-                return ((::TShort_HSequenceOfShortReal::Iterator*)_NativeInstance)->ChangeValue();
+                auto _return = ((::TShort_HSequenceOfShortReal::Iterator*)_NativeInstance)->ChangeValue();
+                System::GC::KeepAlive(this);
+                return _return;
             }
             void set(float value) {
                 ((::TShort_HSequenceOfShortReal::Iterator*)_NativeInstance)->ChangeValue() = value;
+                System::GC::KeepAlive(this);
             }
         }
 
@@ -639,19 +675,25 @@ public:
 
     property float ChangeFirst {
         float get() {
-            return ((::TShort_HSequenceOfShortReal*)_NativeInstance)->ChangeFirst();
+            auto _return = ((::TShort_HSequenceOfShortReal*)_NativeInstance)->ChangeFirst();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::TShort_HSequenceOfShortReal*)_NativeInstance)->ChangeFirst() = value;
+            System::GC::KeepAlive(this);
         }
     }
 
     property float ChangeLast {
         float get() {
-            return ((::TShort_HSequenceOfShortReal*)_NativeInstance)->ChangeLast();
+            auto _return = ((::TShort_HSequenceOfShortReal*)_NativeInstance)->ChangeLast();
+            System::GC::KeepAlive(this);
+            return _return;
         }
         void set(float value) {
             ((::TShort_HSequenceOfShortReal*)_NativeInstance)->ChangeLast() = value;
+            System::GC::KeepAlive(this);
         }
     }
 

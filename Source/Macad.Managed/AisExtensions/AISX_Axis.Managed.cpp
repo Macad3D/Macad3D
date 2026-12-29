@@ -38,6 +38,7 @@ namespace Macad
 				{
 					STRUCT_PIN(axis, Ax1, gp_Ax1);
 				    NativeInstance->SetAxis(*axis_ptr);
+				    System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------
@@ -45,6 +46,7 @@ namespace Macad
 				void SetSize(double length, double thickness)
                 {
                     NativeInstance->SetSize(length, thickness);
+                    System::GC::KeepAlive(this);
                 }
 
 				//--------------------------------------------------------------------------------------------------
@@ -52,6 +54,7 @@ namespace Macad
 				void SetMargin(double margin)
 				{
                     NativeInstance->SetMargin(margin);
+                    System::GC::KeepAlive(this);
 				}
 
 				//--------------------------------------------------------------------------------------------------

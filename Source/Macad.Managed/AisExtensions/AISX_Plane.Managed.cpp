@@ -35,22 +35,28 @@ namespace Macad
 				void SetColor(Quantity_Color^ theColor, bool theIncludeHilight)
 				{
 				    NativeInstance->SetColor(*theColor->NativeInstance, theIncludeHilight);
+				    System::GC::KeepAlive(this);
+				    System::GC::KeepAlive(theColor);
 				}
 
 				void SetPlane(Pln plane)
 				{
 					STRUCT_PIN(plane, Pln, gp_Pln);
 				    NativeInstance->SetPlane(*plane_ptr);
+				    System::GC::KeepAlive(this);
 				}
 
                 void SetSize(double sizeX, double sizeY)
                 {
                     NativeInstance->SetSize(sizeX, sizeY);
+                    System::GC::KeepAlive(this);
                 }
 
 				void SetTexture(Image_PixMap^ thePixMap)
 				{
 					NativeInstance->SetTexture(thePixMap->NativeInstance);
+					System::GC::KeepAlive(this);
+					System::GC::KeepAlive(thePixMap);
 				}
 			};
 		};
