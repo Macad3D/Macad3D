@@ -108,12 +108,16 @@ void Macad::Occt::IntAna_ListOfCurve::Reverse()
 
 System::Collections::Generic::IEnumerator<Macad::Occt::IntAna_Curve^>^ Macad::Occt::IntAna_ListOfCurve::GetEnumerator()
 {
-    return gcnew Macad::Occt::IntAna_ListOfCurve::Iterator(new ::IntAna_ListOfCurve::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::IntAna_ListOfCurve::Iterator(new ::IntAna_ListOfCurve::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::IntAna_ListOfCurve::GetEnumerator2()
 {
-    return gcnew Macad::Occt::IntAna_ListOfCurve::Iterator(new ::IntAna_ListOfCurve::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::IntAna_ListOfCurve::Iterator(new ::IntAna_ListOfCurve::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 

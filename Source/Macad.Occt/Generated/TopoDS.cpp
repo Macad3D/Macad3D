@@ -109,12 +109,16 @@ void Macad::Occt::TopoDS_ListOfShape::Reverse()
 
 System::Collections::Generic::IEnumerator<Macad::Occt::TopoDS_Shape^>^ Macad::Occt::TopoDS_ListOfShape::GetEnumerator()
 {
-    return gcnew Macad::Occt::TopoDS_ListOfShape::Iterator(new ::TopoDS_ListOfShape::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TopoDS_ListOfShape::Iterator(new ::TopoDS_ListOfShape::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::TopoDS_ListOfShape::GetEnumerator2()
 {
-    return gcnew Macad::Occt::TopoDS_ListOfShape::Iterator(new ::TopoDS_ListOfShape::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TopoDS_ListOfShape::Iterator(new ::TopoDS_ListOfShape::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 

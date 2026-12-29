@@ -1651,12 +1651,16 @@ void Macad::Occt::BRepFill_ListOfOffsetWire::Reverse()
 
 System::Collections::Generic::IEnumerator<Macad::Occt::BRepFill_OffsetWire^>^ Macad::Occt::BRepFill_ListOfOffsetWire::GetEnumerator()
 {
-    return gcnew Macad::Occt::BRepFill_ListOfOffsetWire::Iterator(new ::BRepFill_ListOfOffsetWire::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::BRepFill_ListOfOffsetWire::Iterator(new ::BRepFill_ListOfOffsetWire::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::BRepFill_ListOfOffsetWire::GetEnumerator2()
 {
-    return gcnew Macad::Occt::BRepFill_ListOfOffsetWire::Iterator(new ::BRepFill_ListOfOffsetWire::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::BRepFill_ListOfOffsetWire::Iterator(new ::BRepFill_ListOfOffsetWire::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 

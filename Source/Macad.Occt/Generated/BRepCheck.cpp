@@ -107,12 +107,16 @@ void Macad::Occt::BRepCheck_ListOfStatus::Reverse()
 
 System::Collections::Generic::IEnumerator<Macad::Occt::BRepCheck_Status>^ Macad::Occt::BRepCheck_ListOfStatus::GetEnumerator()
 {
-    return gcnew Macad::Occt::BRepCheck_ListOfStatus::Iterator(new ::BRepCheck_ListOfStatus::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::BRepCheck_ListOfStatus::Iterator(new ::BRepCheck_ListOfStatus::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::BRepCheck_ListOfStatus::GetEnumerator2()
 {
-    return gcnew Macad::Occt::BRepCheck_ListOfStatus::Iterator(new ::BRepCheck_ListOfStatus::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::BRepCheck_ListOfStatus::Iterator(new ::BRepCheck_ListOfStatus::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 

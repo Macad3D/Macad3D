@@ -1,6 +1,7 @@
 ﻿using Macad.Common;
 using Macad.Common.Serialization;
 using Macad.Occt;
+using System;
 
 namespace Macad.Core.Shapes;
 
@@ -182,6 +183,7 @@ public sealed class Sphere : Shape
 
         BRep = makeSphere.Solid();
         NamedSubshapeUtils.CreateSubshapeNames(makeSphere.Sphere(), NamedSubshapes);
+        GC.KeepAlive(makeSphere); // Sphere() returns a part of the maker, not a copy
         return base.MakeInternal(flags);
     }
 

@@ -130,6 +130,7 @@ public sealed class Cylinder : Shape
 
         BRep = brep;
         NamedSubshapeUtils.CreateSubshapeNames(makeCylinder.Cylinder(), NamedSubshapes);
+        GC.KeepAlive(makeCylinder); // Cylinder() returns a part of the maker, not a copy
         return base.MakeInternal(flags);
     }
     

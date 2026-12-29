@@ -1028,12 +1028,16 @@ void Macad::Occt::TColStd_ListOfInteger::Reverse()
 
 System::Collections::Generic::IEnumerator<int>^ Macad::Occt::TColStd_ListOfInteger::GetEnumerator()
 {
-    return gcnew Macad::Occt::TColStd_ListOfInteger::Iterator(new ::TColStd_ListOfInteger::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TColStd_ListOfInteger::Iterator(new ::TColStd_ListOfInteger::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::TColStd_ListOfInteger::GetEnumerator2()
 {
-    return gcnew Macad::Occt::TColStd_ListOfInteger::Iterator(new ::TColStd_ListOfInteger::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TColStd_ListOfInteger::Iterator(new ::TColStd_ListOfInteger::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 
@@ -5044,12 +5048,16 @@ void Macad::Occt::TColStd_ListOfAsciiString::Reverse()
 
 System::Collections::Generic::IEnumerator<Macad::Occt::TCollection_AsciiString^>^ Macad::Occt::TColStd_ListOfAsciiString::GetEnumerator()
 {
-    return gcnew Macad::Occt::TColStd_ListOfAsciiString::Iterator(new ::TColStd_ListOfAsciiString::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TColStd_ListOfAsciiString::Iterator(new ::TColStd_ListOfAsciiString::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::TColStd_ListOfAsciiString::GetEnumerator2()
 {
-    return gcnew Macad::Occt::TColStd_ListOfAsciiString::Iterator(new ::TColStd_ListOfAsciiString::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TColStd_ListOfAsciiString::Iterator(new ::TColStd_ListOfAsciiString::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 
@@ -5187,12 +5195,16 @@ void Macad::Occt::TColStd_ListOfReal::Reverse()
 
 System::Collections::Generic::IEnumerator<double>^ Macad::Occt::TColStd_ListOfReal::GetEnumerator()
 {
-    return gcnew Macad::Occt::TColStd_ListOfReal::Iterator(new ::TColStd_ListOfReal::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TColStd_ListOfReal::Iterator(new ::TColStd_ListOfReal::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::TColStd_ListOfReal::GetEnumerator2()
 {
-    return gcnew Macad::Occt::TColStd_ListOfReal::Iterator(new ::TColStd_ListOfReal::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TColStd_ListOfReal::Iterator(new ::TColStd_ListOfReal::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 
@@ -5510,12 +5522,16 @@ bool Macad::Occt::TColStd_MapOfAsciiString::Equals(System::Object^ obj)
 
 System::Collections::Generic::IEnumerator<Macad::Occt::TCollection_AsciiString^>^ Macad::Occt::TColStd_MapOfAsciiString::GetEnumerator()
 {
-    return gcnew Macad::Occt::TColStd_MapOfAsciiString::Iterator(new ::TColStd_MapOfAsciiString::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TColStd_MapOfAsciiString::Iterator(new ::TColStd_MapOfAsciiString::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::TColStd_MapOfAsciiString::GetEnumerator2()
 {
-    return gcnew Macad::Occt::TColStd_MapOfAsciiString::Iterator(new ::TColStd_MapOfAsciiString::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TColStd_MapOfAsciiString::Iterator(new ::TColStd_MapOfAsciiString::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 
@@ -5717,12 +5733,16 @@ bool Macad::Occt::TColStd_MapOfInteger::Equals(System::Object^ obj)
 
 System::Collections::Generic::IEnumerator<int>^ Macad::Occt::TColStd_MapOfInteger::GetEnumerator()
 {
-    return gcnew Macad::Occt::TColStd_MapOfInteger::Iterator(new ::TColStd_MapOfInteger::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TColStd_MapOfInteger::Iterator(new ::TColStd_MapOfInteger::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::TColStd_MapOfInteger::GetEnumerator2()
 {
-    return gcnew Macad::Occt::TColStd_MapOfInteger::Iterator(new ::TColStd_MapOfInteger::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TColStd_MapOfInteger::Iterator(new ::TColStd_MapOfInteger::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 
@@ -5922,12 +5942,16 @@ bool Macad::Occt::TColStd_MapOfReal::Equals(System::Object^ obj)
 
 System::Collections::Generic::IEnumerator<double>^ Macad::Occt::TColStd_MapOfReal::GetEnumerator()
 {
-    return gcnew Macad::Occt::TColStd_MapOfReal::Iterator(new ::TColStd_MapOfReal::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TColStd_MapOfReal::Iterator(new ::TColStd_MapOfReal::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::TColStd_MapOfReal::GetEnumerator2()
 {
-    return gcnew Macad::Occt::TColStd_MapOfReal::Iterator(new ::TColStd_MapOfReal::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TColStd_MapOfReal::Iterator(new ::TColStd_MapOfReal::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 

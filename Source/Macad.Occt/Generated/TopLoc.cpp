@@ -166,12 +166,16 @@ bool Macad::Occt::TopLoc_MapOfLocation::Equals(System::Object^ obj)
 
 System::Collections::Generic::IEnumerator<Macad::Occt::TopLoc_Location^>^ Macad::Occt::TopLoc_MapOfLocation::GetEnumerator()
 {
-    return gcnew Macad::Occt::TopLoc_MapOfLocation::Iterator(new ::TopLoc_MapOfLocation::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TopLoc_MapOfLocation::Iterator(new ::TopLoc_MapOfLocation::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::TopLoc_MapOfLocation::GetEnumerator2()
 {
-    return gcnew Macad::Occt::TopLoc_MapOfLocation::Iterator(new ::TopLoc_MapOfLocation::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TopLoc_MapOfLocation::Iterator(new ::TopLoc_MapOfLocation::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 

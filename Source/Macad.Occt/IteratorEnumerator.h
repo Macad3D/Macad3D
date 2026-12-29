@@ -27,6 +27,15 @@ namespace Macad
 
             //--------------------------------------------------------------------------------------------------
 
+			// The native iterator points into the memory of the collection. The collection must
+			// stay alive as long as the iterator is used, even if nobody else references it.
+			void SetCollection(System::Object^ collection)
+			{
+				_Collection = collection;
+			}
+
+            //--------------------------------------------------------------------------------------------------
+
 			virtual T Value() = 0;
 			virtual bool More() = 0;
 			virtual void Next() = 0;
@@ -75,6 +84,7 @@ namespace Macad
 
 		private:			
 			bool _Started;
+			System::Object^ _Collection;
 		};
 
 	}; // Occt

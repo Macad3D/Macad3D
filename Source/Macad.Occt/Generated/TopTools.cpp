@@ -114,12 +114,16 @@ void Macad::Occt::TopTools_ListOfShape::Reverse()
 
 System::Collections::Generic::IEnumerator<Macad::Occt::TopoDS_Shape^>^ Macad::Occt::TopTools_ListOfShape::GetEnumerator()
 {
-    return gcnew Macad::Occt::TopTools_ListOfShape::Iterator(new ::TopTools_ListOfShape::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TopTools_ListOfShape::Iterator(new ::TopTools_ListOfShape::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::TopTools_ListOfShape::GetEnumerator2()
 {
-    return gcnew Macad::Occt::TopTools_ListOfShape::Iterator(new ::TopTools_ListOfShape::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TopTools_ListOfShape::Iterator(new ::TopTools_ListOfShape::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 
@@ -3531,12 +3535,16 @@ void Macad::Occt::TopTools_ListOfListOfShape::Reverse()
 
 System::Collections::Generic::IEnumerator<Macad::Occt::TopoDS_ListOfShape^>^ Macad::Occt::TopTools_ListOfListOfShape::GetEnumerator()
 {
-    return gcnew Macad::Occt::TopTools_ListOfListOfShape::Iterator(new ::TopTools_ListOfListOfShape::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TopTools_ListOfListOfShape::Iterator(new ::TopTools_ListOfListOfShape::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::TopTools_ListOfListOfShape::GetEnumerator2()
 {
-    return gcnew Macad::Occt::TopTools_ListOfListOfShape::Iterator(new ::TopTools_ListOfListOfShape::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TopTools_ListOfListOfShape::Iterator(new ::TopTools_ListOfListOfShape::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 
@@ -3735,12 +3743,16 @@ bool Macad::Occt::TopTools_MapOfOrientedShape::Equals(System::Object^ obj)
 
 System::Collections::Generic::IEnumerator<Macad::Occt::TopoDS_Shape^>^ Macad::Occt::TopTools_MapOfOrientedShape::GetEnumerator()
 {
-    return gcnew Macad::Occt::TopTools_MapOfOrientedShape::Iterator(new ::TopTools_MapOfOrientedShape::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TopTools_MapOfOrientedShape::Iterator(new ::TopTools_MapOfOrientedShape::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 System::Collections::IEnumerator^ Macad::Occt::TopTools_MapOfOrientedShape::GetEnumerator2()
 {
-    return gcnew Macad::Occt::TopTools_MapOfOrientedShape::Iterator(new ::TopTools_MapOfOrientedShape::Iterator(*NativeInstance));
+    auto _iterator = gcnew Macad::Occt::TopTools_MapOfOrientedShape::Iterator(new ::TopTools_MapOfOrientedShape::Iterator(*NativeInstance));
+    _iterator->SetCollection(this);
+    return _iterator;
 }
 
 

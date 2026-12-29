@@ -51,7 +51,7 @@ namespace Macad
 				private:
 					// native members
 					std::stack<::TopoDS_Iterator*>* _iteratorStack;
-					const ::TopoDS_Shape* _Shape;
+					TopoDS_Shape^ _Shape;
 					::TopAbs_ShapeEnum _ToFind;
 					::TopAbs_ShapeEnum _ToAvoid;
 					bool _CumOrientation;
@@ -63,7 +63,7 @@ namespace Macad
 						: _iteratorStack(nullptr)
 						, _Initialized(false)
 					{
-						_Shape = explorer->_Shape->NativeInstance;
+						_Shape = explorer->_Shape;
 						_ToFind = (::TopAbs_ShapeEnum)explorer->_ToFind;
 						_ToAvoid = (::TopAbs_ShapeEnum)explorer->_ToAvoid;
 						_CumOrientation = explorer->_CumOrientation;
@@ -153,7 +153,7 @@ namespace Macad
 							return false;
 						if (_ToFind == TopAbs_SHAPE)
 							return false;
-						auto shapeType = _Shape->ShapeType();
+						auto shapeType = _Shape->NativeInstance->ShapeType();
 
 						if (LESSCOMPLEX(shapeType, _ToFind))
 						{
@@ -167,7 +167,7 @@ namespace Macad
 
 						// Init first level
 						_Initialized = true;
-						_iteratorStack->push(new ::TopoDS_Iterator(*_Shape, _CumOrientation, _CumLocation));
+						_iteratorStack->push(new ::TopoDS_Iterator(*_Shape->NativeInstance, _CumOrientation, _CumLocation));
 						return _FindNext();
 					}
 				};

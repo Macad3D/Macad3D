@@ -91,7 +91,9 @@ public class IteratorEnumerablePass : Pass
 
     void _GetEnumeratorBodyGenerate(MethodDecl method, SourceWriter writer)
     {
-        writer.WriteLine($"return gcnew Macad::Occt::{method.Class.FullName}::Iterator(new ::{method.Class.NativeName}::Iterator(*NativeInstance));");
+        writer.WriteLine($"auto _iterator = gcnew Macad::Occt::{method.Class.FullName}::Iterator(new ::{method.Class.NativeName}::Iterator(*NativeInstance));");
+        writer.WriteLine("_iterator->SetCollection(this);");
+        writer.WriteLine("return _iterator;");
     }
 
     //--------------------------------------------------------------------------------------------------
