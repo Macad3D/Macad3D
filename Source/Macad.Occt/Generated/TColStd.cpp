@@ -3217,8 +3217,8 @@ bool Macad::Occt::TColStd_DataMapOfIntegerListOfInteger::Bind(int theKey, Macad:
 Macad::Occt::TColStd_ListOfInteger^ Macad::Occt::TColStd_DataMapOfIntegerListOfInteger::Bound(int theKey, Macad::Occt::TColStd_ListOfInteger^ theItem)
 {
     pin_ptr<int> pp_theKey = &theKey;
-    ::TColStd_ListOfInteger* _result = ((::TColStd_DataMapOfIntegerListOfInteger*)_NativeInstance)->Bound(*(int*)pp_theKey, *(::TColStd_ListOfInteger*)theItem->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_ListOfInteger(_result);
+    const ::TColStd_ListOfInteger* _result = ((::TColStd_DataMapOfIntegerListOfInteger*)_NativeInstance)->Bound(*(int*)pp_theKey, *(::TColStd_ListOfInteger*)theItem->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_ListOfInteger(new ::TColStd_ListOfInteger(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theItem);
     return _return;
@@ -3244,7 +3244,7 @@ Macad::Occt::TColStd_ListOfInteger^ Macad::Occt::TColStd_DataMapOfIntegerListOfI
 {
     pin_ptr<int> pp_theKey = &theKey;
     const ::TColStd_ListOfInteger* _result = ((::TColStd_DataMapOfIntegerListOfInteger*)_NativeInstance)->Seek(*(int*)pp_theKey);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_ListOfInteger((::TColStd_ListOfInteger*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_ListOfInteger(new ::TColStd_ListOfInteger(*_result));
     System::GC::KeepAlive(this);
     return _return;
 }
@@ -3262,8 +3262,8 @@ Macad::Occt::TColStd_ListOfInteger^ Macad::Occt::TColStd_DataMapOfIntegerListOfI
 Macad::Occt::TColStd_ListOfInteger^ Macad::Occt::TColStd_DataMapOfIntegerListOfInteger::ChangeSeek(int theKey)
 {
     pin_ptr<int> pp_theKey = &theKey;
-    ::TColStd_ListOfInteger* _result = ((::TColStd_DataMapOfIntegerListOfInteger*)_NativeInstance)->ChangeSeek(*(int*)pp_theKey);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_ListOfInteger(_result);
+    const ::TColStd_ListOfInteger* _result = ((::TColStd_DataMapOfIntegerListOfInteger*)_NativeInstance)->ChangeSeek(*(int*)pp_theKey);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_ListOfInteger(new ::TColStd_ListOfInteger(*_result));
     System::GC::KeepAlive(this);
     return _return;
 }

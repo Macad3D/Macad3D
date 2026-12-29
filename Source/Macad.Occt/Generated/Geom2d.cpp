@@ -788,7 +788,7 @@ void Macad::Occt::Geom2d_BezierCurve::Weights(Macad::Occt::TColStd_Array1OfReal^
 Macad::Occt::TColStd_Array1OfReal^ Macad::Occt::Geom2d_BezierCurve::Weights()
 {
     const ::TColStd_Array1OfReal* _result = ((::Geom2d_BezierCurve*)_NativeInstance)->Weights();
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array1OfReal((::TColStd_Array1OfReal*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array1OfReal(new ::TColStd_Array1OfReal(*_result));
     System::GC::KeepAlive(this);
     return _return;
 }
@@ -1427,7 +1427,7 @@ void Macad::Occt::Geom2d_BSplineCurve::Weights(Macad::Occt::TColStd_Array1OfReal
 Macad::Occt::TColStd_Array1OfReal^ Macad::Occt::Geom2d_BSplineCurve::Weights()
 {
     const ::TColStd_Array1OfReal* _result = ((::Geom2d_BSplineCurve*)_NativeInstance)->Weights();
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array1OfReal((::TColStd_Array1OfReal*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array1OfReal(new ::TColStd_Array1OfReal(*_result));
     System::GC::KeepAlive(this);
     return _return;
 }

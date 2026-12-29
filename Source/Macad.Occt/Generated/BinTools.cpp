@@ -614,7 +614,7 @@ void Macad::Occt::BinTools_ShapeReader::Clear()
 Macad::Occt::TopLoc_Location^ Macad::Occt::BinTools_ShapeReader::ReadLocation(Macad::Occt::BinTools_IStream^ theStream)
 {
     const ::TopLoc_Location* _result = ((::BinTools_ShapeReader*)_NativeInstance)->ReadLocation(*(::BinTools_IStream*)theStream->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopLoc_Location((::TopLoc_Location*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopLoc_Location(new ::TopLoc_Location(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theStream);
     return _return;

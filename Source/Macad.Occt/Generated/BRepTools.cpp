@@ -78,8 +78,8 @@ bool Macad::Occt::BRepTools_MapOfVertexPnt2d::Bind(Macad::Occt::TopoDS_Shape^ th
 
 Macad::Occt::TColgp_SequenceOfPnt2d^ Macad::Occt::BRepTools_MapOfVertexPnt2d::Bound(Macad::Occt::TopoDS_Shape^ theKey, Macad::Occt::TColgp_SequenceOfPnt2d^ theItem)
 {
-    ::TColgp_SequenceOfPnt2d* _result = ((::BRepTools_MapOfVertexPnt2d*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::TColgp_SequenceOfPnt2d*)theItem->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColgp_SequenceOfPnt2d(_result);
+    const ::TColgp_SequenceOfPnt2d* _result = ((::BRepTools_MapOfVertexPnt2d*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::TColgp_SequenceOfPnt2d*)theItem->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColgp_SequenceOfPnt2d(new ::TColgp_SequenceOfPnt2d(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     System::GC::KeepAlive(theItem);
@@ -105,7 +105,7 @@ bool Macad::Occt::BRepTools_MapOfVertexPnt2d::UnBind(Macad::Occt::TopoDS_Shape^ 
 Macad::Occt::TColgp_SequenceOfPnt2d^ Macad::Occt::BRepTools_MapOfVertexPnt2d::Seek(Macad::Occt::TopoDS_Shape^ theKey)
 {
     const ::TColgp_SequenceOfPnt2d* _result = ((::BRepTools_MapOfVertexPnt2d*)_NativeInstance)->Seek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColgp_SequenceOfPnt2d((::TColgp_SequenceOfPnt2d*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColgp_SequenceOfPnt2d(new ::TColgp_SequenceOfPnt2d(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;
@@ -123,8 +123,8 @@ Macad::Occt::TColgp_SequenceOfPnt2d^ Macad::Occt::BRepTools_MapOfVertexPnt2d::Fi
 
 Macad::Occt::TColgp_SequenceOfPnt2d^ Macad::Occt::BRepTools_MapOfVertexPnt2d::ChangeSeek(Macad::Occt::TopoDS_Shape^ theKey)
 {
-    ::TColgp_SequenceOfPnt2d* _result = ((::BRepTools_MapOfVertexPnt2d*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColgp_SequenceOfPnt2d(_result);
+    const ::TColgp_SequenceOfPnt2d* _result = ((::BRepTools_MapOfVertexPnt2d*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColgp_SequenceOfPnt2d(new ::TColgp_SequenceOfPnt2d(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;

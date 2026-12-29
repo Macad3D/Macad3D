@@ -39,6 +39,12 @@ public static partial class Configuration
         "AIS_Manipulator", // error C2039: 'OptionsForAttach': is not a member of '`global namespace''
 
         /*
+         * Pointers to objects of another owner, which can not be copied
+         */
+        "BRepAlgoAPI_BuilderAlgo::Builder", // BOPAlgo_Builder deletes its pave filler, a copy would do this again
+        "Graphic3d_ShaderVariable::Value", // Graphic3d_ValueInterface is only the base class of the values
+
+        /*
          * Missing External
          */
         "BRepOffset_MakeSimpleOffset::GetSafeOffset",

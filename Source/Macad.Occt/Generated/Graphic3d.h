@@ -6835,10 +6835,6 @@ public:
     /// Checks if the shader variable is valid or not.
     /// </summary>
     bool IsDone();
-    /// <summary>
-    /// Returns interface of shader variable value.
-    /// </summary>
-    Macad::Occt::Graphic3d_ValueInterface^ Value();
     static Macad::Occt::Graphic3d_ShaderVariable^ Create(Macad::Occt::TCollection_AsciiString^ theName, float theValue);
     static Macad::Occt::Graphic3d_ShaderVariable^ Create(Macad::Occt::TCollection_AsciiString^ theName, Macad::Occt::gp_Vec2f^ theValue);
     static Macad::Occt::Graphic3d_ShaderVariable^ Create(Macad::Occt::TCollection_AsciiString^ theName, Macad::Occt::gp_Vec3f^ theValue);

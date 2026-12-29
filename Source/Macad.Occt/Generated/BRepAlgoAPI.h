@@ -362,10 +362,6 @@ public:
     Macad::Occt::TopTools_ListOfShape^ SectionEdges();
     /* Method skipped due to unknown mapping: BOPAlgo_PaveFiller DSFiller() */
     /// <summary>
-    /// Returns the Building tool
-    /// </summary>
-    Macad::Occt::BOPAlgo_Builder^ Builder();
-    /// <summary>
     /// History tool
     /// </summary>
     Macad::Occt::BRepTools_History^ History();

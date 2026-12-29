@@ -332,14 +332,14 @@ void Macad::Occt::BSplCLib::Bohm(double U, int Degree, int N, double% Knots, int
 
 Macad::Occt::TColStd_Array1OfReal^ Macad::Occt::BSplCLib::NoWeights()
 {
-    ::TColStd_Array1OfReal* _result = ::BSplCLib::NoWeights();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array1OfReal(_result);
+    const ::TColStd_Array1OfReal* _result = ::BSplCLib::NoWeights();
+    return _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array1OfReal(new ::TColStd_Array1OfReal(*_result));
 }
 
 Macad::Occt::TColStd_Array1OfInteger^ Macad::Occt::BSplCLib::NoMults()
 {
-    ::TColStd_Array1OfInteger* _result = ::BSplCLib::NoMults();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array1OfInteger(_result);
+    const ::TColStd_Array1OfInteger* _result = ::BSplCLib::NoMults();
+    return _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array1OfInteger(new ::TColStd_Array1OfInteger(*_result));
 }
 
 void Macad::Occt::BSplCLib::BuildKnots(int Degree, int Index, bool Periodic, Macad::Occt::TColStd_Array1OfReal^ Knots, Macad::Occt::TColStd_Array1OfInteger^ Mults, double% LK)

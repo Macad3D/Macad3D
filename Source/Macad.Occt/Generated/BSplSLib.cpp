@@ -314,8 +314,8 @@ void Macad::Occt::BSplSLib::Unperiodize(bool UDirection, int Degree, Macad::Occt
 
 Macad::Occt::TColStd_Array2OfReal^ Macad::Occt::BSplSLib::NoWeights()
 {
-    ::TColStd_Array2OfReal* _result = ::BSplSLib::NoWeights();
-    return _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array2OfReal(_result);
+    const ::TColStd_Array2OfReal* _result = ::BSplSLib::NoWeights();
+    return _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_Array2OfReal(new ::TColStd_Array2OfReal(*_result));
 }
 
 void Macad::Occt::BSplSLib::BuildCache(double U, double V, double USpanDomain, double VSpanDomain, bool UPeriodicFlag, bool VPeriodicFlag, int UDegree, int VDegree, int UIndex, int VIndex, Macad::Occt::TColStd_Array1OfReal^ UFlatKnots, Macad::Occt::TColStd_Array1OfReal^ VFlatKnots, Macad::Occt::TColgp_Array2OfPnt^ Poles, Macad::Occt::TColStd_Array2OfReal^ Weights, Macad::Occt::TColgp_Array2OfPnt^ CachePoles, Macad::Occt::TColStd_Array2OfReal^ CacheWeights)

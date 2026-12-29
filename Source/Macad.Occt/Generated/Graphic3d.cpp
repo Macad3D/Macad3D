@@ -9743,14 +9743,6 @@ bool Macad::Occt::Graphic3d_ShaderVariable::IsDone()
     return _result;
 }
 
-Macad::Occt::Graphic3d_ValueInterface^ Macad::Occt::Graphic3d_ShaderVariable::Value()
-{
-    ::Graphic3d_ValueInterface* _result = ((::Graphic3d_ShaderVariable*)_NativeInstance)->Value();
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Graphic3d_ValueInterface(_result);
-    System::GC::KeepAlive(this);
-    return _return;
-}
-
 Macad::Occt::Graphic3d_ShaderVariable^ Macad::Occt::Graphic3d_ShaderVariable::Create(Macad::Occt::TCollection_AsciiString^ theName, float theValue)
 {
     pin_ptr<float> pp_theValue = &theValue;

@@ -2153,7 +2153,7 @@ Macad::Occt::SelectMgr_SortCriterion^ Macad::Occt::SelectMgr_IndexedDataMapOfOwn
 Macad::Occt::SelectMgr_SortCriterion^ Macad::Occt::SelectMgr_IndexedDataMapOfOwnerCriterion::Seek(Macad::Occt::SelectMgr_EntityOwner^ theKey1)
 {
     const ::SelectMgr_SortCriterion* _result = ((::SelectMgr_IndexedDataMapOfOwnerCriterion*)_NativeInstance)->Seek(Handle(::SelectMgr_EntityOwner)(theKey1->NativeInstance));
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::SelectMgr_SortCriterion((::SelectMgr_SortCriterion*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::SelectMgr_SortCriterion(new ::SelectMgr_SortCriterion(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey1);
     return _return;
@@ -2161,8 +2161,8 @@ Macad::Occt::SelectMgr_SortCriterion^ Macad::Occt::SelectMgr_IndexedDataMapOfOwn
 
 Macad::Occt::SelectMgr_SortCriterion^ Macad::Occt::SelectMgr_IndexedDataMapOfOwnerCriterion::ChangeSeek(Macad::Occt::SelectMgr_EntityOwner^ theKey1)
 {
-    ::SelectMgr_SortCriterion* _result = ((::SelectMgr_IndexedDataMapOfOwnerCriterion*)_NativeInstance)->ChangeSeek(Handle(::SelectMgr_EntityOwner)(theKey1->NativeInstance));
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::SelectMgr_SortCriterion(_result);
+    const ::SelectMgr_SortCriterion* _result = ((::SelectMgr_IndexedDataMapOfOwnerCriterion*)_NativeInstance)->ChangeSeek(Handle(::SelectMgr_EntityOwner)(theKey1->NativeInstance));
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::SelectMgr_SortCriterion(new ::SelectMgr_SortCriterion(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey1);
     return _return;

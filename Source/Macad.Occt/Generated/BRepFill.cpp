@@ -293,8 +293,8 @@ bool Macad::Occt::BRepFill_DataMapOfOrientedShapeListOfShape::Bind(Macad::Occt::
 
 Macad::Occt::TopoDS_ListOfShape^ Macad::Occt::BRepFill_DataMapOfOrientedShapeListOfShape::Bound(Macad::Occt::TopoDS_Shape^ theKey, Macad::Occt::TopoDS_ListOfShape^ theItem)
 {
-    ::TopoDS_ListOfShape* _result = ((::BRepFill_DataMapOfOrientedShapeListOfShape*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::TopoDS_ListOfShape*)theItem->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_ListOfShape(_result);
+    const ::TopoDS_ListOfShape* _result = ((::BRepFill_DataMapOfOrientedShapeListOfShape*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::TopoDS_ListOfShape*)theItem->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_ListOfShape(new ::TopoDS_ListOfShape(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     System::GC::KeepAlive(theItem);
@@ -320,7 +320,7 @@ bool Macad::Occt::BRepFill_DataMapOfOrientedShapeListOfShape::UnBind(Macad::Occt
 Macad::Occt::TopoDS_ListOfShape^ Macad::Occt::BRepFill_DataMapOfOrientedShapeListOfShape::Seek(Macad::Occt::TopoDS_Shape^ theKey)
 {
     const ::TopoDS_ListOfShape* _result = ((::BRepFill_DataMapOfOrientedShapeListOfShape*)_NativeInstance)->Seek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_ListOfShape((::TopoDS_ListOfShape*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_ListOfShape(new ::TopoDS_ListOfShape(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;
@@ -338,8 +338,8 @@ Macad::Occt::TopoDS_ListOfShape^ Macad::Occt::BRepFill_DataMapOfOrientedShapeLis
 
 Macad::Occt::TopoDS_ListOfShape^ Macad::Occt::BRepFill_DataMapOfOrientedShapeListOfShape::ChangeSeek(Macad::Occt::TopoDS_Shape^ theKey)
 {
-    ::TopoDS_ListOfShape* _result = ((::BRepFill_DataMapOfOrientedShapeListOfShape*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_ListOfShape(_result);
+    const ::TopoDS_ListOfShape* _result = ((::BRepFill_DataMapOfOrientedShapeListOfShape*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_ListOfShape(new ::TopoDS_ListOfShape(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;
@@ -485,8 +485,8 @@ bool Macad::Occt::BRepFill_DataMapOfShapeDataMapOfShapeListOfShape::Bind(Macad::
 
 Macad::Occt::TopTools_DataMapOfShapeListOfShape^ Macad::Occt::BRepFill_DataMapOfShapeDataMapOfShapeListOfShape::Bound(Macad::Occt::TopoDS_Shape^ theKey, Macad::Occt::TopTools_DataMapOfShapeListOfShape^ theItem)
 {
-    ::TopTools_DataMapOfShapeListOfShape* _result = ((::BRepFill_DataMapOfShapeDataMapOfShapeListOfShape*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::TopTools_DataMapOfShapeListOfShape*)theItem->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopTools_DataMapOfShapeListOfShape(_result);
+    const ::TopTools_DataMapOfShapeListOfShape* _result = ((::BRepFill_DataMapOfShapeDataMapOfShapeListOfShape*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::TopTools_DataMapOfShapeListOfShape*)theItem->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopTools_DataMapOfShapeListOfShape(new ::TopTools_DataMapOfShapeListOfShape(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     System::GC::KeepAlive(theItem);
@@ -512,7 +512,7 @@ bool Macad::Occt::BRepFill_DataMapOfShapeDataMapOfShapeListOfShape::UnBind(Macad
 Macad::Occt::TopTools_DataMapOfShapeListOfShape^ Macad::Occt::BRepFill_DataMapOfShapeDataMapOfShapeListOfShape::Seek(Macad::Occt::TopoDS_Shape^ theKey)
 {
     const ::TopTools_DataMapOfShapeListOfShape* _result = ((::BRepFill_DataMapOfShapeDataMapOfShapeListOfShape*)_NativeInstance)->Seek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopTools_DataMapOfShapeListOfShape((::TopTools_DataMapOfShapeListOfShape*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopTools_DataMapOfShapeListOfShape(new ::TopTools_DataMapOfShapeListOfShape(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;
@@ -530,8 +530,8 @@ Macad::Occt::TopTools_DataMapOfShapeListOfShape^ Macad::Occt::BRepFill_DataMapOf
 
 Macad::Occt::TopTools_DataMapOfShapeListOfShape^ Macad::Occt::BRepFill_DataMapOfShapeDataMapOfShapeListOfShape::ChangeSeek(Macad::Occt::TopoDS_Shape^ theKey)
 {
-    ::TopTools_DataMapOfShapeListOfShape* _result = ((::BRepFill_DataMapOfShapeDataMapOfShapeListOfShape*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopTools_DataMapOfShapeListOfShape(_result);
+    const ::TopTools_DataMapOfShapeListOfShape* _result = ((::BRepFill_DataMapOfShapeDataMapOfShapeListOfShape*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopTools_DataMapOfShapeListOfShape(new ::TopTools_DataMapOfShapeListOfShape(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;
@@ -852,8 +852,8 @@ bool Macad::Occt::BRepFill_DataMapOfShapeSequenceOfPnt::Bind(Macad::Occt::TopoDS
 
 Macad::Occt::TColgp_SequenceOfPnt^ Macad::Occt::BRepFill_DataMapOfShapeSequenceOfPnt::Bound(Macad::Occt::TopoDS_Shape^ theKey, Macad::Occt::TColgp_SequenceOfPnt^ theItem)
 {
-    ::TColgp_SequenceOfPnt* _result = ((::BRepFill_DataMapOfShapeSequenceOfPnt*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::TColgp_SequenceOfPnt*)theItem->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColgp_SequenceOfPnt(_result);
+    const ::TColgp_SequenceOfPnt* _result = ((::BRepFill_DataMapOfShapeSequenceOfPnt*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::TColgp_SequenceOfPnt*)theItem->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColgp_SequenceOfPnt(new ::TColgp_SequenceOfPnt(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     System::GC::KeepAlive(theItem);
@@ -879,7 +879,7 @@ bool Macad::Occt::BRepFill_DataMapOfShapeSequenceOfPnt::UnBind(Macad::Occt::Topo
 Macad::Occt::TColgp_SequenceOfPnt^ Macad::Occt::BRepFill_DataMapOfShapeSequenceOfPnt::Seek(Macad::Occt::TopoDS_Shape^ theKey)
 {
     const ::TColgp_SequenceOfPnt* _result = ((::BRepFill_DataMapOfShapeSequenceOfPnt*)_NativeInstance)->Seek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColgp_SequenceOfPnt((::TColgp_SequenceOfPnt*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColgp_SequenceOfPnt(new ::TColgp_SequenceOfPnt(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;
@@ -897,8 +897,8 @@ Macad::Occt::TColgp_SequenceOfPnt^ Macad::Occt::BRepFill_DataMapOfShapeSequenceO
 
 Macad::Occt::TColgp_SequenceOfPnt^ Macad::Occt::BRepFill_DataMapOfShapeSequenceOfPnt::ChangeSeek(Macad::Occt::TopoDS_Shape^ theKey)
 {
-    ::TColgp_SequenceOfPnt* _result = ((::BRepFill_DataMapOfShapeSequenceOfPnt*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColgp_SequenceOfPnt(_result);
+    const ::TColgp_SequenceOfPnt* _result = ((::BRepFill_DataMapOfShapeSequenceOfPnt*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColgp_SequenceOfPnt(new ::TColgp_SequenceOfPnt(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;
@@ -1044,8 +1044,8 @@ bool Macad::Occt::BRepFill_DataMapOfShapeSequenceOfReal::Bind(Macad::Occt::TopoD
 
 Macad::Occt::TColStd_SequenceOfReal^ Macad::Occt::BRepFill_DataMapOfShapeSequenceOfReal::Bound(Macad::Occt::TopoDS_Shape^ theKey, Macad::Occt::TColStd_SequenceOfReal^ theItem)
 {
-    ::TColStd_SequenceOfReal* _result = ((::BRepFill_DataMapOfShapeSequenceOfReal*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::TColStd_SequenceOfReal*)theItem->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_SequenceOfReal(_result);
+    const ::TColStd_SequenceOfReal* _result = ((::BRepFill_DataMapOfShapeSequenceOfReal*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::TColStd_SequenceOfReal*)theItem->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_SequenceOfReal(new ::TColStd_SequenceOfReal(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     System::GC::KeepAlive(theItem);
@@ -1071,7 +1071,7 @@ bool Macad::Occt::BRepFill_DataMapOfShapeSequenceOfReal::UnBind(Macad::Occt::Top
 Macad::Occt::TColStd_SequenceOfReal^ Macad::Occt::BRepFill_DataMapOfShapeSequenceOfReal::Seek(Macad::Occt::TopoDS_Shape^ theKey)
 {
     const ::TColStd_SequenceOfReal* _result = ((::BRepFill_DataMapOfShapeSequenceOfReal*)_NativeInstance)->Seek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_SequenceOfReal((::TColStd_SequenceOfReal*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_SequenceOfReal(new ::TColStd_SequenceOfReal(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;
@@ -1089,8 +1089,8 @@ Macad::Occt::TColStd_SequenceOfReal^ Macad::Occt::BRepFill_DataMapOfShapeSequenc
 
 Macad::Occt::TColStd_SequenceOfReal^ Macad::Occt::BRepFill_DataMapOfShapeSequenceOfReal::ChangeSeek(Macad::Occt::TopoDS_Shape^ theKey)
 {
-    ::TColStd_SequenceOfReal* _result = ((::BRepFill_DataMapOfShapeSequenceOfReal*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_SequenceOfReal(_result);
+    const ::TColStd_SequenceOfReal* _result = ((::BRepFill_DataMapOfShapeSequenceOfReal*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_SequenceOfReal(new ::TColStd_SequenceOfReal(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;
@@ -1885,7 +1885,7 @@ Macad::Occt::TopoDS_ListOfShape^ Macad::Occt::BRepFill_IndexedDataMapOfOrientedS
 Macad::Occt::TopoDS_ListOfShape^ Macad::Occt::BRepFill_IndexedDataMapOfOrientedShapeListOfShape::Seek(Macad::Occt::TopoDS_Shape^ theKey1)
 {
     const ::TopoDS_ListOfShape* _result = ((::BRepFill_IndexedDataMapOfOrientedShapeListOfShape*)_NativeInstance)->Seek(*(::TopoDS_Shape*)theKey1->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_ListOfShape((::TopoDS_ListOfShape*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_ListOfShape(new ::TopoDS_ListOfShape(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey1);
     return _return;
@@ -1893,8 +1893,8 @@ Macad::Occt::TopoDS_ListOfShape^ Macad::Occt::BRepFill_IndexedDataMapOfOrientedS
 
 Macad::Occt::TopoDS_ListOfShape^ Macad::Occt::BRepFill_IndexedDataMapOfOrientedShapeListOfShape::ChangeSeek(Macad::Occt::TopoDS_Shape^ theKey1)
 {
-    ::TopoDS_ListOfShape* _result = ((::BRepFill_IndexedDataMapOfOrientedShapeListOfShape*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey1->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_ListOfShape(_result);
+    const ::TopoDS_ListOfShape* _result = ((::BRepFill_IndexedDataMapOfOrientedShapeListOfShape*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey1->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TopoDS_ListOfShape(new ::TopoDS_ListOfShape(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey1);
     return _return;

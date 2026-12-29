@@ -58,6 +58,13 @@ public class ClassWrapper : TypeWrapper
                 return false;
             }
         }
+        else if (md.Type.IsPointer && cd is { IsTransient: false } && cd.Name != "Standard_Transient")
+        {
+            // The pointer leads to an object which belongs to someone else, e.g. an item of a map. The
+            // wrapper would delete it, and there is no reference counter, so it needs an own copy.
+            resultAssign = $"const ::{cd.FullNativeName}* _result = ";
+            returnValue = $"_result==nullptr ? nullptr : gcnew {Context.Current.Settings.Namespace}::{cd.FullName}(new ::{cd.FullNativeName}(*_result))";
+        }
         else if (md.Type.IsPointer)
         {
             if (md.Type.IsConst)

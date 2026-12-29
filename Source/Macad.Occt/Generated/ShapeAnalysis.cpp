@@ -133,8 +133,8 @@ bool Macad::Occt::ShapeAnalysis_DataMapOfShapeListOfReal::Bind(Macad::Occt::Topo
 
 Macad::Occt::TColStd_ListOfReal^ Macad::Occt::ShapeAnalysis_DataMapOfShapeListOfReal::Bound(Macad::Occt::TopoDS_Shape^ theKey, Macad::Occt::TColStd_ListOfReal^ theItem)
 {
-    ::TColStd_ListOfReal* _result = ((::ShapeAnalysis_DataMapOfShapeListOfReal*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::TColStd_ListOfReal*)theItem->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_ListOfReal(_result);
+    const ::TColStd_ListOfReal* _result = ((::ShapeAnalysis_DataMapOfShapeListOfReal*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::TColStd_ListOfReal*)theItem->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_ListOfReal(new ::TColStd_ListOfReal(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     System::GC::KeepAlive(theItem);
@@ -160,7 +160,7 @@ bool Macad::Occt::ShapeAnalysis_DataMapOfShapeListOfReal::UnBind(Macad::Occt::To
 Macad::Occt::TColStd_ListOfReal^ Macad::Occt::ShapeAnalysis_DataMapOfShapeListOfReal::Seek(Macad::Occt::TopoDS_Shape^ theKey)
 {
     const ::TColStd_ListOfReal* _result = ((::ShapeAnalysis_DataMapOfShapeListOfReal*)_NativeInstance)->Seek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_ListOfReal((::TColStd_ListOfReal*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_ListOfReal(new ::TColStd_ListOfReal(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;
@@ -178,8 +178,8 @@ Macad::Occt::TColStd_ListOfReal^ Macad::Occt::ShapeAnalysis_DataMapOfShapeListOf
 
 Macad::Occt::TColStd_ListOfReal^ Macad::Occt::ShapeAnalysis_DataMapOfShapeListOfReal::ChangeSeek(Macad::Occt::TopoDS_Shape^ theKey)
 {
-    ::TColStd_ListOfReal* _result = ((::ShapeAnalysis_DataMapOfShapeListOfReal*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_ListOfReal(_result);
+    const ::TColStd_ListOfReal* _result = ((::ShapeAnalysis_DataMapOfShapeListOfReal*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_ListOfReal(new ::TColStd_ListOfReal(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;

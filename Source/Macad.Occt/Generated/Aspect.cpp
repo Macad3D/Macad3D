@@ -1009,7 +1009,7 @@ Macad::Occt::Aspect_Touch^ Macad::Occt::Aspect_TouchMap::Seek(long long unsigned
 {
     pin_ptr<long long unsigned int> pp_theKey1 = &theKey1;
     const ::Aspect_Touch* _result = ((::Aspect_TouchMap*)_NativeInstance)->Seek(*(long long unsigned int*)pp_theKey1);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Aspect_Touch((::Aspect_Touch*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Aspect_Touch(new ::Aspect_Touch(*_result));
     System::GC::KeepAlive(this);
     return _return;
 }
@@ -1017,8 +1017,8 @@ Macad::Occt::Aspect_Touch^ Macad::Occt::Aspect_TouchMap::Seek(long long unsigned
 Macad::Occt::Aspect_Touch^ Macad::Occt::Aspect_TouchMap::ChangeSeek(long long unsigned int theKey1)
 {
     pin_ptr<long long unsigned int> pp_theKey1 = &theKey1;
-    ::Aspect_Touch* _result = ((::Aspect_TouchMap*)_NativeInstance)->ChangeSeek(*(long long unsigned int*)pp_theKey1);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Aspect_Touch(_result);
+    const ::Aspect_Touch* _result = ((::Aspect_TouchMap*)_NativeInstance)->ChangeSeek(*(long long unsigned int*)pp_theKey1);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Aspect_Touch(new ::Aspect_Touch(*_result));
     System::GC::KeepAlive(this);
     return _return;
 }

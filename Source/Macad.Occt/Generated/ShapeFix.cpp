@@ -352,8 +352,8 @@ bool Macad::Occt::ShapeFix_DataMapOfShapeBox2d::Bind(Macad::Occt::TopoDS_Shape^ 
 
 Macad::Occt::Bnd_Box2d^ Macad::Occt::ShapeFix_DataMapOfShapeBox2d::Bound(Macad::Occt::TopoDS_Shape^ theKey, Macad::Occt::Bnd_Box2d^ theItem)
 {
-    ::Bnd_Box2d* _result = ((::ShapeFix_DataMapOfShapeBox2d*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::Bnd_Box2d*)theItem->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Bnd_Box2d(_result);
+    const ::Bnd_Box2d* _result = ((::ShapeFix_DataMapOfShapeBox2d*)_NativeInstance)->Bound(*(::TopoDS_Shape*)theKey->NativeInstance, *(::Bnd_Box2d*)theItem->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Bnd_Box2d(new ::Bnd_Box2d(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     System::GC::KeepAlive(theItem);
@@ -379,7 +379,7 @@ bool Macad::Occt::ShapeFix_DataMapOfShapeBox2d::UnBind(Macad::Occt::TopoDS_Shape
 Macad::Occt::Bnd_Box2d^ Macad::Occt::ShapeFix_DataMapOfShapeBox2d::Seek(Macad::Occt::TopoDS_Shape^ theKey)
 {
     const ::Bnd_Box2d* _result = ((::ShapeFix_DataMapOfShapeBox2d*)_NativeInstance)->Seek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Bnd_Box2d((::Bnd_Box2d*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Bnd_Box2d(new ::Bnd_Box2d(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;
@@ -397,8 +397,8 @@ Macad::Occt::Bnd_Box2d^ Macad::Occt::ShapeFix_DataMapOfShapeBox2d::Find(Macad::O
 
 Macad::Occt::Bnd_Box2d^ Macad::Occt::ShapeFix_DataMapOfShapeBox2d::ChangeSeek(Macad::Occt::TopoDS_Shape^ theKey)
 {
-    ::Bnd_Box2d* _result = ((::ShapeFix_DataMapOfShapeBox2d*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Bnd_Box2d(_result);
+    const ::Bnd_Box2d* _result = ((::ShapeFix_DataMapOfShapeBox2d*)_NativeInstance)->ChangeSeek(*(::TopoDS_Shape*)theKey->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::Bnd_Box2d(new ::Bnd_Box2d(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theKey);
     return _return;

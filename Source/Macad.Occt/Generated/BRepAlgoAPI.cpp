@@ -203,14 +203,6 @@ Macad::Occt::TopTools_ListOfShape^ Macad::Occt::BRepAlgoAPI_BuilderAlgo::Section
     return _return;
 }
 
-Macad::Occt::BOPAlgo_Builder^ Macad::Occt::BRepAlgoAPI_BuilderAlgo::Builder()
-{
-    const ::BOPAlgo_Builder* _result = ((::BRepAlgoAPI_BuilderAlgo*)_NativeInstance)->Builder();
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::BOPAlgo_Builder((::BOPAlgo_Builder*)_result);
-    System::GC::KeepAlive(this);
-    return _return;
-}
-
 Macad::Occt::BRepTools_History^ Macad::Occt::BRepAlgoAPI_BuilderAlgo::History()
 {
     Handle(::BRepTools_History) _result = ((::BRepAlgoAPI_BuilderAlgo*)_NativeInstance)->History();

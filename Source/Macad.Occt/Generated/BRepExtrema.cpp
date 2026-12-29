@@ -348,8 +348,8 @@ bool Macad::Occt::BRepExtrema_MapOfIntegerPackedMapOfInteger::Bind(int theKey, M
 Macad::Occt::TColStd_PackedMapOfInteger^ Macad::Occt::BRepExtrema_MapOfIntegerPackedMapOfInteger::Bound(int theKey, Macad::Occt::TColStd_PackedMapOfInteger^ theItem)
 {
     pin_ptr<int> pp_theKey = &theKey;
-    ::TColStd_PackedMapOfInteger* _result = ((::BRepExtrema_MapOfIntegerPackedMapOfInteger*)_NativeInstance)->Bound(*(int*)pp_theKey, *(::TColStd_PackedMapOfInteger*)theItem->NativeInstance);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_PackedMapOfInteger(_result);
+    const ::TColStd_PackedMapOfInteger* _result = ((::BRepExtrema_MapOfIntegerPackedMapOfInteger*)_NativeInstance)->Bound(*(int*)pp_theKey, *(::TColStd_PackedMapOfInteger*)theItem->NativeInstance);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_PackedMapOfInteger(new ::TColStd_PackedMapOfInteger(*_result));
     System::GC::KeepAlive(this);
     System::GC::KeepAlive(theItem);
     return _return;
@@ -375,7 +375,7 @@ Macad::Occt::TColStd_PackedMapOfInteger^ Macad::Occt::BRepExtrema_MapOfIntegerPa
 {
     pin_ptr<int> pp_theKey = &theKey;
     const ::TColStd_PackedMapOfInteger* _result = ((::BRepExtrema_MapOfIntegerPackedMapOfInteger*)_NativeInstance)->Seek(*(int*)pp_theKey);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_PackedMapOfInteger((::TColStd_PackedMapOfInteger*)_result);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_PackedMapOfInteger(new ::TColStd_PackedMapOfInteger(*_result));
     System::GC::KeepAlive(this);
     return _return;
 }
@@ -393,8 +393,8 @@ Macad::Occt::TColStd_PackedMapOfInteger^ Macad::Occt::BRepExtrema_MapOfIntegerPa
 Macad::Occt::TColStd_PackedMapOfInteger^ Macad::Occt::BRepExtrema_MapOfIntegerPackedMapOfInteger::ChangeSeek(int theKey)
 {
     pin_ptr<int> pp_theKey = &theKey;
-    ::TColStd_PackedMapOfInteger* _result = ((::BRepExtrema_MapOfIntegerPackedMapOfInteger*)_NativeInstance)->ChangeSeek(*(int*)pp_theKey);
-    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_PackedMapOfInteger(_result);
+    const ::TColStd_PackedMapOfInteger* _result = ((::BRepExtrema_MapOfIntegerPackedMapOfInteger*)_NativeInstance)->ChangeSeek(*(int*)pp_theKey);
+    auto _return = _result==nullptr ? nullptr : gcnew Macad::Occt::TColStd_PackedMapOfInteger(new ::TColStd_PackedMapOfInteger(*_result));
     System::GC::KeepAlive(this);
     return _return;
 }
